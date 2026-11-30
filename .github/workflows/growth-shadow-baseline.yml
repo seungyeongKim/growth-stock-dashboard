@@ -1,0 +1,61 @@
+name: Growth shadow baseline
+
+on:
+  push:
+    branches:
+      - research/growth-shadow-baseline
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growth-shadow-baseline
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify research capture rules
+        run: python3 -B -m unittest discover -s scripts/shadow -p 'test_*.py'
+      - name: Select preflight or close capture
+        id: time
+        shell: bash
+        run: |
+          hour=$(TZ=Asia/Seoul date +%H)
+          day=$(TZ=Asia/Seoul date +%F)
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          if [[ "$day" == "2026-11-30" ]] && (( 10#$hour >= 16 )); then
+            echo "mode=close" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=probe" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Confirm OpenDART and quote access
+        if: steps.time.outputs.mode == 'probe'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/scan_market_growth.py --probe
+      - name: Record baseline or explicit coverage gaps
+        if: steps.time.outputs.mode == 'close'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/shadow/capture-growth-shadow.py --with-dart --require-baseline --directory "$RUNNER_TEMP/growth-shadow"
+      - name: Verify captured files before archiving
+        if: always() && steps.time.outputs.mode == 'close'
+        shell: bash
+        run: |
+          for file in "$RUNNER_TEMP/growth-shadow/"*.json; do
+            python3 -B scripts/shadow/capture-growth-shadow.py --verify "$file" || exit 1
+          done
+      - name: Upload research evidence
+        if: always() && steps.time.outputs.mode == 'close'
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-shadow-${{ steps.time.outputs.day }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/growth-shadow/*.json
+          if-no-files-found: error
+          retention-days: 90
