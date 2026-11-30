@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T04:38:06",
+  "updatedAt": "2026-12-01T08:39:53",
   "sourcePolicy": "공식 공시와 회사 IR을 우선하고, 비공식 시세는 참고값으로만 표시",
   "targets": [
     {
@@ -36,10 +36,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "103,100",
-        "changeRate": "8.87",
+        "price": "114,600",
+        "changeRate": "0.00",
         "marketCap": null,
-        "volume": "228,537",
+        "volume": "-",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -87,10 +87,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "279,000",
-        "changeRate": "3.14",
+        "price": "277,500",
+        "changeRate": "0.00",
         "marketCap": null,
-        "volume": "77,723",
+        "volume": "-",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -138,10 +138,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "1,302,000",
-        "changeRate": "-0.99",
+        "price": "1,329,000",
+        "changeRate": "0.00",
         "marketCap": null,
-        "volume": "33,555",
+        "volume": "-",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -189,10 +189,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "121,500",
-        "changeRate": "7.14",
+        "price": "131,600",
+        "changeRate": "0.00",
         "marketCap": null,
-        "volume": "488,929",
+        "volume": "-",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -240,10 +240,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "30,400",
-        "changeRate": "2.70",
+        "price": "31,050",
+        "changeRate": "0.00",
         "marketCap": null,
-        "volume": "996,999",
+        "volume": "-",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {

@@ -29,29 +29,29 @@
       ]
     },
     {
-      "code": "267260",
-      "name": "HD현대일렉트릭",
-      "industry": "전력기기",
-      "group": "deep",
-      "priority": 3,
-      "reviewFocus": [
-        "북미 수주",
-        "수주 마진",
-        "미국 공장",
-        "프리미엄 반영"
-      ]
-    },
-    {
       "code": "206640",
       "name": "바디텍메드",
       "industry": "진단기기",
       "group": "deep",
-      "priority": 4,
+      "priority": 3,
       "reviewFocus": [
         "설치 장비",
         "카트리지",
         "지역별 매출",
         "허가"
+      ]
+    },
+    {
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "industry": "전력기기",
+      "group": "deep",
+      "priority": 4,
+      "reviewFocus": [
+        "북미 수주",
+        "수주 마진",
+        "미국 공장",
+        "프리미엄 반영"
       ]
     },
     {
@@ -263,5 +263,5 @@
       ]
     }
   ],
-  "selectionUpdatedAt": "2026-11-28T04:38:08"
+  "selectionUpdatedAt": "2026-12-01T08:39:55"
 }

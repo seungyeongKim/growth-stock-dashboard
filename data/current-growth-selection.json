@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T04:38:08",
+  "updatedAt": "2026-12-01T08:39:55",
   "methodology": "기존 20개 후보를 최신 공식 재무, 현재 가격 기반 확정 실적 밸류에이션, 최근 공시 위험 신호로 다시 정렬한다. 이는 전 종목 시장 스캔이 아니라 현재 관리 중인 20개 후보군의 재선별 결과다.",
   "guardrails": [
     "OpenDART 공식 재무가 없거나 최근 실적 경보가 있으면 심층 검토 우선순위를 낮춘다.",
@@ -38,28 +38,28 @@
       "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
     },
     {
-      "code": "267260",
-      "name": "HD현대일렉트릭",
-      "industry": "전력기기",
-      "rank": 3,
-      "verdict": "심층 검토",
-      "totalScore": 76,
-      "confidence": 74,
-      "financialSignal": "성장 가속·유지",
-      "valuation": "성장 반영·검토 가능",
-      "currentFinancialPass": true,
-      "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
-    },
-    {
       "code": "206640",
       "name": "바디텍메드",
       "industry": "진단기기",
-      "rank": 4,
+      "rank": 3,
       "verdict": "심층 검토",
       "totalScore": 76,
       "confidence": 65,
       "financialSignal": "성장 가속·유지",
       "valuation": "확정 실적 대비 여유",
+      "currentFinancialPass": true,
+      "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
+    },
+    {
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "industry": "전력기기",
+      "rank": 4,
+      "verdict": "심층 검토",
+      "totalScore": 75,
+      "confidence": 74,
+      "financialSignal": "성장 가속·유지",
+      "valuation": "성장 반영·검토 가능",
       "currentFinancialPass": true,
       "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
     },
