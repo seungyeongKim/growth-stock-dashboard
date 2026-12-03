@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T17:13:27",
+  "updatedAt": "2026-12-03T21:50:56",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -75,16 +75,45 @@
     "278470": {
       "code": "278470",
       "name": "에이피알",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "주의",
+      "headline": "지분변동: 주식등의대량보유상황보고서(약식)",
+      "items": [
+        {
+          "date": "20261203",
+          "title": "주식등의대량보유상황보고서(약식)",
+          "receiptNo": "20261203000458",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000458",
+          "category": "지분변동",
+          "severity": "주의",
+          "impact": "지분 변화 이유와 규모 확인"
+        }
+      ]
     },
     "000660": {
       "code": "000660",
       "name": "SK하이닉스",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "주의",
+      "headline": "지분변동: 임원ㆍ주요주주특정증권등소유상황보고서",
+      "items": [
+        {
+          "date": "20261203",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "receiptNo": "20261203000407",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000407",
+          "category": "지분변동",
+          "severity": "주의",
+          "impact": "지분 변화 이유와 규모 확인"
+        },
+        {
+          "date": "20261203",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "receiptNo": "20261203000402",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000402",
+          "category": "지분변동",
+          "severity": "주의",
+          "impact": "지분 변화 이유와 규모 확인"
+        }
+      ]
     },
     "003230": {
       "code": "003230",

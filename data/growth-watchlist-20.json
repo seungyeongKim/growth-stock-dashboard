@@ -3,16 +3,16 @@
   "reviewRule": "매주 최신 OpenDART 재무·현재 가격·최근 공시를 반영해 20개 관찰군의 심층 검토 순위를 다시 매긴다. 검증된 최신 전망치가 없으면 자동 매수 판단으로 승격하지 않는다.",
   "targets": [
     {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "industry": "AI 메모리/HBM",
+      "code": "003230",
+      "name": "삼양식품",
+      "industry": "식품/글로벌 라면",
       "group": "deep",
       "priority": 1,
       "reviewFocus": [
-        "HBM ASP",
-        "HBM4",
-        "메모리 사이클",
-        "주가 반영도"
+        "해외 매출",
+        "밀양2공장",
+        "재고",
+        "OPM 20%"
       ]
     },
     {
@@ -29,16 +29,16 @@
       ]
     },
     {
-      "code": "003230",
-      "name": "삼양식품",
-      "industry": "식품/글로벌 라면",
+      "code": "000660",
+      "name": "SK하이닉스",
+      "industry": "AI 메모리/HBM",
       "group": "deep",
       "priority": 3,
       "reviewFocus": [
-        "해외 매출",
-        "밀양2공장",
-        "재고",
-        "OPM 20%"
+        "HBM ASP",
+        "HBM4",
+        "메모리 사이클",
+        "주가 반영도"
       ]
     },
     {
@@ -81,29 +81,29 @@
       ]
     },
     {
-      "code": "062040",
-      "name": "산일전기",
-      "industry": "변압기/전력기기",
-      "group": "watch",
-      "priority": 7,
-      "reviewFocus": [
-        "수주잔고",
-        "영업이익률",
-        "Bloom Energy",
-        "2027E PER"
-      ]
-    },
-    {
       "code": "196170",
       "name": "알테오젠",
       "industry": "바이오 플랫폼",
       "group": "watch",
-      "priority": 8,
+      "priority": 7,
       "reviewFocus": [
         "키트루다SC",
         "로열티",
         "마일스톤",
         "J-code"
+      ]
+    },
+    {
+      "code": "062040",
+      "name": "산일전기",
+      "industry": "변압기/전력기기",
+      "group": "watch",
+      "priority": 8,
+      "reviewFocus": [
+        "수주잔고",
+        "영업이익률",
+        "Bloom Energy",
+        "2027E PER"
       ]
     },
     {
@@ -263,5 +263,5 @@
       ]
     }
   ],
-  "selectionUpdatedAt": "2026-12-02T17:13:30"
+  "selectionUpdatedAt": "2026-12-03T21:50:58"
 }
