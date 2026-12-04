@@ -873,8 +873,8 @@
         </div>
         <div class="date-pill">
           기준일<br />
-          <strong id="dashboardBaseDate">2026-12-03</strong>
-          <span id="dashboardUpdateDate">업데이트 2026-12-03</span>
+          <strong id="dashboardBaseDate">2026-12-05</strong>
+          <span id="dashboardUpdateDate">업데이트 2026-12-05</span>
         </div>
       </div>
     </header>
@@ -4746,7 +4746,7 @@
 
 
     const dailyGrowthTracking = {
-          "updatedAt": "2026-12-03T21:50:56",
+          "updatedAt": "2026-12-05T04:25:30",
           "sourcePolicy": "공식 공시와 회사 IR을 우선하고, 비공식 시세는 참고값으로만 표시",
           "targets": [
                 {
@@ -4783,10 +4783,10 @@
                       "quote": {
                             "enabled": true,
                             "source": "Naver Finance realtime",
-                            "price": "150,100",
-                            "changeRate": "6.53",
+                            "price": "137,800",
+                            "changeRate": "-7.70",
                             "marketCap": null,
-                            "volume": "634,715",
+                            "volume": "523,794",
                             "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
                       },
                       "dart": {
@@ -4834,10 +4834,10 @@
                       "quote": {
                             "enabled": true,
                             "source": "Naver Finance realtime",
-                            "price": "273,500",
-                            "changeRate": "1.67",
+                            "price": "255,000",
+                            "changeRate": "-6.59",
                             "marketCap": null,
-                            "volume": "50,219",
+                            "volume": "81,408",
                             "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
                       },
                       "dart": {
@@ -4885,10 +4885,10 @@
                       "quote": {
                             "enabled": true,
                             "source": "Naver Finance realtime",
-                            "price": "1,261,000",
-                            "changeRate": "-1.64",
+                            "price": "1,254,000",
+                            "changeRate": "-0.56",
                             "marketCap": null,
-                            "volume": "60,714",
+                            "volume": "37,251",
                             "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
                       },
                       "dart": {
@@ -4936,16 +4936,31 @@
                       "quote": {
                             "enabled": true,
                             "source": "Naver Finance realtime",
-                            "price": "173,200",
-                            "changeRate": "14.17",
+                            "price": "160,600",
+                            "changeRate": "-6.63",
                             "marketCap": null,
-                            "volume": "1,692,880",
+                            "volume": "1,477,122",
                             "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
                       },
                       "dart": {
                             "enabled": true,
-                            "items": [],
-                            "note": "최근 14일 신규 DART 공시 없음"
+                            "items": [
+                                  {
+                                        "date": "20261204",
+                                        "title": "타법인주식및출자증권취득결정              ",
+                                        "corpName": "엘에스일렉트릭",
+                                        "receiptNo": "20261204800711",
+                                        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800711"
+                                  },
+                                  {
+                                        "date": "20261204",
+                                        "title": "[기재정정]단일판매ㆍ공급계약체결              ",
+                                        "corpName": "엘에스일렉트릭",
+                                        "receiptNo": "20261204800643",
+                                        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800643"
+                                  }
+                            ],
+                            "note": "최근 14일 DART 공시 확인"
                       },
                       "decision": {
                             "status": "관찰 유지",
@@ -4987,10 +5002,10 @@
                       "quote": {
                             "enabled": true,
                             "source": "Naver Finance realtime",
-                            "price": "31,650",
-                            "changeRate": "1.77",
+                            "price": "29,500",
+                            "changeRate": "-6.94",
                             "marketCap": null,
-                            "volume": "631,991",
+                            "volume": "772,357",
                             "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
                       },
                       "dart": {
@@ -5074,17 +5089,45 @@
     }
 
     const weeklyGrowthWatchlist = {
-          "updatedAt": "2026-12-03T21:50:58",
+          "updatedAt": "2026-12-05T04:25:33",
           "cadence": "weekly",
           "rule": "매주 최신 OpenDART 재무·현재 가격·최근 공시를 반영해 20개 관찰군의 심층 검토 순위를 다시 매긴다. 검증된 최신 전망치가 없으면 자동 매수 판단으로 승격하지 않는다.",
           "sourcePolicy": "20개 관찰군은 최신 OpenDART 재무·최근 공시와 현재 가격 참고값으로 매주 재정렬한다. 자동 판단은 매수 추천이 아니며, 최신 전망치 출처가 없으면 매수 조건 충족으로 올리지 않는다.",
           "items": [
                 {
+                      "code": "000660",
+                      "name": "SK하이닉스",
+                      "industry": "AI 메모리/HBM",
+                      "group": "deep",
+                      "priority": 1,
+                      "reviewFocus": [
+                            "HBM ASP",
+                            "HBM4",
+                            "메모리 사이클",
+                            "주가 반영도"
+                      ],
+                      "quote": {
+                            "ok": true,
+                            "source": "Naver Finance realtime",
+                            "price": "1,268,000",
+                            "changeRate": "-5.16",
+                            "volume": "5,699,709",
+                            "note": "비공식 참고값"
+                      },
+                      "dart": {
+                            "ok": true,
+                            "items": [],
+                            "note": "최근 7일 신규 공시 없음"
+                      },
+                      "reviewStatus": "심층 추적 유지",
+                      "reviewQuestion": "심층 추적 5종목에 계속 남길 만큼 논리가 강화됐나?"
+                },
+                {
                       "code": "003230",
                       "name": "삼양식품",
                       "industry": "식품/글로벌 라면",
                       "group": "deep",
-                      "priority": 1,
+                      "priority": 2,
                       "reviewFocus": [
                             "해외 매출",
                             "밀양2공장",
@@ -5094,9 +5137,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "1,261,000",
-                            "changeRate": "-1.64",
-                            "volume": "60,714",
+                            "price": "1,254,000",
+                            "changeRate": "-0.56",
+                            "volume": "37,251",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5112,7 +5155,7 @@
                       "name": "HD현대일렉트릭",
                       "industry": "전력기기",
                       "group": "deep",
-                      "priority": 2,
+                      "priority": 3,
                       "reviewFocus": [
                             "북미 수주",
                             "수주 마진",
@@ -5122,56 +5165,15 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "603,000",
-                            "changeRate": "22.31",
-                            "volume": "558,280",
+                            "price": "548,000",
+                            "changeRate": "-7.43",
+                            "volume": "444,317",
                             "note": "비공식 참고값"
                       },
                       "dart": {
                             "ok": true,
                             "items": [],
                             "note": "최근 7일 신규 공시 없음"
-                      },
-                      "reviewStatus": "심층 추적 유지",
-                      "reviewQuestion": "심층 추적 5종목에 계속 남길 만큼 논리가 강화됐나?"
-                },
-                {
-                      "code": "000660",
-                      "name": "SK하이닉스",
-                      "industry": "AI 메모리/HBM",
-                      "group": "deep",
-                      "priority": 3,
-                      "reviewFocus": [
-                            "HBM ASP",
-                            "HBM4",
-                            "메모리 사이클",
-                            "주가 반영도"
-                      ],
-                      "quote": {
-                            "ok": true,
-                            "source": "Naver Finance realtime",
-                            "price": "1,332,000",
-                            "changeRate": "3.18",
-                            "volume": "3,394,496",
-                            "note": "비공식 참고값"
-                      },
-                      "dart": {
-                            "ok": true,
-                            "items": [
-                                  {
-                                        "date": "20261203",
-                                        "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-                                        "receiptNo": "20261203000407",
-                                        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000407"
-                                  },
-                                  {
-                                        "date": "20261203",
-                                        "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-                                        "receiptNo": "20261203000402",
-                                        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000402"
-                                  }
-                            ],
-                            "note": "최근 7일 신규 공시 확인"
                       },
                       "reviewStatus": "심층 추적 유지",
                       "reviewQuestion": "심층 추적 5종목에 계속 남길 만큼 논리가 강화됐나?"
@@ -5191,9 +5193,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "10,410",
-                            "changeRate": "4.20",
-                            "volume": "442,521",
+                            "price": "10,230",
+                            "changeRate": "-2.20",
+                            "volume": "90,210",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5219,9 +5221,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "55,900",
-                            "changeRate": "0.54",
-                            "volume": "35,991",
+                            "price": "55,300",
+                            "changeRate": "-1.78",
+                            "volume": "27,743",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5247,44 +5249,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "319,000",
-                            "changeRate": "-2.45",
-                            "volume": "327,477",
-                            "note": "비공식 참고값"
-                      },
-                      "dart": {
-                            "ok": true,
-                            "items": [
-                                  {
-                                        "date": "20261203",
-                                        "title": "주식등의대량보유상황보고서(약식)",
-                                        "receiptNo": "20261203000458",
-                                        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000458"
-                                  }
-                            ],
-                            "note": "최근 7일 신규 공시 확인"
-                      },
-                      "reviewStatus": "승격 검토",
-                      "reviewQuestion": "심층 추적 5종목으로 승격할 만한 새 근거가 생겼나?"
-                },
-                {
-                      "code": "196170",
-                      "name": "알테오젠",
-                      "industry": "바이오 플랫폼",
-                      "group": "watch",
-                      "priority": 7,
-                      "reviewFocus": [
-                            "키트루다SC",
-                            "로열티",
-                            "마일스톤",
-                            "J-code"
-                      ],
-                      "quote": {
-                            "ok": true,
-                            "source": "Naver Finance realtime",
-                            "price": "192,600",
-                            "changeRate": "1.48",
-                            "volume": "305,003",
+                            "price": "306,500",
+                            "changeRate": "-2.85",
+                            "volume": "282,019",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5300,7 +5267,7 @@
                       "name": "산일전기",
                       "industry": "변압기/전력기기",
                       "group": "watch",
-                      "priority": 8,
+                      "priority": 7,
                       "reviewFocus": [
                             "수주잔고",
                             "영업이익률",
@@ -5310,9 +5277,37 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "150,100",
-                            "changeRate": "6.53",
-                            "volume": "634,715",
+                            "price": "137,800",
+                            "changeRate": "-7.70",
+                            "volume": "523,794",
+                            "note": "비공식 참고값"
+                      },
+                      "dart": {
+                            "ok": true,
+                            "items": [],
+                            "note": "최근 7일 신규 공시 없음"
+                      },
+                      "reviewStatus": "관찰 유지",
+                      "reviewQuestion": "심층 추적 5종목으로 승격할 만한 새 근거가 생겼나?"
+                },
+                {
+                      "code": "196170",
+                      "name": "알테오젠",
+                      "industry": "바이오 플랫폼",
+                      "group": "watch",
+                      "priority": 8,
+                      "reviewFocus": [
+                            "키트루다SC",
+                            "로열티",
+                            "마일스톤",
+                            "J-code"
+                      ],
+                      "quote": {
+                            "ok": true,
+                            "source": "Naver Finance realtime",
+                            "price": "183,100",
+                            "changeRate": "-5.42",
+                            "volume": "463,647",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5338,9 +5333,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "31,650",
-                            "changeRate": "1.77",
-                            "volume": "631,991",
+                            "price": "29,500",
+                            "changeRate": "-6.94",
+                            "volume": "772,357",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5366,9 +5361,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "187,000",
-                            "changeRate": "2.19",
-                            "volume": "46,298",
+                            "price": "177,200",
+                            "changeRate": "-5.84",
+                            "volume": "56,344",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5394,9 +5389,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "173,000",
-                            "changeRate": "1.65",
-                            "volume": "637,527",
+                            "price": "166,400",
+                            "changeRate": "-3.82",
+                            "volume": "1,273,675",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5422,9 +5417,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "12,520",
-                            "changeRate": "1.54",
-                            "volume": "132,720",
+                            "price": "12,280",
+                            "changeRate": "-1.92",
+                            "volume": "177,862",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5450,9 +5445,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "23,600",
-                            "changeRate": "2.61",
-                            "volume": "206,733",
+                            "price": "22,250",
+                            "changeRate": "-6.12",
+                            "volume": "238,274",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5478,9 +5473,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "273,500",
-                            "changeRate": "1.67",
-                            "volume": "50,219",
+                            "price": "255,000",
+                            "changeRate": "-6.59",
+                            "volume": "81,408",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5506,9 +5501,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "78,700",
-                            "changeRate": "-1.25",
-                            "volume": "61,130",
+                            "price": "77,500",
+                            "changeRate": "-1.90",
+                            "volume": "57,747",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5534,9 +5529,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "55,900",
-                            "changeRate": "4.29",
-                            "volume": "418,969",
+                            "price": "53,300",
+                            "changeRate": "-5.33",
+                            "volume": "831,109",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5562,37 +5557,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "202,000",
-                            "changeRate": "-1.94",
-                            "volume": "39,631",
-                            "note": "비공식 참고값"
-                      },
-                      "dart": {
-                            "ok": true,
-                            "items": [],
-                            "note": "최근 7일 신규 공시 없음"
-                      },
-                      "reviewStatus": "관찰 유지",
-                      "reviewQuestion": "심층 추적 5종목으로 승격할 만한 새 근거가 생겼나?"
-                },
-                {
-                      "code": "010120",
-                      "name": "LS ELECTRIC",
-                      "industry": "전력기기",
-                      "group": "watch",
-                      "priority": 18,
-                      "reviewFocus": [
-                            "신규수주",
-                            "수주잔고",
-                            "데이터센터",
-                            "OPM 10%"
-                      ],
-                      "quote": {
-                            "ok": true,
-                            "source": "Naver Finance realtime",
-                            "price": "173,200",
-                            "changeRate": "14.17",
-                            "volume": "1,692,880",
+                            "price": "194,400",
+                            "changeRate": "-4.00",
+                            "volume": "44,772",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5608,7 +5575,7 @@
                       "name": "삼성바이오로직스",
                       "industry": "CDMO",
                       "group": "watch",
-                      "priority": 19,
+                      "priority": 18,
                       "reviewFocus": [
                             "신규 수주",
                             "5공장",
@@ -5618,9 +5585,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "1,306,000",
-                            "changeRate": "0.08",
-                            "volume": "53,476",
+                            "price": "1,310,000",
+                            "changeRate": "0.15",
+                            "volume": "63,697",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5629,6 +5596,47 @@
                             "note": "최근 7일 신규 공시 없음"
                       },
                       "reviewStatus": "관찰 유지",
+                      "reviewQuestion": "심층 추적 5종목으로 승격할 만한 새 근거가 생겼나?"
+                },
+                {
+                      "code": "010120",
+                      "name": "LS ELECTRIC",
+                      "industry": "전력기기",
+                      "group": "watch",
+                      "priority": 19,
+                      "reviewFocus": [
+                            "신규수주",
+                            "수주잔고",
+                            "데이터센터",
+                            "OPM 10%"
+                      ],
+                      "quote": {
+                            "ok": true,
+                            "source": "Naver Finance realtime",
+                            "price": "160,600",
+                            "changeRate": "-6.63",
+                            "volume": "1,477,122",
+                            "note": "비공식 참고값"
+                      },
+                      "dart": {
+                            "ok": true,
+                            "items": [
+                                  {
+                                        "date": "20261204",
+                                        "title": "타법인주식및출자증권취득결정              ",
+                                        "receiptNo": "20261204800711",
+                                        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800711"
+                                  },
+                                  {
+                                        "date": "20261204",
+                                        "title": "[기재정정]단일판매ㆍ공급계약체결              ",
+                                        "receiptNo": "20261204800643",
+                                        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800643"
+                                  }
+                            ],
+                            "note": "최근 7일 신규 공시 확인"
+                      },
+                      "reviewStatus": "승격 검토",
                       "reviewQuestion": "심층 추적 5종목으로 승격할 만한 새 근거가 생겼나?"
                 },
                 {
@@ -5646,9 +5654,9 @@
                       "quote": {
                             "ok": true,
                             "source": "Naver Finance realtime",
-                            "price": "10,500",
-                            "changeRate": "-1.69",
-                            "volume": "11,360",
+                            "price": "10,400",
+                            "changeRate": "-0.95",
+                            "volume": "18,061",
                             "note": "비공식 참고값"
                       },
                       "dart": {
@@ -5660,7 +5668,7 @@
                       "reviewQuestion": "심층 추적 5종목으로 승격할 만한 새 근거가 생겼나?"
                 }
           ],
-          "selectionUpdatedAt": "2026-12-03T21:50:58"
+          "selectionUpdatedAt": "2026-12-05T04:25:33"
     };
 
     function renderWeeklyGrowthWatchlist() {
@@ -8805,7 +8813,7 @@ const financialSnapshots = {
 
     /* VALUATION_SNAPSHOT_START */
 const valuationSnapshot = {
-  "updatedAt": "2026-12-03T21:50:58",
+  "updatedAt": "2026-12-05T04:25:33",
   "sourcePolicy": "현재 가격은 Naver Finance 실시간 참고값, 발행주식수와 확정 실적은 OpenDART 기준이다. 실제 매수 전 증권사·거래소 가격과 최신 주식수 변동을 재확인한다.",
   "comparisonPolicy": "관찰군 내 업종 성격이 비슷한 후보의 확정 실적 P/E 중앙값과 비교한 참고값이며, 시장 전체 업종 평균이나 목표주가가 아니다.",
   "companies": {
@@ -8813,18 +8821,18 @@ const valuationSnapshot = {
       "code": "145020",
       "name": "휴젤",
       "status": "ok",
-      "price": 202000,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 194400,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 12515173,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 2528064946000,
+      "marketCap": 2432949631200,
       "actualBaseYear": 2025,
-      "actualPer": 17.2,
-      "actualPs": 5.9,
-      "actualPop": 12.6,
+      "actualPer": 16.6,
+      "actualPs": 5.7,
+      "actualPop": 12.1,
       "comparisonGroup": "뷰티·의료미용",
-      "peerMedianPer": 16.9,
-      "peerPerPremium": 1.8,
+      "peerMedianPer": 15.7,
+      "peerPerPremium": 5.7,
       "peerValuation": "관찰군 중앙값 부근",
       "classification": "성장 반영·검토 가능",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -8833,18 +8841,18 @@ const valuationSnapshot = {
       "code": "192080",
       "name": "더블유게임즈",
       "status": "ok",
-      "price": 55900,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 55300,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 21173468,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 1183596861200,
+      "marketCap": 1170892780400,
       "actualBaseYear": 2025,
-      "actualPer": 6.6,
+      "actualPer": 6.5,
       "actualPs": 1.6,
-      "actualPop": 5.1,
+      "actualPop": 5,
       "comparisonGroup": "디지털 서비스",
-      "peerMedianPer": 22,
-      "peerPerPremium": -70,
+      "peerMedianPer": 21.3,
+      "peerPerPremium": -69.5,
       "peerValuation": "관찰군 내 할인",
       "classification": "확정 실적 대비 여유",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -8853,18 +8861,18 @@ const valuationSnapshot = {
       "code": "196170",
       "name": "알테오젠",
       "status": "ok",
-      "price": 192600,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 183100,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 69655133,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 13415578615800,
+      "marketCap": 12753854852300,
       "actualBaseYear": 2025,
-      "actualPer": 92.4,
-      "actualPs": 62.1,
-      "actualPop": 125.5,
+      "actualPer": 87.9,
+      "actualPs": 59.1,
+      "actualPop": 119.3,
       "comparisonGroup": "기타 성장 후보",
-      "peerMedianPer": 24.4,
-      "peerPerPremium": 278.7,
+      "peerMedianPer": 24.3,
+      "peerPerPremium": 261.7,
       "peerValuation": "관찰군 내 프리미엄",
       "classification": "높은 미래 기대 반영",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -8873,18 +8881,18 @@ const valuationSnapshot = {
       "code": "206640",
       "name": "바디텍메드",
       "status": "ok",
-      "price": 10410,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 10230,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 23346171,
       "shareCountAsOf": "2025 FY",
-      "marketCap": 243033640110,
+      "marketCap": 238831329330,
       "actualBaseYear": 2025,
-      "actualPer": 10.2,
+      "actualPer": 10,
       "actualPs": 1.5,
-      "actualPop": 8.4,
+      "actualPop": 8.3,
       "comparisonGroup": "기타 성장 후보",
-      "peerMedianPer": 24.4,
-      "peerPerPremium": -58.2,
+      "peerMedianPer": 24.3,
+      "peerPerPremium": -58.8,
       "peerValuation": "관찰군 내 할인",
       "classification": "확정 실적 대비 여유",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -8893,18 +8901,18 @@ const valuationSnapshot = {
       "code": "207940",
       "name": "삼성바이오로직스",
       "status": "ok",
-      "price": 1306000,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 1310000,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 46290951,
       "shareCountAsOf": "2025 FY",
-      "marketCap": 60455982006000,
+      "marketCap": 60641145810000,
       "actualBaseYear": 2025,
-      "actualPer": 33.9,
+      "actualPer": 34,
       "actualPs": 13.3,
-      "actualPop": 29.2,
+      "actualPop": 29.3,
       "comparisonGroup": "기타 성장 후보",
-      "peerMedianPer": 24.4,
-      "peerPerPremium": 38.9,
+      "peerMedianPer": 24.3,
+      "peerPerPremium": 39.9,
       "peerValuation": "관찰군 내 프리미엄",
       "classification": "실적과 가격 동시 확인",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -8913,18 +8921,18 @@ const valuationSnapshot = {
       "code": "214150",
       "name": "클래시스",
       "status": "ok",
-      "price": 23600,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 22250,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 65505659,
       "shareCountAsOf": "2025 FY",
-      "marketCap": 1545933552400,
+      "marketCap": 1457500912750,
       "actualBaseYear": 2025,
-      "actualPer": 11.7,
-      "actualPs": 4.6,
-      "actualPop": 9.1,
+      "actualPer": 11,
+      "actualPs": 4.3,
+      "actualPop": 8.5,
       "comparisonGroup": "뷰티·의료미용",
-      "peerMedianPer": 16.9,
-      "peerPerPremium": -30.8,
+      "peerMedianPer": 15.7,
+      "peerPerPremium": -29.9,
       "peerValuation": "관찰군 내 할인",
       "classification": "확정 실적 대비 여유",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -8933,17 +8941,17 @@ const valuationSnapshot = {
       "code": "214450",
       "name": "파마리서치",
       "status": "ok",
-      "price": 273500,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 255000,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 10389648,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 2841568728000,
+      "marketCap": 2649360240000,
       "actualBaseYear": 2025,
-      "actualPer": 16.9,
-      "actualPs": 5.3,
-      "actualPop": 13.3,
+      "actualPer": 15.7,
+      "actualPs": 4.9,
+      "actualPop": 12.4,
       "comparisonGroup": "뷰티·의료미용",
-      "peerMedianPer": 16.9,
+      "peerMedianPer": 15.7,
       "peerPerPremium": 0,
       "peerValuation": "관찰군 중앙값 부근",
       "classification": "성장 반영·검토 가능",
@@ -8953,17 +8961,17 @@ const valuationSnapshot = {
       "code": "251970",
       "name": "펌텍코리아",
       "status": "ok",
-      "price": 78700,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 77500,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 12400000,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 975880000000,
+      "marketCap": 961000000000,
       "actualBaseYear": 2025,
       "actualPer": null,
       "actualPs": 2.6,
-      "actualPop": 17.3,
+      "actualPop": 17,
       "comparisonGroup": "뷰티·의료미용",
-      "peerMedianPer": 16.9,
+      "peerMedianPer": 15.7,
       "peerPerPremium": null,
       "peerValuation": "비교 자료 부족",
       "classification": "순이익 기준 확인 필요",
@@ -8973,8 +8981,8 @@ const valuationSnapshot = {
       "code": "257720",
       "name": "실리콘투",
       "status": "partial",
-      "price": 31650,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 29500,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": null,
       "shareCountAsOf": null,
       "marketCap": null,
@@ -8983,7 +8991,7 @@ const valuationSnapshot = {
       "actualPs": null,
       "actualPop": null,
       "comparisonGroup": "뷰티·의료미용",
-      "peerMedianPer": 16.9,
+      "peerMedianPer": 15.7,
       "peerPerPremium": null,
       "peerValuation": "비교 자료 부족",
       "classification": "순이익 기준 확인 필요",
@@ -8993,18 +9001,18 @@ const valuationSnapshot = {
       "code": "267260",
       "name": "HD현대일렉트릭",
       "status": "ok",
-      "price": 603000,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 548000,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 36047135,
       "shareCountAsOf": "2025 FY",
-      "marketCap": 21736422405000,
+      "marketCap": 19753829980000,
       "actualBaseYear": 2025,
-      "actualPer": 29.7,
-      "actualPs": 5.3,
-      "actualPop": 21.8,
+      "actualPer": 27,
+      "actualPs": 4.8,
+      "actualPop": 19.8,
       "comparisonGroup": "전력기기",
-      "peerMedianPer": 30.7,
-      "peerPerPremium": -3.3,
+      "peerMedianPer": 28.2,
+      "peerPerPremium": -4.3,
       "peerValuation": "관찰군 중앙값 부근",
       "classification": "성장 반영·검토 가능",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -9013,59 +9021,59 @@ const valuationSnapshot = {
       "code": "278470",
       "name": "에이피알",
       "status": "ok",
-      "price": 319000,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 306500,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 37438155,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 11942771445000,
+      "marketCap": 11474794507500,
       "actualBaseYear": 2025,
-      "actualPer": 41.2,
-      "actualPs": 7.8,
-      "actualPop": 32.7,
+      "actualPer": 39.6,
+      "actualPs": 7.5,
+      "actualPop": 31.4,
       "comparisonGroup": "뷰티·의료미용",
-      "peerMedianPer": 16.9,
-      "peerPerPremium": 143.8,
+      "peerMedianPer": 15.7,
+      "peerPerPremium": 152.2,
       "peerValuation": "관찰군 내 프리미엄",
       "classification": "실적과 가격 동시 확인",
-      "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
-    },
-    "000660": {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "status": "ok",
-      "price": 1332000,
-      "priceAsOf": "2026-12-03T21:50:58",
-      "shareCount": 730492365,
-      "shareCountAsOf": "2026 Q3",
-      "marketCap": 973015830180000,
-      "actualBaseYear": 2025,
-      "actualPer": 22.7,
-      "actualPs": 10,
-      "actualPop": 20.6,
-      "comparisonGroup": "반도체·AI",
-      "peerMedianPer": 28,
-      "peerPerPremium": -18.9,
-      "peerValuation": "관찰군 내 할인",
-      "classification": "성장 반영·검토 가능",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
     },
     "003230": {
       "code": "003230",
       "name": "삼양식품",
       "status": "ok",
-      "price": 1261000,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 1254000,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 7533015,
       "shareCountAsOf": "2025 FY",
-      "marketCap": 9499131915000,
+      "marketCap": 9446400810000,
       "actualBaseYear": 2025,
-      "actualPer": 24.4,
+      "actualPer": 24.3,
       "actualPs": 4,
-      "actualPop": 18.1,
+      "actualPop": 18,
       "comparisonGroup": "기타 성장 후보",
-      "peerMedianPer": 24.4,
+      "peerMedianPer": 24.3,
       "peerPerPremium": 0,
       "peerValuation": "관찰군 중앙값 부근",
+      "classification": "성장 반영·검토 가능",
+      "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
+    },
+    "000660": {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "status": "ok",
+      "price": 1268000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "shareCount": 730492365,
+      "shareCountAsOf": "2026 Q3",
+      "marketCap": 926264318820000,
+      "actualBaseYear": 2025,
+      "actualPer": 21.6,
+      "actualPs": 9.5,
+      "actualPop": 19.6,
+      "comparisonGroup": "반도체·AI",
+      "peerMedianPer": 26.7,
+      "peerPerPremium": -19.1,
+      "peerValuation": "관찰군 내 할인",
       "classification": "성장 반영·검토 가능",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
     },
@@ -9073,38 +9081,38 @@ const valuationSnapshot = {
       "code": "062040",
       "name": "산일전기",
       "status": "ok",
-      "price": 150100,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 137800,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 30445200,
       "shareCountAsOf": "2025 FY",
-      "marketCap": 4569824520000,
+      "marketCap": 4195348560000,
       "actualBaseYear": 2025,
-      "actualPer": 30.7,
-      "actualPs": 9.1,
-      "actualPop": 25.6,
+      "actualPer": 28.2,
+      "actualPs": 8.4,
+      "actualPop": 23.5,
       "comparisonGroup": "전력기기",
-      "peerMedianPer": 30.7,
+      "peerMedianPer": 28.2,
       "peerPerPremium": 0,
       "peerValuation": "관찰군 중앙값 부근",
-      "classification": "실적과 가격 동시 확인",
+      "classification": "성장 반영·검토 가능",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
     },
     "064760": {
       "code": "064760",
       "name": "티씨케이",
       "status": "ok",
-      "price": 187000,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 177200,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 11179416,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 2090550792000,
+      "marketCap": 1980992515200,
       "actualBaseYear": 2025,
-      "actualPer": 29.9,
-      "actualPs": 6.9,
-      "actualPop": 24.9,
+      "actualPer": 28.3,
+      "actualPs": 6.6,
+      "actualPop": 23.6,
       "comparisonGroup": "반도체·AI",
-      "peerMedianPer": 28,
-      "peerPerPremium": 6.8,
+      "peerMedianPer": 26.7,
+      "peerPerPremium": 6,
       "peerValuation": "관찰군 중앙값 부근",
       "classification": "실적과 가격 동시 확인",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -9113,18 +9121,18 @@ const valuationSnapshot = {
       "code": "053800",
       "name": "안랩",
       "status": "ok",
-      "price": 173000,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 166400,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 11126506,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 1924885538000,
+      "marketCap": 1851450598400,
       "actualBaseYear": 2025,
-      "actualPer": 37.4,
-      "actualPs": 7.2,
-      "actualPop": 57.8,
+      "actualPer": 36,
+      "actualPs": 6.9,
+      "actualPop": 55.6,
       "comparisonGroup": "디지털 서비스",
-      "peerMedianPer": 22,
-      "peerPerPremium": 70,
+      "peerMedianPer": 21.3,
+      "peerPerPremium": 69,
       "peerValuation": "관찰군 내 프리미엄",
       "classification": "실적과 가격 동시 확인",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -9133,18 +9141,18 @@ const valuationSnapshot = {
       "code": "018290",
       "name": "브이티",
       "status": "ok",
-      "price": 12520,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 12280,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 34941838,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 437471811760,
+      "marketCap": 429085770640,
       "actualBaseYear": 2025,
-      "actualPer": 6.8,
+      "actualPer": 6.7,
       "actualPs": 1,
-      "actualPop": 5.3,
+      "actualPop": 5.2,
       "comparisonGroup": "뷰티·의료미용",
-      "peerMedianPer": 16.9,
-      "peerPerPremium": -59.8,
+      "peerMedianPer": 15.7,
+      "peerPerPremium": -57.3,
       "peerValuation": "관찰군 내 할인",
       "classification": "실적과 가격 동시 확인",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -9153,17 +9161,17 @@ const valuationSnapshot = {
       "code": "058470",
       "name": "리노공업",
       "status": "ok",
-      "price": 55900,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 53300,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 76211850,
       "shareCountAsOf": "2025 FY",
-      "marketCap": 4260242415000,
+      "marketCap": 4062091605000,
       "actualBaseYear": 2025,
-      "actualPer": 28,
-      "actualPs": 11.4,
-      "actualPop": 24.1,
+      "actualPer": 26.7,
+      "actualPs": 10.9,
+      "actualPop": 23,
       "comparisonGroup": "반도체·AI",
-      "peerMedianPer": 28,
+      "peerMedianPer": 26.7,
       "peerPerPremium": 0,
       "peerValuation": "관찰군 중앙값 부근",
       "classification": "성장 반영·검토 가능",
@@ -9173,18 +9181,18 @@ const valuationSnapshot = {
       "code": "010120",
       "name": "LS ELECTRIC",
       "status": "ok",
-      "price": 173200,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 160600,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 150000000,
       "shareCountAsOf": "2026 Q3",
-      "marketCap": 25980000000000,
+      "marketCap": 24090000000000,
       "actualBaseYear": 2025,
-      "actualPer": 91.4,
-      "actualPs": 5.2,
-      "actualPop": 60.9,
+      "actualPer": 84.7,
+      "actualPs": 4.9,
+      "actualPop": 56.5,
       "comparisonGroup": "전력기기",
-      "peerMedianPer": 30.7,
-      "peerPerPremium": 197.7,
+      "peerMedianPer": 28.2,
+      "peerPerPremium": 200.4,
       "peerValuation": "관찰군 내 프리미엄",
       "classification": "높은 미래 기대 반영",
       "note": "시가총액은 비공식 실시간 가격과 DART 발행주식수의 곱으로 계산한 참고값입니다."
@@ -9193,17 +9201,17 @@ const valuationSnapshot = {
       "code": "051360",
       "name": "토비스",
       "status": "ok",
-      "price": 10500,
-      "priceAsOf": "2026-12-03T21:50:58",
+      "price": 10400,
+      "priceAsOf": "2026-12-05T04:25:33",
       "shareCount": 15827058,
       "shareCountAsOf": "2025 FY",
-      "marketCap": 166184109000,
+      "marketCap": 164601403200,
       "actualBaseYear": 2025,
       "actualPer": 3.7,
       "actualPs": 0.3,
       "actualPop": 2.9,
       "comparisonGroup": "기타 성장 후보",
-      "peerMedianPer": 24.4,
+      "peerMedianPer": 24.3,
       "peerPerPremium": -84.8,
       "peerValuation": "관찰군 내 할인",
       "classification": "실적과 가격 동시 확인",
@@ -9215,7 +9223,7 @@ const valuationSnapshot = {
 
     /* EVENT_RADAR_START */
 const eventRadar = {
-  "updatedAt": "2026-12-03T21:50:56",
+  "updatedAt": "2026-12-05T04:25:30",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -9291,49 +9299,20 @@ const eventRadar = {
     "278470": {
       "code": "278470",
       "name": "에이피알",
-      "status": "주의",
-      "headline": "지분변동: 주식등의대량보유상황보고서(약식)",
-      "items": [
-        {
-          "date": "20261203",
-          "title": "주식등의대량보유상황보고서(약식)",
-          "receiptNo": "20261203000458",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000458",
-          "category": "지분변동",
-          "severity": "주의",
-          "impact": "지분 변화 이유와 규모 확인"
-        }
-      ]
-    },
-    "000660": {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "status": "주의",
-      "headline": "지분변동: 임원ㆍ주요주주특정증권등소유상황보고서",
-      "items": [
-        {
-          "date": "20261203",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "receiptNo": "20261203000407",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000407",
-          "category": "지분변동",
-          "severity": "주의",
-          "impact": "지분 변화 이유와 규모 확인"
-        },
-        {
-          "date": "20261203",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "receiptNo": "20261203000402",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000402",
-          "category": "지분변동",
-          "severity": "주의",
-          "impact": "지분 변화 이유와 규모 확인"
-        }
-      ]
+      "status": "변화 없음",
+      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
+      "items": []
     },
     "003230": {
       "code": "003230",
       "name": "삼양식품",
+      "status": "변화 없음",
+      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
+      "items": []
+    },
+    "000660": {
+      "code": "000660",
+      "name": "SK하이닉스",
       "status": "변화 없음",
       "headline": "최근 수집 범위에서 주요 DART 공시 없음",
       "items": []
@@ -9376,9 +9355,28 @@ const eventRadar = {
     "010120": {
       "code": "010120",
       "name": "LS ELECTRIC",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "주의",
+      "headline": "사업구조: 타법인주식및출자증권취득결정              ",
+      "items": [
+        {
+          "date": "20261204",
+          "title": "타법인주식및출자증권취득결정              ",
+          "receiptNo": "20261204800711",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800711",
+          "category": "사업구조",
+          "severity": "주의",
+          "impact": "성장 논리와 자본배분 영향 확인"
+        },
+        {
+          "date": "20261204",
+          "title": "[기재정정]단일판매ㆍ공급계약체결              ",
+          "receiptNo": "20261204800643",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800643",
+          "category": "수주·매출",
+          "severity": "정보",
+          "impact": "계약 규모·마진·매출 인식 시점 확인"
+        }
+      ]
     },
     "051360": {
       "code": "051360",
@@ -9393,7 +9391,7 @@ const eventRadar = {
 
     /* INVESTMENT_DECISION_START */
 const investmentDecision = {
-  "updatedAt": "2026-12-03T21:50:58",
+  "updatedAt": "2026-12-05T04:25:33",
   "methodology": "자동 판단은 투자 추천이 아니라 최신 재무·가격·근거 상태를 바탕으로 관찰 우선순위를 정하는 보조 도구다.",
   "guardrails": [
     "추정치의 출처 또는 기준일이 45일을 넘기면 매수 조건 충족으로 자동 상향하지 않는다.",
@@ -9402,8 +9400,8 @@ const investmentDecision = {
     "공시·실적 원문과 당일 가격은 최종 매수 전에 사용자가 직접 확인한다."
   ],
   "counts": {
-    "관찰": 15,
-    "심층 검토": 5
+    "관찰": 14,
+    "심층 검토": 6
   },
   "companies": {
     "145020": {
@@ -9435,12 +9433,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9480,12 +9478,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9525,12 +9523,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9570,12 +9568,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9615,12 +9613,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9660,12 +9658,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9705,12 +9703,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9750,12 +9748,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9795,11 +9793,11 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음"
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9839,12 +9837,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9858,21 +9856,21 @@ const investmentDecision = {
     "278470": {
       "code": "278470",
       "name": "에이피알",
-      "verdict": "관찰",
-      "totalScore": 71,
+      "verdict": "심층 검토",
+      "totalScore": 72,
       "confidence": 77,
       "score": {
         "financialQuality": 82,
         "growthMomentum": 85,
         "valuationQuality": 50,
-        "riskAdjusted": 45,
+        "riskAdjusted": 55,
         "evidenceStrength": 76
       },
       "evidence": [
         "실제 재무: 성장 가속·유지",
         "가격 대비 확정 실적: 실적과 가격 동시 확인",
         "전망치·컨센서스: 검증 가능한 최신 전망치 미연결",
-        "지분변동: 주식등의대량보유상황보고서(약식)"
+        "최근 수집 범위에서 주요 DART 공시 없음"
       ],
       "positiveScenario": "미국 고성장과 20%대 이익률이 동시에 유지된다.",
       "counterCase": "성장률이 둔화되거나 재고·마케팅비가 급증한다.",
@@ -9884,59 +9882,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
-        "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요",
-        "공시 점검: 지분변동: 주식등의대량보유상황보고서(약식)"
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
-        "estimate": "검증 가능한 최신 전망치 미연결",
-        "research": "2026-06-25"
-      },
-      "sourceStatus": {
-        "financial": "OpenDART 공식 재무",
-        "valuation": "OpenDART 발행주식수 + Naver Finance 가격 참고값",
-        "estimate": "검증 가능한 최신 컨센서스 소스 미연결",
-        "disclosure": "OpenDART 최근 공시"
-      }
-    },
-    "000660": {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "verdict": "심층 검토",
-      "totalScore": 76,
-      "confidence": 73,
-      "score": {
-        "financialQuality": 85,
-        "growthMomentum": 85,
-        "valuationQuality": 75,
-        "riskAdjusted": 45,
-        "evidenceStrength": 76
-      },
-      "evidence": [
-        "실제 재무: 성장 가속·유지",
-        "가격 대비 확정 실적: 성장 반영·검토 가능",
-        "전망치·컨센서스: 검증 가능한 최신 전망치 미연결",
-        "지분변동: 임원ㆍ주요주주특정증권등소유상황보고서"
-      ],
-      "positiveScenario": "HBM4 공급 부족과 이익 추정치 상향이 이어진다.",
-      "counterCase": "메모리 가격이 피크아웃하거나 HBM 경쟁이 심해진다.",
-      "invalidation": "핵심 지표 악화",
-      "minimumHumanChecks": [
-        "HBM ASP",
-        "HBM4 공급",
-        "2027E 이익 상향"
-      ],
-      "limitations": [
-        "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
-        "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요",
-        "공시 점검: 지분변동: 임원ㆍ주요주주특정증권등소유상황보고서"
-      ],
-      "freshness": {
-        "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9976,12 +9927,57 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
+        "estimate": "검증 가능한 최신 전망치 미연결",
+        "research": "2026-06-25"
+      },
+      "sourceStatus": {
+        "financial": "OpenDART 공식 재무",
+        "valuation": "OpenDART 발행주식수 + Naver Finance 가격 참고값",
+        "estimate": "검증 가능한 최신 컨센서스 소스 미연결",
+        "disclosure": "OpenDART 최근 공시"
+      }
+    },
+    "000660": {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "verdict": "심층 검토",
+      "totalScore": 78,
+      "confidence": 73,
+      "score": {
+        "financialQuality": 85,
+        "growthMomentum": 85,
+        "valuationQuality": 75,
+        "riskAdjusted": 55,
+        "evidenceStrength": 76
+      },
+      "evidence": [
+        "실제 재무: 성장 가속·유지",
+        "가격 대비 확정 실적: 성장 반영·검토 가능",
+        "전망치·컨센서스: 검증 가능한 최신 전망치 미연결",
+        "최근 수집 범위에서 주요 DART 공시 없음"
+      ],
+      "positiveScenario": "HBM4 공급 부족과 이익 추정치 상향이 이어진다.",
+      "counterCase": "메모리 가격이 피크아웃하거나 HBM 경쟁이 심해진다.",
+      "invalidation": "핵심 지표 악화",
+      "minimumHumanChecks": [
+        "HBM ASP",
+        "HBM4 공급",
+        "2027E 이익 상향"
+      ],
+      "limitations": [
+        "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
+      ],
+      "freshness": {
+        "financial": "2026-12-01T08:44:05",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -9996,18 +9992,18 @@ const investmentDecision = {
       "code": "062040",
       "name": "산일전기",
       "verdict": "관찰",
-      "totalScore": 67,
+      "totalScore": 70,
       "confidence": 73,
       "score": {
         "financialQuality": 85,
         "growthMomentum": 65,
-        "valuationQuality": 55,
+        "valuationQuality": 70,
         "riskAdjusted": 55,
         "evidenceStrength": 61
       },
       "evidence": [
         "실제 재무: 성장 유지·확인",
-        "가격 대비 확정 실적: 실적과 가격 동시 확인",
+        "가격 대비 확정 실적: 성장 반영·검토 가능",
         "전망치·컨센서스: 검증 가능한 최신 전망치 미연결",
         "최근 수집 범위에서 주요 DART 공시 없음"
       ],
@@ -10021,13 +10017,13 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "공식 재무 일부 기간이 누락되어 비교 신뢰도가 낮음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -10067,12 +10063,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -10112,12 +10108,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -10157,12 +10153,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -10202,12 +10198,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -10222,20 +10218,20 @@ const investmentDecision = {
       "code": "010120",
       "name": "LS ELECTRIC",
       "verdict": "관찰",
-      "totalScore": 57,
+      "totalScore": 56,
       "confidence": 78,
       "score": {
         "financialQuality": 48,
         "growthMomentum": 85,
         "valuationQuality": 25,
-        "riskAdjusted": 55,
+        "riskAdjusted": 45,
         "evidenceStrength": 76
       },
       "evidence": [
         "실제 재무: 성장 가속·유지",
         "가격 대비 확정 실적: 높은 미래 기대 반영",
         "전망치·컨센서스: 검증 가능한 최신 전망치 미연결",
-        "최근 수집 범위에서 주요 DART 공시 없음"
+        "사업구조: 타법인주식및출자증권취득결정              "
       ],
       "positiveScenario": "수주잔고가 매출로 전환되고 신규 수주가 유지된다.",
       "counterCase": "수주 공백이나 원가 상승으로 마진이 훼손된다.",
@@ -10247,12 +10243,13 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
-        "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요",
+        "공시 점검: 사업구조: 타법인주식및출자증권취득결정              "
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -10292,12 +10289,12 @@ const investmentDecision = {
       ],
       "limitations": [
         "검증 가능한 최신 컨센서스·전망치가 연결되지 않아 자동 매수 조건 충족 판정을 막음",
-        "기존 정성 리서치 기준일이 161일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
+        "기존 정성 리서치 기준일이 163일 전이어서 현재 순위의 점수 근거로 사용하지 않음",
         "현재 가격은 비공식 참고값이므로 매수 전 증권사·거래소 가격 확인 필요"
       ],
       "freshness": {
         "financial": "2026-12-01T08:44:05",
-        "valuation": "2026-12-03T21:50:58",
+        "valuation": "2026-12-05T04:25:33",
         "estimate": "검증 가능한 최신 전망치 미연결",
         "research": "2026-06-25"
       },
@@ -10314,7 +10311,7 @@ const investmentDecision = {
 
 /* CURRENT_GROWTH_SELECTION_START */
 const currentGrowthSelection = {
-  "updatedAt": "2026-12-03T21:50:58",
+  "updatedAt": "2026-12-05T04:25:33",
   "methodology": "기존 20개 후보를 최신 공식 재무, 현재 가격 기반 확정 실적 밸류에이션, 최근 공시 위험 신호로 다시 정렬한다. 이는 전 종목 시장 스캔이 아니라 현재 관리 중인 20개 후보군의 재선별 결과다.",
   "guardrails": [
     "OpenDART 공식 재무가 없거나 최근 실적 경보가 있으면 심층 검토 우선순위를 낮춘다.",
@@ -10322,15 +10319,28 @@ const currentGrowthSelection = {
     "검증 가능한 최신 컨센서스·목표주가 소스가 연결되기 전에는 자동 매수 조건 충족으로 분류하지 않는다."
   ],
   "counts": {
-    "심층 검토": 5,
-    "관찰": 15
+    "심층 검토": 6,
+    "관찰": 14
   },
   "items": [
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "industry": "AI 메모리/HBM",
+      "rank": 1,
+      "verdict": "심층 검토",
+      "totalScore": 78,
+      "confidence": 73,
+      "financialSignal": "성장 가속·유지",
+      "valuation": "성장 반영·검토 가능",
+      "currentFinancialPass": true,
+      "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
+    },
     {
       "code": "003230",
       "name": "삼양식품",
       "industry": "식품/글로벌 라면",
-      "rank": 1,
+      "rank": 2,
       "verdict": "심층 검토",
       "totalScore": 76,
       "confidence": 79,
@@ -10343,23 +10353,10 @@ const currentGrowthSelection = {
       "code": "267260",
       "name": "HD현대일렉트릭",
       "industry": "전력기기",
-      "rank": 2,
-      "verdict": "심층 검토",
-      "totalScore": 76,
-      "confidence": 74,
-      "financialSignal": "성장 가속·유지",
-      "valuation": "성장 반영·검토 가능",
-      "currentFinancialPass": true,
-      "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
-    },
-    {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "industry": "AI 메모리/HBM",
       "rank": 3,
       "verdict": "심층 검토",
       "totalScore": 76,
-      "confidence": 73,
+      "confidence": 74,
       "financialSignal": "성장 가속·유지",
       "valuation": "성장 반영·검토 가능",
       "currentFinancialPass": true,
@@ -10396,8 +10393,8 @@ const currentGrowthSelection = {
       "name": "에이피알",
       "industry": "K뷰티 브랜드/뷰티 디바이스",
       "rank": 6,
-      "verdict": "관찰",
-      "totalScore": 71,
+      "verdict": "심층 검토",
+      "totalScore": 72,
       "confidence": 77,
       "financialSignal": "성장 가속·유지",
       "valuation": "실적과 가격 동시 확인",
@@ -10405,28 +10402,28 @@ const currentGrowthSelection = {
       "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
     },
     {
+      "code": "062040",
+      "name": "산일전기",
+      "industry": "변압기/전력기기",
+      "rank": 7,
+      "verdict": "관찰",
+      "totalScore": 70,
+      "confidence": 73,
+      "financialSignal": "성장 유지·확인",
+      "valuation": "성장 반영·검토 가능",
+      "currentFinancialPass": true,
+      "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
+    },
+    {
       "code": "196170",
       "name": "알테오젠",
       "industry": "바이오 플랫폼",
-      "rank": 7,
+      "rank": 8,
       "verdict": "관찰",
       "totalScore": 68,
       "confidence": 71,
       "financialSignal": "성장 가속·유지",
       "valuation": "높은 미래 기대 반영",
-      "currentFinancialPass": true,
-      "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
-    },
-    {
-      "code": "062040",
-      "name": "산일전기",
-      "industry": "변압기/전력기기",
-      "rank": 8,
-      "verdict": "관찰",
-      "totalScore": 67,
-      "confidence": 73,
-      "financialSignal": "성장 유지·확인",
-      "valuation": "실적과 가격 동시 확인",
       "currentFinancialPass": true,
       "screenReason": "매출 성장·수익성·최근 실적 신호 통과"
     },
@@ -10548,23 +10545,10 @@ const currentGrowthSelection = {
       "screenReason": "성장 둔화 경보"
     },
     {
-      "code": "010120",
-      "name": "LS ELECTRIC",
-      "industry": "전력기기",
-      "rank": 18,
-      "verdict": "관찰",
-      "totalScore": 57,
-      "confidence": 78,
-      "financialSignal": "성장 가속·유지",
-      "valuation": "높은 미래 기대 반영",
-      "currentFinancialPass": false,
-      "screenReason": "성장 가속·유지"
-    },
-    {
       "code": "207940",
       "name": "삼성바이오로직스",
       "industry": "CDMO",
-      "rank": 19,
+      "rank": 18,
       "verdict": "관찰",
       "totalScore": 57,
       "confidence": 72,
@@ -10572,6 +10556,19 @@ const currentGrowthSelection = {
       "valuation": "실적과 가격 동시 확인",
       "currentFinancialPass": false,
       "screenReason": "수익성 둔화 경보"
+    },
+    {
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "industry": "전력기기",
+      "rank": 19,
+      "verdict": "관찰",
+      "totalScore": 56,
+      "confidence": 78,
+      "financialSignal": "성장 가속·유지",
+      "valuation": "높은 미래 기대 반영",
+      "currentFinancialPass": false,
+      "screenReason": "성장 가속·유지"
     },
     {
       "code": "051360",
@@ -11836,7 +11833,7 @@ const currentGrowthSelection = {
 
     /* PURCHASE_REVIEW_START */
 const purchaseReview = {
-  "priceAsOf": "2026-12-03T21:50:58",
+  "priceAsOf": "2026-12-05T04:25:33",
   "financialAsOf": "2026-12-01T08:44:05",
   "assumptions": {
     "years": 2,
@@ -11851,9 +11848,9 @@ const purchaseReview = {
     "145020": {
       "name": "휴젤",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 202000,
-      "marketCap": 2528064946000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 194400,
+      "marketCap": 2432949631200,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -11870,7 +11867,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 20.3,
+      "actualPer": 19.5,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113000357",
@@ -11880,18 +11877,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 211413644551,
-          "requiredCagr": 30.3
+          "requiredNet": 203459467825,
+          "requiredCagr": 27.8
         },
         {
           "multiple": 20,
-          "requiredNet": 158560233413,
-          "requiredCagr": 12.8
+          "requiredNet": 152594600869,
+          "requiredCagr": 10.7
         },
         {
           "multiple": 25,
-          "requiredNet": 126848186730,
-          "requiredCagr": 0.9
+          "requiredNet": 122075680695,
+          "requiredCagr": -1
         }
       ],
       "notes": [
@@ -11907,9 +11904,9 @@ const purchaseReview = {
     "192080": {
       "name": "더블유게임즈",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 55900,
-      "marketCap": 1183596861200,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 55300,
+      "marketCap": 1170892780400,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -11936,18 +11933,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 98980260179,
-          "requiredCagr": -17.5
+          "requiredNet": 97917860249,
+          "requiredCagr": -17.9
         },
         {
           "multiple": 20,
-          "requiredNet": 74235195134,
-          "requiredCagr": -28.5
+          "requiredNet": 73438395187,
+          "requiredCagr": -28.9
         },
         {
           "multiple": 25,
-          "requiredNet": 59388156108,
-          "requiredCagr": -36.1
+          "requiredNet": 58750716149,
+          "requiredCagr": -36.4
         }
       ],
       "notes": [
@@ -11961,9 +11958,9 @@ const purchaseReview = {
     "196170": {
       "name": "알테오젠",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 192600,
-      "marketCap": 13415578615800,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 183100,
+      "marketCap": 12753854852300,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -11980,7 +11977,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 63.2,
+      "actualPer": 60.1,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261116001577",
@@ -11990,18 +11987,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 1121900121044,
-          "requiredCagr": 129.9
+          "requiredNet": 1066562368448,
+          "requiredCagr": 124.1
         },
         {
           "multiple": 20,
-          "requiredNet": 841425090783,
-          "requiredCagr": 99.1
+          "requiredNet": 799921776336,
+          "requiredCagr": 94.1
         },
         {
           "multiple": 25,
-          "requiredNet": 673140072626,
-          "requiredCagr": 78.1
+          "requiredNet": 639937421069,
+          "requiredCagr": 73.6
         }
       ],
       "notes": [
@@ -12015,9 +12012,9 @@ const purchaseReview = {
     "206640": {
       "name": "바디텍메드",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 10410,
-      "marketCap": 243033640110,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 10230,
+      "marketCap": 238831329330,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12034,7 +12031,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 12,
+      "actualPer": 11.8,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261117000126",
@@ -12044,18 +12041,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 20324093210,
-          "requiredCagr": 0.2
+          "requiredNet": 19972667967,
+          "requiredCagr": -0.7
         },
         {
           "multiple": 20,
-          "requiredNet": 15243069908,
-          "requiredCagr": -13.2
+          "requiredNet": 14979500976,
+          "requiredCagr": -14
         },
         {
           "multiple": 25,
-          "requiredNet": 12194455926,
-          "requiredCagr": -22.4
+          "requiredNet": 11983600780,
+          "requiredCagr": -23
         }
       ],
       "notes": [
@@ -12070,9 +12067,9 @@ const purchaseReview = {
     "207940": {
       "name": "삼성바이오로직스",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 1306000,
-      "marketCap": 60455982006000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 1310000,
+      "marketCap": 60641145810000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12095,17 +12092,17 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 5055732255222,
+          "requiredNet": 5071216886938,
           "requiredCagr": null
         },
         {
           "multiple": 20,
-          "requiredNet": 3791799191416,
+          "requiredNet": 3803412665203,
           "requiredCagr": null
         },
         {
           "multiple": 25,
-          "requiredNet": 3033439353133,
+          "requiredNet": 3042730132163,
           "requiredCagr": null
         }
       ],
@@ -12125,9 +12122,9 @@ const purchaseReview = {
     "214150": {
       "name": "클래시스",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 23600,
-      "marketCap": 1545933552400,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 22250,
+      "marketCap": 1457500912750,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12144,7 +12141,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 13.9,
+      "actualPer": 13.1,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261116000298",
@@ -12154,18 +12151,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 129281269875,
-          "requiredCagr": 8
+          "requiredNet": 121885942997,
+          "requiredCagr": 4.8
         },
         {
           "multiple": 20,
-          "requiredNet": 96960952407,
-          "requiredCagr": -6.5
+          "requiredNet": 91414457248,
+          "requiredCagr": -9.2
         },
         {
           "multiple": 25,
-          "requiredNet": 77568761925,
-          "requiredCagr": -16.4
+          "requiredNet": 73131565798,
+          "requiredCagr": -18.8
         }
       ],
       "notes": [
@@ -12181,9 +12178,9 @@ const purchaseReview = {
     "214450": {
       "name": "파마리서치",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 273500,
-      "marketCap": 2841568728000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 255000,
+      "marketCap": 2649360240000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12200,7 +12197,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 17,
+      "actualPer": 15.9,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113001686",
@@ -12210,18 +12207,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 237630920827,
-          "requiredCagr": 19.4
+          "requiredNet": 221557165670,
+          "requiredCagr": 15.3
         },
         {
           "multiple": 20,
-          "requiredNet": 178223190620,
-          "requiredCagr": 3.4
+          "requiredNet": 166167874253,
+          "requiredCagr": -0.2
         },
         {
           "multiple": 25,
-          "requiredNet": 142578552496,
-          "requiredCagr": -7.5
+          "requiredNet": 132934299402,
+          "requiredCagr": -10.7
         }
       ],
       "notes": [
@@ -12236,9 +12233,9 @@ const purchaseReview = {
     "251970": {
       "name": "펌텍코리아",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 78700,
-      "marketCap": 975880000000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 77500,
+      "marketCap": 961000000000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12255,7 +12252,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 19.3,
+      "actualPer": 19,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261116001860",
@@ -12265,18 +12262,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 81609591467,
-          "requiredCagr": 27.1
+          "requiredNet": 80365226667,
+          "requiredCagr": 26.2
         },
         {
           "multiple": 20,
-          "requiredNet": 61207193600,
-          "requiredCagr": 10.1
+          "requiredNet": 60273920000,
+          "requiredCagr": 9.3
         },
         {
           "multiple": 25,
-          "requiredNet": 48965754880,
-          "requiredCagr": -1.5
+          "requiredNet": 48219136000,
+          "requiredCagr": -2.3
         }
       ],
       "notes": [],
@@ -12288,9 +12285,9 @@ const purchaseReview = {
     "257720": {
       "name": "실리콘투",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 31650,
-      "marketCap": 2075500000000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 29500,
+      "marketCap": 1934500000000,
       "marketCapSource": "Npay 증권 표시 시가총액 (별도 조회·반올림)",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12307,7 +12304,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 12.1,
+      "actualPer": 11.3,
       "shareCountAsOf": null,
       "receipts": [
         "20261113000882",
@@ -12317,18 +12314,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 173567146667,
-          "requiredCagr": 0.7
+          "requiredNet": 161775786667,
+          "requiredCagr": -2.8
         },
         {
           "multiple": 20,
-          "requiredNet": 130175360000,
-          "requiredCagr": -12.8
+          "requiredNet": 121331840000,
+          "requiredCagr": -15.8
         },
         {
           "multiple": 25,
-          "requiredNet": 104140288000,
-          "requiredCagr": -22
+          "requiredNet": 97065472000,
+          "requiredCagr": -24.7
         }
       ],
       "notes": [
@@ -12345,9 +12342,9 @@ const purchaseReview = {
     "267260": {
       "name": "HD현대일렉트릭",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 603000,
-      "marketCap": 21736422405000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 548000,
+      "marketCap": 19753829980000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12364,7 +12361,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 25.8,
+      "actualPer": 23.4,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261116001028",
@@ -12374,18 +12371,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 1817744550989,
-          "requiredCagr": 46.8
+          "requiredNet": 1651946955127,
+          "requiredCagr": 40
         },
         {
           "multiple": 20,
-          "requiredNet": 1363308413242,
-          "requiredCagr": 27.2
+          "requiredNet": 1238960216346,
+          "requiredCagr": 21.2
         },
         {
           "multiple": 25,
-          "requiredNet": 1090646730593,
-          "requiredCagr": 13.7
+          "requiredNet": 991168173076,
+          "requiredCagr": 8.4
         }
       ],
       "notes": [
@@ -12399,9 +12396,9 @@ const purchaseReview = {
     "278470": {
       "name": "에이피알",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 319000,
-      "marketCap": 11942771445000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 306500,
+      "marketCap": 11474794507500,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12418,7 +12415,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 25.5,
+      "actualPer": 24.5,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113001366",
@@ -12428,18 +12425,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 998734166707,
-          "requiredCagr": 46.1
+          "requiredNet": 959598815347,
+          "requiredCagr": 43.2
         },
         {
           "multiple": 20,
-          "requiredNet": 749050625030,
-          "requiredCagr": 26.5
+          "requiredNet": 719699111510,
+          "requiredCagr": 24
         },
         {
           "multiple": 25,
-          "requiredNet": 599240500024,
-          "requiredCagr": 13.2
+          "requiredNet": 575759289208,
+          "requiredCagr": 10.9
         }
       ],
       "notes": [
@@ -12450,66 +12447,12 @@ const purchaseReview = {
         "hold": "매출 성장보다 마케팅비가 더 빨리 늘고 마진이 떨어지면 보류"
       }
     },
-    "000660": {
-      "name": "SK하이닉스",
-      "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 1332000,
-      "marketCap": 973015830180000,
-      "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
-      "period": "2026 Q3",
-      "scope": "CFS",
-      "annualRevenueGrowth": 46.8,
-      "revenueGrowth": 327.9,
-      "opGrowth": 632.1,
-      "ownerNetGrowth": 213.9,
-      "opMargin": 79.7,
-      "marginDelta": 33.1,
-      "netMargin": 38,
-      "debtToEquity": 26.8,
-      "base": {
-        "net": 188904587000000,
-        "label": "2026 Q3 TTM",
-        "fsDiv": "CFS"
-      },
-      "actualPer": 5.2,
-      "shareCountAsOf": "2026 Q3",
-      "receipts": [
-        "20261116001715",
-        "20251114001805",
-        "20260317000635"
-      ],
-      "scenarios": [
-        {
-          "multiple": 15,
-          "requiredNet": 81370070491853,
-          "requiredCagr": -34.4
-        },
-        {
-          "multiple": 20,
-          "requiredNet": 61027552868890,
-          "requiredCagr": -43.2
-        },
-        {
-          "multiple": 25,
-          "requiredNet": 48822042295112,
-          "requiredCagr": -49.2
-        }
-      ],
-      "notes": [
-        "영업이익과 순이익 성장률 차이 25%p 이상: 영업외·일회성 손익 확인"
-      ],
-      "checkpoint": {
-        "check": "HBM·서버 DRAM 판매 확대가 실제 매출과 이익으로 이어지는지 확인",
-        "hold": "메모리 가격과 영업이익률이 함께 꺾이면 피크 이익으로 PER을 계산하지 않음"
-      }
-    },
     "003230": {
       "name": "삼양식품",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 1261000,
-      "marketCap": 9499131915000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 1254000,
+      "marketCap": 9446400810000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12526,7 +12469,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 20.3,
+      "actualPer": 20.2,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261116001082",
@@ -12536,18 +12479,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 794380738278,
-          "requiredCagr": 30.4
+          "requiredNet": 789971011738,
+          "requiredCagr": 30
         },
         {
           "multiple": 20,
-          "requiredNet": 595785553709,
-          "requiredCagr": 12.9
+          "requiredNet": 592478258803,
+          "requiredCagr": 12.6
         },
         {
           "multiple": 25,
-          "requiredNet": 476628442967,
-          "requiredCagr": 1
+          "requiredNet": 473982607043,
+          "requiredCagr": 0.7
         }
       ],
       "notes": [
@@ -12559,12 +12502,66 @@ const purchaseReview = {
         "hold": "해외 성장 둔화와 재고 증가가 겹치면 증설 효과를 재산정"
       }
     },
+    "000660": {
+      "name": "SK하이닉스",
+      "financialAsOf": "2026-12-01T08:44:05",
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 1268000,
+      "marketCap": 926264318820000,
+      "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
+      "period": "2026 Q3",
+      "scope": "CFS",
+      "annualRevenueGrowth": 46.8,
+      "revenueGrowth": 327.9,
+      "opGrowth": 632.1,
+      "ownerNetGrowth": 213.9,
+      "opMargin": 79.7,
+      "marginDelta": 33.1,
+      "netMargin": 38,
+      "debtToEquity": 26.8,
+      "base": {
+        "net": 188904587000000,
+        "label": "2026 Q3 TTM",
+        "fsDiv": "CFS"
+      },
+      "actualPer": 4.9,
+      "shareCountAsOf": "2026 Q3",
+      "receipts": [
+        "20261116001715",
+        "20251114001805",
+        "20260317000635"
+      ],
+      "scenarios": [
+        {
+          "multiple": 15,
+          "requiredNet": 77460397435187,
+          "requiredCagr": -36
+        },
+        {
+          "multiple": 20,
+          "requiredNet": 58095298076390,
+          "requiredCagr": -44.5
+        },
+        {
+          "multiple": 25,
+          "requiredNet": 46476238461112,
+          "requiredCagr": -50.4
+        }
+      ],
+      "notes": [
+        "영업이익과 순이익 성장률 차이 25%p 이상: 영업외·일회성 손익 확인"
+      ],
+      "checkpoint": {
+        "check": "HBM·서버 DRAM 판매 확대가 실제 매출과 이익으로 이어지는지 확인",
+        "hold": "메모리 가격과 영업이익률이 함께 꺾이면 피크 이익으로 PER을 계산하지 않음"
+      }
+    },
     "062040": {
       "name": "산일전기",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 150100,
-      "marketCap": 4569824520000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 137800,
+      "marketCap": 4195348560000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12581,7 +12578,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 24.8,
+      "actualPer": 22.7,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261116001322",
@@ -12591,18 +12588,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 382159191859,
-          "requiredCagr": 43.9
+          "requiredNet": 350843015578,
+          "requiredCagr": 37.9
         },
         {
           "multiple": 20,
-          "requiredNet": 286619393894,
-          "requiredCagr": 24.6
+          "requiredNet": 263132261683,
+          "requiredCagr": 19.4
         },
         {
           "multiple": 25,
-          "requiredNet": 229295515116,
-          "requiredCagr": 11.5
+          "requiredNet": 210505809347,
+          "requiredCagr": 6.8
         }
       ],
       "notes": [
@@ -12616,9 +12613,9 @@ const purchaseReview = {
     "064760": {
       "name": "티씨케이",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 187000,
-      "marketCap": 2090550792000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 177200,
+      "marketCap": 1980992515200,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "OFS",
@@ -12635,7 +12632,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "OFS"
       },
-      "actualPer": 23.5,
+      "actualPer": 22.3,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261112000558",
@@ -12645,18 +12642,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 174825794232,
-          "requiredCagr": 40.1
+          "requiredNet": 165663800738,
+          "requiredCagr": 36.4
         },
         {
           "multiple": 20,
-          "requiredNet": 131119345674,
-          "requiredCagr": 21.4
+          "requiredNet": 124247850553,
+          "requiredCagr": 18.1
         },
         {
           "multiple": 25,
-          "requiredNet": 104895476539,
-          "requiredCagr": 8.5
+          "requiredNet": 99398280443,
+          "requiredCagr": 5.7
         }
       ],
       "notes": [],
@@ -12668,9 +12665,9 @@ const purchaseReview = {
     "053800": {
       "name": "안랩",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 173000,
-      "marketCap": 1924885538000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 166400,
+      "marketCap": 1851450598400,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12687,7 +12684,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 43,
+      "actualPer": 41.4,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113000391",
@@ -12697,18 +12694,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 160971761258,
-          "requiredCagr": 89.6
+          "requiredNet": 154830642042,
+          "requiredCagr": 86
         },
         {
           "multiple": 20,
-          "requiredNet": 120728820943,
-          "requiredCagr": 64.2
+          "requiredNet": 116122981532,
+          "requiredCagr": 61.1
         },
         {
           "multiple": 25,
-          "requiredNet": 96583056755,
-          "requiredCagr": 46.9
+          "requiredNet": 92898385225,
+          "requiredCagr": 44.1
         }
       ],
       "notes": [
@@ -12722,9 +12719,9 @@ const purchaseReview = {
     "018290": {
       "name": "브이티",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 12520,
-      "marketCap": 437471811760,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 12280,
+      "marketCap": 429085770640,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12741,7 +12738,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 11.6,
+      "actualPer": 11.4,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113000876",
@@ -12751,18 +12748,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 36584309378,
-          "requiredCagr": -1.5
+          "requiredNet": 35883012713,
+          "requiredCagr": -2.5
         },
         {
           "multiple": 20,
-          "requiredNet": 27438232034,
-          "requiredCagr": -14.7
+          "requiredNet": 26912259535,
+          "requiredCagr": -15.5
         },
         {
           "multiple": 25,
-          "requiredNet": 21950585627,
-          "requiredCagr": -23.7
+          "requiredNet": 21529807628,
+          "requiredCagr": -24.5
         }
       ],
       "notes": [
@@ -12776,9 +12773,9 @@ const purchaseReview = {
     "058470": {
       "name": "리노공업",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 55900,
-      "marketCap": 4260242415000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 53300,
+      "marketCap": 4062091605000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "OFS",
@@ -12795,7 +12792,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "OFS"
       },
-      "actualPer": 25.3,
+      "actualPer": 24.1,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261113000396",
@@ -12805,18 +12802,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 356269872358,
-          "requiredCagr": 45.4
+          "requiredNet": 339699180621,
+          "requiredCagr": 42
         },
         {
           "multiple": 20,
-          "requiredNet": 267202404269,
-          "requiredCagr": 25.9
+          "requiredNet": 254774385466,
+          "requiredCagr": 22.9
         },
         {
           "multiple": 25,
-          "requiredNet": 213761923415,
-          "requiredCagr": 12.6
+          "requiredNet": 203819508372,
+          "requiredCagr": 10
         }
       ],
       "notes": [
@@ -12832,9 +12829,9 @@ const purchaseReview = {
     "010120": {
       "name": "LS ELECTRIC",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 173200,
-      "marketCap": 25980000000000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 160600,
+      "marketCap": 24090000000000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12851,7 +12848,7 @@ const purchaseReview = {
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 56,
+      "actualPer": 52,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261116002011",
@@ -12861,18 +12858,18 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 2172620800000,
-          "requiredCagr": 116.5
+          "requiredNet": 2014566400000,
+          "requiredCagr": 108.5
         },
         {
           "multiple": 20,
-          "requiredNet": 1629465600000,
-          "requiredCagr": 87.5
+          "requiredNet": 1510924800000,
+          "requiredCagr": 80.5
         },
         {
           "multiple": 25,
-          "requiredNet": 1303572480000,
-          "requiredCagr": 67.7
+          "requiredNet": 1208739840000,
+          "requiredCagr": 61.5
         }
       ],
       "notes": [],
@@ -12884,9 +12881,9 @@ const purchaseReview = {
     "051360": {
       "name": "토비스",
       "financialAsOf": "2026-12-01T08:44:05",
-      "priceAsOf": "2026-12-03T21:50:58",
-      "price": 10500,
-      "marketCap": 166184109000,
+      "priceAsOf": "2026-12-05T04:25:33",
+      "price": 10400,
+      "marketCap": 164601403200,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -12909,17 +12906,17 @@ const purchaseReview = {
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 13897423089,
+          "requiredNet": 13765066678,
           "requiredCagr": null
         },
         {
           "multiple": 20,
-          "requiredNet": 10423067316,
+          "requiredNet": 10323800009,
           "requiredCagr": null
         },
         {
           "multiple": 25,
-          "requiredNet": 8338453853,
+          "requiredNet": 8259040007,
           "requiredCagr": null
         }
       ],
