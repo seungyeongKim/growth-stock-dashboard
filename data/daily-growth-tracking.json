@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T09:01:18",
+  "updatedAt": "2026-12-09T07:03:16",
   "sourcePolicy": "공식 공시와 회사 IR을 우선하고, 비공식 시세는 참고값으로만 표시",
   "targets": [
     {
@@ -36,10 +36,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "129,400",
-        "changeRate": "-3.00",
+        "price": "135,900",
+        "changeRate": "1.87",
         "marketCap": null,
-        "volume": "4,077",
+        "volume": "196,335",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -87,10 +87,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "249,000",
-        "changeRate": "-2.54",
+        "price": "253,500",
+        "changeRate": "-0.78",
         "marketCap": null,
-        "volume": "514",
+        "volume": "65,087",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -138,10 +138,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "1,241,000",
-        "changeRate": "-1.19",
+        "price": "1,221,000",
+        "changeRate": "-2.79",
         "marketCap": null,
-        "volume": "402",
+        "volume": "51,457",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -189,10 +189,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "148,000",
-        "changeRate": "-3.27",
+        "price": "152,900",
+        "changeRate": "-0.07",
         "marketCap": null,
-        "volume": "8,005",
+        "volume": "685,485",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -240,10 +240,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "29,650",
-        "changeRate": "-2.15",
+        "price": "29,300",
+        "changeRate": "-3.30",
         "marketCap": null,
-        "volume": "6,339",
+        "volume": "880,963",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
