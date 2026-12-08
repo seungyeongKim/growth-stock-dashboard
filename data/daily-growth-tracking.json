@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T04:25:30",
+  "updatedAt": "2026-12-08T09:01:18",
   "sourcePolicy": "공식 공시와 회사 IR을 우선하고, 비공식 시세는 참고값으로만 표시",
   "targets": [
     {
@@ -36,10 +36,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "137,800",
-        "changeRate": "-7.70",
+        "price": "129,400",
+        "changeRate": "-3.00",
         "marketCap": null,
-        "volume": "523,794",
+        "volume": "4,077",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -87,10 +87,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "255,000",
-        "changeRate": "-6.59",
+        "price": "249,000",
+        "changeRate": "-2.54",
         "marketCap": null,
-        "volume": "81,408",
+        "volume": "514",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -138,10 +138,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "1,254,000",
-        "changeRate": "-0.56",
+        "price": "1,241,000",
+        "changeRate": "-1.19",
         "marketCap": null,
-        "volume": "37,251",
+        "volume": "402",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -189,31 +189,16 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "160,600",
-        "changeRate": "-6.63",
+        "price": "148,000",
+        "changeRate": "-3.27",
         "marketCap": null,
-        "volume": "1,477,122",
+        "volume": "8,005",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
         "enabled": true,
-        "items": [
-          {
-            "date": "20261204",
-            "title": "타법인주식및출자증권취득결정              ",
-            "corpName": "엘에스일렉트릭",
-            "receiptNo": "20261204800711",
-            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800711"
-          },
-          {
-            "date": "20261204",
-            "title": "[기재정정]단일판매ㆍ공급계약체결              ",
-            "corpName": "엘에스일렉트릭",
-            "receiptNo": "20261204800643",
-            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800643"
-          }
-        ],
-        "note": "최근 14일 DART 공시 확인"
+        "items": [],
+        "note": "최근 14일 신규 DART 공시 없음"
       },
       "decision": {
         "status": "관찰 유지",
@@ -255,10 +240,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "29,500",
-        "changeRate": "-6.94",
+        "price": "29,650",
+        "changeRate": "-2.15",
         "marketCap": null,
-        "volume": "772,357",
+        "volume": "6,339",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {

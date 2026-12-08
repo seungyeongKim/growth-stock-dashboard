@@ -224,29 +224,29 @@
       ]
     },
     {
-      "code": "207940",
-      "name": "삼성바이오로직스",
-      "industry": "CDMO",
-      "group": "watch",
-      "priority": 18,
-      "reviewFocus": [
-        "신규 수주",
-        "5공장",
-        "록빌",
-        "CDO"
-      ]
-    },
-    {
       "code": "010120",
       "name": "LS ELECTRIC",
       "industry": "전력기기",
       "group": "watch",
-      "priority": 19,
+      "priority": 18,
       "reviewFocus": [
         "신규수주",
         "수주잔고",
         "데이터센터",
         "OPM 10%"
+      ]
+    },
+    {
+      "code": "207940",
+      "name": "삼성바이오로직스",
+      "industry": "CDMO",
+      "group": "watch",
+      "priority": 19,
+      "reviewFocus": [
+        "신규 수주",
+        "5공장",
+        "록빌",
+        "CDO"
       ]
     },
     {
@@ -263,5 +263,5 @@
       ]
     }
   ],
-  "selectionUpdatedAt": "2026-12-05T04:25:33"
+  "selectionUpdatedAt": "2026-12-08T09:01:20"
 }

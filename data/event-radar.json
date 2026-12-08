@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T04:25:30",
+  "updatedAt": "2026-12-08T09:01:18",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -79,16 +79,16 @@
       "headline": "최근 수집 범위에서 주요 DART 공시 없음",
       "items": []
     },
-    "003230": {
-      "code": "003230",
-      "name": "삼양식품",
+    "000660": {
+      "code": "000660",
+      "name": "SK하이닉스",
       "status": "변화 없음",
       "headline": "최근 수집 범위에서 주요 DART 공시 없음",
       "items": []
     },
-    "000660": {
-      "code": "000660",
-      "name": "SK하이닉스",
+    "003230": {
+      "code": "003230",
+      "name": "삼양식품",
       "status": "변화 없음",
       "headline": "최근 수집 범위에서 주요 DART 공시 없음",
       "items": []
@@ -131,28 +131,9 @@
     "010120": {
       "code": "010120",
       "name": "LS ELECTRIC",
-      "status": "주의",
-      "headline": "사업구조: 타법인주식및출자증권취득결정              ",
-      "items": [
-        {
-          "date": "20261204",
-          "title": "타법인주식및출자증권취득결정              ",
-          "receiptNo": "20261204800711",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800711",
-          "category": "사업구조",
-          "severity": "주의",
-          "impact": "성장 논리와 자본배분 영향 확인"
-        },
-        {
-          "date": "20261204",
-          "title": "[기재정정]단일판매ㆍ공급계약체결              ",
-          "receiptNo": "20261204800643",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204800643",
-          "category": "수주·매출",
-          "severity": "정보",
-          "impact": "계약 규모·마진·매출 인식 시점 확인"
-        }
-      ]
+      "status": "변화 없음",
+      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
+      "items": []
     },
     "051360": {
       "code": "051360",

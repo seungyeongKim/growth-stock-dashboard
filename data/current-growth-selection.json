@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T04:25:33",
+  "updatedAt": "2026-12-08T09:01:20",
   "methodology": "기존 20개 후보를 최신 공식 재무, 현재 가격 기반 확정 실적 밸류에이션, 최근 공시 위험 신호로 다시 정렬한다. 이는 전 종목 시장 스캔이 아니라 현재 관리 중인 20개 후보군의 재선별 결과다.",
   "guardrails": [
     "OpenDART 공식 재무가 없거나 최근 실적 경보가 있으면 심층 검토 우선순위를 낮춘다.",
@@ -233,10 +233,23 @@
       "screenReason": "성장 둔화 경보"
     },
     {
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "industry": "전력기기",
+      "rank": 18,
+      "verdict": "관찰",
+      "totalScore": 57,
+      "confidence": 78,
+      "financialSignal": "성장 가속·유지",
+      "valuation": "높은 미래 기대 반영",
+      "currentFinancialPass": false,
+      "screenReason": "성장 가속·유지"
+    },
+    {
       "code": "207940",
       "name": "삼성바이오로직스",
       "industry": "CDMO",
-      "rank": 18,
+      "rank": 19,
       "verdict": "관찰",
       "totalScore": 57,
       "confidence": 72,
@@ -244,19 +257,6 @@
       "valuation": "실적과 가격 동시 확인",
       "currentFinancialPass": false,
       "screenReason": "수익성 둔화 경보"
-    },
-    {
-      "code": "010120",
-      "name": "LS ELECTRIC",
-      "industry": "전력기기",
-      "rank": 19,
-      "verdict": "관찰",
-      "totalScore": 56,
-      "confidence": 78,
-      "financialSignal": "성장 가속·유지",
-      "valuation": "높은 미래 기대 반영",
-      "currentFinancialPass": false,
-      "screenReason": "성장 가속·유지"
     },
     {
       "code": "051360",
