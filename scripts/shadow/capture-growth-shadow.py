@@ -161,7 +161,7 @@ def collect(protocol, allow_dart=False, paper_discovery=False, held_codes=()):
             annual = scan.fetch_financials(key, mapped, annual_year, "11011")
             interim_codes = [mappings[code] for code in tickers if code in mappings and
                               (not paper_discovery or code in held_codes or
-                               scan.annual_prefilter(as_filed(annual.get(mappings[code], {}), started.date()))[1])]
+                               scan.annual_prefilter(as_filed(annual.get(code, {}), started.date()))[1])]
             # Do not reuse the dashboard's annual pass list: it excludes valid controls.
             # Paper has no control comparison; reduce requests only in that mode.
             interim = scan.fetch_financials(key, interim_codes, *interim_plan[:2]) if interim_plan and interim_codes else {}
