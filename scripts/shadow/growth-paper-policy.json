@@ -1,0 +1,14 @@
+{
+  "version": "growth-paper-v4",
+  "status": "unvalidatedPaperOnly",
+  "slotBudgetWon": 1000000,
+  "initialBudgetPct": 25,
+  "addBudgetPct": 25,
+  "trimPositionPct": 50,
+  "assumedFeeBpsPerSide": 25,
+  "evidenceMaxAgeDays": 120,
+  "filingBatchSize": 12,
+  "valueYears": 3,
+  "valueReturnBps": 1200,
+  "entryTracks": ["verified", "profitLed", "salesImproving"]
+}

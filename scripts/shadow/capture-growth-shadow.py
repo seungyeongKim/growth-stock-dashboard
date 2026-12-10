@@ -130,7 +130,7 @@ def selection(rows):
             "activeOutsideComparableGroups": sorted(r["code"] for r in rows if r["track"] in ACTIVE and r.get("score") is not None and r["code"] not in usable)}
 
 
-def collect(protocol, allow_dart=False):
+def collect(protocol, allow_dart=False, paper_discovery=False, held_codes=()):
     started = dt.datetime.now(scan.KST)
     if started.date() <= dt.date.fromisoformat(protocol["frozenOn"]):
         raise ValueError("New observations must be after the frozen protocol date.")
@@ -159,8 +159,12 @@ def collect(protocol, allow_dart=False):
                 mapping_source = "OpenDART regular filing index"
             mapped = [mappings[code] for code in tickers if code in mappings]
             annual = scan.fetch_financials(key, mapped, annual_year, "11011")
+            interim_codes = [mappings[code] for code in tickers if code in mappings and
+                              (not paper_discovery or code in held_codes or
+                               scan.annual_prefilter(as_filed(annual.get(mappings[code], {}), started.date()))[1])]
             # Do not reuse the dashboard's annual pass list: it excludes valid controls.
-            interim = scan.fetch_financials(key, mapped, *interim_plan[:2]) if interim_plan else {}
+            # Paper has no control comparison; reduce requests only in that mode.
+            interim = scan.fetch_financials(key, interim_codes, *interim_plan[:2]) if interim_plan and interim_codes else {}
             dart_status = "fullRosterRequested"
         except (RuntimeError, ValueError) as error:
             dart_status = f"financialCollectionFailed:{type(error).__name__}"
@@ -177,8 +181,8 @@ def collect(protocol, allow_dart=False):
             scored = facts = None
             if not issuer["excluded"] and code in mappings:
                 result, facts = metrics(annual.get(code, {}), interim.get(code, {}), interim_plan, observed.date())
-                scored = scan.price_candidate(facts, raw_quote, observed) if facts and price["status"] == "closeObserved" else None
-            rows.append({**issuer, **result, "marketQuote": price, "screenFacts": facts,
+                scored = scan.price_candidate(facts, raw_quote, observed) if facts and (paper_discovery or price["status"] == "closeObserved") else None
+            rows.append({**issuer, **result, "dartCorpCode": mappings.get(code), "marketQuote": price, "screenFacts": facts,
                          "score": scored["score"] if scored else None})
     by_board = {board: Counter(r["marketQuote"]["status"] for r in rows if r["market"] == board) for board in scan.MARKETS}
     coverage = {"listedByBoard": {board: len(issuers) for board, issuers in listings.items()},
@@ -198,6 +202,7 @@ def collect(protocol, allow_dart=False):
             "mode": "researchOnly", "status": "captureIncomplete" if blockers else "baselineInputsRecorded",
             "blockers": blockers, "listingStatus": listing_status, "dartStatus": dart_status, "mappingSource": mapping_source, "coverage": coverage,
             "sources": {"listings": scan.KIND, "marketQuotes": scan.NAVER, "financials": scan.DART + "/fnlttMultiAcnt.json"},
+            "rankingQuoteBasis": "discoveryOnlyNotForExecution" if paper_discovery else "aggregateObservation",
             "implementationSha256": {"capture": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                                      "scanner": hashlib.sha256(Path(scan.__file__).read_bytes()).hexdigest()},
             "period": {"annual": annual_year, "interim": interim_plan}, "selection": selection(rows) if not blockers else None, "rows": rows}

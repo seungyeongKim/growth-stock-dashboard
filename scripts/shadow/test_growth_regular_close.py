@@ -1,0 +1,60 @@
+import datetime as dt
+import unittest
+
+import growth_regular_close as close
+
+
+OBSERVED = dt.datetime(2026,12,10,17,50,tzinfo=close.KST)
+CODE = "214450"
+ROW = {"code":CODE,"market":"KOSDAQ","marketQuote":{"status":"notVerifiedClose","session":"OPEN",
+        "at":"2026-12-10T17:20:00+09:00","tradability":"tradable","priceWon":250500}}
+
+
+def providers(d=252000,y=252000,venue="KOE",stamp=None):
+    day = stamp or int(dt.datetime(2026,12,10,15,30,17,tzinfo=close.KST).timestamp())
+    primary = {"data":[{"symbolCode":"A"+CODE,"exchangeCountry":"KOREA","date":"2026-12-10 00:00:00",
+                "openingPrice":252000,"highPrice":255000,"lowPrice":248000,"tradePrice":d,
+                "accTradeVolume":100513,"listedSharesCount":10389648}]}
+    secondary = {"chart":{"error":None,"result":[{"meta":{"symbol":CODE+".KQ","currency":"KRW",
+        "instrumentType":"EQUITY","exchangeName":venue,"exchangeTimezoneName":"Asia/Seoul","dataGranularity":"1d",
+        "regularMarketTime":day,"regularMarketPrice":y},"timestamp":[day],
+        "indicators":{"quote":[{"open":[252000],"high":[255000],"low":[248000],"close":[y],"volume":[100592]}]}}]}}
+    return lambda url,*args: primary if "finance.daum.net" in url else secondary
+
+
+class RegularQuotes(unittest.TestCase):
+    def test_same_day_regular_witnesses_override_different_aggregate_print_only(self):
+        mark = close.inspect(ROW,OBSERVED,providers())
+        self.assertEqual(mark["priceWon"],252000)
+        self.assertEqual(mark["status"],"closeObserved")
+        self.assertTrue(close.valid(mark,CODE,"KOSDAQ",OBSERVED))
+        tampered = mark | {"priceWon":250500}
+        self.assertFalse(close.valid(tampered,CODE,"KOSDAQ",OBSERVED))
+
+    def test_venue_dates_and_disagreement_fail_closed(self):
+        self.assertEqual(close.inspect(ROW,OBSERVED,providers(y=250500))["status"],"regularDailyPricesDisagree")
+        self.assertEqual(close.inspect(ROW,OBSERVED,providers(venue="KSC"))["status"],"yahooRegularSeriesIdentityMismatch")
+        old = int((OBSERVED-dt.timedelta(days=1)).timestamp())
+        self.assertEqual(close.inspect(ROW,OBSERVED,providers(stamp=old))["status"],"yahooRegularCloseTimeUnverified")
+        paused = ROW | {"marketQuote":{"tradability":"halt"}}
+        self.assertEqual(close.inspect(paused,OBSERVED,providers())["status"],"currentTradabilityUnverified")
+
+    def test_unselected_aggregate_price_never_enters_paper_close(self):
+        payload = {"observedAt":OBSERVED.isoformat(),"blockers":["noVerifiedSameDayClose"],
+                   "rows":[ROW, ROW | {"code":"000660","market":"KOSPI"}]}
+        checked = close.verify_queue(payload,[CODE], lambda r,t:close.inspect(r,t,providers()))
+        self.assertEqual(checked["paperRegularClose"]["verified"],1)
+        self.assertEqual(checked["blockers"],[])
+        self.assertEqual(checked["rows"][1]["marketQuote"]["status"],"regularCloseOutsideBoundedQueue")
+        self.assertEqual(checked["rows"][0]["aggregateMarketQuote"]["priceWon"],250500)
+
+    def test_repeat_dates_or_tampered_mark_are_not_accepted(self):
+        getter = providers()
+        def repeated(url,*args):
+            data = getter(url,*args)
+            data["data"].append(data["data"][0])
+            return data
+        self.assertEqual(close.inspect(ROW,OBSERVED,repeated)["status"],"daumRegularDayNotUnique")
+        payload = {"observedAt":OBSERVED.isoformat(),"blockers":[],"rows":[ROW]}
+        fake = close.inspect(ROW,OBSERVED,providers()) | {"priceWon":250500}
+        self.assertEqual(close.verify_queue(payload,[CODE],lambda *a:fake)["blockers"],["noCrossCheckedRegularClose"])
