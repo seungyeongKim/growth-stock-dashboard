@@ -1,50 +1,15 @@
 {
-  "updatedAt": "2026-12-09T07:03:19",
+  "updatedAt": "2026-12-10T10:04:55",
   "cadence": "weekly",
   "rule": "매주 최신 OpenDART 재무·현재 가격·최근 공시를 반영해 20개 관찰군의 심층 검토 순위를 다시 매긴다. 검증된 최신 전망치가 없으면 자동 매수 판단으로 승격하지 않는다.",
   "sourcePolicy": "20개 관찰군은 최신 OpenDART 재무·최근 공시와 현재 가격 참고값으로 매주 재정렬한다. 자동 판단은 매수 추천이 아니며, 최신 전망치 출처가 없으면 매수 조건 충족으로 올리지 않는다.",
   "items": [
     {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "industry": "AI 메모리/HBM",
-      "group": "deep",
-      "priority": 1,
-      "reviewFocus": [
-        "HBM ASP",
-        "HBM4",
-        "메모리 사이클",
-        "주가 반영도"
-      ],
-      "quote": {
-        "ok": true,
-        "source": "Naver Finance realtime",
-        "price": "1,261,000",
-        "changeRate": "2.19",
-        "volume": "3,213,189",
-        "note": "비공식 참고값"
-      },
-      "dart": {
-        "ok": true,
-        "items": [
-          {
-            "date": "20261208",
-            "title": "조회공시요구(풍문또는보도)에대한답변(부인)              ",
-            "receiptNo": "20261208800566",
-            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208800566"
-          }
-        ],
-        "note": "최근 7일 신규 공시 확인"
-      },
-      "reviewStatus": "심층 추적 유지",
-      "reviewQuestion": "심층 추적 5종목에 계속 남길 만큼 논리가 강화됐나?"
-    },
-    {
       "code": "003230",
       "name": "삼양식품",
       "industry": "식품/글로벌 라면",
       "group": "deep",
-      "priority": 2,
+      "priority": 1,
       "reviewFocus": [
         "해외 매출",
         "밀양2공장",
@@ -54,9 +19,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "1,221,000",
-        "changeRate": "-2.79",
-        "volume": "51,457",
+        "price": "1,248,000",
+        "changeRate": "0.81",
+        "volume": "8,912",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -72,7 +37,7 @@
       "name": "HD현대일렉트릭",
       "industry": "전력기기",
       "group": "deep",
-      "priority": 3,
+      "priority": 2,
       "reviewFocus": [
         "북미 수주",
         "수주 마진",
@@ -82,15 +47,56 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "544,000",
-        "changeRate": "-2.16",
-        "volume": "204,823",
+        "price": "528,000",
+        "changeRate": "3.94",
+        "volume": "56,586",
         "note": "비공식 참고값"
       },
       "dart": {
         "ok": true,
         "items": [],
         "note": "최근 7일 신규 공시 없음"
+      },
+      "reviewStatus": "심층 추적 유지",
+      "reviewQuestion": "심층 추적 5종목에 계속 남길 만큼 논리가 강화됐나?"
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "industry": "AI 메모리/HBM",
+      "group": "deep",
+      "priority": 3,
+      "reviewFocus": [
+        "HBM ASP",
+        "HBM4",
+        "메모리 사이클",
+        "주가 반영도"
+      ],
+      "quote": {
+        "ok": true,
+        "source": "Naver Finance realtime",
+        "price": "1,268,000",
+        "changeRate": "3.17",
+        "volume": "702,778",
+        "note": "비공식 참고값"
+      },
+      "dart": {
+        "ok": true,
+        "items": [
+          {
+            "date": "20261209",
+            "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
+            "receiptNo": "20261209000475",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000475"
+          },
+          {
+            "date": "20261209",
+            "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+            "receiptNo": "20261209000448",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000448"
+          }
+        ],
+        "note": "최근 7일 신규 공시 확인"
       },
       "reviewStatus": "심층 추적 유지",
       "reviewQuestion": "심층 추적 5종목에 계속 남길 만큼 논리가 강화됐나?"
@@ -110,9 +116,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "11,070",
-        "changeRate": "1.10",
-        "volume": "65,175",
+        "price": "10,980",
+        "changeRate": "-1.08",
+        "volume": "12,352",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -138,9 +144,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "58,000",
-        "changeRate": "2.84",
-        "volume": "40,136",
+        "price": "60,000",
+        "changeRate": "0.33",
+        "volume": "12,899",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -166,9 +172,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "293,000",
-        "changeRate": "-3.46",
-        "volume": "239,251",
+        "price": "301,500",
+        "changeRate": "4.33",
+        "volume": "80,832",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -194,9 +200,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "135,900",
-        "changeRate": "1.87",
-        "volume": "196,335",
+        "price": "134,600",
+        "changeRate": "2.12",
+        "volume": "59,047",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -222,9 +228,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "182,700",
-        "changeRate": "1.16",
-        "volume": "362,577",
+        "price": "180,600",
+        "changeRate": "0.33",
+        "volume": "92,383",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -250,9 +256,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "29,300",
-        "changeRate": "-3.30",
-        "volume": "880,963",
+        "price": "29,800",
+        "changeRate": "2.05",
+        "volume": "99,719",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -278,9 +284,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "179,500",
-        "changeRate": "3.16",
-        "volume": "32,637",
+        "price": "176,900",
+        "changeRate": "1.03",
+        "volume": "10,188",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -306,9 +312,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "199,000",
-        "changeRate": "3.27",
-        "volume": "713,773",
+        "price": "200,000",
+        "changeRate": "3.47",
+        "volume": "215,049",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -334,9 +340,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "12,330",
-        "changeRate": "1.40",
-        "volume": "78,766",
+        "price": "12,310",
+        "changeRate": "0.41",
+        "volume": "38,026",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -362,9 +368,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "22,750",
-        "changeRate": "1.34",
-        "volume": "121,462",
+        "price": "22,400",
+        "changeRate": "0.00",
+        "volume": "38,867",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -390,9 +396,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "253,500",
-        "changeRate": "-0.78",
-        "volume": "65,087",
+        "price": "252,500",
+        "changeRate": "0.80",
+        "volume": "11,222",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -418,9 +424,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "74,700",
-        "changeRate": "-2.86",
-        "volume": "51,168",
+        "price": "78,600",
+        "changeRate": "2.75",
+        "volume": "9,768",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -446,9 +452,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "53,900",
-        "changeRate": "3.06",
-        "volume": "310,374",
+        "price": "53,300",
+        "changeRate": "1.91",
+        "volume": "138,716",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -474,9 +480,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "201,000",
-        "changeRate": "1.72",
-        "volume": "26,627",
+        "price": "214,000",
+        "changeRate": "1.66",
+        "volume": "8,267",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -502,9 +508,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "152,900",
-        "changeRate": "-0.07",
-        "volume": "685,485",
+        "price": "153,600",
+        "changeRate": "0.39",
+        "volume": "171,824",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -530,9 +536,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "1,357,000",
-        "changeRate": "1.42",
-        "volume": "62,364",
+        "price": "1,430,000",
+        "changeRate": "0.00",
+        "volume": "15,602",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -558,9 +564,9 @@
       "quote": {
         "ok": true,
         "source": "Naver Finance realtime",
-        "price": "10,200",
-        "changeRate": "0.59",
-        "volume": "3,927",
+        "price": "10,620",
+        "changeRate": "1.72",
+        "volume": "71",
         "note": "비공식 참고값"
       },
       "dart": {
@@ -572,5 +578,5 @@
       "reviewQuestion": "심층 추적 5종목으로 승격할 만한 새 근거가 생겼나?"
     }
   ],
-  "selectionUpdatedAt": "2026-12-09T07:03:19"
+  "selectionUpdatedAt": "2026-12-10T10:04:55"
 }
