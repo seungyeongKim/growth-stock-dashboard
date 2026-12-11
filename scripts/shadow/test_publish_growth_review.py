@@ -26,6 +26,8 @@ class PublishReview(unittest.TestCase):
         listing["KOSDAQ"][fresh] = {"code": fresh, "market": "KOSDAQ", "name": "New"}
         prices = dict.fromkeys([*docket, fresh], {})
         mark = {"priceWon": 8000, "listedSharesAtClose": 1200}
+        original_bundle = bundle()
+        new_scan = scan_fixture([(int(fresh), True)])
         with (patch.object(publisher, "datetime") as clock, patch.dict(publisher.os.environ, {"DART_API_KEY": "test"}),
               patch.object(publisher.scan, "try_kind", return_value=listing),
               patch.object(publisher.scan, "market_prices", return_value=prices),
@@ -35,22 +37,45 @@ class PublishReview(unittest.TestCase):
               patch.object(publisher.paper.shadow, "metrics", return_value=(row, None)),
               patch.object(publisher.market, "inspect", return_value=mark),
               patch.object(publisher.market, "valid", return_value=True),
-              patch.object(publisher.filings, "collect_raw", side_effect=[{CODE: bundle()}, {fresh: bundle()}]) as collector,
+              patch.object(publisher.filings, "collect_raw", return_value={CODE: original_bundle, fresh: original_bundle}) as collector,
               patch.object(publisher.paper, "run", side_effect=AssertionError("must not touch the paper book"))):
             clock.now.return_value = OBSERVED
-            result = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=scan_fixture([(int(fresh), True)]))
+            result = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan)
+            pinned_call, fresh_call = collector.call_args_list
+            bound = reviewed | {"reviewedDocumentHashes": result["companies"][fresh]["discovery"]["documentHashes"],
+                                "reviewedActionableFindings": result["companies"][fresh]["discovery"]["actionableFindingIds"]}
+            approved = publisher.collect({"valuationReviews": docket, "discoveryReviews": {fresh: bound}},
+                                         POLICY, market_scan=new_scan)
+            collector.return_value = {CODE: original_bundle, fresh: {"issue": "openDartRequestFailed"}}
+            failed = publisher.collect({"valuationReviews": docket, "discoveryReviews": {fresh: bound}},
+                                       POLICY, market_scan=new_scan)
         self.assertFalse(result["executionEnabled"])
         self.assertEqual(result["counts"], {"held": 2, "calculated": 1})
-        pinned_call, fresh_call = collector.call_args_list
         self.assertEqual(pinned_call.args[1], [CODE])
         self.assertFalse(pinned_call.kwargs["source_documents"])
         self.assertEqual(fresh_call.args[1], [fresh])
         self.assertEqual(result["companies"][fresh]["discovery"]["statementStatus"], "reconciled")
+        self.assertEqual(result["companies"][fresh]["discovery"]["stage"], "valuationEvidencePending")
+        self.assertEqual(result["companies"][fresh]["discovery"]["automaticReview"]["status"], "held")
         self.assertEqual(len(result["companies"][fresh]["discovery"]["originalReceipts"]), 2)
         self.assertNotIn("reviewCeilingWon", result["companies"][fresh])
         self.assertEqual(result["discovery"]["lastAttempted"], {fresh: OBSERVED.date().isoformat()})
         self.assertEqual(result["companies"][second]["finding"], "No proof yet.")
         self.assertNotIn("reviewCeilingWon", result["companies"][second])
+        self.assertEqual(result["discovery"]["pipeline"], {"queued": 1, "filingsRequested": 1,
+                         "statementsReconciled": 1, "withOriginals": 1, "priced": 0, "held": 1,
+                         "stages": {"valuationEvidencePending": 1}})
+        self.assertFalse(approved["executionEnabled"])
+        self.assertEqual(approved["companies"][fresh]["discovery"]["stage"], "priced")
+        self.assertEqual(approved["companies"][fresh]["reviewCeilingWon"],
+                         approved["companies"][CODE]["reviewCeilingWon"])
+        self.assertEqual(approved["discovery"]["pipeline"]["priced"], 1)
+        self.assertNotIn("automaticReview", approved["companies"][fresh]["discovery"])
+        self.assertEqual(failed["discovery"]["pipeline"]["filingsRequested"], 1)
+        self.assertEqual(failed["discovery"]["pipeline"]["withOriginals"], 0)
+        self.assertEqual(failed["companies"][fresh]["discovery"]["stage"], "statementsPending")
+        self.assertTrue(failed["companies"][fresh]["nextChecks"])
+        self.assertNotIn("reviewCeilingWon", failed["companies"][fresh])
 
     def test_bad_prices_and_execution_are_not_publishable(self):
         quoted = {"status": "calculated", "executionEligible": False, "reasonCodes": [],

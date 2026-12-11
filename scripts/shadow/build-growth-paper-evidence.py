@@ -25,13 +25,19 @@ FIELDS = {
     "ownerWon": (INCOME, {"ifrs-full_ProfitLossAttributableToOwnersOfParent"},
                  {"지배기업의소유주에게귀속되는당기순이익(손실)", "지배기업소유주지분", "지배주주순이익"}),
     "separateNetWon": (INCOME, {"ifrs-full_ProfitLoss"}, {"당기순이익", "당기순이익(손실)", "분기순이익(손실)"}),
-    "cfoWon": (("CF",), {"ifrs-full_CashFlowsFromUsedInOperatingActivities"}, {"영업활동현금흐름"}),
+    "cfoWon": (("CF",), {"ifrs-full_CashFlowsFromUsedInOperatingActivities"}, {"영업활동현금흐름", "영업활동으로인한현금흐름"}),
     "tangibleSpendWon": (("CF",), {"ifrs-full_PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"},
-                         {"유형자산의취득", "유형자산취득"}),
+                         {"유형자산의취득", "유형자산취득", "투자활동으로분류된유형자산의취득"}),
     "intangibleSpendWon": (("CF",), {"ifrs-full_PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"},
-                           {"무형자산의취득", "무형자산취득"}),
+                           {"무형자산의취득", "무형자산취득", "투자활동으로분류된무형자산의취득"}),
     "leaseSpendWon": (("CF",), {"ifrs-full_PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities"},
-                      {"리스부채의상환", "리스부채상환", "리스부채의원금상환"}),
+                      {"리스부채의상환", "리스부채상환", "리스부채의원금상환", "리스부채의지급", "금융리스부채의지급", "재무활동으로분류된리스부채의지급"}),
+    "cashTaxPaidWon": (("CF",), {"ifrs-full_IncomeTaxesPaidRefundClassifiedAsOperatingActivities"},
+                      {"법인세납부", "법인세의납부", "법인세납부(환급)", "법인세의납부(환급)", "법인세납부액",
+                       "법인세환급(납부)", "법인세의환급(납부)", "법인세납부,영업활동"}),
+    "pretaxWon": (INCOME, {"ifrs-full_ProfitLossBeforeTax"},
+                  {"법인세비용차감전순이익", "법인세비용차감전순이익(손실)", "법인세차감전순이익", "법인세차감전순이익(손실)",
+                   "법인세비용차감전계속사업이익", "법인세비용차감전이익", "세전이익"}),
 }
 PUBLIC_DOC = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo="
 
@@ -96,6 +102,8 @@ def statement(payload, corp, year, form, scope, receipt):
         for k in ("tangibleSpendWon", "intangibleSpendWon", "leaseSpendWon"):
             if m[k] is not None:
                 m[k] = abs(m[k])
+        if m["cashTaxPaidWon"] is not None:
+            m["cashTaxPaidWon"] = -m["cashTaxPaidWon"]
         m["postTangibleWon"] = difference(m["cfoWon"], m["tangibleSpendWon"])
         m["postInvestmentWon"] = difference(m["postTangibleWon"], m["intangibleSpendWon"], m["leaseSpendWon"])
         return m
@@ -326,7 +334,12 @@ def collect_raw(rows, codes, period, observed, scan, key, *, source_documents=Tr
             result = {"annual": annual, "recent": recent, "prior": prior, "shares": shares, "events": pages}
             if not source_documents:
                 return code, result
-            documents = {receipt: fetch_document(receipt) for receipt in sorted({m["annualReceipt"], m["recentReceipt"]})}
+            requested_receipts = {m["annualReceipt"], m["recentReceipt"]}
+            if isinstance(prior, dict) and prior["status"] == "000" and prior.get("list"):
+                prior_receipt = prior["list"][0].get("rcept_no")
+                if isinstance(prior_receipt, str) and re.fullmatch(r"\d{14}", prior_receipt):
+                    requested_receipts.add(prior_receipt)
+            documents = {receipt: fetch_document(receipt) for receipt in sorted(requested_receipts)}
             try:
                 flagged = event_coverage(pages, corp, through, m["recentReceipt"])
             except Gap:

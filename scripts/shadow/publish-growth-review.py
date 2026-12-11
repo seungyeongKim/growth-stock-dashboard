@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 import growth_discovery_review as discovery
+import growth_auto_review as auto_review
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -135,7 +136,7 @@ def collect(registry, policy, *, market_scan=None, previous=None):
             facts = ((metrics or {}) | {"periodEnd": period_end, "priorPeriodReceipt": d.get("priorPeriodReceipt")})
         results[c] = review.evaluate(facts, d, {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")},
                                      when, policy, paper)
-    drafts, classifications = {}, registry.get("discoveryReviews", {})
+    drafts, automatic, classifications = {}, {}, registry.get("discoveryReviews", {})
     for c, choice in selected.items():
         row, quote = rows.get(c, {}), verified.get(c, {})
         names[c], closes[c] = row.get("name") or choice["name"], quote.get("priceWon")
@@ -143,19 +144,54 @@ def collect(registry, policy, *, market_scan=None, previous=None):
         active = row if c in candidates else row | {"financialStatus": "discoveryUnconfirmed"}
         draft = discovery.filing_draft(active, facts, new_raw.get(c), when, filings)
         drafts[c] = draft
-        results[c] = discovery.result_for(draft, facts, classifications.get(c),
-                                          {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")},
-                                          when, policy, paper)
+        close = {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")}
+        if c in classifications:
+            results[c] = discovery.result_for(draft, facts, classifications[c], close, when, policy, paper)
+        else:
+            proof, audit = auto_review.build(facts, new_raw.get(c), close, when, paper, filings)
+            if proof:
+                results[c] = review.evaluate(facts, proof, close, when, policy, paper)
+                audit["valuationStatus"] = results[c]["status"]
+            else:
+                result = discovery.result_for(draft, facts, None, close, when, policy, paper)
+                result["reasonCodes"] = list(dict.fromkeys([*audit["reasonCodes"], *result["reasonCodes"]]))
+                result["nextChecks"] = list(dict.fromkeys([*audit["nextChecks"], *result["nextChecks"]]))
+                result["sources"] = list(dict.fromkeys([*result["sources"], *audit["sources"]]))
+                results[c] = result
+            automatic[c] = audit
     if datetime.now(scan.KST).date() != start.date():
         raise ValueError("Filing review crossed the session date; retaining the previous publication")
     stamp = when.isoformat(timespec="seconds")
     out = compact(start.date().isoformat(), stamp, "dailyCollection", names, results, closes)
+    stages = Counter()
     for c, draft in drafts.items():
+        reasons = results[c]["reasonCodes"]
+        source_pass = c in candidates
+        reconciled = draft["statementStatus"] == "reconciled"
+        if results[c]["status"] == "calculated":
+            stage = "priced"
+        elif not source_pass:
+            stage = "screenUnconfirmed"
+        elif not reconciled:
+            stage = "statementsPending"
+        elif "discoveryOriginalsIncomplete" in reasons or "discoveryEventWindowMissing" in reasons:
+            stage = "originalsOrEventCoveragePending"
+        else:
+            stage = "valuationEvidencePending"
+        stages[stage] += 1
         out["companies"][c]["discovery"] = {k: v for k, v in selected[c].items() if k != "name"} | {
             k: draft[k] for k in ("statementStatus", "originalReceipts", "missingOriginalReceipts", "topics",
                                    "documentHashes", "actionableFindingIds")}
+        out["companies"][c]["discovery"]["stage"] = stage
+        if c in automatic:
+            out["companies"][c]["discovery"]["automaticReview"] = automatic[c]
     out["discovery"] = {k: queue[k] for k in ("status", "screenedAt", "eligible", "deferred")} | {
         "reviewedToday": len(drafts),
+        "pipeline": {"queued": len(drafts), "filingsRequested": len(candidates),
+                     "statementsReconciled": sum(d["statementStatus"] == "reconciled" for d in drafts.values()),
+                     "withOriginals": sum(bool(d["originalReceipts"]) for d in drafts.values()),
+                     "priced": stages["priced"], "held": len(drafts) - stages["priced"],
+                     "stages": dict(stages)},
         "lastAttempted": queue["lastAttempted"] | dict.fromkeys(selected, start.date().isoformat())}
     return out
 

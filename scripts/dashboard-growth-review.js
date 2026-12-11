@@ -18,6 +18,9 @@
     discoveryStatementsUnreconciled: "정밀 재무제표 대조 미완료", discoveryOriginalsIncomplete: "정기·후속 공시 원문 일부 미확인",
     discoveryUnresolvedNotes: "주석에 추가 검토 항목 있음", discoveryEventWindowMissing: "공시 목록 확인 미완료",
     discoveryUnresolvedEvents: "후속 자본·사업 범위 공시 검토 필요", discoveryScreenNotCurrent: "최신 재무로 선별 조건 재확인 필요",
+    autoStatementProofMissing: "원문 재무제표 대조 미완료", autoCashReconciliationPending: "현금흐름·현금세·리스 금액 미대조",
+    autoEarningsUnresolved: "일회성 손익의 금액·귀속 기간 미확인", autoScopeUnresolved: "같은 연결범위인지 미확인",
+    autoDilutionUnresolved: "발행주식·잠재주식 미대조", autoEventCoveragePending: "후속 정정·자본 공시 검토 필요",
   };
   let current = null;
   let state = "loading";

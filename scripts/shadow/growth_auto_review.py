@@ -1,0 +1,180 @@
+"""Build an auditable, fail-closed review for comparable, plain-capital issuers."""
+
+import re
+
+import growth_filing_notes as notes
+import growth_review_prices as prices
+
+
+VERSION = "document-review-v1"
+CHECKS = {
+    "autoStatementProofMissing": "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
+    "autoCashReconciliationPending": "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 리스 원금 및 세전이익의 원문 행과 금액 확인.",
+    "autoEarningsUnresolved": "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
+    "autoScopeUnresolved": "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
+    "autoDilutionUnresolved": "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
+    "autoEventCoveragePending": "최근 보고서 이후 발행·정정·상환·사업범위 변경 공시를 전부 검토하고 효력을 확인.",
+}
+CHECK_CODES = dict(zip(("originals", "cash", "earnings", "scope", "dilution", "events"), CHECKS, strict=True))
+STATEMENT = re.compile(r"(?:\d+(?:-\d+)?\.)?(연결)?(현금흐름표|(?:(?:포괄)?손익계산서|손익계산서\(포괄손익계산서\)))")
+UNIT = re.compile(r"\(?단위[:：](원|천원|백만원)\)?")
+UNIT_SCALE = {"원": 1, "천원": 1000, "백만원": 1_000_000}
+PROOFS = {
+    "earnings": re.compile(r"(?:당기(?:와전기)?|당분기(?:와전분기)?)(?:중|의)(?:인식된)?(?:일회성손익|비경상손익)(?:은|이)(?:없습니다|없음)"),
+    "scope": re.compile(r"(?:당기|당분기)(?:중|말현재)(?:연결범위|연결대상종속기업|연결대상종속회사)(?:의)?(?:변동|변동사항)(?:은|이)(?:없습니다|없음)"),
+    "dilution": re.compile(r"(?:당기말|당분기말|보고기간말)현재(?:당사|회사의?|연결회사(?:가|의)?)?(?:미행사)?(?:잠재적보통주|잠재보통주)(?:가|는|은)(?:없습니다|없음)"),
+}
+CASH_KEYS = {"cfoWon", "tangibleSpendWon", "intangibleSpendWon", *prices.CASH_FIELDS}
+
+
+def clean(text):
+    return notes.compact(text).strip(" .。")
+
+
+def source_rows(blocks, scope, interim, filing):
+    """Read only identifiable statement tables; never treat a dash, missing unit or note as zero."""
+    groups, current = [], None
+    labels = {name: key for key in CASH_KEYS for name in filing.FIELDS[key][2]}
+    for index, (kind, cells, _) in enumerate(blocks, 1):
+        heading = STATEMENT.fullmatch(clean(cells[0])) if len(cells) == 1 else None
+        if heading:
+            target = "cf" if heading[2] == "현금흐름표" else "is"
+            if bool(heading[1]) != (scope == "CFS"):
+                current = None
+            elif current and current["type"] == target and not current["rows"]:
+                continue
+            else:
+                current = {"type": target, "unit": set(), "rows": []}
+                groups.append(current)
+        elif kind != "row" and re.match(r"^\d+(?:-\d+)?\.", clean(cells[0])):
+            current = None
+        elif current and len(cells) <= 2 and any((unit := UNIT.fullmatch(clean(v))) for v in cells):
+            current["unit"].add(unit[1])
+        elif current and kind == "row" and (key := labels.get(clean(cells[0]))) and len(cells) >= 2:
+            if (current["type"] == "is") != (key == "pretaxWon"):
+                continue
+            current["rows"].append((key, index, cells))
+    found = {}
+    for group in groups:
+        if len(group["unit"]) != 1:
+            continue
+        unit = UNIT_SCALE[next(iter(group["unit"]))]
+        for key, index, cells in group["rows"]:
+            n = len(cells) - 1
+            column = (2 if n == 4 else None) if interim and key == "pretaxWon" else (1 if n == 2 or
+                       (not interim and n == 3) else None)
+            if column is None:
+                continue
+            amount = filing.numeral(cells[column])
+            if amount is None:
+                continue
+            amount *= unit
+            if key in ("tangibleSpendWon", "intangibleSpendWon", "leaseSpendWon"):
+                amount = abs(amount)
+            elif key == "cashTaxPaidWon":
+                amount = -amount
+            found.setdefault(key, []).append({"won": amount, "block": index, "printed": cells[:7], "unitWon": unit})
+    return {k: entries[0] for k, entries in found.items() if len(entries) == 1}
+
+
+def affirmative_notes(blocks, scope):
+    expected = "연결재무제표주석" if scope == "CFS" else "재무제표주석"
+    region, found = None, {}
+    for index, (kind, cells, _) in enumerate(blocks, 1):
+        if kind == "row" or len(cells) != 1:
+            continue
+        text = clean(cells[0])
+        if (section := notes.heading(cells[0])) or re.match(r"^[IVXⅣⅤⅥⅦⅧⅨⅩ]+\.", text):
+            region = section
+        if region != expected:
+            continue
+        for key, pattern in PROOFS.items():
+            if pattern.fullmatch(text):
+                found[key] = {"block": index, "text": cells[0]}
+    return found
+
+
+def parse_xml(raw, receipt, scope, interim, filing):
+    item = raw.get(receipt, {})
+    info = notes.inspect_item(raw, receipt, scope)
+    body = notes.unwrap(notes.base64.b64decode(item["zipBase64"], validate=True), receipt)
+    parser = notes.Blocks()
+    parser.feed(notes.text_bytes(body))
+    parser.flush()
+    return {"documentSha256": info["documentSha256"], "source": info["source"],
+            "cashRows": source_rows(parser.blocks, scope, interim, filing),
+            "affirmativeNotes": affirmative_notes(parser.blocks, scope),
+            "statementNotesLocated": info["statementNotesLocated"],
+            "unresolved": [{k: f[k] for k in ("id", "category", "receipt", "block", "source")} for f in info["findings"]
+                           if f["requiresResolution"]], "truncated": info["truncatedActionable"]}
+
+
+def build(facts, raw, quote, when, engine, filing):
+    audit = {"version": VERSION, "status": "held", "receiptBasis": {}, "checks": {}, "sources": []}
+    reasons = []
+    if not facts or not all(k in facts for k in prices.BINDING) or facts.get("hasInterim") is not True:
+        reasons.append("autoStatementProofMissing")
+        return None, audit | {"reasonCodes": reasons, "nextChecks": [CHECKS[c] for c in reasons]}
+    periods = {"annual": "annualReceipt"}
+    if facts["hasInterim"]:
+        periods |= {"recent": "recentReceipt", "prior": "priorPeriodReceipt"}
+    scope = facts["scope"]
+    selected = (raw or {}).get("originalDocuments") or {}
+    for label, k in periods.items():
+        receipt = facts[k]
+        if (scope not in {"CFS", "OFS"} or not isinstance(receipt, str) or not prices.RECEIPT.fullmatch(receipt)
+            or receipt[:8] >= when.strftime("%Y%m%d")):
+            audit["receiptBasis"][label] = {"receipt": receipt, "issue": "receiptOrScopeNotCurrent"}
+            continue
+        source = filing.PUBLIC_DOC + receipt
+        audit["sources"].append(source)
+        try:
+            evidence = parse_xml(selected, receipt, scope, label != "annual", filing)
+            assumed = facts.get(label) or {}
+            evidence["cashMatch"] = {key: type(assumed.get(key)) is int and
+                (evidence["cashRows"].get(key) or {}).get("won") == assumed[key] for key in sorted(CASH_KEYS)}
+            audit["receiptBasis"][label] = {"receipt": receipt} | evidence
+        except (ValueError, TypeError, KeyError, OSError):
+            audit["receiptBasis"][label] = {"receipt": receipt, "issue": "originalMissingOrUnreadable"}
+    docs = audit["receiptBasis"]
+    has_originals = all(d.get("statementNotesLocated") and not d.get("truncated") for d in docs.values())
+    cash_ok = has_originals and all(all(d["cashMatch"].values()) for d in docs.values())
+    if facts["hasInterim"]:
+        cash_ok = cash_ok and all(type((facts["prior"] or {}).get(k)) is int and facts["prior"][k] == (facts["directPrior"] or {}).get(k)
+                                  for k in CASH_KEYS)
+    def closed(topic, labels):
+        return has_originals and all(topic in docs[p]["affirmativeNotes"] for p in labels) and not any(
+            finding["category"] == topic for doc in docs.values() for finding in doc["unresolved"])
+    earnings_ok = closed("earnings", periods)
+    scope_ok = (scope == "OFS" and has_originals and not any(f["category"] == "scope"
+                for doc in docs.values() for f in doc["unresolved"])) or closed("scope", periods)
+    share_facts = facts.get("reportedShares") or {}
+    issued = share_facts.get("allIssuedSharesFloor")
+    current = "recent" if facts["hasInterim"] else "annual"
+    dilution_ok = (closed("dilution", (current,)) and type(issued) is int and issued > 0
+                   and share_facts.get("commonIssuedShares") == issued and quote.get("listedShares") == issued)
+    events = facts.get("eventFlags")
+    events_ok = events == []
+    if isinstance(events, list):
+        audit["unresolvedEvents"] = events[:12]
+        audit["unresolvedEventCount"] = len(events)
+    audit["checks"] = dict(originals=has_originals, cash=cash_ok, earnings=earnings_ok, scope=scope_ok,
+                           dilution=dilution_ok, events=events_ok)
+    reasons.extend(CHECK_CODES[topic] for topic, passed in audit["checks"].items() if not passed)
+    if reasons:
+        return None, audit | {"reasonCodes": reasons, "nextChecks": [CHECKS[c] for c in reasons]}
+    review = {k: facts[k] for k in prices.BINDING} | {
+        "status": "reviewed", "reviewedAt": when.isoformat(), "sources": list(dict.fromkeys(audit["sources"])),
+        "nextChecks": ["다음 정기·정정 공시에서 원문의 기간·현금흐름·발행주식 수를 재검증."],
+        "scopeComparable": True, "earningsReviewed": True, "capitalReviewed": True,
+        "checkedEventReceipts": [], "financialBasisSha256": engine.shadow.fingerprint(prices.financial_basis(facts)),
+        "cashEvidence": {p: {"receipt": facts[k], "source": filing.PUBLIC_DOC + facts[k]} |
+                              {key: facts[p][key] for key in prices.CASH_FIELDS} for p, k in periods.items()},
+        "earningsAdjustments": {}, "issuedShares": issued, "dilutedShares": issued, "capitalInstruments": {},
+        "shareSources": [filing.PUBLIC_DOC + facts[periods[current]]], "cashTaxStressBps": 2500,
+        "cashTaxRationale": "보고된 현금세와 세전이익의 25% 중 큰 값을 사용하는 스트레스 가정. 법정세율 추정이 아님.",
+        "lowPER": 8, "highPER": 8, "lowGrowthBps": 0, "highGrowthBps": 0, "roundDownWon": 10,
+        "valuationRationale": "무성장·8배 단일 보수 시나리오. 업종 적정 배수나 목표 주가가 아님.",
+    }
+    return review, audit | {"status": "readyForValuation", "reasonCodes": [], "nextChecks": review["nextChecks"],
+                           "assumptions": {k: review[k] for k in ("cashTaxStressBps", "lowPER", "lowGrowthBps")}}

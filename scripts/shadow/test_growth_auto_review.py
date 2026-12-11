@@ -1,0 +1,82 @@
+import unittest
+
+import growth_auto_review as auto
+import growth_review_prices as prices
+from test_build_growth_paper_evidence import engine, OBSERVED, original
+from test_growth_review_prices import fixture
+from test_run_growth_paper import POLICY
+
+
+NAMES = {"cfoWon": "영업활동현금흐름", "tangibleSpendWon": "유형자산의취득",
+         "intangibleSpendWon": "무형자산의취득", "leaseSpendWon": "리스부채의상환",
+         "cashTaxPaidWon": "법인세납부", "pretaxWon": "법인세비용차감전순이익"}
+
+
+def official_fixture(facts, *, proof=True, risk="", fx=False):
+    raw = {}
+    tests = {"annual": ("annualReceipt", "당기", "당기말"), "recent": ("recentReceipt", "당분기", "당분기말"),
+             "prior": ("priorPeriodReceipt", "당분기", "당분기말")}
+    for period, (key, term, end) in tests.items():
+        values = facts[period]
+        def row(name, cells):
+            return "<TR>" + "".join(f"<TD>{v}</TD>" for v in (name, *cells)) + "</TR>"
+        unit = "<P>(단위:달러)</P>" if fx else "<P>(단위:원)</P>"
+        pretax_columns = [values["pretaxWon"], 1] if period == "annual" else [2, values["pretaxWon"], 1, 3]
+        body = "<TITLE>연결 포괄손익계산서</TITLE>" + unit + "<TABLE>" + row(NAMES["pretaxWon"], pretax_columns) + "</TABLE>"
+        body += "<TITLE>연결 현금흐름표</TITLE>" + unit + "<TABLE>"
+        for k in sorted(auto.CASH_KEYS - {"pretaxWon"}):
+            n = values[k] if k == "cfoWon" else -values[k]
+            body += row(NAMES[k], [n, "111"])
+        body += "</TABLE><TITLE>연결재무제표 주석</TITLE>"
+        if proof:
+            body += f"<P>{term} 중 일회성 손익은 없습니다.</P><P>{term} 중 연결범위의 변동이 없습니다.</P>"
+            body += f"<P>{end} 현재 잠재적 보통주는 없습니다.</P>"
+        body += risk
+        raw[facts[key]] = original(facts[key], body)
+    return {"originalDocuments": raw}
+
+
+class AutoReviewTest(unittest.TestCase):
+    def setUp(self):
+        _, _, self.facts, self.review = fixture()
+        self.facts["scope"] = "CFS"
+        self.facts["reportedShares"]["commonIssuedShares"] = 1200
+        for period, values in self.review["cashEvidence"].items():
+            self.facts[period].update({k: values[k] for k in prices.CASH_FIELDS})
+        self.facts["directPrior"] = self.facts["prior"].copy()
+        self.quote = {"closeWon": 8000, "listedShares": 1200}
+
+    def build(self, raw=None, quote=None):
+        return auto.build(self.facts, raw or official_fixture(self.facts), quote or self.quote, OBSERVED, engine, engine.filings)
+
+    def test_document_backed_record_can_price_but_never_execute(self):
+        proof, audit = self.build()
+        self.assertEqual(audit["status"], "readyForValuation")
+        self.assertTrue(all(audit["checks"].values()))
+        self.assertEqual(audit["receiptBasis"]["recent"]["cashRows"]["pretaxWon"]["won"], 21_000_000)
+        result = prices.evaluate(self.facts, proof, self.quote, OBSERVED, POLICY, engine)
+        self.assertEqual(result["status"], "calculated")
+        self.assertFalse(result["executionEligible"])
+
+    def test_silence_and_reported_extraordinary_gain_are_holds(self):
+        for raw in (official_fixture(self.facts, proof=False),
+                    official_fixture(self.facts, risk="<TABLE><TR><TD>유형자산처분이익</TD><TD>123,000,000</TD></TR></TABLE>")):
+            proof, audit = self.build(raw)
+            self.assertIsNone(proof)
+            self.assertIn("autoEarningsUnresolved", audit["reasonCodes"])
+            self.assertTrue(audit["nextChecks"])
+
+    def test_money_unit_and_inconsistent_open_dart_cash_never_price(self):
+        raw = official_fixture(self.facts, fx=True)
+        self.assertIn("autoCashReconciliationPending", self.build(raw)[1]["reasonCodes"])
+        raw = official_fixture(self.facts)
+        self.facts["recent"]["cashTaxPaidWon"] = 2
+        self.assertIn("autoCashReconciliationPending", self.build(raw)[1]["reasonCodes"])
+
+    def test_share_mismatch_new_filing_and_missing_prior_prevent_pricing(self):
+        self.assertIn("autoDilutionUnresolved", self.build(quote=self.quote | {"listedShares": 1201})[1]["reasonCodes"])
+        self.facts["eventFlags"] = [{"receipt": "20261201000005"}]
+        self.assertIn("autoEventCoveragePending", self.build()[1]["reasonCodes"])
+        raw = official_fixture(self.facts)
+        del raw["originalDocuments"][self.facts["priorPeriodReceipt"]]
+        self.assertIn("autoStatementProofMissing", self.build(raw)[1]["reasonCodes"])
