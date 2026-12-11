@@ -1,0 +1,28 @@
+{
+  "version": "shadow-v1",
+  "frozenOn": "2026-11-29",
+  "state": "designFrozenAwaitingNewObservations",
+  "scope": "One Korean common-stock slot or cash. Research only. The previously inspected cohorts and studies are diagnostics, never confirmatory evidence for this version.",
+  "capture": {
+    "weekly": "On the first available close after the weekly scan, freeze the actual listed and tradable universe, source dates, exclusions, preliminary and active routes, all scored rows, and all missing fields. The top five or top twenty publication is not the denominator.",
+    "events": "Before observing any later outcome, record the DART/KIND originals, acceptance date, share basis, project milestones with failure alternatives, contemporaneous valuation assumptions, observed quote, limit, decision, planned next review, and reasons for waiting or no trade. Never backdate a changed rule.",
+    "split": "Prospective starting snapshots strictly after frozenOn, with a separate hash of the inputs and rule version. Rolling weekly observations and repeated mentions of an issuer are monitoring data, not independent trials. Trade-outcome claims must include at least two non-overlapping completed 36-month windows; longer-horizon claims require actual matured outcomes."
+  },
+  "selection": {
+    "controls": ["operatingMarginOnly", "salesGrowthOnly", "matchedNonSelected"],
+    "design": "Use equal quotas by decision date, board, industry and comparable fiscal scope, and comparable baseline size for matched controls. Tie-break on code. Preserve misses and unmatched groups. Include an event-based watch route for delayed growers independently from current profitability.",
+    "outcome": "Primary: three-year revenue and operating profit CAGR both at least 10% with both levels initially positive. First-year confirmation is reported separately, not used to erase delayed growers. For initially loss-making businesses report turnarounds separately with operating profit and cash conversion, not log growth on negative values.",
+    "report": ["absolute hit counts", "coverage", "missed winners", "precision", "capture rate", "missing-data bounds", "same-issuer and cohort sensitivity"]
+  },
+  "trading": {
+    "controls": ["sameInitialExposureBoardETF", "sameCandidateHold", "cash"],
+    "experiment": "Compare first purchase vs waiting separately; add or trim one policy at a time. Compare all active arms on identical cases and report both all eligible decisions and actual triggers. Compare additional buys with same-frequency controls by cohort and against no add. Without fills, no claim of effect.",
+    "report": ["net return", "max drawdown", "frequency", "worst cases", "tax and cost sensitivity", "missing-data bounds", "issuer concentration", "outlier and calendar-cohort sensitivity"],
+    "missing": "Incomplete price, corrections, split or delisting proceeds are explicitly unresolved. Simulated non-fills are recorded as cash only when order eligibility was observable; missing history is never zero or silently replaced."
+  },
+  "promotion": {
+    "selection": "Keep complex selection as a watch-list generator unless it adds verified incremental finding ability over simple screens without hiding missed growers. Do not promote from restricted published rows.",
+    "trading": "For the exact proposed rule, report evidence of improvement against the relevant control net of costs, and review drawdown, downside and dependence on any one cohort or issuer. A risk control may deliberately trade return for lower downside; record and approve that trade-off before observing results. Missing evidence, insufficient triggered trades, inconclusive controls or rule changes require continued simulation.",
+    "authorization": "No conceptual test stage enables live orders. Separate human approval and operational reconciliation are required."
+  }
+}

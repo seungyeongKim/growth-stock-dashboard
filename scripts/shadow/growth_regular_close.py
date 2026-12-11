@@ -1,0 +1,181 @@
+"""Fetch two independent regular daily equity bars for a bounded paper decision queue."""
+
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import datetime as dt
+import json
+import math
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+
+KST = dt.timezone(dt.timedelta(hours=9))
+BASIS = "krxRegularDailyDaumYahooV1"
+MARKETS = {"KOSPI": (".KS", "KSC"), "KOSDAQ": (".KQ", "KOE")}
+DAUM = "https://finance.daum.net"
+YAHOO = ("https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com")
+
+
+class QuoteGap(ValueError):
+    pass
+
+
+def whole(n):
+    return type(n) in (float, int) and math.isfinite(n) and n > 0 and int(n) == n
+
+
+def stamp(n):
+    if not whole(n):
+        raise QuoteGap("regularQuoteTimestampMissing")
+    try:
+        return dt.datetime.fromtimestamp(n, KST)
+    except (ValueError, OSError, OverflowError):
+        raise QuoteGap("regularQuoteTimestampInvalid") from None
+
+
+def ohlcv(value):
+    a,b,c,d,volume = value
+    if not all(whole(n) for n in (a,b,c,d,volume)) or not c <= min(a,d) <= max(a,d) <= b:
+        raise QuoteGap("dailyBarNotExecutable")
+    return tuple(map(int, value))
+
+
+def daum_bar(data, code, day):
+    rows = [r for r in data["data"] if isinstance(r, dict) and r.get("symbolCode") == "A"+code
+            and r.get("date") == day+" 00:00:00" and r.get("exchangeCountry") == "KOREA"]
+    if len(rows) != 1:
+        raise QuoteGap("daumRegularDayNotUnique")
+    fields = ("openingPrice", "highPrice", "lowPrice", "tradePrice", "accTradeVolume")
+    shares = rows[0].get("listedSharesCount")
+    if not whole(shares):
+        raise QuoteGap("daumShareBasisMissing")
+    return ohlcv([rows[0].get(k) for k in fields]), int(shares)
+
+
+def yahoo_bar(data, code, board, observed):
+    suffix, exchange = MARKETS[board]
+    chart = data["chart"]
+    if chart["error"] is not None or len(chart["result"]) != 1:
+        raise QuoteGap("yahooDailyBarUnavailable")
+    result = chart["result"][0]
+    m = result["meta"]
+    if (m["symbol"],m["currency"],m["instrumentType"],m["exchangeName"],m["exchangeTimezoneName"],m["dataGranularity"]) != (
+        code+suffix,"KRW","EQUITY",exchange,"Asia/Seoul","1d"):
+        raise QuoteGap("yahooRegularSeriesIdentityMismatch")
+    regular = stamp(m["regularMarketTime"])
+    day = observed.date()
+    if regular.date() != day or not dt.time(15,30) <= regular.time() <= dt.time(16) or regular > observed:
+        raise QuoteGap("yahooRegularCloseTimeUnverified")
+    visits = [stamp(x) for x in result["timestamp"]]
+    bars = result["indicators"]["quote"]
+    if len(bars) != 1 or len(visits) != 1 or visits[0].date() != day or not dt.time(9) <= visits[0].time() <= dt.time(16):
+        raise QuoteGap("yahooRegularDayNotUnique")
+    fields = ("open", "high", "low", "close", "volume")
+    if any(len(bars[0][k]) != 1 for k in fields):
+        raise QuoteGap("yahooRegularDayShapeInvalid")
+    bar = ohlcv([bars[0][k][0] for k in fields])
+    if m["regularMarketPrice"] != bar[3]:
+        raise QuoteGap("yahooRegularMarketPriceConflict")
+    return bar, regular
+
+
+def get_json(url, referer=None):
+    headers = {"User-Agent":"Mozilla/5.0","Accept":"application/json"}
+    if referer:
+        headers["Referer"] = referer
+    with urlopen(Request(url, headers=headers), timeout=10) as response:
+        size = response.read(250_001)
+        if len(size) > 250_000:
+            raise QuoteGap("quoteResponseTooLarge")
+        return json.loads(size)
+
+
+def inspect(row, observed, reader=get_json):
+    code, board = row["code"], row["market"]
+    legacy = row.get("marketQuote", {})
+    if board not in MARKETS or not isinstance(code, str) or len(code) != 6 or not code.isascii() or not code.isalnum():
+        return {"status":"regularVenueIdentityUnsupported"}
+    if legacy.get("tradability") != "tradable":
+        return {"status":"currentTradabilityUnverified"}
+    if observed.utcoffset() != dt.timedelta(hours=9) or observed.time() < dt.time(16):
+        return {"status":"regularCloseEvaluationTooEarly"}
+    day = observed.date()
+    try:
+        aggregate_time = dt.datetime.fromisoformat(legacy["at"])
+        if aggregate_time.date() != day or aggregate_time > observed:
+            return {"status":"currentTradabilityUnverified"}
+    except (ValueError, TypeError, KeyError):
+        return {"status":"currentTradabilityUnverified"}
+    midnight = dt.datetime.combine(day,dt.time(),KST)
+    page = f"{DAUM}/quotes/A{code}"
+    market = code+MARKETS[board][0]
+    queries = urlencode({"period1":int(midnight.timestamp()), "period2":int((midnight+dt.timedelta(days=1)).timestamp()),
+                         "interval":"1d","includePrePost":"false"})
+    try:
+        primary, shares = daum_bar(reader(f"{DAUM}/api/quote/A{code}/days?symbolCode=A{code}&page=1&perPage=7", page),
+                                   code, day.isoformat())
+    except QuoteGap as error:
+        return {"status":str(error)}
+    except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError):
+        return {"status":"daumDailySourceUnavailable"}
+    latest = None
+    for host in YAHOO:
+        try:
+            latest = yahoo_bar(reader(f"{host}/v8/finance/chart/{market}?{queries}"),code,board,observed)
+            break
+        except QuoteGap as error:
+            return {"status":str(error)}
+        except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError):
+            continue
+    if latest is None:
+        return {"status":"yahooDailySourceUnavailable"}
+    other, mark = latest
+    if primary[:4] != other[:4]:
+        return {"status":"regularDailyPricesDisagree", "daumOHLC":list(primary[:4]),"yahooOHLC":list(other[:4])}
+    return {"status":"closeObserved","basis":BASIS,"at":mark.isoformat(),"session":"CLOSE","priceWon":primary[3],
+            "volume":primary[4],"tradability":"tradable","listedSharesAtClose":shares,
+            "witnesses":{"daum":{"url":page,"ohlc":list(primary[:4]),"volume":primary[4]},
+                         "yahoo":{"url":f"https://finance.yahoo.com/quote/{market}/history/","ohlc":list(other[:4]),"volume":other[4]}}}
+
+
+def valid(quote, code, board, observed):
+    if quote.get("basis") != BASIS or quote.get("status") != "closeObserved" or not whole(quote.get("listedSharesAtClose")):
+        return False
+    try:
+        w = quote["witnesses"]
+        bar = w["daum"]["ohlc"]
+        if set(w) != {"daum","yahoo"} or bar != w["yahoo"]["ohlc"] or len(bar) != 4 or bar[3] != quote["priceWon"]:
+            return False
+        if (w["daum"]["url"] != f"{DAUM}/quotes/A{code}" or
+            w["yahoo"]["url"] != f"https://finance.yahoo.com/quote/{code+MARKETS[board][0]}/history/"):
+            return False
+        for k in w:
+            ohlcv([*bar,w[k]["volume"]])
+        marked = dt.datetime.fromisoformat(quote["at"])
+        return (marked.utcoffset() == dt.timedelta(hours=9) and marked.date() == observed.date()
+                and dt.time(15,30) <= marked.time() <= dt.time(16) and marked<=observed)
+    except (KeyError, TypeError, ValueError, IndexError):
+        return False
+
+
+def verify_queue(payload, codes, reader=inspect):
+    observed = dt.datetime.fromisoformat(payload["observedAt"])
+    original = {r["code"]:r for r in payload["rows"]}
+    if len(original) != len(payload["rows"]) or len(set(codes)) != len(codes) or not set(codes) <= set(original):
+        raise ValueError("regular close queue identity mismatch")
+    with ThreadPoolExecutor(5) as pool:
+        marks = dict(zip(codes, pool.map(lambda code: reader(original[code],observed),codes), strict=True))
+    marks = {c: (m if m["status"] != "closeObserved" or valid(m,c,original[c]["market"],observed)
+                 else {"status":"regularWitnessesUnverified"}) for c,m in marks.items()}
+    rows = [r | {"aggregateMarketQuote": r["marketQuote"],
+                "marketQuote": marks.get(r["code"], {"status":"regularCloseOutsideBoundedQueue"})} for r in payload["rows"]]
+    counts = Counter(m["status"] for m in marks.values())
+    coverage = {"basis":BASIS,"requested":list(codes),"results":dict(counts),"verified":counts["closeObserved"]}
+    blockers = [x for x in payload["blockers"] if x != "noVerifiedSameDayClose"]
+    if not coverage["verified"]:
+        blockers.append("noCrossCheckedRegularClose")
+    return payload | {"rows":rows, "paperRegularClose":coverage, "blockers":blockers,
+                      "status":"captureIncomplete" if blockers else "baselineInputsRecorded",
+                      "coverage":payload.get("coverage",{})|{"paperRegularCloseCounts":dict(counts)},
+                      "selection":None}

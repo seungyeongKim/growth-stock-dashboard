@@ -1,0 +1,65 @@
+name: Daily growth valuation review
+
+on:
+  schedule:
+    - cron: "43 11 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: "Replay the verified December 10 archive, or collect after today's close"
+        default: replay
+        options:
+          - replay
+          - collect
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: growth-dashboard-main
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test valuation and dashboard contracts
+        run: |
+          python3 -B -m unittest discover -s scripts/shadow -p 'test_*.py'
+          node --test scripts/test-dashboard-growth-review.js
+          node scripts/check-dashboard.js index.html
+      - name: Verify OpenDART access
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/scan_market_growth.py --probe
+      - name: Replay the December 10 verified capture
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'replay'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir="$RUNNER_TEMP/growth-valuation-replay"
+          gh run download 48533774902 --repo "$GITHUB_REPOSITORY" --name growth-paper-isolated-pilot-1 --dir "$dir"
+          python3 -Bu scripts/shadow/publish-growth-review.py --replay "$dir/state.json" --as-of 2026-12-10T21:30:00+09:00 --output "$dir/review.json"
+          node -e 'const r=require(process.argv[1]); const p=r.companies["005690"]; if(r.executionEnabled!==false||r.counts.calculated!==1||r.counts.held!==11||p.reviewCeilingWon!==2400)process.exit(1)' "$dir/review.json"
+      - name: Collect current session and publish review data
+        if: github.event_name == 'schedule' || inputs.mode == 'collect'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          python3 -Bu scripts/shadow/publish-growth-review.py --collect
+          git add -- data/daily-valuation-review.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update daily growth valuation review"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Retain the replay verification
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'replay'
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-valuation-replay
+          path: ${{ runner.temp }}/growth-valuation-replay/review.json
+          retention-days: 30

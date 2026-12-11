@@ -862,6 +862,28 @@
         padding-top: 20px;
       }
     }
+    .review-control { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .review-control label { font-weight: 700; }
+    .review-control select { background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+    .review-list { display: grid; }
+    .review-row { border-top: 1px solid var(--line); padding: 4px 0; }
+    .review-row summary { cursor: pointer; padding: 9px 0; overflow-wrap: anywhere; }
+    .review-row summary::marker { color: var(--muted); }
+    .review-summary { display: inline-grid; grid-template-columns: minmax(128px, 1.2fr) minmax(80px, 1fr) minmax(108px, 1fr); gap: 8px 12px; width: calc(100% - 24px); vertical-align: middle; }
+    .review-summary > span { min-width: 0; }
+    .review-summary > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .review-strong { font-weight: 700; color: var(--green); }
+    .review-held { font-weight: 700; color: var(--amber); }
+    .review-row-content { padding: 4px 0 12px 18px; overflow-wrap: anywhere; }
+    .review-row-content p, .review-company p { margin: 6px 0; line-height: 1.5; }
+    .review-row-content ul, .review-company ul { margin: 6px 0; padding-left: 22px; line-height: 1.5; }
+    .review-time { color: var(--muted); font-size: .9rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+    .review-company { margin: 12px 0; }
+    .review-company summary { cursor: pointer; font-weight: 700; }
+    @media (max-width: 620px) {
+      .review-summary { grid-template-columns: 1fr auto; }
+      .review-summary > :last-child { text-align: left; grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
@@ -882,6 +904,7 @@
     <nav class="dashboard-tabs" aria-label="대시보드 보기 전환">
       <button class="dashboard-tab active" type="button" data-view="commonView">공통 분석</button>
       <button class="dashboard-tab" type="button" data-view="companyView">개별 종목</button>
+      <button class="dashboard-tab" type="button" data-view="reviewView">매수 검토</button>
     </nav>
 
     <section class="common-dashboard-panel tab-panel" id="commonView" aria-labelledby="commonDashboardTitle">
@@ -890,6 +913,25 @@
         <span class="count">전체 후보 · 자동 추적 · 공통 판단표</span>
       </div>
       <div class="detail-body" id="commonDashboardBody"></div>
+    </section>
+
+    <section class="common-dashboard-panel tab-panel" id="reviewView" aria-labelledby="growthReviewTitle" hidden>
+      <div class="panel-title">
+        <h2 id="growthReviewTitle">매수 검토 가격</h2>
+        <span class="count" id="growthReviewCounts"></span>
+      </div>
+      <div class="detail-body">
+        <p class="review-time" id="growthReviewTime" role="status">검토 자료를 불러오는 중</p>
+        <div class="review-control">
+          <label for="growthReviewFilter">검토 상태</label>
+          <select id="growthReviewFilter">
+            <option value="all">전체</option>
+            <option value="calculated">가격 산정</option>
+            <option value="held">근거 보완</option>
+          </select>
+        </div>
+        <div class="review-list" id="growthReviewRows"></div>
+      </div>
     </section>
 
     <main class="tab-panel" id="companyView" hidden>
@@ -949,6 +991,7 @@
     </main>
   </div>
 
+  <script src="scripts/dashboard-growth-review.js"></script>
   <script>
     const companies = [
       {
@@ -16192,8 +16235,10 @@ const marketGrowthScan = {
           <div class="score"><strong>${company.score}</strong><span>검토 우선순위</span></div>
         </div>
         <div>${tagsFor(company)}</div>
+        <div id="companyGrowthReview" data-code="${company.code}"></div>
         ${renderCompanyDetail(company)}
       `;
+      window.growthReview?.renderCompany();
     }
 
     function renderCommonDashboardPanel() {
@@ -16272,6 +16317,7 @@ const marketGrowthScan = {
     renderIndustries();
     renderRows();
     renderDetail();
+    window.growthReview?.init();
     renderCommonDashboardPanel();
     setDashboardView(state.view);
   </script>

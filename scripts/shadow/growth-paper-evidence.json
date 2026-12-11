@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "issuers": {},
+  "reviews": {},
+  "valuationReviews": {
+    "219130": {
+      "name": "타이거일렉",
+      "status": "hold",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260317000532",
+      "recentReceipt": "20261116000909",
+      "priorPeriodReceipt": "20251114001557",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260317000567",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261116001088",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260512000816"
+      ],
+      "finding": "300억 원 CB의 전환 희석과 현금 상환 부담을 분리해야 하며 시설·지분 투자 이후 현금기반이 미확정.",
+      "nextChecks": [
+        "최저 전환가·미상환잔액과 조기상환일까지의 가용 현금·확약 조달 원문 확인."
+      ]
+    },
+    "227950": {
+      "name": "엔투텍",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260323000313",
+      "recentReceipt": "20261113001062",
+      "priorPeriodReceipt": "20251114001409",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260323000370",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261113001299",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261021000515",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261021000451"
+      ],
+      "finding": "전년 동기 주주 귀속 이익이 대사되지 않았고 CB 재매각·신규 발행 부담 및 파생 평가손익이 남음.",
+      "nextChecks": [
+        "전년 동기 정정 및 파생손익 대조, CB 회차별 미상환액·처리방안·최저 전환가 확인."
+      ]
+    },
+    "389260": {
+      "name": "대명에너지",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260319000900",
+      "recentReceipt": "20261113000833",
+      "priorPeriodReceipt": "20251114000838",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260319001311",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261113001040",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261125000377"
+      ],
+      "finding": "천지에너지 신규 연결 효과와 파생 평가손익을 나눠야 하고 200억 원 BW 희석·상환 부담이 있음.",
+      "nextChecks": [
+        "발전소 별도 현금, 공사대금 회수, 프로젝트 차입·보증 및 BW 조기상환 재원 확인."
+      ]
+    },
+    "424980": {
+      "name": "마이크로투나노",
+      "status": "hold",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260319000429",
+      "recentReceipt": "20261113001362",
+      "priorPeriodReceipt": "20251114001176",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260319000520",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261113001689"
+      ],
+      "finding": "최근 12개월 순손실과 투자 후 현금 적자, 100억 원 CB가 남아 있음.",
+      "nextChecks": [
+        "현금 흑자 전환, CB 최저 조정가와 상환 재원 원문 확인."
+      ]
+    },
+    "493330": {
+      "name": "지에프아이",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260320000164",
+      "recentReceipt": "20261112000094",
+      "priorPeriodReceipt": "20260105000149",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260320000212",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261112000238"
+      ],
+      "finding": "파생상품 평가이익과 실제 주주 귀속 이익을 나눠야 함. 행사된 옵션은 발행주식에 이미 반영.",
+      "nextChecks": [
+        "전환·파생손익 조정과 반복 가능한 주주 귀속 이익, 잔존 주식보상 확인."
+      ]
+    },
+    "005690": {
+      "name": "파미셀",
+      "status": "reviewed",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260318000243",
+      "recentReceipt": "20261112000058",
+      "priorPeriodReceipt": "20251113000199",
+      "reviewedAt": "2026-12-10T21:30:00+09:00",
+      "scopeComparable": true,
+      "earningsReviewed": true,
+      "capitalReviewed": true,
+      "checkedEventReceipts": [],
+      "financialBasisSha256": "7b5d420f787e1e8ffdba3207da4e18171aa206fa1289eb3178e3e56488636786",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260318000234",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261112000195",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20251113000222",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260812000077",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260512000209",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260728000640",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261210000069"
+      ],
+      "nextChecks": [
+        "다음 사업보고서에서 고객대금 회수, 제3공장 잔여 투자 및 세금·리스 차감 후 현금을 확인."
+      ],
+      "cashTaxStressBps": 2200,
+      "cashTaxRationale": "2026년 3분기 누적 유효세율 20.6%와 낮은 실납부 차이를 고려한 명시적 22% 스트레스 가정.",
+      "cashEvidence": {
+        "annual": {
+          "receipt": "20260318000243",
+          "source": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260318000234",
+          "pretaxWon": 34767366553,
+          "cashTaxPaidWon": 39408250,
+          "leaseSpendWon": 323371812
+        },
+        "recent": {
+          "receipt": "20261112000058",
+          "source": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261112000195",
+          "pretaxWon": 38270145013,
+          "cashTaxPaidWon": 90119670,
+          "leaseSpendWon": 163972463
+        },
+        "prior": {
+          "receipt": "20251113000199",
+          "source": "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20251113000222",
+          "pretaxWon": 24616885686,
+          "cashTaxPaidWon": 22898190,
+          "leaseSpendWon": 271560125
+        }
+      },
+      "earningsAdjustments": {
+        "deferredTaxAsset": {
+          "basis": "afterTaxAttributable",
+          "reason": "2025년 미인식 이연법인세자산의 당기 인식은 반복 이익이 아님.",
+          "sources": [
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260318000234"
+          ],
+          "removeWon": {
+            "annual": 6726009000,
+            "recent": 0,
+            "prior": 0
+          }
+        },
+        "financialAndInvestmentGains": {
+          "basis": "grossGainRemovalStress",
+          "reason": "금융자산 평가익·처분익과 기타 투자자산 처분익에서 확인한 세전 금액 전액 차감.",
+          "sources": [
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260318000234",
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261112000195",
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20251113000222"
+          ],
+          "removeWon": {
+            "annual": 131454000,
+            "recent": 124878000,
+            "prior": 66196000
+          }
+        },
+        "assetDisposals": {
+          "basis": "grossGainRemovalStress",
+          "reason": "유형자산과 사용권자산 처분이익의 확인액 전액 차감.",
+          "sources": [
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260318000234",
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261112000195",
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20251113000222"
+          ],
+          "removeWon": {
+            "annual": 10898000,
+            "recent": 1544000,
+            "prior": 9999000
+          }
+        }
+      },
+      "issuedShares": 60004014,
+      "dilutedShares": 60354014,
+      "shareSources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261112000195",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260812000077",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260512000209"
+      ],
+      "capitalInstruments": {
+        "stockOption2025": {
+          "kind": "incrementalShareAward",
+          "outstandingBalanceVerified": true,
+          "incrementalShares": 350000,
+          "receiptBasis": "20261112000058",
+          "sources": [
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261112000195",
+            "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260512000209"
+          ]
+        }
+      },
+      "lowPER": 12,
+      "highPER": 15,
+      "lowGrowthBps": 0,
+      "highGrowthBps": 500,
+      "roundDownWon": 100,
+      "valuationRationale": "장기 성장률을 보수적으로 0%, 종료 배수 12배로 가정. 개선 시나리오는 5%, 15배. 거래소 실측 업종 배수가 아니며 신규 공장 이익을 선반영하지 않음."
+    },
+    "000660": {
+      "name": "SK하이닉스",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260317000635",
+      "recentReceipt": "20261116001715",
+      "priorPeriodReceipt": "20251114001805",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260317000735",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261116001998",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261112000210"
+      ],
+      "finding": "키옥시아 등 투자손익과 높은 메모리 업황을 본업의 장기 이익으로 사용하지 않음.",
+      "nextChecks": [
+        "장기계약 가격 조건, 중간 업황의 영업현금·설비투자, 보상용 자기주식 잔액을 대조."
+      ]
+    },
+    "025560": {
+      "name": "미래산업",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260319001166",
+      "recentReceipt": "20261113000612",
+      "priorPeriodReceipt": "20251112000133",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260319001741",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261113000830",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261207000756"
+      ],
+      "finding": "사업결합 염가매수차익과 신규 연결, 유상증자·옵션 변동이 있고 최근 12개월 영업현금이 음수.",
+      "nextChecks": [
+        "인수 전후 동일 범위 현금흐름, 실제 현금 회수, 최신 옵션 472,760주 잔액을 대조."
+      ]
+    },
+    "039200": {
+      "name": "오스코텍",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260319001005",
+      "recentReceipt": "20261113001110",
+      "priorPeriodReceipt": "20251112000374",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260319001472",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261113001358"
+      ],
+      "finding": "기술이전 일시금·마일스톤과 반복 로열티가 분리되지 않아 정상화 이익이 미확정.",
+      "nextChecks": [
+        "로열티·마일스톤별 매출, 권리자 수익 배분, 연구비와 자회사 옵션을 확인."
+      ]
+    },
+    "041520": {
+      "name": "이엘씨",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260317000600",
+      "recentReceipt": "20261113000914",
+      "priorPeriodReceipt": "20251113000741",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260317000674",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261113001143",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261201000504"
+      ],
+      "finding": "투자자산 평가·처분이익을 본업과 분리했고, 최근 12개월 영업현금과 투자 후 현금이 음수.",
+      "nextChecks": [
+        "현금흐름 개선 및 자사주 신탁 집행 여부를 새 분기보고서와 결과 공시로 확인."
+      ]
+    },
+    "053610": {
+      "name": "프로텍",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260319000272",
+      "recentReceipt": "20261113000134",
+      "priorPeriodReceipt": "20251114000077",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260319000323",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261113000297",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260629000774"
+      ],
+      "finding": "금융자산 처분이익은 본업에 포함하지 않음. 투자 후 현금과 자회사 자금 소요 확인 필요.",
+      "nextChecks": [
+        "매출채권·재고 회수, 피엠티 증자 이후 투자와 세금·리스 차감 현금 확인."
+      ]
+    },
+    "098120": {
+      "name": "마이크로컨텍솔",
+      "status": "hold",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "annualReceipt": "20260319001387",
+      "recentReceipt": "20261116002180",
+      "priorPeriodReceipt": "20251113000932",
+      "sources": [
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260319002100",
+        "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20261116002494"
+      ],
+      "finding": "운전자본 지출 이후 최근 분기 투자를 차감한 현금 여력이 작음.",
+      "nextChecks": [
+        "매출채권·재고 회수와 반복 영업현금이 잔여 투자비를 감당하는지 확인."
+      ]
+    }
+  }
+}
