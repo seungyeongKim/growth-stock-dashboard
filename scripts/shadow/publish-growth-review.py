@@ -8,11 +8,14 @@ import json
 import os
 from pathlib import Path
 
+import growth_discovery_review as discovery
+
 
 paper = importlib.import_module("run-growth-paper")
 review, scan, market, filings = paper.review_prices, paper.shadow.scan, paper.regular, paper.filings
 ROOT = Path(__file__).resolve().parents[2]
 FEED = ROOT / "data/daily-valuation-review.json"
+MARKET_SCAN = ROOT / "data/market-growth-scan.json"
 
 
 def compact(as_of, observed, mode, names, results, closes):
@@ -48,20 +51,24 @@ def replay(path, when, registry, policy):
     return compact(out["asOf"], out["reviewedAsOf"], "archivedVerification", names, out["results"], close)
 
 
-def collect(registry, policy):
+def collect(registry, policy, *, market_scan=None, previous=None):
     start = datetime.now(scan.KST)
     if start.weekday() >= 5 or start.time() < time(16):
         raise ValueError("A completed weekday KRX session is required; no data was changed.")
     docket = registry["valuationReviews"]
     if not 1 <= len(docket) <= 20 or not all(paper.CODE.fullmatch(code) for code in docket):
         raise ValueError("review coverage must contain 1-20 listed codes")
+    queue = discovery.plan(market_scan, (previous or {}).get("discovery", {}).get("lastAttempted"),
+                           docket, start, policy, paper)
+    selected = queue["selected"]
+    codes = set(docket) | set(selected)
     key = os.getenv("DART_API_KEY") or os.getenv("OPENDART_API_KEY")
     if not key:
         raise ValueError("OpenDART credential is unavailable")
     listings = scan.try_kind()
     if not listings:
         raise ValueError("KIND listing identity unavailable")
-    rows = {code: row for group in listings.values() for code, row in group.items() if code in docket}
+    rows = {code: row for group in listings.values() for code, row in group.items() if code in codes}
     if not rows:
         raise ValueError("No review issuer in the official current roster")
     groups = dict(zip(scan.MARKETS, scan.parallel(
@@ -93,10 +100,27 @@ def collect(registry, policy):
     for c, row in rows.items():
         row["dartCorpCode"] = mapping.get(c)
         row.update(paper.shadow.metrics(annual.get(c, {}), recent.get(c, {}), interim, when.date())[0])
-    ready = [c for c in sorted(rows) if docket[c]["status"] == "reviewed" and rows[c]["metrics"]]
+    ready = [c for c in sorted(docket.keys() & rows.keys()) if docket[c]["status"] == "reviewed" and rows[c]["metrics"]]
     raw = filings.collect_raw(rows, ready, period, when, scan, key, source_documents=False)
+    candidates = [c for c in selected if c in rows and rows[c]["metrics"] and not rows[c].get("excluded") and
+                  rows[c]["financialStatus"] == "financialPass" and rows[c].get("track") in policy["entryTracks"]]
+    new_raw = filings.collect_raw(rows, candidates, period, when, scan, key) if candidates else {}
     print(json.dumps({"stage": "financialReview", "datedMetrics": sum(bool(r["metrics"]) for r in rows.values()),
-                      "fullStatementChecks": len(ready)}), flush=True)
+                      "fullStatementChecks": len(ready) + len(candidates), "screenedQueue": queue["status"],
+                      "newSelected": list(selected), "originalFilingChecks": len(candidates)}), flush=True)
+
+    def reconcile(c, bundles):
+        if c not in bundles:
+            return None
+        if issue := bundles[c].get("issue"):
+            return {"status": issue}
+        try:
+            return filings.reconcile(rows[c], bundles[c], period, when)
+        except filings.Gap as exc:
+            return {"status": str(exc)}
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return {"status": "filingDataShapeNotReconciled"}
+
     results, names, closes = {}, {}, {}
     for c, d in docket.items():
         row = rows.get(c, {})
@@ -104,19 +128,36 @@ def collect(registry, policy):
         quote = verified.get(c, {})
         closes[c] = quote.get("priceWon")
         metrics = row.get("metrics")
-        if c in raw and "issue" not in raw[c]:
-            try:
-                facts = filings.reconcile(row, raw[c], period, when)
-            except filings.Gap as exc:
-                facts = {"status": str(exc)}
-        elif c in raw:
-            facts = {"status": raw[c]["issue"]}
+        if c in raw:
+            facts = reconcile(c, raw)
         else:
             # Unpriced holds can carry the previous rationale, never an approved prior-period amount.
             facts = ((metrics or {}) | {"periodEnd": period_end, "priorPeriodReceipt": d.get("priorPeriodReceipt")})
         results[c] = review.evaluate(facts, d, {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")},
                                      when, policy, paper)
-    return compact(start.date().isoformat(), when.isoformat(timespec="seconds"), "dailyCollection", names, results, closes)
+    drafts, classifications = {}, registry.get("discoveryReviews", {})
+    for c, choice in selected.items():
+        row, quote = rows.get(c, {}), verified.get(c, {})
+        names[c], closes[c] = row.get("name") or choice["name"], quote.get("priceWon")
+        facts = reconcile(c, new_raw)
+        active = row if c in candidates else row | {"financialStatus": "discoveryUnconfirmed"}
+        draft = discovery.filing_draft(active, facts, new_raw.get(c), when, filings)
+        drafts[c] = draft
+        results[c] = discovery.result_for(draft, facts, classifications.get(c),
+                                          {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")},
+                                          when, policy, paper)
+    if datetime.now(scan.KST).date() != start.date():
+        raise ValueError("Filing review crossed the session date; retaining the previous publication")
+    stamp = when.isoformat(timespec="seconds")
+    out = compact(start.date().isoformat(), stamp, "dailyCollection", names, results, closes)
+    for c, draft in drafts.items():
+        out["companies"][c]["discovery"] = {k: v for k, v in selected[c].items() if k != "name"} | {
+            k: draft[k] for k in ("statementStatus", "originalReceipts", "missingOriginalReceipts", "topics",
+                                   "documentHashes", "actionableFindingIds")}
+    out["discovery"] = {k: queue[k] for k in ("status", "screenedAt", "eligible", "deferred")} | {
+        "reviewedToday": len(drafts),
+        "lastAttempted": queue["lastAttempted"] | dict.fromkeys(selected, start.date().isoformat())}
+    return out
 
 
 def main():
@@ -132,10 +173,15 @@ def main():
     policy = paper.read(paper.ROOT / "growth-paper-policy.json")
     registry = paper.read(paper.ROOT / "growth-paper-evidence.json")
     paper.policy_check(policy)
-    result = collect(registry, policy) if args.collect else replay(args.replay, paper.local(args.as_of), registry, policy)
-    if args.output.is_file():
-        old = paper.read(args.output)
-        if old["asOf"] > result["asOf"] or paper.local(old["observedAt"]) > paper.local(result["observedAt"]):
+    try:
+        current_scan = paper.read(MARKET_SCAN) if args.collect else None
+    except (OSError, ValueError):
+        current_scan = None
+    previous = paper.read(args.output) if args.output.is_file() else None
+    result = (collect(registry, policy, market_scan=current_scan, previous=previous) if args.collect else
+              replay(args.replay, paper.local(args.as_of), registry, policy))
+    if previous:
+        if previous["asOf"] > result["asOf"] or paper.local(previous["observedAt"]) > paper.local(result["observedAt"]):
             p.error("Refusing to replace a newer published valuation")
     paper.write(args.output, result)
     print(json.dumps({k: result[k] for k in ("asOf", "mode", "counts", "executionEnabled")}), flush=True)

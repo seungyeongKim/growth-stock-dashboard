@@ -16,6 +16,16 @@ test("public feed preserves holds and cannot represent execution", () => {
   assert.equal(validate({ ...feed, companies: { ...feed.companies, [code]: { ...held, nextChecks: [] } } }), false);
 });
 
+test("optional discovery details only accept structured evidence", () => {
+  const feed = load();
+  const [code, row] = Object.entries(feed.companies)[0];
+  const discovery = { track: "verified", topics: ["earnings"], originalReceipts: ["20261113001234"],
+    missingOriginalReceipts: [], statementStatus: "reconciled" };
+  const make = (d) => ({ ...feed, companies: { ...feed.companies, [code]: { ...row, discovery: d } } });
+  assert.equal(validate(make(discovery)), true);
+  assert.equal(validate(make({ ...discovery, topics: null })), false);
+});
+
 test("dashboard registers overview and per-company entry points", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(html, /data-view="reviewView"/);

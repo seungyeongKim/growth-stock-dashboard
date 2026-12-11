@@ -15,6 +15,9 @@
     sameDayCloseUnverified: "두 출처 정규장 종가 미확인", marketCaptureIncomplete: "시장 자료 수집 미완료",
     capitalStressExhaustsValue: "상환 부담을 반영한 유효 가격 없음", earningsAdjustmentsUnverified: "일회성 손익의 귀속·금액 미확인",
     regularPriceAboveCeiling: "종가가 검토 상한보다 높음", regularPriceWithinCeiling: "종가가 검토 상한 이내",
+    discoveryStatementsUnreconciled: "정밀 재무제표 대조 미완료", discoveryOriginalsIncomplete: "정기·후속 공시 원문 일부 미확인",
+    discoveryUnresolvedNotes: "주석에 추가 검토 항목 있음", discoveryEventWindowMissing: "공시 목록 확인 미완료",
+    discoveryUnresolvedEvents: "후속 자본·사업 범위 공시 검토 필요", discoveryScreenNotCurrent: "최신 재무로 선별 조건 재확인 필요",
   };
   let current = null;
   let state = "loading";
@@ -30,6 +33,11 @@
   const positive = (value) => Number.isSafeInteger(value) && value > 0;
   const price = (value) => positive(value) ? won.format(value) + "원" : "미확인";
   const strings = (v) => Array.isArray(v) && v.length && v.every((s) => typeof s === "string" && s.trim());
+  const isTextArray = (value) => Array.isArray(value) && value.every((v) => typeof v === "string");
+  function validDiscovery(d) {
+    return !d || (typeof d.track === "string" && isTextArray(d.topics) &&
+      isTextArray(d.originalReceipts) && isTextArray(d.missingOriginalReceipts));
+  }
   function validate(feed) {
     if (!feed || feed.schema !== 1 || feed.executionEnabled !== false ||
         !["dailyCollection", "archivedVerification"].includes(feed.mode) || !/^\d{4}-\d{2}-\d{2}$/.test(feed.asOf) ||
@@ -38,7 +46,7 @@
     const rows = Object.entries(feed.companies);
     return rows.length > 0 && rows.length <= 20 && rows.every(([code, r]) =>
       /^[A-Z0-9]{6}$/.test(code) && r && typeof r.name === "string" && r.name.trim() &&
-      strings(r.reasonCodes) && strings(r.nextChecks) && Array.isArray(r.sources) &&
+      strings(r.reasonCodes) && strings(r.nextChecks) && Array.isArray(r.sources) && validDiscovery(r.discovery) &&
       (r.closeWon === null || positive(r.closeWon)) &&
       (r.status === "held" ? !("reviewCeilingWon" in r) && !("rawReviewCeilingWon" in r) &&
         !("improvementScenarioWon" in r) :
@@ -52,6 +60,16 @@
   }
 
   function fill(detail, r) {
+    if (r.discovery) {
+      const info = r.discovery;
+      const tracks = { verified: "매출·이익률", profitLed: "이익률 중심", salesImproving: "매출 성장·마진 개선" };
+      const topic = { earnings: "일회성 이익", scope: "연결 범위", dilution: "희석" };
+      const route = tracks[info.track] || "시장 선별";
+      detail.append(el("p", `시장 선별 · ${route}${info.newInTop ? " · 신규 진입" : ""}`));
+      detail.append(el("p", info.statementStatus === "notCollected" ? "정밀 공시 미수집" :
+        `공시 원문 확인 ${info.originalReceipts.length}건 · 추가 확보 ${info.missingOriginalReceipts.length}건`));
+      if (info.topics.length) detail.append(el("p", `주석 검토 항목: ${info.topics.map((key) => topic[key] || key).join(" · ")}`));
+    }
     if (r.status === "calculated") {
       const margin = 100 * (r.closeWon / r.reviewCeilingWon - 1);
       const formatted = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 1, signDisplay: "exceptZero" }).format(margin);
@@ -116,6 +134,11 @@
     if (!current) return state === "error" ? "검토 결과 파일을 불러오지 못했습니다." : "검토 자료를 불러오는 중";
     const parts = [`가격 기준 ${current.asOf} 정규장`, `검토 ${current.observedAt.slice(0, 16).replace("T", " ")} KST`];
     if (current.mode === "archivedVerification") parts.push("보관 데이터 재현");
+    if (current.discovery?.status === "ready") {
+      parts.push(`시장 선별 후속 검토 ${current.discovery.reviewedToday}종목 · 대기 ${current.discovery.deferred}종목`);
+    } else if (current.discovery) {
+      parts.push("최신 시장 선별 자료 미확인 · 기존 추적 종목만");
+    }
     if (backup) parts.push("게시본 백업");
     if (current.asOf !== kst.format(new Date())) parts.push("이전 기준일 자료");
     return parts.join(" · ");

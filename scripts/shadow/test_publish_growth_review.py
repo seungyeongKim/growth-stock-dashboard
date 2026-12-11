@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from test_growth_review_prices import fixture
 from test_build_growth_paper_evidence import bundle, OBSERVED, CODE, PERIOD
+from test_growth_discovery_review import scan as scan_fixture
 from test_run_growth_paper import POLICY
 
 
@@ -14,32 +15,40 @@ class PublishReview(unittest.TestCase):
     def test_daily_run_isolated_and_rechecks_regular_prices_and_filings(self):
         _, _, facts, reviewed = fixture()
         second = "123457"
+        fresh = "123458"
         docket = {CODE: reviewed | {"name": "Reviewed"},
                   second: reviewed | {"status": "hold", "name": "Held", "finding": "No proof yet."}}
         row = {"metrics": {k: facts[k] for k in ("scope", "annualReceipt", "recentReceipt")},
-               "financialStatus": "financialPass"}
+               "financialStatus": "financialPass", "track": "verified"}
         row["metrics"].update(sales=facts["recent"]["salesWon"], op=facts["recent"]["operatingWon"])
         listing = {"KOSPI": {c: {"code": c, "market": "KOSPI", "name": r["name"]} for c, r in docket.items()},
                    "KOSDAQ": {}}
-        prices = dict.fromkeys(docket, {})
+        listing["KOSDAQ"][fresh] = {"code": fresh, "market": "KOSDAQ", "name": "New"}
+        prices = dict.fromkeys([*docket, fresh], {})
         mark = {"priceWon": 8000, "listedSharesAtClose": 1200}
         with (patch.object(publisher, "datetime") as clock, patch.dict(publisher.os.environ, {"DART_API_KEY": "test"}),
               patch.object(publisher.scan, "try_kind", return_value=listing),
               patch.object(publisher.scan, "market_prices", return_value=prices),
               patch.object(publisher.scan, "period_plan", return_value=(PERIOD["annual"], PERIOD["interim"])),
-              patch.object(publisher.scan, "dart_codes", return_value={CODE: "01234567", second: "01234568"}),
+              patch.object(publisher.scan, "dart_codes", return_value={CODE: "01234567", second: "01234568", fresh: "01234567"}),
               patch.object(publisher.scan, "fetch_financials", return_value={CODE: {}}),
               patch.object(publisher.paper.shadow, "metrics", return_value=(row, None)),
               patch.object(publisher.market, "inspect", return_value=mark),
               patch.object(publisher.market, "valid", return_value=True),
-              patch.object(publisher.filings, "collect_raw", return_value={CODE: bundle()}) as collector,
+              patch.object(publisher.filings, "collect_raw", side_effect=[{CODE: bundle()}, {fresh: bundle()}]) as collector,
               patch.object(publisher.paper, "run", side_effect=AssertionError("must not touch the paper book"))):
             clock.now.return_value = OBSERVED
-            result = publisher.collect({"valuationReviews": docket}, POLICY)
+            result = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=scan_fixture([(int(fresh), True)]))
         self.assertFalse(result["executionEnabled"])
-        self.assertEqual(result["counts"], {"held": 1, "calculated": 1})
-        self.assertEqual(collector.call_args.args[1], [CODE])
-        self.assertFalse(collector.call_args.kwargs["source_documents"])
+        self.assertEqual(result["counts"], {"held": 2, "calculated": 1})
+        pinned_call, fresh_call = collector.call_args_list
+        self.assertEqual(pinned_call.args[1], [CODE])
+        self.assertFalse(pinned_call.kwargs["source_documents"])
+        self.assertEqual(fresh_call.args[1], [fresh])
+        self.assertEqual(result["companies"][fresh]["discovery"]["statementStatus"], "reconciled")
+        self.assertEqual(len(result["companies"][fresh]["discovery"]["originalReceipts"]), 2)
+        self.assertNotIn("reviewCeilingWon", result["companies"][fresh])
+        self.assertEqual(result["discovery"]["lastAttempted"], {fresh: OBSERVED.date().isoformat()})
         self.assertEqual(result["companies"][second]["finding"], "No proof yet.")
         self.assertNotIn("reviewCeilingWon", result["companies"][second])
 
