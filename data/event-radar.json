@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T10:04:52",
+  "updatedAt": "2026-12-11T12:48:38",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -79,38 +79,29 @@
       "headline": "최근 수집 범위에서 주요 DART 공시 없음",
       "items": []
     },
-    "000660": {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "status": "주의",
-      "headline": "지분변동: [기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
-      "items": [
-        {
-          "date": "20261209",
-          "title": "[기재정정]임원ㆍ주요주주특정증권등소유상황보고서",
-          "receiptNo": "20261209000475",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000475",
-          "category": "지분변동",
-          "severity": "주의",
-          "impact": "지분 변화 이유와 규모 확인"
-        },
-        {
-          "date": "20261209",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "receiptNo": "20261209000448",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000448",
-          "category": "지분변동",
-          "severity": "주의",
-          "impact": "지분 변화 이유와 규모 확인"
-        }
-      ]
-    },
     "003230": {
       "code": "003230",
       "name": "삼양식품",
       "status": "변화 없음",
       "headline": "최근 수집 범위에서 주요 DART 공시 없음",
       "items": []
+    },
+    "000660": {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "status": "정보",
+      "headline": "일반 공시: 주요사항보고서(자기주식처분결정)",
+      "items": [
+        {
+          "date": "20261210",
+          "title": "주요사항보고서(자기주식처분결정)",
+          "receiptNo": "20261210000762",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000762",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        }
+      ]
     },
     "062040": {
       "code": "062040",
@@ -150,9 +141,19 @@
     "010120": {
       "code": "010120",
       "name": "LS ELECTRIC",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "정보",
+      "headline": "일반 공시: 주주명부폐쇄기간또는기준일설정              ",
+      "items": [
+        {
+          "date": "20261211",
+          "title": "주주명부폐쇄기간또는기준일설정              ",
+          "receiptNo": "20261211800206",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211800206",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        }
+      ]
     },
     "051360": {
       "code": "051360",

@@ -3,11 +3,24 @@
   "reviewRule": "매주 최신 OpenDART 재무·현재 가격·최근 공시를 반영해 20개 관찰군의 심층 검토 순위를 다시 매긴다. 검증된 최신 전망치가 없으면 자동 매수 판단으로 승격하지 않는다.",
   "targets": [
     {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "industry": "AI 메모리/HBM",
+      "group": "deep",
+      "priority": 1,
+      "reviewFocus": [
+        "HBM ASP",
+        "HBM4",
+        "메모리 사이클",
+        "주가 반영도"
+      ]
+    },
+    {
       "code": "003230",
       "name": "삼양식품",
       "industry": "식품/글로벌 라면",
       "group": "deep",
-      "priority": 1,
+      "priority": 2,
       "reviewFocus": [
         "해외 매출",
         "밀양2공장",
@@ -20,25 +33,12 @@
       "name": "HD현대일렉트릭",
       "industry": "전력기기",
       "group": "deep",
-      "priority": 2,
+      "priority": 3,
       "reviewFocus": [
         "북미 수주",
         "수주 마진",
         "미국 공장",
         "프리미엄 반영"
-      ]
-    },
-    {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "industry": "AI 메모리/HBM",
-      "group": "deep",
-      "priority": 3,
-      "reviewFocus": [
-        "HBM ASP",
-        "HBM4",
-        "메모리 사이클",
-        "주가 반영도"
       ]
     },
     {
@@ -159,29 +159,29 @@
       ]
     },
     {
-      "code": "214150",
-      "name": "클래시스",
-      "industry": "미용 의료기기",
-      "group": "watch",
-      "priority": 13,
-      "reviewFocus": [
-        "소모품 매출",
-        "브라질",
-        "미국/유럽",
-        "OPM 44%"
-      ]
-    },
-    {
       "code": "214450",
       "name": "파마리서치",
       "industry": "의료기기/스킨부스터",
       "group": "watch",
-      "priority": 14,
+      "priority": 13,
       "reviewFocus": [
         "의료기기 수출",
         "리쥬란 재주문",
         "국가별 매출",
         "OPM 40%"
+      ]
+    },
+    {
+      "code": "214150",
+      "name": "클래시스",
+      "industry": "미용 의료기기",
+      "group": "watch",
+      "priority": 14,
+      "reviewFocus": [
+        "소모품 매출",
+        "브라질",
+        "미국/유럽",
+        "OPM 44%"
       ]
     },
     {
@@ -263,5 +263,5 @@
       ]
     }
   ],
-  "selectionUpdatedAt": "2026-12-10T10:04:55"
+  "selectionUpdatedAt": "2026-12-11T12:48:41"
 }
