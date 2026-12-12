@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:48:41",
+  "updatedAt": "2026-12-12T12:41:43",
   "methodology": "기존 20개 후보를 최신 공식 재무, 현재 가격 기반 확정 실적 밸류에이션, 최근 공시 위험 신호로 다시 정렬한다. 이는 전 종목 시장 스캔이 아니라 현재 관리 중인 20개 후보군의 재선별 결과다.",
   "guardrails": [
     "OpenDART 공식 재무가 없거나 최근 실적 경보가 있으면 심층 검토 우선순위를 낮춘다.",
@@ -69,7 +69,7 @@
       "industry": "게임",
       "rank": 5,
       "verdict": "심층 검토",
-      "totalScore": 75,
+      "totalScore": 73,
       "confidence": 65,
       "financialSignal": "성장 유지·확인",
       "valuation": "확정 실적 대비 여유",
