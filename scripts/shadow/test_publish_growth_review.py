@@ -41,7 +41,12 @@ class PublishReview(unittest.TestCase):
               patch.object(publisher.filings, "collect_raw", return_value={CODE: original_bundle, fresh: original_bundle}) as collector,
               patch.object(publisher.paper, "run", side_effect=AssertionError("must not touch the paper book"))):
             clock.now.return_value = OBSERVED
-            result = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan)
+            receipt = facts["recentReceipt"]
+            record = {"receipt": receipt, "source": publisher.filings.PUBLIC_DOC + receipt,
+                      "section": "Reported revenues", "evidence": "Published product mix.", "counterpoint": "Growth slows.",
+                      "nextCheck": "Compare like-for-like sales."}
+            result = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan,
+                                       thesis_records={fresh: record})
             pinned_call, fresh_call = collector.call_args_list
             bound = reviewed | {"reviewedDocumentHashes": result["companies"][fresh]["discovery"]["documentHashes"],
                                 "reviewedActionableFindings": result["companies"][fresh]["discovery"]["actionableFindingIds"]}
@@ -68,6 +73,8 @@ class PublishReview(unittest.TestCase):
         self.assertEqual(result["companies"][fresh]["discovery"]["automaticReview"]["status"], "held")
         self.assertEqual(len(result["companies"][fresh]["discovery"]["originalReceipts"]), 2)
         self.assertNotIn("reviewCeilingWon", result["companies"][fresh])
+        self.assertEqual(result["companies"][fresh]["thesisReview"]["evidenceStatus"], "observed")
+        self.assertNotIn("priceRequirement", result["companies"][fresh]["thesisReview"])
         self.assertEqual(result["discovery"]["lastAttempted"], {fresh: OBSERVED.date().isoformat()})
         self.assertEqual(result["companies"][second]["finding"], "No proof yet.")
         self.assertNotIn("reviewCeilingWon", result["companies"][second])
@@ -80,11 +87,13 @@ class PublishReview(unittest.TestCase):
                          approved["companies"][CODE]["reviewCeilingWon"])
         self.assertEqual(approved["discovery"]["pipeline"]["priced"], 1)
         self.assertNotIn("automaticReview", approved["companies"][fresh]["discovery"])
+        self.assertNotIn("holdDiagnostics", approved["companies"][fresh])
         self.assertEqual(failed["discovery"]["pipeline"]["filingsRequested"], 1)
         self.assertEqual(failed["discovery"]["pipeline"]["withOriginals"], 0)
         self.assertEqual(failed["companies"][fresh]["discovery"]["stage"], "statementsPending")
         self.assertTrue(failed["companies"][fresh]["nextChecks"])
         self.assertNotIn("reviewCeilingWon", failed["companies"][fresh])
+        self.assertIn("filingFetchFailed", [b["code"] for b in failed["companies"][fresh]["holdDiagnostics"]["collectionFailure"]])
         self.assertEqual(delayed["asOf"], OBSERVED.date().isoformat())
         self.assertEqual(delayed["observedAt"][:10], delayed["asOf"])
         self.assertFalse(delayed["collectedAt"].startswith(delayed["asOf"]))

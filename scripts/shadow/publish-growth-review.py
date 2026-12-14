@@ -10,6 +10,8 @@ from pathlib import Path
 
 import growth_discovery_review as discovery
 import growth_auto_review as auto_review
+import growth_thesis_review as thesis
+import growth_hold_review as holds
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -17,6 +19,7 @@ review, scan, market, filings = paper.review_prices, paper.shadow.scan, paper.re
 ROOT = Path(__file__).resolve().parents[2]
 FEED = ROOT / "data/daily-valuation-review.json"
 MARKET_SCAN = ROOT / "data/market-growth-scan.json"
+THESIS_RECORDS = Path(__file__).with_name("growth-thesis-evidence.json")
 SCHEDULE_KST = time(20, 43)
 MAX_CATCH_UP = timedelta(hours=48)
 
@@ -62,6 +65,10 @@ def compact(as_of, observed, mode, names, results, closes):
             row.update(reviewCeilingWon=entry, rawReviewCeilingWon=raw, improvementScenarioWon=high,
                        valuationBaseWon=r["valuationBaseWon"], dilutedShares=r["dilutedShares"],
                        assumptions=r["assumptions"])
+        if "thesisReview" in r:
+            row["thesisReview"] = r["thesisReview"]
+        if r.get("holdDiagnostics") is not None:
+            row["holdDiagnostics"] = r["holdDiagnostics"]
         companies[code] = row
     return {"schema": 1, "asOf": as_of, "observedAt": observed, "mode": mode, "executionEnabled": False,
             "counts": dict(Counter(v["status"] for v in companies.values())), "companies": companies}
@@ -75,7 +82,7 @@ def replay(path, when, registry, policy):
     return compact(out["asOf"], out["reviewedAsOf"], "archivedVerification", names, out["results"], close)
 
 
-def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None):
+def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, thesis_records=None):
     start = datetime.now(scan.KST)
     cutoff = session_cutoff(start, scheduled_at)
     target = cutoff or start
@@ -151,6 +158,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             return {"status": "filingDataShapeNotReconciled"}
 
     results, names, closes, checked = {}, {}, {}, set()
+    thesis_records = thesis_records or {}
     for c, d in docket.items():
         row = rows.get(c, {})
         names[c] = row.get("name") or d["name"]
@@ -169,6 +177,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             d = None
         results[c] = review.evaluate(facts, d, {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")},
                                      when, policy, paper)
+        results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
+        results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, raw.get(c), None)
     drafts, automatic, classifications = {}, {}, registry.get("discoveryReviews", {})
     for c, choice in selected.items():
         row, quote = rows.get(c, {}), verified.get(c, {})
@@ -194,6 +204,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                 result["sources"] = list(dict.fromkeys([*result["sources"], *audit["sources"]]))
                 results[c] = result
             automatic[c] = audit
+        results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
+        results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, new_raw.get(c), automatic.get(c))
     collected = datetime.now(scan.KST)
     if cutoff:
         session_cutoff(collected, scheduled_at)
@@ -261,7 +273,7 @@ def main():
         current_scan = None
     previous = paper.read(args.output) if args.output.is_file() else None
     result = (collect(registry, policy, market_scan=current_scan, previous=previous,
-                      scheduled_at=args.scheduled_created_at) if args.collect else
+                      scheduled_at=args.scheduled_created_at, thesis_records=paper.read(THESIS_RECORDS)) if args.collect else
               replay(args.replay, paper.local(args.as_of), registry, policy))
     if previous:
         if previous["asOf"] > result["asOf"] or paper.local(previous["observedAt"]) > paper.local(result["observedAt"]):

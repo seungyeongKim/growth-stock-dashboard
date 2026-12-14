@@ -34,6 +34,28 @@ test("a delayed collection retains the earlier market date and records the actua
   assert.equal(validate({ ...feed, asOf: "2026-12-12" }), false);
 });
 
+test("growth thesis details cannot turn a held candidate into a price scenario", () => {
+  const feed = load();
+  const [code, row] = Object.entries(feed.companies).find(([, candidate]) => candidate.status === "held");
+  const check = (thesisReview) => validate({ ...feed, companies: { ...feed.companies, [code]: { ...row, thesisReview } } });
+  assert.equal(check({ evidenceStatus: "unverified" }), true);
+  assert.equal(check({ evidenceStatus: "observed", receipt: "20261113000008" }), false);
+  assert.equal(check({ evidenceStatus: "unverified", priceRequirement: {
+    terminalEpsWon: 1000, annualGrowthBps: 500, years: 3, multiple: 8, returnBps: 1200 } }), false);
+});
+
+test("confirmed weaknesses in the feed require a source, period, and negative amount", () => {
+  const feed = load();
+  const [code, row] = Object.entries(feed.companies).find(([, candidate]) => candidate.status === "held");
+  const check = (entry) => validate({ ...feed, companies: { ...feed.companies, [code]: { ...row,
+    holdDiagnostics: { collectionFailure: [], interpretationNeeded: [], confirmedWeakness: [entry] } } } });
+  const base = { code: "reportedPostInvestmentCashNegative", nextCheck: "Check cash.", periodEnd: "2026-09-30",
+    source: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000008", receipt: "20261113000008", valueWon: -100 };
+  assert.equal(check(base), true);
+  assert.equal(check({ ...base, valueWon: 1 }), false);
+  assert.equal(check({ ...base, receipt: "" }), false);
+});
+
 test("dashboard registers overview and per-company entry points", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(html, /data-view="reviewView"/);

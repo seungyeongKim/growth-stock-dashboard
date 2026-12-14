@@ -21,6 +21,11 @@
     autoStatementProofMissing: "원문 재무제표 대조 미완료", autoCashReconciliationPending: "현금흐름·현금세·리스 금액 미대조",
     autoEarningsUnresolved: "일회성 손익의 금액·귀속 기간 미확인", autoScopeUnresolved: "같은 연결범위인지 미확인",
     autoDilutionUnresolved: "발행주식·잠재주식 미대조", autoEventCoveragePending: "후속 정정·자본 공시 검토 필요",
+    originalFetchFailed: "공시 원문 확보 실패", filingFetchFailed: "정밀 재무 또는 후속 공시 목록 수집 실패",
+    reportedPostInvestmentCashNegative: "영업현금에서 투자·리스 원금을 뺀 금액이 음수",
+  };
+  const holdGroups = {
+    collectionFailure: "수집·검증 실패", interpretationNeeded: "해석·대조 필요", confirmedWeakness: "공시에서 확인된 약점"
   };
   let current = null;
   let state = "loading";
@@ -41,6 +46,29 @@
     return !d || (typeof d.track === "string" && isTextArray(d.topics) &&
       isTextArray(d.originalReceipts) && isTextArray(d.missingOriginalReceipts));
   }
+  function validThesis(record) {
+    const t = record.thesisReview;
+    if (t === undefined) return true;
+    if (!t || !["observed", "unverified", "notCurrent"].includes(t.evidenceStatus)) return false;
+    if (t.evidenceStatus === "observed" &&
+        (!/^\d{14}$/.test(t.receipt) ||
+         !strings([t.businessEvidence, t.counterpoint, t.nextCheck, t.section, t.source]))) return false;
+    if (t.reportedTrend && ![t.reportedTrend.salesGrowthPct, t.reportedTrend.operatingMarginChangePp].every(Number.isFinite)) return false;
+    if (t.filingChecks !== undefined && !isTextArray(t.filingChecks)) return false;
+    const p = t.priceRequirement;
+    return p === undefined || (record.status === "calculated" && p && positive(p.terminalEpsWon) &&
+      positive(p.years) && positive(p.multiple) && Number.isSafeInteger(p.annualGrowthBps) &&
+      Number.isSafeInteger(p.returnBps) && p.returnBps >= 0);
+  }
+  function validHold(record) {
+    const categories = record.holdDiagnostics;
+    return categories === undefined || (record.status === "held" && categories &&
+      Object.keys(categories).length === Object.keys(holdGroups).length &&
+      Object.keys(holdGroups).every((key) => Array.isArray(categories[key]) && categories[key].every((entry) =>
+        entry && strings([entry.code, entry.nextCheck]) &&
+        (key !== "confirmedWeakness" || (typeof entry.source === "string" && /^\d{14}$/.test(entry.receipt) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(entry.periodEnd) && Number.isSafeInteger(entry.valueWon) && entry.valueWon < 0)))));
+  }
   function validate(feed) {
     if (!feed || feed.schema !== 1 || feed.executionEnabled !== false ||
         !["dailyCollection", "archivedVerification"].includes(feed.mode) || !/^\d{4}-\d{2}-\d{2}$/.test(feed.asOf) ||
@@ -51,7 +79,8 @@
     const rows = Object.entries(feed.companies);
     return rows.length > 0 && rows.length <= 20 && rows.every(([code, r]) =>
       /^[A-Z0-9]{6}$/.test(code) && r && typeof r.name === "string" && r.name.trim() &&
-      strings(r.reasonCodes) && strings(r.nextChecks) && Array.isArray(r.sources) && validDiscovery(r.discovery) &&
+      strings(r.reasonCodes) && strings(r.nextChecks) && Array.isArray(r.sources) &&
+      validDiscovery(r.discovery) && validThesis(r) && validHold(r) &&
       (r.closeWon === null || positive(r.closeWon)) &&
       (r.status === "held" ? !("reviewCeilingWon" in r) && !("rawReviewCeilingWon" in r) &&
         !("improvementScenarioWon" in r) :
@@ -62,6 +91,65 @@
 
   function reason(record) {
     return record.reasonCodes.map((code) => labels[code] || "검토 근거 재확인").join(" · ");
+  }
+
+  function sourceLink(source, label) {
+    try {
+      const url = new URL(source);
+      if (url.protocol !== "https:" || !["dart.fss.or.kr", "opendart.fss.or.kr", "kind.krx.co.kr"].includes(url.host)) return null;
+      const item = el("a", label);
+      item.href = url.href;
+      item.target = "_blank";
+      item.rel = "noopener noreferrer";
+      return item;
+    } catch { return null; }
+  }
+
+  function renderThesis(detail, t) {
+    if (!t) return;
+    detail.append(el("p", "성장 가설 검토", "review-strong"));
+    if (t.evidenceStatus === "observed") {
+      detail.append(el("p", t.businessEvidence), el("p", `판단을 바꿀 신호: ${t.counterpoint}`),
+        el("p", `다음 확인: ${t.nextCheck}`));
+      const source = sourceLink(t.source, t.section);
+      if (source) detail.append(source);
+      if (t.filingChecks?.length) {
+        detail.append(el("p", "공시에서 추가 확인", "review-strong"));
+        for (const check of t.filingChecks) detail.append(el("p", check));
+      }
+    } else {
+      detail.append(el("p", t.evidenceStatus === "notCurrent" ? "최신 공시에서 성장 근거 재확인 필요" : "성장이 반복되는지 확인할 사업 근거 미확보"));
+    }
+    if (t.reportedTrend) {
+      const f = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 1, signDisplay: "exceptZero" });
+      detail.append(el("p", `전년 동기 대비 매출 ${f.format(t.reportedTrend.salesGrowthPct)}% · 영업이익률 ${f.format(t.reportedTrend.operatingMarginChangePp)}%p`));
+    }
+    const p = t.priceRequirement;
+    if (p) {
+      detail.append(el("p", `현재 종가가 요구하는 실적: ${p.years}년 뒤 주당 기준이익 ${price(p.terminalEpsWon)} · 연 ${(p.annualGrowthBps/100).toFixed(1)}% 성장`),
+        el("p", `종료 이익배수 ${p.multiple}배 · 요구 수익률 연 ${p.returnBps/100}% 가정 (시장 전망치 아님)`));
+    } else {
+      detail.append(el("p", "현재 가격이 요구하는 실적: 검증된 가치 산정 근거 부족"));
+    }
+  }
+
+  function renderHold(detail, categories) {
+    if (!categories) return false;
+    for (const [key, title] of Object.entries(holdGroups)) {
+      if (!categories[key].length) continue;
+      detail.append(el("p", title, "review-strong"));
+      const list = el("ul");
+      for (const entry of categories[key]) {
+        const label = labels[entry.code] || "검토 근거 재확인";
+        const amount = key === "confirmedWeakness" ? ` · ${entry.periodEnd} 누적 ${won.format(entry.valueWon)}원` : "";
+        const row = el("li", `${label}${amount}: ${entry.nextCheck}`);
+        const source = entry.source && sourceLink(entry.source, "공식 공시");
+        if (source) row.append(document.createTextNode(" "), source);
+        list.append(row);
+      }
+      detail.append(list);
+    }
+    return Object.values(categories).some((items) => items.length > 0);
   }
 
   function fill(detail, r) {
@@ -83,24 +171,23 @@
     } else if (positive(r.closeWon)) {
       detail.append(el("p", `정규장 종가 ${price(r.closeWon)}`));
     }
+    renderThesis(detail, r.thesisReview);
     detail.append(el("p", r.status === "held" ? "보류 사유" : "가격 판단", "review-strong"));
-    detail.append(el("p", reason(r)));
+    const categorized = renderHold(detail, r.holdDiagnostics);
+    if (!categorized) detail.append(el("p", reason(r)));
     if (typeof r.finding === "string" && r.finding) detail.append(el("p", r.finding));
-    detail.append(el("p", "다음에 확인할 자료", "review-strong"));
-    const next = el("ul");
-    for (const item of r.nextChecks) next.append(el("li", item));
-    detail.append(next);
+    const shown = new Set(Object.values(r.holdDiagnostics || {}).flat().map((entry) => entry.nextCheck));
+    const checks = r.nextChecks.filter((item) => !shown.has(item));
+    if (checks.length) {
+      detail.append(el("p", "다음에 확인할 자료", "review-strong"));
+      const next = el("ul");
+      for (const item of checks) next.append(el("li", item));
+      detail.append(next);
+    }
     const links = el("div", null, "link-list");
     for (const source of r.sources) {
-      try {
-        const url = new URL(source);
-        if (url.protocol !== "https:" || !["dart.fss.or.kr", "opendart.fss.or.kr", "kind.krx.co.kr"].includes(url.host)) continue;
-        const item = el("a", "공식 공시 " + (links.childElementCount + 1));
-        item.href = url.href;
-        item.target = "_blank";
-        item.rel = "noopener noreferrer";
-        links.append(item);
-      } catch { /* Invalid source links are never rendered. */ }
+      const item = sourceLink(source, "공식 공시 " + (links.childElementCount + 1));
+      if (item) links.append(item);
     }
     if (links.childElementCount) detail.append(links);
   }
