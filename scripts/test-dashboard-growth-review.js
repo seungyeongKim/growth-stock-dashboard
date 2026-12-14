@@ -26,6 +26,14 @@ test("optional discovery details only accept structured evidence", () => {
   assert.equal(validate(make({ ...discovery, topics: null })), false);
 });
 
+test("a delayed collection retains the earlier market date and records the actual collection time", () => {
+  const feed = { ...load(), mode: "dailyCollection", asOf: "2026-12-11",
+    observedAt: "2026-12-11T20:43:00+09:00", collectedAt: "2026-12-12T13:29:53+09:00" };
+  assert.equal(validate(feed), true);
+  assert.equal(validate({ ...feed, collectedAt: "2026-12-11T12:00:00+09:00" }), false);
+  assert.equal(validate({ ...feed, asOf: "2026-12-12" }), false);
+});
+
 test("dashboard registers overview and per-company entry points", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(html, /data-view="reviewView"/);

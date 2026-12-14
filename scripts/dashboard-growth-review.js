@@ -45,6 +45,8 @@
     if (!feed || feed.schema !== 1 || feed.executionEnabled !== false ||
         !["dailyCollection", "archivedVerification"].includes(feed.mode) || !/^\d{4}-\d{2}-\d{2}$/.test(feed.asOf) ||
         !Number.isFinite(Date.parse(feed.observedAt)) || !feed.observedAt.startsWith(feed.asOf) ||
+        (feed.collectedAt !== undefined && (typeof feed.collectedAt !== "string" ||
+          !Number.isFinite(Date.parse(feed.collectedAt)) || Date.parse(feed.collectedAt) < Date.parse(feed.observedAt))) ||
         !feed.companies || typeof feed.companies !== "object") return false;
     const rows = Object.entries(feed.companies);
     return rows.length > 0 && rows.length <= 20 && rows.every(([code, r]) =>
@@ -135,7 +137,11 @@
 
   function timeLabel() {
     if (!current) return state === "error" ? "검토 결과 파일을 불러오지 못했습니다." : "검토 자료를 불러오는 중";
-    const parts = [`가격 기준 ${current.asOf} 정규장`, `검토 ${current.observedAt.slice(0, 16).replace("T", " ")} KST`];
+    const parts = [`가격 기준 ${current.asOf} 정규장`,
+      `${current.collectedAt ? "자료 기준" : "검토"} ${current.observedAt.slice(0, 16).replace("T", " ")} KST`];
+    if (current.collectedAt && !current.collectedAt.startsWith(current.asOf)) {
+      parts.push(`지연 수집 ${current.collectedAt.slice(0, 16).replace("T", " ")} KST`);
+    }
     if (current.mode === "archivedVerification") parts.push("보관 데이터 재현");
     if (current.discovery?.status === "ready") {
       parts.push(`시장 선별 후속 검토 ${current.discovery.reviewedToday}종목 · 대기 ${current.discovery.deferred}종목`);

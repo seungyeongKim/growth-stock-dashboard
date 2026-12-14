@@ -2,7 +2,7 @@
 
 import argparse
 from collections import Counter
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 import importlib
 import json
 import os
@@ -17,6 +17,29 @@ review, scan, market, filings = paper.review_prices, paper.shadow.scan, paper.re
 ROOT = Path(__file__).resolve().parents[2]
 FEED = ROOT / "data/daily-valuation-review.json"
 MARKET_SCAN = ROOT / "data/market-growth-scan.json"
+SCHEDULE_KST = time(20, 43)
+MAX_CATCH_UP = timedelta(hours=48)
+
+
+def session_cutoff(start, scheduled_at=None):
+    if scheduled_at is None:
+        if start.weekday() >= 5 or start.time() < time(16):
+            raise ValueError("A completed weekday KRX session is required; no data was changed.")
+        return None
+    if scheduled_at.utcoffset() is None or scheduled_at > start:
+        raise ValueError("Invalid GitHub run creation time; no data was changed.")
+    slot = scheduled_at.astimezone(scan.KST).replace(hour=SCHEDULE_KST.hour, minute=SCHEDULE_KST.minute,
+                                                     second=0, microsecond=0)
+    if slot > scheduled_at:
+        slot -= timedelta(days=1)
+    while slot.weekday() >= 5:
+        slot -= timedelta(days=1)
+    next_open = (slot + timedelta(days=1)).replace(hour=9, minute=0)
+    while next_open.weekday() >= 5:
+        next_open += timedelta(days=1)
+    if start - slot > MAX_CATCH_UP or start >= next_open:
+        raise ValueError("The inferred KRX session is outside the bounded catch-up window; no data was changed.")
+    return slot
 
 
 def compact(as_of, observed, mode, names, results, closes):
@@ -52,15 +75,19 @@ def replay(path, when, registry, policy):
     return compact(out["asOf"], out["reviewedAsOf"], "archivedVerification", names, out["results"], close)
 
 
-def collect(registry, policy, *, market_scan=None, previous=None):
+def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None):
     start = datetime.now(scan.KST)
-    if start.weekday() >= 5 or start.time() < time(16):
-        raise ValueError("A completed weekday KRX session is required; no data was changed.")
+    cutoff = session_cutoff(start, scheduled_at)
+    target = cutoff or start
+    delayed = target.date() != start.date()
+    session_date = target.date().isoformat()
+    if previous and previous["asOf"] > session_date:
+        raise ValueError("Refusing to collect for an older session than the published valuation.")
     docket = registry["valuationReviews"]
     if not 1 <= len(docket) <= 20 or not all(paper.CODE.fullmatch(code) for code in docket):
         raise ValueError("review coverage must contain 1-20 listed codes")
     queue = discovery.plan(market_scan, (previous or {}).get("discovery", {}).get("lastAttempted"),
-                           docket, start, policy, paper)
+                           docket, target, policy, paper)
     selected = queue["selected"]
     codes = set(docket) | set(selected)
     key = os.getenv("DART_API_KEY") or os.getenv("OPENDART_API_KEY")
@@ -74,28 +101,29 @@ def collect(registry, policy, *, market_scan=None, previous=None):
         raise ValueError("No review issuer in the official current roster")
     groups = dict(zip(scan.MARKETS, scan.parallel(
         lambda m: scan.market_prices(m, set(rows) & set(listings[m])), scan.MARKETS, workers=2)))
-    map_time = datetime.now(scan.KST)
+    map_time = cutoff or datetime.now(scan.KST)
     verified = {code: mark for code, mark in scan.parallel(
         lambda code: (code, market.inspect(rows[code] | {
             "marketQuote": paper.shadow.mark(groups[rows[code]["market"]].get(code), map_time)}, map_time)),
         sorted(rows), workers=5)
         if market.valid(mark, code, rows[code]["market"], map_time)}
-    print(json.dumps({"stage": "regularCloses", "requested": len(rows), "verified": len(verified)}), flush=True)
+    print(json.dumps({"stage": "regularCloses", "session": session_date, "catchUp": delayed,
+                      "requested": len(rows), "verified": len(verified)}), flush=True)
     if not verified:
-        raise ValueError("No cross-checked current KRX closes; retaining the last published result.")
-    annual_year, interim = scan.period_plan(start.date())
+        raise ValueError(f"No cross-checked KRX closes for {session_date}; retaining the last published result.")
+    annual_year, interim = scan.period_plan(target.date())
     try:
         mapping = scan.dart_codes(key)
     except RuntimeError:
-        mapping = scan.filing_codes(key, annual_year, interim, start.date())
+        mapping = scan.filing_codes(key, annual_year, interim, target.date())
     mapped = [mapping[c] for c in sorted(rows) if c in mapping]
     if not mapped:
         raise ValueError("No current OpenDART issuer mapping")
     annual = scan.fetch_financials(key, mapped, annual_year, "11011")
     recent = scan.fetch_financials(key, mapped, *interim[:2]) if interim else {}
-    when = datetime.now(scan.KST)
-    if start.date() != when.date() or not annual:
-        raise ValueError("No current comparable OpenDART annual capture")
+    when = cutoff or datetime.now(scan.KST)
+    if target.date() != when.date() or not annual:
+        raise ValueError("No comparable OpenDART annual capture for the target session.")
     period = {"annual": annual_year, "interim": interim}
     period_end = filings.end_for(interim[0], interim[1]) if interim else filings.end_for(annual_year, "11011")
     for c, row in rows.items():
@@ -122,7 +150,7 @@ def collect(registry, policy, *, market_scan=None, previous=None):
         except (KeyError, TypeError, ValueError, AttributeError):
             return {"status": "filingDataShapeNotReconciled"}
 
-    results, names, closes = {}, {}, {}
+    results, names, closes, checked = {}, {}, {}, set()
     for c, d in docket.items():
         row = rows.get(c, {})
         names[c] = row.get("name") or d["name"]
@@ -131,9 +159,14 @@ def collect(registry, policy, *, market_scan=None, previous=None):
         metrics = row.get("metrics")
         if c in raw:
             facts = reconcile(c, raw)
+            if facts and facts.get("ttm") and isinstance(facts.get("eventFlags"), list):
+                checked.add(c)
         else:
             # Unpriced holds can carry the previous rationale, never an approved prior-period amount.
             facts = ((metrics or {}) | {"periodEnd": period_end, "priorPeriodReceipt": d.get("priorPeriodReceipt")})
+        # An undated qualitative hold is not point-in-time evidence in a catch-up.
+        if delayed and d.get("status") == "hold":
+            d = None
         results[c] = review.evaluate(facts, d, {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")},
                                      when, policy, paper)
     drafts, automatic, classifications = {}, {}, registry.get("discoveryReviews", {})
@@ -141,6 +174,8 @@ def collect(registry, policy, *, market_scan=None, previous=None):
         row, quote = rows.get(c, {}), verified.get(c, {})
         names[c], closes[c] = row.get("name") or choice["name"], quote.get("priceWon")
         facts = reconcile(c, new_raw)
+        if facts and facts.get("ttm") and isinstance(facts.get("eventFlags"), list):
+            checked.add(c)
         active = row if c in candidates else row | {"financialStatus": "discoveryUnconfirmed"}
         draft = discovery.filing_draft(active, facts, new_raw.get(c), when, filings)
         drafts[c] = draft
@@ -159,10 +194,17 @@ def collect(registry, policy, *, market_scan=None, previous=None):
                 result["sources"] = list(dict.fromkeys([*result["sources"], *audit["sources"]]))
                 results[c] = result
             automatic[c] = audit
-    if datetime.now(scan.KST).date() != start.date():
+    collected = datetime.now(scan.KST)
+    if cutoff:
+        session_cutoff(collected, scheduled_at)
+    elif collected.date() != start.date():
         raise ValueError("Filing review crossed the session date; retaining the previous publication")
+    if delayed and not (checked & verified.keys()):
+        raise ValueError(f"No issuer with both verified close and reconciled filings for {session_date}; retaining the previous publication.")
     stamp = when.isoformat(timespec="seconds")
-    out = compact(start.date().isoformat(), stamp, "dailyCollection", names, results, closes)
+    out = compact(session_date, stamp, "dailyCollection", names, results, closes)
+    if cutoff:
+        out["collectedAt"] = collected.isoformat(timespec="seconds")
     stages = Counter()
     for c, draft in drafts.items():
         reasons = results[c]["reasonCodes"]
@@ -192,7 +234,7 @@ def collect(registry, policy, *, market_scan=None, previous=None):
                      "withOriginals": sum(bool(d["originalReceipts"]) for d in drafts.values()),
                      "priced": stages["priced"], "held": len(drafts) - stages["priced"],
                      "stages": dict(stages)},
-        "lastAttempted": queue["lastAttempted"] | dict.fromkeys(selected, start.date().isoformat())}
+        "lastAttempted": queue["lastAttempted"] | dict.fromkeys(selected, session_date)}
     return out
 
 
@@ -202,10 +244,14 @@ def main():
     commands.add_argument("--collect", action="store_true")
     commands.add_argument("--replay", type=Path)
     p.add_argument("--as-of", help="Same-day KST archive review timestamp.")
+    p.add_argument("--scheduled-created-at", type=datetime.fromisoformat,
+                   help="GitHub run creation timestamp with timezone (scheduled collection only).")
     p.add_argument("--output", type=Path, default=FEED)
     args = p.parse_args()
     if bool(args.as_of) != bool(args.replay):
         p.error("--as-of is required only for an archive replay")
+    if args.scheduled_created_at and not args.collect:
+        p.error("--scheduled-created-at requires --collect")
     policy = paper.read(paper.ROOT / "growth-paper-policy.json")
     registry = paper.read(paper.ROOT / "growth-paper-evidence.json")
     paper.policy_check(policy)
@@ -214,13 +260,15 @@ def main():
     except (OSError, ValueError):
         current_scan = None
     previous = paper.read(args.output) if args.output.is_file() else None
-    result = (collect(registry, policy, market_scan=current_scan, previous=previous) if args.collect else
+    result = (collect(registry, policy, market_scan=current_scan, previous=previous,
+                      scheduled_at=args.scheduled_created_at) if args.collect else
               replay(args.replay, paper.local(args.as_of), registry, policy))
     if previous:
         if previous["asOf"] > result["asOf"] or paper.local(previous["observedAt"]) > paper.local(result["observedAt"]):
             p.error("Refusing to replace a newer published valuation")
     paper.write(args.output, result)
-    print(json.dumps({k: result[k] for k in ("asOf", "mode", "counts", "executionEnabled")}), flush=True)
+    print(json.dumps({k: result[k] for k in ("asOf", "observedAt", "collectedAt", "mode", "counts", "executionEnabled")
+                      if k in result}), flush=True)
 
 
 if __name__ == "__main__":

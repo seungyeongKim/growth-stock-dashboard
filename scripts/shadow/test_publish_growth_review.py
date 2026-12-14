@@ -1,4 +1,5 @@
 import importlib
+from datetime import datetime, timedelta
 import unittest
 from unittest.mock import patch
 
@@ -49,6 +50,14 @@ class PublishReview(unittest.TestCase):
             collector.return_value = {CODE: original_bundle, fresh: {"issue": "openDartRequestFailed"}}
             failed = publisher.collect({"valuationReviews": docket, "discoveryReviews": {fresh: bound}},
                                        POLICY, market_scan=new_scan)
+            clock.now.return_value = OBSERVED + timedelta(hours=11)
+            delayed = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan,
+                                        scheduled_at=clock.now.return_value)
+            delayed_statement_call = collector.call_args_list[-2]
+            collector.return_value = {CODE: {"issue": "openDartRequestFailed"}, fresh: {"issue": "openDartRequestFailed"}}
+            with self.assertRaisesRegex(ValueError, "both verified close and reconciled filings"):
+                publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan,
+                                  scheduled_at=clock.now.return_value)
         self.assertFalse(result["executionEnabled"])
         self.assertEqual(result["counts"], {"held": 2, "calculated": 1})
         self.assertEqual(pinned_call.args[1], [CODE])
@@ -76,6 +85,27 @@ class PublishReview(unittest.TestCase):
         self.assertEqual(failed["companies"][fresh]["discovery"]["stage"], "statementsPending")
         self.assertTrue(failed["companies"][fresh]["nextChecks"])
         self.assertNotIn("reviewCeilingWon", failed["companies"][fresh])
+        self.assertEqual(delayed["asOf"], OBSERVED.date().isoformat())
+        self.assertEqual(delayed["observedAt"][:10], delayed["asOf"])
+        self.assertFalse(delayed["collectedAt"].startswith(delayed["asOf"]))
+        self.assertEqual(delayed_statement_call.args[3].date(), OBSERVED.date())
+        self.assertFalse(delayed["executionEnabled"])
+
+    def test_actual_friday_event_registered_on_saturday_targets_friday(self):
+        registered = datetime.fromisoformat("2026-12-12T04:29:43+00:00")
+        started = datetime.fromisoformat("2026-12-12T13:29:46+09:00")
+        self.assertEqual(publisher.session_cutoff(started, registered).isoformat(), "2026-12-11T20:43:00+09:00")
+        with self.assertRaisesRegex(ValueError, "weekday"):
+            publisher.session_cutoff(started)
+
+    def test_late_job_never_collects_after_the_next_weekday_opens(self):
+        registered = datetime.fromisoformat("2026-12-14T11:44:00+00:00")
+        started = datetime.fromisoformat("2026-12-15T09:00:00+09:00")
+        with self.assertRaisesRegex(ValueError, "bounded catch-up window"):
+            publisher.session_cutoff(started, registered)
+        with (patch.object(publisher, "datetime") as clock, self.assertRaisesRegex(ValueError, "older session")):
+            clock.now.return_value = datetime.fromisoformat("2026-12-14T20:45:00+09:00")
+            publisher.collect({}, POLICY, previous={"asOf": "2026-12-15"}, scheduled_at=registered)
 
     def test_bad_prices_and_execution_are_not_publishable(self):
         quoted = {"status": "calculated", "executionEligible": False, "reasonCodes": [],
