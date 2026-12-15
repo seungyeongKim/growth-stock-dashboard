@@ -102,6 +102,21 @@ class EvidencePipeline(unittest.TestCase):
         self.assertEqual(fact["ttm"]["postInvestmentWon"], 25_000_000)
         self.assertEqual(fact["reportedShares"]["allIssuedSharesFloor"], 1200)
 
+    def test_opendart_cash_tax_payment_and_refund_keep_their_sign(self):
+        data = statement("11014", 2026, RECEIPT, {"cashTaxPaidWon": 15_930_789_682},
+                         {"cashTaxPaidWon": -14_940_550})
+        row = data["list"][0]
+        row["account_id"] = "ifrs-full_IncomeTaxesPaidRefundClassifiedAsOperatingActivities"
+        row.update(thstrm_add_amount="99", frmtrm_add_amount="999")
+        recent, prior = filings.statement(data, CORP, 2026, "11014", "OFS", RECEIPT)
+        self.assertEqual(recent["cashTaxPaidWon"], 15_930_789_682)
+        self.assertEqual(prior["cashTaxPaidWon"], -14_940_550)
+        row["account_id"] = "ifrs-full_IncomeTaxesPaidClassifiedAsOperatingActivities"
+        self.assertEqual(filings.statement(data, CORP, 2026, "11014", "OFS", RECEIPT)[0]["cashTaxPaidWon"],
+                         15_930_789_682)
+        row["thstrm_amount"] = "-"
+        self.assertIsNone(filings.statement(data, CORP, 2026, "11014", "OFS", RECEIPT)[0]["cashTaxPaidWon"])
+
     def test_full_pipeline_generates_price_input_and_simulated_intent(self):
         src = envelope()
         review = {"schema": 1, "reviews": {CODE: approval()}}

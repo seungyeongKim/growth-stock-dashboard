@@ -73,6 +73,14 @@ class AutoReviewTest(unittest.TestCase):
         self.facts["recent"]["cashTaxPaidWon"] = 2
         self.assertIn("autoCashReconciliationPending", self.build(raw)[1]["reasonCodes"])
 
+    def test_cash_tax_refund_matches_positive_original_cash_inflow(self):
+        self.facts["recent"]["cashTaxPaidWon"] = -14_940_550
+        raw = official_fixture(self.facts)
+        _, audit = self.build(raw)
+        recent = audit["receiptBasis"]["recent"]
+        self.assertEqual(recent["cashRows"]["cashTaxPaidWon"]["won"], -14_940_550)
+        self.assertTrue(recent["cashMatch"]["cashTaxPaidWon"])
+
     def test_share_mismatch_new_filing_and_missing_prior_prevent_pricing(self):
         self.assertIn("autoDilutionUnresolved", self.build(quote=self.quote | {"listedShares": 1201})[1]["reasonCodes"])
         self.facts["eventFlags"] = [{"receipt": "20261201000005"}]

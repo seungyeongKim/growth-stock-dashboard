@@ -32,7 +32,8 @@ FIELDS = {
                            {"무형자산의취득", "무형자산취득", "투자활동으로분류된무형자산의취득"}),
     "leaseSpendWon": (("CF",), {"ifrs-full_PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities"},
                       {"리스부채의상환", "리스부채상환", "리스부채의원금상환", "리스부채의지급", "금융리스부채의지급", "재무활동으로분류된리스부채의지급"}),
-    "cashTaxPaidWon": (("CF",), {"ifrs-full_IncomeTaxesPaidRefundClassifiedAsOperatingActivities"},
+    "cashTaxPaidWon": (("CF",), {"ifrs-full_IncomeTaxesPaidRefundClassifiedAsOperatingActivities",
+                                "ifrs-full_IncomeTaxesPaidClassifiedAsOperatingActivities"},
                       {"법인세납부", "법인세의납부", "법인세납부(환급)", "법인세의납부(환급)", "법인세납부액",
                        "법인세환급(납부)", "법인세의환급(납부)", "법인세납부,영업활동"}),
     "pretaxWon": (INCOME, {"ifrs-full_ProfitLossBeforeTax"},
@@ -98,12 +99,11 @@ def statement(payload, corp, year, form, scope, receipt):
              for k in FIELDS if k != ("separateNetWon" if scope == "CFS" else "ownerWon")}
         if scope == "OFS":
             m["ownerWon"] = m.pop("separateNetWon")
-        # Cash-flow presentations can report purchases as debit magnitudes or signed outflows.
+        # Normalize investment outflows only. OpenDART's cash tax facts are already
+        # positive for payments and negative for net refunds.
         for k in ("tangibleSpendWon", "intangibleSpendWon", "leaseSpendWon"):
             if m[k] is not None:
                 m[k] = abs(m[k])
-        if m["cashTaxPaidWon"] is not None:
-            m["cashTaxPaidWon"] = -m["cashTaxPaidWon"]
         m["postTangibleWon"] = difference(m["cfoWon"], m["tangibleSpendWon"])
         m["postInvestmentWon"] = difference(m["postTangibleWon"], m["intangibleSpendWon"], m["leaseSpendWon"])
         return m
