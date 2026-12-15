@@ -124,6 +124,9 @@ class MarketGrowthTest(unittest.TestCase):
             frozen = json.loads((root / "audit.json").read_text(encoding="utf-8"))
             self.assertEqual(published, json.loads((root / "without.json").read_text(encoding="utf-8")))
             self.assertEqual(frozen["rows"][code]["stage"], "shortlisted")
+            baseline = frozen["rows"][code]["rankBaseline"]
+            self.assertEqual((baseline["periodEnd"], baseline["salesWon"], baseline["operatingWon"]),
+                             ("2026-09-30", 130, 30))
             self.assertEqual(frozen["scanSha256"], scanner.audit.digest(published))
 
 

@@ -132,11 +132,26 @@ def summarize(scan, feeds, frozen=None):
     }
 
 
+def handoff_status(scan, feeds, expected_day, frozen=None):
+    target = [feed for feed in feeds if feed.get("asOf") == expected_day]
+    if not target:
+        return {"expectedAsOf": expected_day, "status": "dailyReviewNotPublished"}
+    expected_scan = scan["updatedAt"]
+    used = sorted({feed.get("discovery", {}).get("screenedAt") or "" for feed in target})
+    if used != [expected_scan]:
+        return {"expectedAsOf": expected_day, "status": "marketScanMismatch",
+                "expectedScanAt": expected_scan, "reportedScanTimes": used}
+    result = summarize(scan, target, frozen)
+    return {"expectedAsOf": expected_day, "status": "sameScanLinked", "scanAt": expected_scan,
+            "handoffCounts": result["handoffCounts"], "reviewedOutsideThisShortlist": result["reviewedOutsideThisShortlist"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scan", type=Path, required=True)
     parser.add_argument("--audit", type=Path)
     parser.add_argument("--review", type=Path, action="append", default=[])
+    parser.add_argument("--expected-review-date", type=date.fromisoformat)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.resolve() in {p.resolve() for p in [args.scan, *args.review] + ([args.audit] if args.audit else [])}:
@@ -145,7 +160,10 @@ def main():
     def read(path):
         return json.loads(path.read_text(encoding="utf-8"))
 
-    report = summarize(read(args.scan), [read(p) for p in args.review], read(args.audit) if args.audit else None)
+    scan, feeds, ledger = read(args.scan), [read(p) for p in args.review], read(args.audit) if args.audit else None
+    report = summarize(scan, feeds, ledger)
+    if args.expected_review_date:
+        report["expectedHandoff"] = handoff_status(scan, feeds, args.expected_review_date.isoformat(), ledger)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "shortlisted"}, ensure_ascii=False))

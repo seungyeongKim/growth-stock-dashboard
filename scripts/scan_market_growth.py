@@ -355,6 +355,22 @@ def annual_prefilter(annual):
     return scope, yearly
 
 
+def ranking_baseline(facts, annual, quarterly, period, annual_year):
+    scope, receipt = facts["scope"], facts["recentReceipt"]
+    accounts = (quarterly if period else annual).get((scope, receipt), {})
+    field = "thstrm_add_amount" if period and period[1] != "11013" else "thstrm_amount"
+    values = {}
+    for key, account in (("salesWon", "sales"), ("operatingWon", "operating")):
+        raw = str(accounts.get(account, {}).get(field, "")).strip()
+        if not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{3})+)", raw) or int(raw.replace(",", "")) <= 0:
+            return None
+        values[key] = int(raw.replace(",", ""))
+    year, kind = (period[0], period[2]) if period else (annual_year, "FY")
+    month, day = {"Q1": (3, 31), "H1": (6, 30), "Q3": (9, 30), "FY": (12, 31)}[kind]
+    return {"scope": scope, "receipt": receipt, "periodEnd": dt.date(year, month, day).isoformat(),
+            "source": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={receipt}"} | values
+
+
 def financial_screen(annual, interim, report):
     scope, yearly = annual_prefilter(annual)
     if not yearly:
@@ -543,6 +559,9 @@ def main():
                                                "recentOperatingMargin")})
             trace.update(decision="qualified" if quote else "quoteMissing",
                          score=quote["score"] if quote else None)
+            if quote:
+                trace["rankBaseline"] = ranking_baseline(facts, annuals.get(code, {}), quarterly.get(code, {}),
+                                                        interim, annual_year)
         if quote is None:
             counts["quoteMissing"] += 1
             continue

@@ -22,6 +22,7 @@ jobs:
         run: |
           python3 -B -m unittest discover -s scripts -p test_market_growth.py
           python3 -B -m unittest discover -s scripts -p test_growth_selection_audit.py
+          python3 -B -m unittest discover -s scripts -p test_growth_rank_validation.py
       - name: Check market data sources
         timeout-minutes: 3
         env:
@@ -31,6 +32,14 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 -Bu scripts/scan_market_growth.py --audit-output research/growth-selection-latest.json
+      - name: Save the prospective rank comparison
+        run: |
+          report="$RUNNER_TEMP/growth-rank-comparison.json"
+          if ! python3 -Bu scripts/growth_rank_validation.py \
+            --scan data/market-growth-scan.json --audit research/growth-selection-latest.json \
+            --output "$report" || ! mv -- "$report" research/growth-rank-comparison-latest.json; then
+            echo "::warning::Rank comparison could not be saved; the market scan will still be published."
+          fi
       - name: Apply market scan and validate dashboard
         run: |
           node scripts/apply-market-growth-scan.js
@@ -38,4 +47,4 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update market growth candidates"
-          file_pattern: "index.html data/market-growth-scan.json research/growth-selection-latest.json"
+          file_pattern: "index.html data/market-growth-scan.json research/growth-selection-latest.json research/growth-rank-comparison-latest.json"

@@ -1,0 +1,366 @@
+{
+  "auditSha256": "e1ba5b540582c362221310753ac437916e20e48599ddebd3d0eb9a42522174c3",
+  "baselines": {
+    "0015G0": {
+      "receipt": "20261116000114",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000114&dcmNo=11657061&eleId=21&offset=442714&length=33986&dtd=dart4.xsd",
+      "documentSha256": "aa15583181c0395db814f9c080bb78dee0c8ffbf080f3aea3d761e4cdd1e9baf",
+      "salesWon": 40989304410,
+      "operatingWon": 2216098334
+    },
+    "033160": {
+      "receipt": "20261113001387",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001387&dcmNo=11655890&eleId=21&offset=178800&length=54257&dtd=dart4.xsd",
+      "documentSha256": "0168cfd633a7d5b79cdf45186bd08b235fd4953c379163178f09888379cbbd78",
+      "salesWon": 1349113689917,
+      "operatingWon": 53529827917
+    },
+    "039030": {
+      "receipt": "20261113000455",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000455&dcmNo=11653520&eleId=21&offset=130185&length=36893&dtd=dart4.xsd",
+      "documentSha256": "903a293f3dd501808fc36afb918c47455d3f6c456311e6bed7156a2d97880e67",
+      "salesWon": 375098508394,
+      "operatingWon": 115940561988
+    },
+    "041830": {
+      "receipt": "20261116000587",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000587&dcmNo=11658208&eleId=21&offset=241733&length=35680&dtd=dart4.xsd",
+      "documentSha256": "f3651cadaf521fb3e5d83158a03346eab1a9084a9c0ce3cd671c9cf9d8fad95b",
+      "salesWon": 212972020658,
+      "operatingWon": 50090615515
+    },
+    "045660": {
+      "receipt": "20261116000986",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000986&dcmNo=11659232&eleId=21&offset=153073&length=38291&dtd=dart4.xsd",
+      "documentSha256": "14ae0e14ec173e65c5f3c1c1657a5b99cc2349197d51cda11338744784345ccb",
+      "salesWon": 142508360666,
+      "operatingWon": 19386061075
+    },
+    "049630": {
+      "receipt": "20261111000099",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261111000099&dcmNo=11648705&eleId=21&offset=243885&length=42522&dtd=dart4.xsd",
+      "documentSha256": "3192f6e8fcef57813d964505e44a5ef8b0aeb8bd15f07149e2d0f6ba09022686",
+      "salesWon": 162763426495,
+      "operatingWon": 26293883575
+    },
+    "053610": {
+      "receipt": "20261113000134",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000134&dcmNo=11652762&eleId=21&offset=267876&length=36969&dtd=dart4.xsd",
+      "documentSha256": "fe344c6b12569eb49c28a624b1eef11e8cd3b3d9a270191795c7f7c679a013b2",
+      "salesWon": 217882582893,
+      "operatingWon": 62960255422
+    },
+    "058470": {
+      "receipt": "20261113000396",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000396&dcmNo=11653394&eleId=23&offset=201677&length=26414&dtd=dart4.xsd",
+      "documentSha256": "439b885cf805018427922f2bd7d2a88ab1c787a468f3ab0d95e694c6e7387706",
+      "salesWon": 325653306490,
+      "operatingWon": 160234208620
+    },
+    "072950": {
+      "receipt": "20261113000120",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000120&dcmNo=11652774&eleId=21&offset=249918&length=35751&dtd=dart4.xsd",
+      "documentSha256": "a56b6ab8bf429411d16e9542210dfe32214581494e5bfe9d263f51d2c998a692",
+      "salesWon": 120329612253,
+      "operatingWon": 10653443501
+    },
+    "080220": {
+      "receipt": "20261113000183",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000183&dcmNo=11652897&eleId=21&offset=268435&length=37674&dtd=dart4.xsd",
+      "documentSha256": "57a1efcd7567ca9c0e12085908f3e0b946407c613f614fef8a2b0cb7a0fa1d29",
+      "salesWon": 816540661494,
+      "operatingWon": 348867044018
+    },
+    "080580": {
+      "receipt": "20261116000105",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000105&dcmNo=11657051&eleId=21&offset=363186&length=39962&dtd=dart4.xsd",
+      "documentSha256": "3062d1aa01dfb063d006c43a8fef90b32cef49d4e85b6171d4b106c835c0a272",
+      "salesWon": 98621883193,
+      "operatingWon": 19158909648
+    },
+    "083650": {
+      "receipt": "20261113000182",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000182&dcmNo=11652891&eleId=21&offset=239832&length=38629&dtd=dart4.xsd",
+      "documentSha256": "4b9d30d86e044cbd9c198645b3c009fc132171ac53b6b5fc3ea18d5a9b30e90f",
+      "salesWon": 863559956628,
+      "operatingWon": 121140070650
+    },
+    "089970": {
+      "receipt": "20261113000301",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=21&offset=244229&length=29601&dtd=dart4.xsd",
+      "documentSha256": "5253c2eeddfa0843cd49923578319778ba81264ec780012e582a56bfc993fb44",
+      "salesWon": 246086250578,
+      "operatingWon": 80091969132
+    },
+    "095610": {
+      "receipt": "20261112000090",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000090&dcmNo=11650534&eleId=21&offset=177197&length=42160&dtd=dart4.xsd",
+      "documentSha256": "7e9d6fa92ae41c29259cedf901f60d2e44d93f30dec016b3b0b9305ada66b8ee",
+      "salesWon": 345056892751,
+      "operatingWon": 72842529790
+    },
+    "098120": {
+      "receipt": "20261116002180",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116002180&dcmNo=11662564&eleId=21&offset=198808&length=28193&dtd=dart4.xsd",
+      "documentSha256": "a18d7452286b2a2625e4ac414733ad7affe9507d6e16b32affe27d90d78ccf83",
+      "salesWon": 117220825882,
+      "operatingWon": 31133078436
+    },
+    "112290": {
+      "receipt": "20261113000747",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000747&dcmNo=11654244&eleId=23&offset=257654&length=25109&dtd=dart4.xsd",
+      "documentSha256": "b601d21a7243b911633dddd27e2bf3056709dd7aa1861fd5edde9086b7763a7f",
+      "salesWon": 82182414161,
+      "operatingWon": 5566937665
+    },
+    "126730": {
+      "receipt": "20261106000210",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261106000210&dcmNo=11644662&eleId=21&offset=301214&length=31705&dtd=dart4.xsd",
+      "documentSha256": "06105dbcb1b8269f678f85e757559322cde589cb8561140698b43639cbf4aa76",
+      "salesWon": 51886228770,
+      "operatingWon": 9910331725
+    },
+    "143540": {
+      "receipt": "20261103000066",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261103000066&dcmNo=11638705&eleId=21&offset=265095&length=32413&dtd=dart4.xsd",
+      "documentSha256": "4ff2bcf7131a806ec99b749893d764bd937dfc409e8ac8488ce5e7c00bd1d53e",
+      "salesWon": 66562731710,
+      "operatingWon": 8058950338
+    },
+    "144960": {
+      "receipt": "20261116000151",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000151&dcmNo=11657141&eleId=21&offset=270282&length=39361&dtd=dart4.xsd",
+      "documentSha256": "bbda59a7eba3ef5ca01ed98dcfac54379311982c301fc38cd0a6c51bb11134d7",
+      "salesWon": 575283787680,
+      "operatingWon": 77524257812
+    },
+    "206640": {
+      "receipt": "20261117000126",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261117000126&dcmNo=11663334&eleId=23&offset=1273114&length=39666&dtd=dart4.xsd",
+      "documentSha256": "a15b4584247d4c0a0550c10911108a2d65e4bc19aebd229baab598175218dd5b",
+      "salesWon": 141223701268,
+      "operatingWon": 23975816622
+    },
+    "213420": {
+      "receipt": "20261113001365",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001365&dcmNo=11655709&eleId=21&offset=205470&length=33879&dtd=dart4.xsd",
+      "documentSha256": "d7f51d093549c2a9ac037e1293a1217761b511bd4e9f9d92fa8691884e583e58",
+      "salesWon": 274235974205,
+      "operatingWon": 59551401439
+    },
+    "214450": {
+      "receipt": "20261113001686",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001686&dcmNo=11656743&eleId=21&offset=258954&length=46693&dtd=dart4.xsd",
+      "documentSha256": "90fa1d19219f0e5786342444ca4199b5fe5726cad4eca680efd10196ec46529c",
+      "salesWon": 496347154830,
+      "operatingWon": 186389299055
+    },
+    "218410": {
+      "receipt": "20261116000174",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000174&dcmNo=11657108&eleId=21&offset=297165&length=34134&dtd=dart4.xsd",
+      "documentSha256": "50f503b4031b30236995ce715089edb36494846405d3532f2ca8e7dc5760dc19",
+      "salesWon": 165650815883,
+      "operatingWon": 40595081802
+    },
+    "219130": {
+      "receipt": "20261116000909",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000909&dcmNo=11659050&eleId=23&offset=175453&length=21248&dtd=dart4.xsd",
+      "documentSha256": "9d691a5c65a6effb66d8a0a525627c2ac9bc1f2639c88ef1cdd068e1d9a569b3",
+      "salesWon": 95039927525,
+      "operatingWon": 18919632003
+    },
+    "220260": {
+      "receipt": "20261113000015",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000015&dcmNo=11652564&eleId=23&offset=278492&length=24749&dtd=dart4.xsd",
+      "documentSha256": "ae31c44a41c5607a4294431f2acdae0c37024521c3b78a9c0649448dd086da0e",
+      "salesWon": 66613131657,
+      "operatingWon": 9764742113
+    },
+    "222800": {
+      "receipt": "20261113000938",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000938&dcmNo=11654699&eleId=21&offset=398390&length=34302&dtd=dart4.xsd",
+      "documentSha256": "d85be76ab67d34ec7cb2cac35cd9bf42ec3a8a1546733645b8c815da3f89afc6",
+      "salesWon": 1472869833291,
+      "operatingWon": 178387078735
+    },
+    "226400": {
+      "receipt": "20261116000288",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000288&dcmNo=11657468&eleId=21&offset=330404&length=35054&dtd=dart4.xsd",
+      "documentSha256": "9db6c0e3bec9daf97abfdf8cbfa9a32a9f88e1d210bf4d14d257828d9c25c9cd",
+      "salesWon": 39755844886,
+      "operatingWon": 7447765821
+    },
+    "227950": {
+      "receipt": "20261113001062",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001062&dcmNo=11655008&eleId=21&offset=325256&length=48282&dtd=dart4.xsd",
+      "documentSha256": "2ca3b14e1d72b3bd14b866c52b995b8f31d7ae8cf5a60e460e7883601b47ded7",
+      "salesWon": 49544866754,
+      "operatingWon": 24404876718
+    },
+    "236200": {
+      "receipt": "20261116000862",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000862&dcmNo=11658915&eleId=21&offset=180064&length=35504&dtd=dart4.xsd",
+      "documentSha256": "7d87c83f00b76e5ee7079cfee7a35f92a01d48eb2e53c5a857cd3f6879a87fd5",
+      "salesWon": 104300955211,
+      "operatingWon": 21214408192
+    },
+    "241770": {
+      "receipt": "20261116002233",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116002233&dcmNo=11662753&eleId=21&offset=292661&length=47391&dtd=dart4.xsd",
+      "documentSha256": "833ed7b3141e284684ba24d96d490c605b3f87cfe9546421f5034bd6258f570f",
+      "salesWon": 80170913475,
+      "operatingWon": 13079775195
+    },
+    "247660": {
+      "receipt": "20261116000848",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000848&dcmNo=11658881&eleId=23&offset=272617&length=20518&dtd=dart4.xsd",
+      "documentSha256": "624e069d0cd8e35f9339a76ca5b6cf86d1bade9bfd268d9a87589f31a3339d1b",
+      "salesWon": 6658029414,
+      "operatingWon": 767803594
+    },
+    "252990": {
+      "receipt": "20261113000516",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000516&dcmNo=11653650&eleId=23&offset=269350&length=23635&dtd=dart4.xsd",
+      "documentSha256": "ab6d632a91e32f6da7e996b311f249b677f0b3dc24df852a4c6317810ef82e99",
+      "salesWon": 90650952836,
+      "operatingWon": 28381078511
+    },
+    "278470": {
+      "receipt": "20261113001366",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001366&dcmNo=11655713&eleId=21&offset=153061&length=41779&dtd=dart4.xsd",
+      "documentSha256": "68a5bbfb93b99e79d75586751e57bce37a7647f2ff35f7806470d64d4c30602d",
+      "salesWon": 2134003722198,
+      "operatingWon": 503464696485
+    },
+    "297570": {
+      "receipt": "20261112000331",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000331&dcmNo=11651068&eleId=21&offset=318099&length=28305&dtd=dart4.xsd",
+      "documentSha256": "d4ab528e59331d836f548c61a83dc57eae8a902bf18959b0e7d28ebd18738096",
+      "salesWon": 53798056068,
+      "operatingWon": 10607707049
+    },
+    "307280": {
+      "receipt": "20261113000192",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000192&dcmNo=11652916&eleId=21&offset=377997&length=30225&dtd=dart4.xsd",
+      "documentSha256": "2531ad22d7fe285024f22bcefa78056f4c6a380cfe23aae0b598141abdcea08b",
+      "salesWon": 29995127454,
+      "operatingWon": 7831609532
+    },
+    "319660": {
+      "receipt": "20261113000392",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000392&dcmNo=11653381&eleId=21&offset=204704&length=35162&dtd=dart4.xsd",
+      "documentSha256": "34cb52ec7a2ead005e007b770cae32e94675698f0453930d2baa72945af0fd52",
+      "salesWon": 529731301347,
+      "operatingWon": 165147887762
+    },
+    "417840": {
+      "receipt": "20261113000008",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000008&dcmNo=11652525&eleId=21&offset=372279&length=32244&dtd=dart4.xsd",
+      "documentSha256": "b3039f5d40d62e5ecb74cf8b7b89e1ffec419c9c2f13f21045b3e8826e8ccbdb",
+      "salesWon": 73228441623,
+      "operatingWon": 20607065344
+    },
+    "458870": {
+      "receipt": "20261113001542",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001542&dcmNo=11656341&eleId=21&offset=297025&length=30798&dtd=dart4.xsd",
+      "documentSha256": "9f57ef22d9c885f17f47fe7a5f6f6df9888eec91037bdcd5a6d279fe7b11ffaf",
+      "salesWon": 70677536824,
+      "operatingWon": 24904425610
+    },
+    "483650": {
+      "receipt": "20261116000110",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000110&dcmNo=11657057&eleId=21&offset=173409&length=35243&dtd=dart4.xsd",
+      "documentSha256": "389caaf4ec5d6f2b31f1d15f32019d89f977807099f93cd0771f846f2b3f77aa",
+      "salesWon": 513694175286,
+      "operatingWon": 125755821827
+    },
+    "493330": {
+      "receipt": "20261112000094",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000094&dcmNo=11650539&eleId=21&offset=394841&length=34989&dtd=dart4.xsd",
+      "documentSha256": "0f3e8fc3b6225c986c19be4888485202a13ca3b1e4f4858dba379a17006f04f6",
+      "salesWon": 51664286243,
+      "operatingWon": 8647034923
+    }
+  },
+  "unverified": {}
+}

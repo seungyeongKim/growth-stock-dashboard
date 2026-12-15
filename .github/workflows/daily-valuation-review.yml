@@ -35,6 +35,7 @@ jobs:
       - name: Test valuation and dashboard contracts
         run: |
           python3 -B -m unittest discover -s scripts/shadow -p 'test_*.py'
+          python3 -B -m unittest discover -s scripts -p test_growth_selection_audit.py
           node --test scripts/test-dashboard-growth-review.js
           node scripts/check-dashboard.js index.html
       - name: Verify OpenDART access
@@ -67,6 +68,19 @@ jobs:
           python3 -Bu scripts/shadow/publish-growth-review.py "${args[@]}"
           git add -- data/daily-valuation-review.json
           if git diff --cached --quiet; then exit 0; fi
+          if [[ -f research/growth-selection-latest.json ]]; then
+            report="$RUNNER_TEMP/growth-selection-handoff.json"
+            if review_date="$(python3 -c 'import json; print(json.load(open("data/daily-valuation-review.json"))["asOf"])')" \
+              && python3 -Bu scripts/growth_selection_audit.py \
+                --scan data/market-growth-scan.json --audit research/growth-selection-latest.json \
+                --review data/daily-valuation-review.json --expected-review-date "$review_date" --output "$report" \
+              && mv -- "$report" research/growth-selection-handoff-latest.json \
+              && git add -- research/growth-selection-handoff-latest.json; then
+              echo "Selection handoff archived for $review_date."
+            else
+              echo "::warning::Selection handoff could not be saved; the daily valuation data will still be published."
+            fi
+          fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update daily growth valuation review"
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Retain the replay verification

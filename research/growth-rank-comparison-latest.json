@@ -1,0 +1,855 @@
+{
+  "mode": "researchOnlyFrozenRankComparison",
+  "scanAt": "2026-12-15T16:00:18+09:00",
+  "auditSha256": "e1ba5b540582c362221310753ac437916e20e48599ddebd3d0eb9a42522174c3",
+  "executionEnabled": false,
+  "shortlistedCount": 59,
+  "rankCutoffCount": 76,
+  "exactGroupsWithBothSides": 14,
+  "maximumPairsBeforeSizeCheck": 17,
+  "candidatesInSharedGroups": 40,
+  "verifiedBaselines": 40,
+  "pairs": [
+    {
+      "comparisonGroup": {
+        "track": "salesImproving",
+        "market": "KOSDAQ",
+        "industry": "전자부품 제조업",
+        "scope": "CFS"
+      },
+      "shortlisted": "080580",
+      "rankCutoff": "072950",
+      "salesRatio": 1.2201,
+      "shortlistedBaseline": {
+        "receipt": "20261116000105",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000105&dcmNo=11657051&eleId=21&offset=363186&length=39962&dtd=dart4.xsd",
+        "documentSha256": "3062d1aa01dfb063d006c43a8fef90b32cef49d4e85b6171d4b106c835c0a272",
+        "salesWon": 98621883193,
+        "operatingWon": 19158909648
+      },
+      "rankCutoffBaseline": {
+        "receipt": "20261113000120",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000120&dcmNo=11652774&eleId=21&offset=249918&length=35751&dtd=dart4.xsd",
+        "documentSha256": "a56b6ab8bf429411d16e9542210dfe32214581494e5bfe9d263f51d2c998a692",
+        "salesWon": 120329612253,
+        "operatingWon": 10653443501
+      }
+    },
+    {
+      "comparisonGroup": {
+        "track": "verified",
+        "market": "KOSDAQ",
+        "industry": "특수 목적용 기계 제조업",
+        "scope": "CFS"
+      },
+      "shortlisted": "053610",
+      "rankCutoff": "039030",
+      "salesRatio": 1.7216,
+      "shortlistedBaseline": {
+        "receipt": "20261113000134",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000134&dcmNo=11652762&eleId=21&offset=267876&length=36969&dtd=dart4.xsd",
+        "documentSha256": "fe344c6b12569eb49c28a624b1eef11e8cd3b3d9a270191795c7f7c679a013b2",
+        "salesWon": 217882582893,
+        "operatingWon": 62960255422
+      },
+      "rankCutoffBaseline": {
+        "receipt": "20261113000455",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000455&dcmNo=11653520&eleId=21&offset=130185&length=36893&dtd=dart4.xsd",
+        "documentSha256": "903a293f3dd501808fc36afb918c47455d3f6c456311e6bed7156a2d97880e67",
+        "salesWon": 375098508394,
+        "operatingWon": 115940561988
+      }
+    },
+    {
+      "comparisonGroup": {
+        "track": "verified",
+        "market": "KOSDAQ",
+        "industry": "특수 목적용 기계 제조업",
+        "scope": "CFS"
+      },
+      "shortlisted": "089970",
+      "rankCutoff": "095610",
+      "salesRatio": 1.4022,
+      "shortlistedBaseline": {
+        "receipt": "20261113000301",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=21&offset=244229&length=29601&dtd=dart4.xsd",
+        "documentSha256": "5253c2eeddfa0843cd49923578319778ba81264ec780012e582a56bfc993fb44",
+        "salesWon": 246086250578,
+        "operatingWon": 80091969132
+      },
+      "rankCutoffBaseline": {
+        "receipt": "20261112000090",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000090&dcmNo=11650534&eleId=21&offset=177197&length=42160&dtd=dart4.xsd",
+        "documentSha256": "7e9d6fa92ae41c29259cedf901f60d2e44d93f30dec016b3b0b9305ada66b8ee",
+        "salesWon": 345056892751,
+        "operatingWon": 72842529790
+      }
+    },
+    {
+      "comparisonGroup": {
+        "track": "verified",
+        "market": "KOSDAQ",
+        "industry": "의료용 기기 제조업",
+        "scope": "CFS"
+      },
+      "shortlisted": "458870",
+      "rankCutoff": "226400",
+      "salesRatio": 1.7778,
+      "shortlistedBaseline": {
+        "receipt": "20261113001542",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001542&dcmNo=11656341&eleId=21&offset=297025&length=30798&dtd=dart4.xsd",
+        "documentSha256": "9f57ef22d9c885f17f47fe7a5f6f6df9888eec91037bdcd5a6d279fe7b11ffaf",
+        "salesWon": 70677536824,
+        "operatingWon": 24904425610
+      },
+      "rankCutoffBaseline": {
+        "receipt": "20261116000288",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000288&dcmNo=11657468&eleId=21&offset=330404&length=35054&dtd=dart4.xsd",
+        "documentSha256": "9db6c0e3bec9daf97abfdf8cbfa9a32a9f88e1d210bf4d14d257828d9c25c9cd",
+        "salesWon": 39755844886,
+        "operatingWon": 7447765821
+      }
+    },
+    {
+      "comparisonGroup": {
+        "track": "salesImproving",
+        "market": "KOSDAQ",
+        "industry": "일반 목적용 기계 제조업",
+        "scope": "CFS"
+      },
+      "shortlisted": "493330",
+      "rankCutoff": "045660",
+      "salesRatio": 2.7584,
+      "shortlistedBaseline": {
+        "receipt": "20261112000094",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000094&dcmNo=11650539&eleId=21&offset=394841&length=34989&dtd=dart4.xsd",
+        "documentSha256": "0f3e8fc3b6225c986c19be4888485202a13ca3b1e4f4858dba379a17006f04f6",
+        "salesWon": 51664286243,
+        "operatingWon": 8647034923
+      },
+      "rankCutoffBaseline": {
+        "receipt": "20261116000986",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000986&dcmNo=11659232&eleId=21&offset=153073&length=38291&dtd=dart4.xsd",
+        "documentSha256": "14ae0e14ec173e65c5f3c1c1657a5b99cc2349197d51cda11338744784345ccb",
+        "salesWon": 142508360666,
+        "operatingWon": 19386061075
+      }
+    },
+    {
+      "comparisonGroup": {
+        "track": "verified",
+        "market": "KOSDAQ",
+        "industry": "전자부품 제조업",
+        "scope": "CFS"
+      },
+      "shortlisted": "098120",
+      "rankCutoff": "213420",
+      "salesRatio": 2.3395,
+      "shortlistedBaseline": {
+        "receipt": "20261116002180",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116002180&dcmNo=11662564&eleId=21&offset=198808&length=28193&dtd=dart4.xsd",
+        "documentSha256": "a18d7452286b2a2625e4ac414733ad7affe9507d6e16b32affe27d90d78ccf83",
+        "salesWon": 117220825882,
+        "operatingWon": 31133078436
+      },
+      "rankCutoffBaseline": {
+        "receipt": "20261113001365",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001365&dcmNo=11655709&eleId=21&offset=205470&length=33879&dtd=dart4.xsd",
+        "documentSha256": "d7f51d093549c2a9ac037e1293a1217761b511bd4e9f9d92fa8691884e583e58",
+        "salesWon": 274235974205,
+        "operatingWon": 59551401439
+      }
+    },
+    {
+      "comparisonGroup": {
+        "track": "salesImproving",
+        "market": "KOSDAQ",
+        "industry": "기타 화학제품 제조업",
+        "scope": "OFS"
+      },
+      "shortlisted": "220260",
+      "rankCutoff": "112290",
+      "salesRatio": 1.2337,
+      "shortlistedBaseline": {
+        "receipt": "20261113000015",
+        "scope": "OFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000015&dcmNo=11652564&eleId=23&offset=278492&length=24749&dtd=dart4.xsd",
+        "documentSha256": "ae31c44a41c5607a4294431f2acdae0c37024521c3b78a9c0649448dd086da0e",
+        "salesWon": 66613131657,
+        "operatingWon": 9764742113
+      },
+      "rankCutoffBaseline": {
+        "receipt": "20261113000747",
+        "scope": "OFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000747&dcmNo=11654244&eleId=23&offset=257654&length=25109&dtd=dart4.xsd",
+        "documentSha256": "b601d21a7243b911633dddd27e2bf3056709dd7aa1861fd5edde9086b7763a7f",
+        "salesWon": 82182414161,
+        "operatingWon": 5566937665
+      }
+    },
+    {
+      "comparisonGroup": {
+        "track": "verified",
+        "market": "KOSDAQ",
+        "industry": "통신 및 방송 장비 제조업",
+        "scope": "CFS"
+      },
+      "shortlisted": "297570",
+      "rankCutoff": "236200",
+      "salesRatio": 1.9387,
+      "shortlistedBaseline": {
+        "receipt": "20261112000331",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000331&dcmNo=11651068&eleId=21&offset=318099&length=28305&dtd=dart4.xsd",
+        "documentSha256": "d4ab528e59331d836f548c61a83dc57eae8a902bf18959b0e7d28ebd18738096",
+        "salesWon": 53798056068,
+        "operatingWon": 10607707049
+      },
+      "rankCutoffBaseline": {
+        "receipt": "20261116000862",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000862&dcmNo=11658915&eleId=21&offset=180064&length=35504&dtd=dart4.xsd",
+        "documentSha256": "7d87c83f00b76e5ee7079cfee7a35f92a01d48eb2e53c5a857cd3f6879a87fd5",
+        "salesWon": 104300955211,
+        "operatingWon": 21214408192
+      }
+    }
+  ],
+  "unmatched": {
+    "000660": {
+      "name": "SK하이닉스",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "001540": {
+      "name": "안국약품",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "0015G0": {
+      "name": "그린광학",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "003100": {
+      "name": "선광",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "003230": {
+      "name": "삼양식품",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "003350": {
+      "name": "한국화장품제조",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "005690": {
+      "name": "파미셀",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "005930": {
+      "name": "삼성전자",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "007660": {
+      "name": "이수페타시스",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "013030": {
+      "name": "하이록코리아",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "019210": {
+      "name": "와이지-원",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "021050": {
+      "name": "서원",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "021240": {
+      "name": "코웨이",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "025560": {
+      "name": "미래산업",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "030190": {
+      "name": "NICE평가정보",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "031330": {
+      "name": "에스에이엠티",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "033160": {
+      "name": "엠케이전자",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "033240": {
+      "name": "자화전자",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "033780": {
+      "name": "케이티앤지",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "033790": {
+      "name": "피노",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "035420": {
+      "name": "NAVER",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "036120": {
+      "name": "서울평가정보",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "036170": {
+      "name": "에이치엠넥스",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "036620": {
+      "name": "감성코퍼레이션",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "036710": {
+      "name": "심텍홀딩스",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "037460": {
+      "name": "삼지전자",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "037710": {
+      "name": "광주신세계",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "039200": {
+      "name": "오스코텍",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "041520": {
+      "name": "이엘씨",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "041830": {
+      "name": "인바디",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "042660": {
+      "name": "한화오션",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "049630": {
+      "name": "재영솔루텍",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "052600": {
+      "name": "한네트",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "053300": {
+      "name": "한국정보인증",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "054950": {
+      "name": "제이브이엠",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "058470": {
+      "name": "리노공업",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "062040": {
+      "name": "산일전기",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "064350": {
+      "name": "현대로템",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "064760": {
+      "name": "티씨케이",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "064850": {
+      "name": "에프앤가이드",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "067310": {
+      "name": "하나마이크론",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "068270": {
+      "name": "셀트리온",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "068930": {
+      "name": "디지털대성",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "071970": {
+      "name": "HD현대마린엔진",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "080220": {
+      "name": "제주반도체",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "082920": {
+      "name": "비츠로셀",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "083650": {
+      "name": "비에이치아이",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "085310": {
+      "name": "엔케이",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "086960": {
+      "name": "MDS테크",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "092460": {
+      "name": "한라IMS",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "093190": {
+      "name": "빅솔론",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "095340": {
+      "name": "ISC",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "099410": {
+      "name": "동방선기",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "099430": {
+      "name": "바이오플러스",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "103590": {
+      "name": "일진전기",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "114450": {
+      "name": "그린생명과학",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "121600": {
+      "name": "나노신소재",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "126730": {
+      "name": "코칩",
+      "stage": "shortlisted",
+      "reason": "eligibleCounterpartAlreadyUsed"
+    },
+    "128660": {
+      "name": "피제이메탈",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "128940": {
+      "name": "한미약품",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "130580": {
+      "name": "나이스디앤비",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "131290": {
+      "name": "티에스이",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "134380": {
+      "name": "미원화학",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "134580": {
+      "name": "엔키AX",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "137940": {
+      "name": "넥스트아이",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "143540": {
+      "name": "영우디에스피",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "144960": {
+      "name": "뉴파워프라즈마",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "166090": {
+      "name": "하나머티리얼즈",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "170920": {
+      "name": "엘티씨",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "192080": {
+      "name": "더블유게임즈",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "196170": {
+      "name": "알테오젠",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "204610": {
+      "name": "티쓰리",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "206640": {
+      "name": "바디텍메드",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "207940": {
+      "name": "삼성바이오로직스",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "214450": {
+      "name": "파마리서치",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "216050": {
+      "name": "인크로스",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "218410": {
+      "name": "RFHIC",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "219130": {
+      "name": "타이거일렉",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "222420": {
+      "name": "쎄노텍",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "222800": {
+      "name": "심텍",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "227950": {
+      "name": "엔투텍",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "241770": {
+      "name": "메카로",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "247660": {
+      "name": "나노씨엠에스",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "252990": {
+      "name": "샘씨엔에스",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "254490": {
+      "name": "미래반도체",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "257720": {
+      "name": "실리콘투",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "260970": {
+      "name": "에스앤디",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "265560": {
+      "name": "영화테크",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "267260": {
+      "name": "HD현대일렉트릭",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "273060": {
+      "name": "와이즈버즈",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "278470": {
+      "name": "에이피알",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "290560": {
+      "name": "파라택시스이더리움",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "300080": {
+      "name": "플리토",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "303360": {
+      "name": "프로티아",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "307280": {
+      "name": "원바이오젠",
+      "stage": "rankCutoff",
+      "reason": "revenueOutsideThreefold"
+    },
+    "317450": {
+      "name": "명인제약",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "319660": {
+      "name": "피에스케이",
+      "stage": "rankCutoff",
+      "reason": "eligibleCounterpartAlreadyUsed"
+    },
+    "323350": {
+      "name": "다원넥스뷰",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "326030": {
+      "name": "에스케이바이오팜",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "329180": {
+      "name": "HD현대중공업",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "347740": {
+      "name": "피엔케이피부임상연구센타",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "357550": {
+      "name": "석경에이티",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "368770": {
+      "name": "파이버프로",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "389260": {
+      "name": "대명에너지",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "396470": {
+      "name": "워트",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "417840": {
+      "name": "저스템",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    },
+    "418470": {
+      "name": "KT밀리의서재",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "419120": {
+      "name": "산돌",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "424980": {
+      "name": "마이크로투나노",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "439260": {
+      "name": "대한조선",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "443060": {
+      "name": "HD현대마린솔루션",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "445180": {
+      "name": "퓨릿",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "451250": {
+      "name": "삐아",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "452430": {
+      "name": "사피엔반도체",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "461300": {
+      "name": "아이스크림미디어",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "476080": {
+      "name": "M83",
+      "stage": "shortlisted",
+      "reason": "noExactGroupMatch"
+    },
+    "481070": {
+      "name": "에이유브랜즈",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "482630": {
+      "name": "삼양엔씨켐",
+      "stage": "rankCutoff",
+      "reason": "noExactGroupMatch"
+    },
+    "483650": {
+      "name": "달바글로벌",
+      "stage": "shortlisted",
+      "reason": "revenueOutsideThreefold"
+    }
+  },
+  "unmatchedCounts": {
+    "noExactGroupMatch": 95,
+    "revenueOutsideThreefold": 22,
+    "eligibleCounterpartAlreadyUsed": 2
+  },
+  "futureOutcome": {
+    "samePeriodEnd": "2029-09-30",
+    "condition": "Both revenue and operating profit grow at least 10% CAGR.",
+    "status": "notMeasured"
+  },
+  "scope": "Exact route, board, industry and accounting basis; no reused controls; starting revenue within 3x.",
+  "planSha256": "eca4504c9b39733b344e9ae93a74b5a7ff75fc7ae2e6204dfd5840c4d19b7d11"
+}

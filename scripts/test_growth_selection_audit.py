@@ -91,6 +91,16 @@ class SelectionAuditTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicting daily review"):
             audit.summarize(published, [feed("2026-12-11", {}), feed("2026-12-11", {FIRST: {}})])
 
+    def test_expected_handoff_distinguishes_unpublished_day_from_wrong_scan(self):
+        expected = "2026-12-15"
+        old = feed("2026-12-14", {})
+        wrong = feed(expected, {}, "2026-12-09T20:11:00+09:00")
+        correct = feed(expected, {FIRST: reviewed("held", "valuationEvidencePending", "autoDilutionUnresolved")})
+        self.assertEqual(audit.handoff_status(scan(), [old], expected)["status"], "dailyReviewNotPublished")
+        self.assertEqual(audit.handoff_status(scan(), [old, wrong], expected)["status"], "marketScanMismatch")
+        self.assertEqual(audit.handoff_status(scan(), [old, correct], expected)["handoffCounts"],
+                         {"reviewEvidencePending": 1, "handoffNotObserved": 1})
+
 
 if __name__ == "__main__":
     unittest.main()
