@@ -1,0 +1,27 @@
+name: Growth cash tax diagnostic (read only)
+
+on:
+  push:
+    branches: [diagnostics/growth-cash-tax-dec14]
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare original receipts with OpenDART cash-flow accounts
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/shadow/audit-cash-tax-dec14.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-cash-tax-dec14
+          path: growth-cash-tax-dec14.json
+          retention-days: 7
+          if-no-files-found: error
