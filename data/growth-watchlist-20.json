@@ -133,29 +133,29 @@
       ]
     },
     {
-      "code": "053800",
-      "name": "안랩",
-      "industry": "보안 소프트웨어",
-      "group": "watch",
-      "priority": 11,
-      "reviewFocus": [
-        "ARR",
-        "중동 매출",
-        "제로트러스트",
-        "OPM"
-      ]
-    },
-    {
       "code": "018290",
       "name": "브이티",
       "industry": "K뷰티 브랜드",
       "group": "watch",
-      "priority": 12,
+      "priority": 11,
       "reviewFocus": [
         "PDRN",
         "미국/유럽",
         "마케팅비",
         "OPM 반등"
+      ]
+    },
+    {
+      "code": "214150",
+      "name": "클래시스",
+      "industry": "미용 의료기기",
+      "group": "watch",
+      "priority": 12,
+      "reviewFocus": [
+        "소모품 매출",
+        "브라질",
+        "미국/유럽",
+        "OPM 44%"
       ]
     },
     {
@@ -172,29 +172,29 @@
       ]
     },
     {
-      "code": "214150",
-      "name": "클래시스",
-      "industry": "미용 의료기기",
-      "group": "watch",
-      "priority": 14,
-      "reviewFocus": [
-        "소모품 매출",
-        "브라질",
-        "미국/유럽",
-        "OPM 44%"
-      ]
-    },
-    {
       "code": "251970",
       "name": "펌텍코리아",
       "industry": "화장품 용기",
       "group": "watch",
-      "priority": 15,
+      "priority": 14,
       "reviewFocus": [
         "4공장",
         "고객 주문",
         "원가율",
         "해외 고객"
+      ]
+    },
+    {
+      "code": "053800",
+      "name": "안랩",
+      "industry": "보안 소프트웨어",
+      "group": "watch",
+      "priority": 15,
+      "reviewFocus": [
+        "ARR",
+        "중동 매출",
+        "제로트러스트",
+        "OPM"
       ]
     },
     {
@@ -263,5 +263,5 @@
       ]
     }
   ],
-  "selectionUpdatedAt": "2026-12-12T12:41:43"
+  "selectionUpdatedAt": "2026-12-15T16:55:32"
 }

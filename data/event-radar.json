@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:41:40",
+  "updatedAt": "2026-12-15T16:55:30",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -12,19 +12,9 @@
     "192080": {
       "code": "192080",
       "name": "더블유게임즈",
-      "status": "주의",
-      "headline": "사업구조: [기재정정]주요사항보고서(타법인주식및출자증권양수결정)",
-      "items": [
-        {
-          "date": "20261211",
-          "title": "[기재정정]주요사항보고서(타법인주식및출자증권양수결정)",
-          "receiptNo": "20261211000532",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000532",
-          "category": "사업구조",
-          "severity": "주의",
-          "impact": "성장 논리와 자본배분 영향 확인"
-        }
-      ]
+      "status": "변화 없음",
+      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
+      "items": []
     },
     "196170": {
       "code": "196170",
@@ -78,23 +68,80 @@
     "267260": {
       "code": "267260",
       "name": "HD현대일렉트릭",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "정보",
+      "headline": "일반 공시: 주주명부폐쇄기간또는기준일설정              ",
+      "items": [
+        {
+          "date": "20261215",
+          "title": "주주명부폐쇄기간또는기준일설정              ",
+          "receiptNo": "20261215801498",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801498",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        },
+        {
+          "date": "20261215",
+          "title": "동일인등출자계열회사와의상품ㆍ용역거래",
+          "receiptNo": "20261215000394",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000394",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        }
+      ]
     },
     "278470": {
       "code": "278470",
       "name": "에이피알",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "주의",
+      "headline": "사업구조: [기재정정]주요사항보고서(타법인주식및출자증권양수결정)",
+      "items": [
+        {
+          "date": "20261215",
+          "title": "주주명부폐쇄기간또는기준일설정              ",
+          "receiptNo": "20261215801358",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801358",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        },
+        {
+          "date": "20261215",
+          "title": "단기차입금증가결정              ",
+          "receiptNo": "20261215801177",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801177",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        },
+        {
+          "date": "20261215",
+          "title": "[기재정정]주요사항보고서(타법인주식및출자증권양수결정)",
+          "receiptNo": "20261215000266",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000266",
+          "category": "사업구조",
+          "severity": "주의",
+          "impact": "성장 논리와 자본배분 영향 확인"
+        }
+      ]
     },
     "000660": {
       "code": "000660",
       "name": "SK하이닉스",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "정보",
+      "headline": "일반 공시: 주주명부폐쇄기간또는기준일설정              ",
+      "items": [
+        {
+          "date": "20261215",
+          "title": "주주명부폐쇄기간또는기준일설정              ",
+          "receiptNo": "20261215801205",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801205",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        }
+      ]
     },
     "003230": {
       "code": "003230",
