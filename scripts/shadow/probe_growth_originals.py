@@ -8,11 +8,34 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from types import SimpleNamespace
+from urllib.error import HTTPError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import growth_note_progress as progress
 
 publisher = importlib.import_module("publish-growth-review")
 INCIDENT = "1933aa4c23268d94ac27d7cf4ddf2455de9acabe"
+
+
+class NoRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def native_fetch(url, params, *, attempts, timeout):
+    allowed = {f"{base}/document.xml" for base in (publisher.scan.DART, publisher.scan.DART_ENGLISH)}
+    if url not in allowed or attempts != 1:
+        raise ValueError("Unexpected native diagnostic request")
+    try:
+        request = Request(f"{url}?{urlencode(params)}", headers={"User-Agent": "growth-stock-dashboard/1.0"})
+        with build_opener(NoRedirects()).open(request, timeout=timeout) as response:
+            return response.read(publisher.filings.notes.MAX_ZIP + 1)
+    except HTTPError as error:
+        raise RuntimeError(f"{urlsplit(url).path}: HTTP {error.code}") from None
+    except OSError:
+        raise OSError("OpenDART native diagnostic transport failed") from None
 
 
 def published(name):
@@ -73,12 +96,36 @@ def main():
     if args.resume_pass == 2 and set(checkpoint["items"]) != set(receipts):
         raise ValueError("First pass did not cover the original incident roster")
     states = {}
+    selected_client = "recordedArchive" if args.resume_pass == 2 else "scheduledClient"
+    transport = publisher.scan
+    preflight = {}
+    if args.resume_pass == 1:
+        receipt = min(receipts)
+        fetched = publisher.filings.fetch_original(receipt, through, transport, key)
+        preflight["scheduledClient"] = fetched.get("sourceAttempts", [])
+        if fetched.get("issue") == "originalDocumentTransportFailed" and all(
+                a.get("issue") == "originalDocumentTransportFailed" for a in preflight["scheduledClient"]):
+            transport = SimpleNamespace(DART=publisher.scan.DART, DART_ENGLISH=publisher.scan.DART_ENGLISH,
+                                        fetch=native_fetch)
+            fetched = publisher.filings.fetch_original(receipt, through, transport, key)
+            selected_client = "nativeDiagnosticClient"
+            preflight[selected_client] = fetched.get("sourceAttempts", [])
+        print(json.dumps({"stage": "originalTransportPreflight", "receipt": receipt, "attemptsByClient": preflight,
+                          "client": selected_client, "result": fetched.get("issue", "verifiedArchive")}), flush=True)
+        if "issue" in fetched:
+            raise SystemExit("Cannot fetch one verified original; remaining requests were not made")
 
     def one(receipt):
         prior = checkpoint.get("items", {}).get(receipt, {})
-        raw = prior["archive"] if args.resume_pass == 2 else publisher.filings.fetch_original(receipt, through, publisher.scan, key)
+        if args.resume_pass == 2:
+            raw = prior["archive"]
+        elif args.resume_pass == 1 and receipt == min(receipts):
+            raw = fetched
+        else:
+            raw = publisher.filings.fetch_original(receipt, through, transport, key)
         observed = {"receipt": receipt, "source": publisher.filings.PUBLIC_DOC + receipt,
                     "attempts": [] if args.resume_pass == 2 else raw.get("sourceAttempts", []),
+                    "transportClient": selected_client,
                     "archiveFromFirstPass": args.resume_pass == 2} | receipts[receipt]
         if "issue" in raw:
             return observed | {"result": raw["issue"]}
@@ -123,13 +170,14 @@ def main():
             raise ValueError("Cannot claim two-pass proof with unreadable originals")
         if args.resume_pass == 1:
             with path.open("x", encoding="utf-8") as file:
-                json.dump({"incident": INCIDENT, "pass": 1, "items": states}, file)
+                json.dump({"incident": INCIDENT, "pass": 1, "items": states, "originClient": selected_client}, file)
         pages = [row["resumptionProof"] for row in results]
         print(json.dumps({"stage": "realReceiptResumptionProof", "simulatedPass": args.resume_pass,
                           "receipts": len(pages), "indexedThisPass": sum(x["indexedNow"] for x in pages),
                           "receiptsWithNewItems": sum(x["indexedNow"] > 0 for x in pages),
                           "remainingUnindexed": sum(x["remainingUnindexed"] for x in pages),
                           "checkpointReused": sum(x["priorCheckpointReused"] for x in pages),
+                          "originClient": checkpoint.get("originClient", selected_client),
                           "clearedForValuation": 0, "executionEnabled": False}), flush=True)
     print(json.dumps({"stage": "readOnlyOriginalDiagnosis", "incident": INCIDENT, "executionEnabled": False,
                       "runsValuation": False, "publishesData": False, "results": dict(Counter(r["result"] for r in results)),
