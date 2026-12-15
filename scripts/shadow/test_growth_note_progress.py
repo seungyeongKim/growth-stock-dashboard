@@ -1,6 +1,5 @@
 from copy import deepcopy
 import unittest
-from unittest.mock import patch
 
 import growth_note_progress as progress
 from test_build_growth_paper_evidence import original

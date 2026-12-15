@@ -59,7 +59,7 @@ def main():
         elif path.exists():
             parser.error("first pass requires an unused checkpoint path")
     key = os.getenv("DART_API_KEY") or os.getenv("OPENDART_API_KEY")
-    if not key:
+    if not key and args.resume_pass != 2:
         raise SystemExit("OpenDART credential is unavailable")
     feed = published("data/daily-valuation-review.json")
     handoff = published("research/growth-selection-handoff-latest.json")
@@ -75,14 +75,18 @@ def main():
     states = {}
 
     def one(receipt):
-        raw = publisher.filings.fetch_original(receipt, through, publisher.scan, key)
+        prior = checkpoint.get("items", {}).get(receipt, {})
+        raw = prior["archive"] if args.resume_pass == 2 else publisher.filings.fetch_original(receipt, through, publisher.scan, key)
         observed = {"receipt": receipt, "source": publisher.filings.PUBLIC_DOC + receipt,
-                    "attempts": raw.get("sourceAttempts", [])} | receipts[receipt]
+                    "attempts": [] if args.resume_pass == 2 else raw.get("sourceAttempts", []),
+                    "archiveFromFirstPass": args.resume_pass == 2} | receipts[receipt]
         if "issue" in raw:
             return observed | {"result": raw["issue"]}
         try:
-            body = publisher.filings.notes.unwrap(
-                base64.b64decode(raw["zipBase64"], validate=True), receipt)
+            zipped = base64.b64decode(raw["zipBase64"], validate=True)
+            if publisher.filings.notes.sha(zipped) != raw["archiveSha256"]:
+                raise ValueError("Original archive hash mismatch")
+            body = publisher.filings.notes.unwrap(zipped, receipt)
             text = publisher.filings.notes.text_bytes(body)
         except (OSError, ValueError, TypeError):
             return observed | {"result": "originalTextUnreadable"}
@@ -95,7 +99,6 @@ def main():
         except (OSError, ValueError, TypeError):
             return observed | {"result": "originalNotesParserFailed"}
         if args.resume_pass:
-            prior = checkpoint.get("items", {}).get(receipt, {})
             day = "2026-12-15" if args.resume_pass == 1 else "2026-12-16"
             identity = notes | {"documentSha256": publisher.filings.notes.sha(body)}
             state, page = progress.advance(identity, prior.get("state"), day)
@@ -105,7 +108,7 @@ def main():
                 raise ValueError("Second pass did not continue the verified first pass")
             if not page["requiresSemanticReview"] or page["clearedForValuation"]:
                 raise ValueError("Extraction must not authorize a valuation")
-            states[receipt] = {"state": state, "pageIds": sorted(ids)}
+            states[receipt] = {"state": state, "pageIds": sorted(ids), "archive": raw}
             observed["resumptionProof"] = page
         return observed | {"result": "exactOriginalReadable", "documentSha256": publisher.filings.notes.sha(body),
                            "documentBytes": len(body), "scope": scope,

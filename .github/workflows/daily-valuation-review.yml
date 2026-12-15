@@ -115,6 +115,4 @@ jobs:
         run: python3 -Bu scripts/shadow/probe_growth_originals.py --resume-pass 1 --checkpoint "$RUNNER_TEMP/original-note-progress.json"
       - name: Read the next batch using the first pass checkpoint
         if: inputs.mode == 'resume-originals'
-        env:
-          DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 -Bu scripts/shadow/probe_growth_originals.py --resume-pass 2 --checkpoint "$RUNNER_TEMP/original-note-progress.json"
