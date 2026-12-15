@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Test screener
-        run: python3 -B -m unittest discover -s scripts -p test_market_growth.py
+        run: |
+          python3 -B -m unittest discover -s scripts -p test_market_growth.py
+          python3 -B -m unittest discover -s scripts -p test_growth_selection_audit.py
       - name: Check market data sources
         timeout-minutes: 3
         env:
@@ -28,7 +30,7 @@ jobs:
       - name: Collect market and filing data
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: python3 -Bu scripts/scan_market_growth.py
+        run: python3 -Bu scripts/scan_market_growth.py --audit-output research/growth-selection-latest.json
       - name: Apply market scan and validate dashboard
         run: |
           node scripts/apply-market-growth-scan.js
@@ -36,4 +38,4 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update market growth candidates"
-          file_pattern: "index.html data/market-growth-scan.json"
+          file_pattern: "index.html data/market-growth-scan.json research/growth-selection-latest.json"

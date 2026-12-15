@@ -3,6 +3,7 @@
 import concurrent.futures
 import argparse
 import datetime as dt
+import hashlib
 import io
 import json
 import math
@@ -18,6 +19,8 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 from zipfile import BadZipFile, ZipFile
+
+import growth_selection_audit as audit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -466,7 +469,10 @@ def ranked_tracks(qualified, previous):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--probe", action="store_true", help="Verify upstreams without publishing or scanning the full market")
+    parser.add_argument("--audit-output", type=Path, help="Record every screening decision separately from the dashboard")
     args = parser.parse_args()
+    if args.audit_output and (args.probe or args.audit_output.resolve() == OUTPUT.resolve()):
+        parser.error("--audit-output requires a full scan and a separate path")
     key = os.environ.get("DART_API_KEY") or os.environ.get("OPENDART_API_KEY")
     if not key:
         raise SystemExit("DART_API_KEY is required; prior scan is unchanged.")
@@ -506,6 +512,12 @@ def main():
     counts = Counter(item["excluded"] for item in listings_by_code.values() if item["excluded"])
     counts["dartMissing"] = sum(code not in mappings for code, row in listings_by_code.items() if not row["excluded"])
     eligible = {code: item for code, item in listings_by_code.items() if not item["excluded"] and code in mappings}
+    observations = None
+    if args.audit_output:
+        observations = {c: {k: issuer[k] for k in ("name", "market", "industry")} | {
+            "decision": "outOfScope" if issuer["excluded"] else "issuerUnmapped",
+            "scopeExclusion": issuer["excluded"],
+        } for c, issuer in listings_by_code.items()}
     print(f"Collecting {annual_year} audited filings for {len(eligible)} issuers", flush=True)
     annuals = fetch_financials(key, [mappings[code] for code in eligible], annual_year, "11011")
     if len(annuals.keys() & eligible.keys()) < len(eligible) * 0.65:
@@ -520,9 +532,17 @@ def main():
     for code, issuer in eligible.items():
         status, facts = financial_screen(annuals.get(code, {}), quarterly.get(code, {}), interim[1] if interim else None)
         counts[status] += 1
+        trace = observations[code] if observations is not None else None
+        if trace is not None:
+            trace.update(decision=status)
         if facts is None:
             continue
         quote = price_candidate(facts, quotes.get(code), now)
+        if trace is not None:
+            trace.update({k: facts[k] for k in ("track", "scope", "annualReceipt", "recentReceipt", "recentGrowth",
+                                               "recentOperatingMargin")})
+            trace.update(decision="qualified" if quote else "quoteMissing",
+                         score=quote["score"] if quote else None)
         if quote is None:
             counts["quoteMissing"] += 1
             continue
@@ -534,6 +554,10 @@ def main():
         counts["issuerExcluded"] = flags.count(False)
         if qualified and flags.count(None) > len(flags) * 0.25:
             raise RuntimeError("Too many issuers missing fiscal month or industry confirmation")
+        if observations is not None:
+            for row, flag in zip(qualified, flags):
+                if not flag:
+                    observations[row["code"]]["decision"] = "outOfScope" if flag is False else "issuerUnverified"
         qualified = [row for row, flag in zip(qualified, flags) if flag]
     previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     tracks = ranked_tracks(qualified, previous)
@@ -548,6 +572,11 @@ def main():
         "outsideWatchlist": verified["outsideWatchlist"], "previousRun": verified["previousRun"],
         "removed": verified["removed"], "items": verified["items"], "tracks": tracks,
     }
+    if observations is not None:
+        snapshot = audit.freeze(payload, observations, hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+        args.audit_output.parent.mkdir(parents=True, exist_ok=True)
+        args.audit_output.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                    encoding="utf-8")
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Listings: {sum(payload['markets'].values())}; DART batches targeted: {len(eligible)} companies; qualified: {len(qualified)}")
     for track, result in tracks.items():

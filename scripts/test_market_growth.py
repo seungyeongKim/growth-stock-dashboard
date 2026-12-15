@@ -1,6 +1,11 @@
 import datetime as dt
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
+import scan_market_growth as scanner
 from scan_market_growth import KST, accounts_by_company, financial_screen, period_plan, price_candidate, ranked_tracks
 
 
@@ -90,6 +95,36 @@ class MarketGrowthTest(unittest.TestCase):
         self.assertEqual(result["verified"]["removed"], ["Test"])
         self.assertEqual(result["salesImproving"]["items"][0]["rank"], 1)
         self.assertIsNone(result["salesImproving"]["previousRun"])
+
+    def test_optional_audit_does_not_change_selected_candidates(self):
+        code, corp = "000001", "00000001"
+        fixtures = {"11011": statement("CFS", (135, 32, 20), (100, 22, 12)),
+                    "11014": statement("CFS", (130, 30, 18), (100, 21, 12), interim=True)}
+        issuer = {"code": code, "name": "Example", "market": "KOSPI", "industry": "Manufacturing",
+                  "excluded": None}
+        quote = {"tradableStatus": "tradable", "localTradedAt": "2026-11-25T15:30:00+09:00",
+                 "marketValueRaw": "6000", "closePriceRaw": "10", "accumulatedTradingVolumeRaw": "12"}
+        with (TemporaryDirectory() as directory,
+              patch.object(scanner, "dt", wraps=dt) as clock,
+              patch.dict(scanner.os.environ, {"DART_API_KEY": "test", "GITHUB_ACTIONS": "false"}),
+              patch.object(scanner, "try_kind", return_value={"KOSPI": {code: issuer}, "KOSDAQ": {}}),
+              patch.object(scanner, "dart_codes", return_value={code: corp}),
+              patch.object(scanner, "market_prices", return_value={code: quote}),
+              patch.object(scanner, "fetch_financials", side_effect=lambda key, codes, year, form:
+                           accounts_by_company(fixtures[form]))):
+            clock.datetime.now.return_value = dt.datetime(2026, 11, 25, 20, 11, tzinfo=KST)
+            root = Path(directory)
+            with (patch.object(scanner, "OUTPUT", root / "without.json"),
+                  patch("sys.argv", ["scanner"])):
+                scanner.main()
+            with (patch.object(scanner, "OUTPUT", root / "with.json"),
+                  patch("sys.argv", ["scanner", "--audit-output", str(root / "audit.json")])):
+                scanner.main()
+            published = json.loads((root / "with.json").read_text(encoding="utf-8"))
+            frozen = json.loads((root / "audit.json").read_text(encoding="utf-8"))
+            self.assertEqual(published, json.loads((root / "without.json").read_text(encoding="utf-8")))
+            self.assertEqual(frozen["rows"][code]["stage"], "shortlisted")
+            self.assertEqual(frozen["scanSha256"], scanner.audit.digest(published))
 
 
 if __name__ == "__main__":
