@@ -2,7 +2,7 @@
 
 import argparse
 from collections import Counter
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 import importlib
 import json
 import os
@@ -22,6 +22,21 @@ MARKET_SCAN = ROOT / "data/market-growth-scan.json"
 THESIS_RECORDS = Path(__file__).with_name("growth-thesis-evidence.json")
 SCHEDULE_KST = time(20, 43)
 MAX_CATCH_UP = timedelta(hours=48)
+MAX_MANUAL_AGE_DAYS = 6
+
+
+class SessionAlreadyPublished(ValueError):
+    pass
+
+
+def explicit_session_cutoff(start, day):
+    age = (start.date() - day).days
+    if day.weekday() >= 5 or not 0 <= age <= MAX_MANUAL_AGE_DAYS or (not age and start.time() < time(16)):
+        raise ValueError("A completed weekday within the historical quote window is required; no data was changed.")
+    if not age:
+        return start
+    return (start - timedelta(days=age)).replace(hour=SCHEDULE_KST.hour, minute=SCHEDULE_KST.minute,
+                                                second=0, microsecond=0)
 
 
 def session_cutoff(start, scheduled_at=None):
@@ -82,14 +97,16 @@ def replay(path, when, registry, policy):
     return compact(out["asOf"], out["reviewedAsOf"], "archivedVerification", names, out["results"], close)
 
 
-def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, thesis_records=None):
+def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None):
     start = datetime.now(scan.KST)
-    cutoff = session_cutoff(start, scheduled_at)
+    cutoff = explicit_session_cutoff(start, session_day) if session_day else session_cutoff(start, scheduled_at)
     target = cutoff or start
     delayed = target.date() != start.date()
     session_date = target.date().isoformat()
     if previous and previous["asOf"] > session_date:
         raise ValueError("Refusing to collect for an older session than the published valuation.")
+    if cutoff and previous and previous["asOf"] == session_date and previous.get("mode") == "dailyCollection":
+        raise SessionAlreadyPublished(session_date)
     docket = registry["valuationReviews"]
     if not 1 <= len(docket) <= 20 or not all(paper.CODE.fullmatch(code) for code in docket):
         raise ValueError("review coverage must contain 1-20 listed codes")
@@ -106,16 +123,26 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     rows = {code: row for group in listings.values() for code, row in group.items() if code in codes}
     if not rows:
         raise ValueError("No review issuer in the official current roster")
-    groups = dict(zip(scan.MARKETS, scan.parallel(
-        lambda m: scan.market_prices(m, set(rows) & set(listings[m])), scan.MARKETS, workers=2)))
     map_time = cutoff or datetime.now(scan.KST)
-    verified = {code: mark for code, mark in scan.parallel(
-        lambda code: (code, market.inspect(rows[code] | {
-            "marketQuote": paper.shadow.mark(groups[rows[code]["market"]].get(code), map_time)}, map_time)),
-        sorted(rows), workers=5)
-        if market.valid(mark, code, rows[code]["market"], map_time)}
+    if delayed:
+        def get_mark(code):
+            return code, market.inspect_historical(rows[code], map_time)
+        valid = market.valid_historical
+    else:
+        groups = dict(zip(scan.MARKETS, scan.parallel(
+            lambda m: scan.market_prices(m, set(rows) & set(listings[m])), scan.MARKETS, workers=2)))
+        map_time = datetime.now(scan.KST)
+        def get_mark(code):
+            row = rows[code]
+            return code, market.inspect(row | {
+                "marketQuote": paper.shadow.mark(groups[row["market"]].get(code), map_time)}, map_time)
+        valid = market.valid
+    marks = dict(scan.parallel(get_mark, sorted(rows), workers=5))
+    verified = {code: mark for code, mark in marks.items()
+                if valid(mark, code, rows[code]["market"], map_time)}
     print(json.dumps({"stage": "regularCloses", "session": session_date, "catchUp": delayed,
-                      "requested": len(rows), "verified": len(verified)}), flush=True)
+                      "requested": len(rows), "verified": len(verified),
+                      "coverage": dict(Counter(m.get("status") for m in marks.values()))}), flush=True)
     if not verified:
         raise ValueError(f"No cross-checked KRX closes for {session_date}; retaining the last published result.")
     annual_year, interim = scan.period_plan(target.date())
@@ -207,12 +234,16 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, new_raw.get(c), automatic.get(c))
     collected = datetime.now(scan.KST)
-    if cutoff:
+    if session_day:
+        explicit_session_cutoff(collected, session_day)
+    elif cutoff:
         session_cutoff(collected, scheduled_at)
     elif collected.date() != start.date():
         raise ValueError("Filing review crossed the session date; retaining the previous publication")
     if delayed and not (checked & verified.keys()):
         raise ValueError(f"No issuer with both verified close and reconciled filings for {session_date}; retaining the previous publication.")
+    print(json.dumps({"stage": "verifiedSessionEvidence", "session": session_date,
+                      "withCloseAndFilings": len(checked & verified.keys())}), flush=True)
     stamp = when.isoformat(timespec="seconds")
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
     if cutoff:
@@ -258,12 +289,15 @@ def main():
     p.add_argument("--as-of", help="Same-day KST archive review timestamp.")
     p.add_argument("--scheduled-created-at", type=datetime.fromisoformat,
                    help="GitHub run creation timestamp with timezone (scheduled collection only).")
+    p.add_argument("--session-date", type=date.fromisoformat, help="Explicit finished KRX session for manual collection.")
     p.add_argument("--output", type=Path, default=FEED)
     args = p.parse_args()
     if bool(args.as_of) != bool(args.replay):
         p.error("--as-of is required only for an archive replay")
     if args.scheduled_created_at and not args.collect:
         p.error("--scheduled-created-at requires --collect")
+    if args.session_date and (not args.collect or args.scheduled_created_at):
+        p.error("--session-date requires --collect and cannot be combined with --scheduled-created-at")
     policy = paper.read(paper.ROOT / "growth-paper-policy.json")
     registry = paper.read(paper.ROOT / "growth-paper-evidence.json")
     paper.policy_check(policy)
@@ -272,9 +306,14 @@ def main():
     except (OSError, ValueError):
         current_scan = None
     previous = paper.read(args.output) if args.output.is_file() else None
-    result = (collect(registry, policy, market_scan=current_scan, previous=previous,
-                      scheduled_at=args.scheduled_created_at, thesis_records=paper.read(THESIS_RECORDS)) if args.collect else
-              replay(args.replay, paper.local(args.as_of), registry, policy))
+    try:
+        result = (collect(registry, policy, market_scan=current_scan, previous=previous,
+                          scheduled_at=args.scheduled_created_at, session_day=args.session_date,
+                          thesis_records=paper.read(THESIS_RECORDS)) if args.collect else
+                  replay(args.replay, paper.local(args.as_of), registry, policy))
+    except SessionAlreadyPublished as exc:
+        print(json.dumps({"status": "alreadyPublished", "asOf": str(exc), "executionEnabled": False}), flush=True)
+        return
     if previous:
         if previous["asOf"] > result["asOf"] or paper.local(previous["observedAt"]) > paper.local(result["observedAt"]):
             p.error("Refusing to replace a newer published valuation")

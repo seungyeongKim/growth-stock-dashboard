@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 
 KST = dt.timezone(dt.timedelta(hours=9))
 BASIS = "krxRegularDailyDaumYahooV1"
+HISTORICAL_BASIS = "krxDatedRegularDailyDaumYahooV1"
 MARKETS = {"KOSPI": (".KS", "KSC"), "KOSDAQ": (".KQ", "KOE")}
 DAUM = "https://finance.daum.net"
 YAHOO = ("https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com")
@@ -53,7 +54,7 @@ def daum_bar(data, code, day):
     return ohlcv([rows[0].get(k) for k in fields]), int(shares)
 
 
-def yahoo_bar(data, code, board, observed):
+def yahoo_bar(data, code, board, observed, *, historical=False):
     suffix, exchange = MARKETS[board]
     chart = data["chart"]
     if chart["error"] is not None or len(chart["result"]) != 1:
@@ -63,10 +64,11 @@ def yahoo_bar(data, code, board, observed):
     if (m["symbol"],m["currency"],m["instrumentType"],m["exchangeName"],m["exchangeTimezoneName"],m["dataGranularity"]) != (
         code+suffix,"KRW","EQUITY",exchange,"Asia/Seoul","1d"):
         raise QuoteGap("yahooRegularSeriesIdentityMismatch")
-    regular = stamp(m["regularMarketTime"])
     day = observed.date()
-    if regular.date() != day or not dt.time(15,30) <= regular.time() <= dt.time(16) or regular > observed:
-        raise QuoteGap("yahooRegularCloseTimeUnverified")
+    if not historical:
+        regular = stamp(m["regularMarketTime"])
+        if regular.date() != day or not dt.time(15,30) <= regular.time() <= dt.time(16) or regular > observed:
+            raise QuoteGap("yahooRegularCloseTimeUnverified")
     visits = [stamp(x) for x in result["timestamp"]]
     bars = result["indicators"]["quote"]
     if len(bars) != 1 or len(visits) != 1 or visits[0].date() != day or not dt.time(9) <= visits[0].time() <= dt.time(16):
@@ -75,6 +77,8 @@ def yahoo_bar(data, code, board, observed):
     if any(len(bars[0][k]) != 1 for k in fields):
         raise QuoteGap("yahooRegularDayShapeInvalid")
     bar = ohlcv([bars[0][k][0] for k in fields])
+    if historical:
+        return bar, visits[0]
     if m["regularMarketPrice"] != bar[3]:
         raise QuoteGap("yahooRegularMarketPriceConflict")
     return bar, regular
@@ -92,21 +96,31 @@ def get_json(url, referer=None):
 
 
 def inspect(row, observed, reader=get_json):
+    return _inspect(row, observed, reader, historical=False)
+
+
+def inspect_historical(row, observed, reader=get_json):
+    """Check the exact dated regular bar without claiming current tradability."""
+    return _inspect(row, observed, reader, historical=True)
+
+
+def _inspect(row, observed, reader, *, historical):
     code, board = row["code"], row["market"]
     legacy = row.get("marketQuote", {})
     if board not in MARKETS or not isinstance(code, str) or len(code) != 6 or not code.isascii() or not code.isalnum():
         return {"status":"regularVenueIdentityUnsupported"}
-    if legacy.get("tradability") != "tradable":
+    if not historical and legacy.get("tradability") != "tradable":
         return {"status":"currentTradabilityUnverified"}
     if observed.utcoffset() != dt.timedelta(hours=9) or observed.time() < dt.time(16):
         return {"status":"regularCloseEvaluationTooEarly"}
     day = observed.date()
-    try:
-        aggregate_time = dt.datetime.fromisoformat(legacy["at"])
-        if aggregate_time.date() != day or aggregate_time > observed:
+    if not historical:
+        try:
+            aggregate_time = dt.datetime.fromisoformat(legacy["at"])
+            if aggregate_time.date() != day or aggregate_time > observed:
+                return {"status":"currentTradabilityUnverified"}
+        except (ValueError, TypeError, KeyError):
             return {"status":"currentTradabilityUnverified"}
-    except (ValueError, TypeError, KeyError):
-        return {"status":"currentTradabilityUnverified"}
     midnight = dt.datetime.combine(day,dt.time(),KST)
     page = f"{DAUM}/quotes/A{code}"
     market = code+MARKETS[board][0]
@@ -122,7 +136,8 @@ def inspect(row, observed, reader=get_json):
     latest = None
     for host in YAHOO:
         try:
-            latest = yahoo_bar(reader(f"{host}/v8/finance/chart/{market}?{queries}"),code,board,observed)
+            latest = yahoo_bar(reader(f"{host}/v8/finance/chart/{market}?{queries}"),code,board,observed,
+                               historical=historical)
             break
         except QuoteGap as error:
             return {"status":str(error)}
@@ -133,14 +148,24 @@ def inspect(row, observed, reader=get_json):
     other, mark = latest
     if primary[:4] != other[:4]:
         return {"status":"regularDailyPricesDisagree", "daumOHLC":list(primary[:4]),"yahooOHLC":list(other[:4])}
-    return {"status":"closeObserved","basis":BASIS,"at":mark.isoformat(),"session":"CLOSE","priceWon":primary[3],
-            "volume":primary[4],"tradability":"tradable","listedSharesAtClose":shares,
+    return {"status":"closeObserved","basis":HISTORICAL_BASIS if historical else BASIS,
+            "at":mark.isoformat(),"session":"CLOSE","priceWon":primary[3],
+            "volume":primary[4],"tradability":"historicalOnly" if historical else "tradable","listedSharesAtClose":shares,
             "witnesses":{"daum":{"url":page,"ohlc":list(primary[:4]),"volume":primary[4]},
                          "yahoo":{"url":f"https://finance.yahoo.com/quote/{market}/history/","ohlc":list(other[:4]),"volume":other[4]}}}
 
 
 def valid(quote, code, board, observed):
-    if quote.get("basis") != BASIS or quote.get("status") != "closeObserved" or not whole(quote.get("listedSharesAtClose")):
+    return _valid(quote, code, board, observed, historical=False)
+
+
+def valid_historical(quote, code, board, observed):
+    return _valid(quote, code, board, observed, historical=True)
+
+
+def _valid(quote, code, board, observed, *, historical):
+    basis = HISTORICAL_BASIS if historical else BASIS
+    if quote.get("basis") != basis or quote.get("status") != "closeObserved" or not whole(quote.get("listedSharesAtClose")):
         return False
     try:
         w = quote["witnesses"]
@@ -153,8 +178,9 @@ def valid(quote, code, board, observed):
         for k in w:
             ohlcv([*bar,w[k]["volume"]])
         marked = dt.datetime.fromisoformat(quote["at"])
+        earliest = dt.time(9) if historical else dt.time(15,30)
         return (marked.utcoffset() == dt.timedelta(hours=9) and marked.date() == observed.date()
-                and dt.time(15,30) <= marked.time() <= dt.time(16) and marked<=observed)
+                and earliest <= marked.time() <= dt.time(16) and marked<=observed)
     except (KeyError, TypeError, ValueError, IndexError):
         return False
 

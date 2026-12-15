@@ -1,5 +1,5 @@
 import importlib
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import unittest
 from unittest.mock import patch
 
@@ -38,6 +38,8 @@ class PublishReview(unittest.TestCase):
               patch.object(publisher.paper.shadow, "metrics", return_value=(row, None)),
               patch.object(publisher.market, "inspect", return_value=mark),
               patch.object(publisher.market, "valid", return_value=True),
+              patch.object(publisher.market, "inspect_historical", return_value=mark),
+              patch.object(publisher.market, "valid_historical", return_value=True),
               patch.object(publisher.filings, "collect_raw", return_value={CODE: original_bundle, fresh: original_bundle}) as collector,
               patch.object(publisher.paper, "run", side_effect=AssertionError("must not touch the paper book"))):
             clock.now.return_value = OBSERVED
@@ -106,6 +108,18 @@ class PublishReview(unittest.TestCase):
         self.assertEqual(publisher.session_cutoff(started, registered).isoformat(), "2026-12-11T20:43:00+09:00")
         with self.assertRaisesRegex(ValueError, "weekday"):
             publisher.session_cutoff(started)
+
+    def test_explicit_previous_session_is_allowed_after_next_market_open(self):
+        start = datetime.fromisoformat("2026-12-15T09:27:00+09:00")
+        self.assertEqual(publisher.explicit_session_cutoff(start, date(2026, 12, 14)).isoformat(),
+                         "2026-12-14T20:43:00+09:00")
+        for day in (date(2026, 12, 15), date(2026, 12, 16), date(2026, 12, 13), date(2026, 12, 8)):
+            with self.assertRaises(ValueError):
+                publisher.explicit_session_cutoff(start, day)
+        with (patch.object(publisher, "datetime") as clock, self.assertRaises(publisher.SessionAlreadyPublished)):
+            clock.now.return_value = start
+            publisher.collect({}, POLICY, previous={"asOf": "2026-12-14", "mode": "dailyCollection"},
+                              session_day=date(2026, 12, 14))
 
     def test_late_job_never_collects_after_the_next_weekday_opens(self):
         registered = datetime.fromisoformat("2026-12-14T11:44:00+00:00")

@@ -23,6 +23,29 @@ def providers(d=252000,y=252000,venue="KOE",stamp=None):
 
 
 class RegularQuotes(unittest.TestCase):
+    def test_historical_bar_uses_its_own_date_not_todays_market_metadata(self):
+        getter = providers()
+        def dated(url,*args):
+            data = getter(url,*args)
+            if "finance.daum.net" not in url:
+                meta = data["chart"]["result"][0]["meta"]
+                meta["regularMarketTime"] += 24 * 60 * 60
+                meta["regularMarketPrice"] = 1
+            return data
+        historical = close.inspect_historical({"code": CODE, "market": "KOSDAQ"}, OBSERVED, dated)
+        self.assertTrue(close.valid_historical(historical, CODE, "KOSDAQ", OBSERVED))
+        self.assertFalse(close.valid(historical, CODE, "KOSDAQ", OBSERVED))
+        self.assertEqual(historical["tradability"], "historicalOnly")
+        self.assertEqual(close.inspect(ROW, OBSERVED, dated)["status"], "yahooRegularCloseTimeUnverified")
+
+    def test_historical_bar_rejects_wrong_date_and_disagreeing_close(self):
+        row = {"code": CODE, "market": "KOSDAQ"}
+        old = int((OBSERVED-dt.timedelta(days=1)).timestamp())
+        self.assertEqual(close.inspect_historical(row, OBSERVED, providers(stamp=old))["status"],
+                         "yahooRegularDayNotUnique")
+        self.assertEqual(close.inspect_historical(row, OBSERVED, providers(y=250500))["status"],
+                         "regularDailyPricesDisagree")
+
     def test_same_day_regular_witnesses_override_different_aggregate_print_only(self):
         mark = close.inspect(ROW,OBSERVED,providers())
         self.assertEqual(mark["priceWon"],252000)
