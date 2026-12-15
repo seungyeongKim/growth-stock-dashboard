@@ -119,11 +119,69 @@ def parse_xml(raw, receipt, scope, interim, filing):
                            if f["requiresResolution"]], "truncated": info["truncatedActionable"]}
 
 
+def comparison_gaps(facts, docs, quote, checks):
+    cash, sources, notes_to_check = [], [], {}
+    for period, doc in docs.items():
+        ref = {k: doc[k] for k in ("receipt", "source", "documentSha256") if doc.get(k)}
+        if doc.get("issue"):
+            sources.append({"period": period, "issue": doc["issue"]} | ref)
+            continue
+        for field in sorted(CASH_KEYS):
+            statement = (facts.get(period) or {}).get(field)
+            row = doc["cashRows"].get(field) or {}
+            original = row.get("won")
+            if type(statement) is int and type(original) is int and statement == original:
+                continue
+            state = ("bothAmountsUnverified" if type(original) is not int and type(statement) is not int else
+                     "originalRowUnverified" if type(original) is not int else
+                     "statementAmountUnverified" if type(statement) is not int else "amountMismatch")
+            record = {"period": period, "field": field, "state": state,
+                      "statementWon": statement if type(statement) is int else None,
+                      "originalWon": original if type(original) is int else None} | ref
+            if type(original) is int:
+                record["originalBlock"] = row["block"]
+            cash.append(record)
+        for topic in ("earnings", "scope", "dilution"):
+            findings = [f["id"] for f in doc["unresolved"] if f["category"] == topic]
+            truncated = topic in doc["truncated"]
+            if findings or truncated:
+                notes_to_check.setdefault(topic, []).append({"period": period, "indexedFindingIds": findings,
+                                                              "moreFindingsRemain": truncated} | ref)
+
+    prior = []
+    for field in sorted(CASH_KEYS):
+        comparative = (facts.get("prior") or {}).get(field)
+        direct = (facts.get("directPrior") or {}).get(field)
+        if type(comparative) is int and type(direct) is int and comparative == direct:
+            continue
+        prior.append({"field": field, "comparativeReceipt": facts["recentReceipt"],
+                      "directReceipt": facts.get("priorPeriodReceipt"),
+                      "comparativeWon": comparative if type(comparative) is int else None,
+                      "directWon": direct if type(direct) is int else None,
+                      "state": "amountMismatch" if type(comparative) is int and type(direct) is int else "amountUnverified"})
+
+    shares = facts.get("reportedShares") or {}
+    share_basis = {"reportedIssued": shares.get("allIssuedSharesFloor"), "reportedCommon": shares.get("commonIssuedShares"),
+                   "verifiedListed": quote.get("listedShares")}
+    counts = list(share_basis.values())
+    share_basis["state"] = ("basisUnverified" if not all(type(n) is int and n > 0 for n in counts)
+                            else "basisMatched" if len(set(counts)) == 1 else "basisMismatch")
+    share_basis["dilutionReconciled"] = checks["dilution"]
+    share_basis["receipt"] = facts["recentReceipt"]
+    return {"scope": facts["scope"], "periodEnd": facts["periodEnd"], "originalGaps": sources,
+            "cashRowsNeedingReview": cash, "priorComparisonsNeedingReview": prior,
+            "earnings": {"normalizationVerified": checks["earnings"], "adjustmentClaimed": False,
+                         "noteGroups": notes_to_check.get("earnings", [])},
+            "relatedNotes": {kind: notes_to_check.get(kind, []) for kind in ("scope", "dilution")},
+            "shareBasis": share_basis, "clearanceImplied": False}
+
+
 def build(facts, raw, quote, when, engine, filing):
     audit = {"version": VERSION, "status": "held", "receiptBasis": {}, "checks": {}, "sources": []}
     reasons = []
     if not facts or not all(k in facts for k in prices.BINDING) or facts.get("hasInterim") is not True:
         reasons.append("autoStatementProofMissing")
+        audit["comparisonGaps"] = {"status": "comparableFinancialBasisUnavailable", "clearanceImplied": False}
         return None, audit | {"reasonCodes": reasons, "nextChecks": [CHECKS[c] for c in reasons]}
     periods = {"annual": "annualReceipt"}
     if facts["hasInterim"]:
@@ -171,6 +229,7 @@ def build(facts, raw, quote, when, engine, filing):
         audit["unresolvedEventCount"] = len(events)
     audit["checks"] = dict(originals=has_originals, cash=cash_ok, earnings=earnings_ok, scope=scope_ok,
                            dilution=dilution_ok, events=events_ok)
+    audit["comparisonGaps"] = comparison_gaps(facts, docs, quote, audit["checks"])
     reasons.extend(CHECK_CODES[topic] for topic, passed in audit["checks"].items() if not passed)
     if reasons:
         return None, audit | {"reasonCodes": reasons, "nextChecks": [CHECKS[c] for c in reasons]}

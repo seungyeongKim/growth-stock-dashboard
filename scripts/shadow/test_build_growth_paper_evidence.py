@@ -1,7 +1,11 @@
 from copy import deepcopy
+import base64
 import importlib
 import io
+import json
+from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 from test_run_growth_paper import ANNUAL, CODE, POLICY, RECEIPT, capture, record
@@ -86,6 +90,44 @@ def sealed_filings(source, records=None, collected=None):
 
 
 class EvidencePipeline(unittest.TestCase):
+    def test_actions_downloads_only_originals_with_the_verified_native_transport(self):
+        metrics = envelope()["payload"]["rows"][0]["metrics"]
+        native_archive = lambda url, params, **_: base64.b64decode(original(params["rcept_no"])["zipBase64"])
+        status = json.dumps({"status": "013"}).encode()
+        upstream = SimpleNamespace(DART="https://opendart.fss.or.kr/api", DART_ENGLISH="https://engopendart.fss.or.kr/engapi",
+                                   fetch=Mock(return_value=status), parallel=lambda f, codes, workers: map(f, codes))
+        with (patch.dict(filings.os.environ, {"GITHUB_ACTIONS": "true"}),
+              patch.object(filings, "fetch_original_native", side_effect=native_archive) as native):
+            result = filings.collect_raw({CODE: {"dartCorpCode": CORP, "metrics": metrics}}, [CODE], PERIOD,
+                                        OBSERVED, upstream, "test-only")
+        self.assertEqual(set(result[CODE]["originalDocuments"]), {ANNUAL, RECEIPT})
+        self.assertTrue(all(call.args[0].endswith("/document.xml") for call in native.call_args_list))
+        self.assertEqual(native.call_count, 2)
+        self.assertTrue(all(call.args[0].endswith(".json") for call in upstream.fetch.call_args_list))
+
+    def test_original_archive_fallback_only_accepts_exact_receipt(self):
+        for primary in (RuntimeError("/api/document.xml: HTTP 503"), b"<result><status>014</status></result>",
+                        base64.b64decode(original(ANNUAL)["zipBase64"])):
+            with self.subTest(primary_type=type(primary)):
+                fetch = Mock(side_effect=[primary, base64.b64decode(original(RECEIPT)["zipBase64"])])
+                upstream = SimpleNamespace(DART="ko", DART_ENGLISH="en", fetch=fetch)
+                archive = filings.fetch_original(RECEIPT, "20261215", upstream, "secret-test-only")
+                self.assertEqual(archive["archiveSha256"], original(RECEIPT)["archiveSha256"])
+                self.assertEqual(archive["sourceAttempts"][-1], {"endpoint": "en", "result": "verifiedArchive"})
+                self.assertNotIn("secret-test-only", str(archive["sourceAttempts"]))
+                self.assertEqual([c.args[1]["rcept_no"] for c in fetch.call_args_list], [RECEIPT, RECEIPT])
+
+    def test_original_cutoff_and_quota_never_trigger_alternate(self):
+        fetch = Mock(return_value=b"<result><status>020</status><message>not published</message></result>")
+        upstream = SimpleNamespace(DART="ko", DART_ENGLISH="en", fetch=fetch)
+        self.assertEqual(filings.fetch_original("20261215901617", "20261215", upstream, "key")["issue"],
+                         "originalDocumentOutsideCutoff")
+        fetch.assert_not_called()
+        result = filings.fetch_original(RECEIPT, "20261215", upstream, "key")
+        self.assertEqual(result["sourceAttempts"], [{"endpoint": "ko", "issue": "originalDocumentApiRejected",
+                                                    "dartStatus": "020"}])
+        fetch.assert_called_once()
+
     def run_batch(self, records=None, review=None, src=None):
         source = src or envelope()
         initial_review = {"schema": 1, "reviews": {CODE: review} if review is not None else {}}

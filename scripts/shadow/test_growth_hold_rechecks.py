@@ -19,6 +19,16 @@ CODE = "123456"
 
 
 class HoldRechecksTest(unittest.TestCase):
+    def test_unfinished_note_page_is_due_next_weekday_without_opening_a_price(self):
+        state = {}
+        trigger = {"trigger": "scheduledRecheck", "newReceipts": []}
+        first = rechecks.record(state, CODE, CHOICE, HELD, trigger, FRIDAY, attempted=True, reconciled=True,
+                                note_continuation=True)
+        self.assertEqual(first["nextCheckOn"], MONDAY.isoformat())
+        self.assertEqual(first["outcome"], "stillHeld")
+        self.assertFalse(rechecks.select(state, {}, FRIDAY, 8)[0])
+        self.assertIn(CODE, rechecks.select(state, {}, MONDAY, 8)[0])
+
     def test_retry_backoff_and_missing_evidence_cannot_resolve_holds(self):
         state = {}
         rechecks.record(state, CODE, CHOICE, HELD, None, FRIDAY, attempted=True, reconciled=True)

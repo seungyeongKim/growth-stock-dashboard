@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from test_growth_review_prices import fixture
-from test_build_growth_paper_evidence import bundle, OBSERVED, CODE, PERIOD
+from test_build_growth_paper_evidence import bundle, OBSERVED, CODE, PERIOD, original
 from test_growth_discovery_review import scan as scan_fixture
 from test_run_growth_paper import POLICY
 
@@ -70,6 +70,21 @@ class PublishReview(unittest.TestCase):
             with patch.object(publisher.rechecks, "notices", return_value={fresh: ["20261201009999"]}) as probe:
                 followup = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan, previous=failed)
             self.assertIn(fresh, probe.call_args.args[0])
+            many_notes = bundle()
+            many_notes["originalDocuments"][receipt] = original(receipt, "".join(
+                f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, 45)))
+            collector.return_value = {CODE: original_bundle, fresh: many_notes, second: original_bundle}
+            clock.now.return_value = OBSERVED
+            first_page = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan)
+            clock.now.return_value = OBSERVED + timedelta(days=1)
+            with patch.object(publisher.rechecks, "notices", return_value={}):
+                next_page = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan, previous=first_page)
+            first_position = first_page["filingNoteCheckpoint"]["issuers"][fresh]["documents"][receipt]["offset"]
+            continuation = next_page["companies"][fresh]["filingNoteProgress"][receipt]
+            self.assertGreater(first_position, 0)
+            self.assertEqual(continuation["indexedBefore"], first_position)
+            self.assertTrue(continuation["priorCheckpointReused"])
+            self.assertNotIn("reviewCeilingWon", next_page["companies"][fresh])
         self.assertFalse(result["executionEnabled"])
         self.assertEqual(result["counts"], {"held": 2, "calculated": 1})
         self.assertEqual(pinned_call.args[1], [CODE])
@@ -83,6 +98,8 @@ class PublishReview(unittest.TestCase):
         self.assertEqual(result["companies"][fresh]["thesisReview"]["evidenceStatus"], "observed")
         self.assertNotIn("priceRequirement", result["companies"][fresh]["thesisReview"])
         self.assertEqual(result["discovery"]["lastAttempted"], {fresh: OBSERVED.date().isoformat()})
+        self.assertEqual(result["discovery"]["candidateTracking"]["observedStagesToday"],
+                         {"assignment": 1, "filingRequest": 1, "originalRequest": 0, "sourcesReady": 0, "valuation": 0})
         self.assertEqual(result["companies"][second]["finding"], "No proof yet.")
         self.assertNotIn("reviewCeilingWon", result["companies"][second])
         self.assertEqual(result["discovery"]["pipeline"], {"queued": 1, "filingsRequested": 1,

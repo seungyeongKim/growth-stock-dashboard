@@ -147,7 +147,7 @@ def select(state, signals, day, discovery_slots):
     return chosen, len(due) - len(chosen)
 
 
-def record(state, code, choice, result, trigger, day, *, attempted, reconciled, observed_receipts=()):
+def record(state, code, choice, result, trigger, day, *, attempted, reconciled, observed_receipts=(), note_continuation=False):
     prior = state.get(code, {})
     old_reasons = set(prior.get("reasons", []))
     reasons = set(result["reasonCodes"])
@@ -156,7 +156,12 @@ def record(state, code, choice, result, trigger, day, *, attempted, reconciled, 
     failures = min(4, prior.get("failures", 0) + 1) if failure else 0
     if not attempted:
         failures = prior.get("failures", 0)
-    retry = min(5, 2 ** (failures - 1)) if failures else INTERVAL if attempted else 2
+    if failures:
+        retry = min(5, 2 ** (failures - 1))
+    elif not attempted:
+        retry = 2
+    else:
+        retry = 1 if note_continuation else INTERVAL
     seen = sorted(set(prior.get("seenReceipts", [])) | set(observed_receipts) |
                   set((trigger or {}).get("newReceipts", [])))[-32:]
     next_check = weekdays_after(day, retry)

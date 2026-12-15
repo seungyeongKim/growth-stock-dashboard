@@ -9,33 +9,11 @@ import os
 from pathlib import Path
 import subprocess
 from types import SimpleNamespace
-from urllib.error import HTTPError
-from urllib.parse import urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import growth_note_progress as progress
 
 publisher = importlib.import_module("publish-growth-review")
 INCIDENT = "1933aa4c23268d94ac27d7cf4ddf2455de9acabe"
-
-
-class NoRedirects(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
-def native_fetch(url, params, *, attempts, timeout):
-    allowed = {f"{base}/document.xml" for base in (publisher.scan.DART, publisher.scan.DART_ENGLISH)}
-    if url not in allowed or attempts != 1:
-        raise ValueError("Unexpected native diagnostic request")
-    try:
-        request = Request(f"{url}?{urlencode(params)}", headers={"User-Agent": "growth-stock-dashboard/1.0"})
-        with build_opener(NoRedirects()).open(request, timeout=timeout) as response:
-            return response.read(publisher.filings.notes.MAX_ZIP + 1)
-    except HTTPError as error:
-        raise RuntimeError(f"{urlsplit(url).path}: HTTP {error.code}") from None
-    except OSError:
-        raise OSError("OpenDART native diagnostic transport failed") from None
 
 
 def published(name):
@@ -106,7 +84,7 @@ def main():
         if fetched.get("issue") == "originalDocumentTransportFailed" and all(
                 a.get("issue") == "originalDocumentTransportFailed" for a in preflight["scheduledClient"]):
             transport = SimpleNamespace(DART=publisher.scan.DART, DART_ENGLISH=publisher.scan.DART_ENGLISH,
-                                        fetch=native_fetch)
+                                        fetch=publisher.filings.fetch_original_native)
             fetched = publisher.filings.fetch_original(receipt, through, transport, key)
             selected_client = "nativeDiagnosticClient"
             preflight[selected_client] = fetched.get("sourceAttempts", [])

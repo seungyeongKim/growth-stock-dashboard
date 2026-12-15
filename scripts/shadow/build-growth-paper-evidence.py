@@ -2,7 +2,11 @@
 
 from datetime import date
 import json
+import os
 import re
+from urllib.error import HTTPError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import growth_filing_notes as notes
 import growth_funding_review as funding
@@ -297,17 +301,37 @@ def select(rows, previous, policy):
     return list(dict.fromkeys(held + candidates))[:policy["filingBatchSize"]], prior
 
 
-def fetch_original(receipt, through, scan, key):
+class OriginalDownloadNoRedirects(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def fetch_original_native(url, params, *, attempts, timeout):
+    allowed = {"https://opendart.fss.or.kr/api/document.xml", "https://engopendart.fss.or.kr/engapi/document.xml"}
+    if url not in allowed or attempts != 1:
+        raise ValueError("Unexpected native OpenDART original request")
+    try:
+        request = Request(f"{url}?{urlencode(params)}", headers={"User-Agent": "growth-stock-dashboard/1.0"})
+        with build_opener(OriginalDownloadNoRedirects()).open(request, timeout=timeout) as response:
+            return response.read(notes.MAX_ZIP + 1)
+    except HTTPError as error:
+        error.close()
+        raise RuntimeError(f"{urlsplit(url).path}: HTTP {error.code}") from None
+    except OSError:
+        raise OSError("OpenDART native original transport failed") from None
+
+
+def fetch_original(receipt, through, scan, key, *, fetcher=None):
     if not re.fullmatch(r"\d{14}", receipt) or receipt[:8] >= through:
         return {"receipt": receipt, "issue": "originalDocumentOutsideCutoff"}
+    fetch = fetcher or scan.fetch
     attempts = []
     endpoints = [("ko", scan.DART), ("en", scan.DART_ENGLISH)]
     for locale, endpoint in endpoints:
         attempt = {"endpoint": locale}
         attempts.append(attempt)
         try:
-            raw = scan.fetch(f"{endpoint}/document.xml", {"crtfc_key": key, "rcept_no": receipt},
-                             attempts=1, timeout=15)
+            raw = fetch(f"{endpoint}/document.xml", {"crtfc_key": key, "rcept_no": receipt}, attempts=1, timeout=15)
         except (OSError, RuntimeError, TimeoutError) as exc:
             http = re.fullmatch(r"/[^\s]+: HTTP ([1-5]\d{2})", str(exc))
             attempt["issue"] = "originalDocumentHttpFailed" if http else "originalDocumentTransportFailed"
@@ -337,6 +361,10 @@ def fetch_original(receipt, through, scan, key):
 
 def collect_raw(rows, codes, period, observed, scan, key, *, source_documents=True):
     through = observed.strftime("%Y%m%d")
+    original_fetcher = fetch_original_native if os.environ.get("GITHUB_ACTIONS") == "true" else None
+
+    def document(receipt):
+        return fetch_original(receipt, through, scan, key, fetcher=original_fetcher)
 
     def get(path, params):
         result = json.loads(scan.fetch(f"{scan.DART}/{path}.json", {"crtfc_key": key, **params}))
@@ -369,14 +397,14 @@ def collect_raw(rows, codes, period, observed, scan, key, *, source_documents=Tr
                 prior_receipt = prior["list"][0].get("rcept_no")
                 if isinstance(prior_receipt, str) and re.fullmatch(r"\d{14}", prior_receipt):
                     requested_receipts.add(prior_receipt)
-            documents = {receipt: fetch_original(receipt, through, scan, key) for receipt in sorted(requested_receipts)}
+            documents = {receipt: document(receipt) for receipt in sorted(requested_receipts)}
             try:
                 flagged = event_coverage(pages, corp, through, m["recentReceipt"])
             except Gap:
                 flagged = []
             event_receipts = [r["receipt"] for r in flagged if r["receipt"][:8] < through][-2:]
             return code, result | {"originalDocuments": documents,
-                                   "materialEventDocuments": {r: fetch_original(r, through, scan, key) for r in event_receipts}}
+                                   "materialEventDocuments": {r: document(r) for r in event_receipts}}
         except (OSError, RuntimeError, ValueError, TypeError, KeyError, TimeoutError):
             # Do not log request URLs or credentials from external-client exceptions.
             return code, {"issue": "openDartRequestFailed"}

@@ -1,6 +1,8 @@
+from datetime import timedelta
 import unittest
 
 import growth_discovery_review as discovery
+import growth_note_progress as notes_progress
 from test_build_growth_paper_evidence import CODE, OBSERVED, bundle, engine, original
 from test_growth_review_prices import fixture
 from test_run_growth_paper import POLICY
@@ -68,3 +70,51 @@ class DiscoveryReview(unittest.TestCase):
         self.assertEqual(draft["topics"], ["earnings"])
         self.assertIn("discoveryUnresolvedNotes", draft["reasonCodes"])
         self.assertIn(discovery.TOPICS["earnings"], draft["nextChecks"])
+
+    def test_same_day_event_stays_held_but_is_not_a_missing_archive(self):
+        source, _, facts, cfg = fixture()
+        receipt = OBSERVED.strftime("%Y%m%d") + "900001"
+        event = {"receipt": receipt, "source": engine.filings.PUBLIC_DOC + receipt}
+        draft = discovery.filing_draft(source["payload"]["rows"][0], facts | {"eventFlags": [event]},
+                                      bundle(), OBSERVED, engine.filings)
+        self.assertEqual(draft["missingOriginalReceipts"], [])
+        self.assertEqual(draft["deferredOriginalReceipts"], [receipt])
+        self.assertEqual(draft["originalDiagnostics"][receipt], {"issue": "originalDocumentOutsideCutoff"})
+        bound = cfg | {"reviewedDocumentHashes": draft["documentHashes"],
+                       "reviewedActionableFindings": draft["actionableFindingIds"]}
+        result = discovery.result_for(draft, facts, bound, {"closeWon": 8000, "listedShares": 1200}, OBSERVED, POLICY, engine)
+        self.assertEqual(result["status"], "held")
+        self.assertNotIn("reviewCeilingWon", result)
+
+    def test_readable_document_over_review_limit_is_not_a_download_gap(self):
+        source, _, facts, _ = fixture()
+        receipt = facts["recentReceipt"]
+        raw = bundle()
+        details = "".join(f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, 15))
+        raw["originalDocuments"][receipt] = original(receipt, details)
+        draft = discovery.filing_draft(source["payload"]["rows"][0], facts, raw, OBSERVED, engine.filings)
+        self.assertEqual(draft["missingOriginalReceipts"], [])
+        self.assertEqual(draft["originalDiagnostics"][receipt]["reviewLimitTopics"], ["earnings"])
+        self.assertIn("discoveryOriginalsIncomplete", draft["reasonCodes"])
+        self.assertTrue(any("검토 한도" in check for check in draft["nextChecks"]))
+
+    def test_exhausting_pages_cannot_clear_unresolved_notes_for_valuation(self):
+        source, _, facts, cfg = fixture()
+        item = source["payload"]["rows"][0]
+        receipt = facts["recentReceipt"]
+        raw = bundle()
+        raw["originalDocuments"][receipt] = original(receipt, "".join(
+            f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, 30)))
+        next_day = OBSERVED + timedelta(days=1)
+        checkpoint, first = notes_progress.update(raw, facts, None, OBSERVED.date().isoformat())
+        _, second = notes_progress.update(raw, facts, checkpoint, next_day.date().isoformat())
+        self.assertGreater(first[receipt]["remainingUnindexed"], 0)
+        self.assertEqual(second[receipt]["remainingUnindexed"], 0)
+        draft = discovery.filing_draft(item, facts, raw, next_day, engine.filings)
+        approved_ids = cfg | {"reviewedDocumentHashes": draft["documentHashes"],
+                              "reviewedActionableFindings": draft["actionableFindingIds"]}
+        held = discovery.result_for(draft, facts, approved_ids, {"closeWon": 8000, "listedShares": 1200}, next_day,
+                                    POLICY, engine)
+        self.assertTrue(second[receipt]["requiresSemanticReview"])
+        self.assertEqual(held["status"], "held")
+        self.assertNotIn("reviewCeilingWon", held)

@@ -7,7 +7,9 @@ import growth_review_prices as prices
 COLLECTION = {"sameDayCloseUnverified", "marketCaptureIncomplete"}
 FILE_ERRORS = {"openDartRequestFailed", "originalDocumentDownloadOrArchiveFailed", "originalDocumentMissing",
                "originalDocumentUnreadable", "statementUnavailable", "priorInterimUnavailable",
-               "annualStatementUnavailable", "filingWindowUnavailable", "filingWindowIncomplete"}
+               "annualStatementUnavailable", "filingWindowUnavailable", "filingWindowIncomplete",
+               "originalDocumentHttpFailed", "originalDocumentTransportFailed", "originalDocumentApiRejected",
+               "documentArchiveUnreadable", "documentArchiveSizeInvalid", "receiptDocumentUnavailableOrAmbiguous"}
 DIRECT_CASH = ("cfoWon", "tangibleSpendWon", "intangibleSpendWon", "leaseSpendWon")
 NEXT = {
     "originalFetchFailed": "원문 누락·다운로드 실패 접수번호를 다시 수집. 수집되기 전까지 미공개와 수집 실패를 구분.",
@@ -34,9 +36,11 @@ def categorize(result, facts, raw, audit):
             return
         groups[group].append(item | proof)
 
-    documents = list((raw.get("originalDocuments") or {}).values()) + list((raw.get("materialEventDocuments") or {}).values())
-    original_failure = any(d.get("issue") in FILE_ERRORS for d in documents) or any(
-        d.get("issue") == "originalMissingOrUnreadable" for d in audit.get("receiptBasis", {}).values())
+    documents = (raw.get("originalDocuments") or {}) | (raw.get("materialEventDocuments") or {})
+    original_failure = any(d.get("issue") in FILE_ERRORS for d in documents.values()) or any(
+        d.get("issue") == "originalMissingOrUnreadable" and
+        documents.get(d.get("receipt"), {}).get("issue") != "originalDocumentOutsideCutoff"
+        for d in audit.get("receiptBasis", {}).values())
     statement_failure = any(facts.get(k) in FILE_ERRORS for k in ("status", "priorInterimIssue", "eventFlagsIssue")) or raw.get("issue") in FILE_ERRORS
     if original_failure:
         add("collectionFailure", "originalFetchFailed")

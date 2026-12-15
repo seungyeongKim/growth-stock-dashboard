@@ -68,10 +68,19 @@ class AutoReviewTest(unittest.TestCase):
 
     def test_money_unit_and_inconsistent_open_dart_cash_never_price(self):
         raw = official_fixture(self.facts, fx=True)
-        self.assertIn("autoCashReconciliationPending", self.build(raw)[1]["reasonCodes"])
+        _, missing = self.build(raw)
+        self.assertIn("autoCashReconciliationPending", missing["reasonCodes"])
+        self.assertTrue(all(row["state"] == "originalRowUnverified" and row["originalWon"] is None
+                            for row in missing["comparisonGaps"]["cashRowsNeedingReview"]))
         raw = official_fixture(self.facts)
+        expected = self.facts["recent"]["cashTaxPaidWon"]
         self.facts["recent"]["cashTaxPaidWon"] = 2
-        self.assertIn("autoCashReconciliationPending", self.build(raw)[1]["reasonCodes"])
+        proof, mismatch = self.build(raw)
+        details, = mismatch["comparisonGaps"]["cashRowsNeedingReview"]
+        self.assertEqual((details["state"], details["statementWon"], details["originalWon"]), ("amountMismatch", 2, expected))
+        self.assertEqual(details["receipt"], self.facts["recentReceipt"])
+        self.assertFalse(mismatch["comparisonGaps"]["clearanceImplied"])
+        self.assertIsNone(proof)
 
     def test_cash_tax_refund_matches_positive_original_cash_inflow(self):
         self.facts["recent"]["cashTaxPaidWon"] = -14_940_550
@@ -106,9 +115,25 @@ class AutoReviewTest(unittest.TestCase):
         self.assertNotIn("autoCashReconciliationPending", audit["reasonCodes"])
 
     def test_share_mismatch_new_filing_and_missing_prior_prevent_pricing(self):
-        self.assertIn("autoDilutionUnresolved", self.build(quote=self.quote | {"listedShares": 1201})[1]["reasonCodes"])
+        _, shares = self.build(quote=self.quote | {"listedShares": 1201})
+        self.assertIn("autoDilutionUnresolved", shares["reasonCodes"])
+        self.assertEqual(shares["comparisonGaps"]["shareBasis"]["state"], "basisMismatch")
+        self.assertEqual(shares["comparisonGaps"]["shareBasis"]["verifiedListed"], 1201)
         self.facts["eventFlags"] = [{"receipt": "20261201000005"}]
         self.assertIn("autoEventCoveragePending", self.build()[1]["reasonCodes"])
         raw = official_fixture(self.facts)
         del raw["originalDocuments"][self.facts["priorPeriodReceipt"]]
-        self.assertIn("autoStatementProofMissing", self.build(raw)[1]["reasonCodes"])
+        _, missing = self.build(raw)
+        self.assertIn("autoStatementProofMissing", missing["reasonCodes"])
+        gap, = missing["comparisonGaps"]["originalGaps"]
+        self.assertEqual(gap["receipt"], self.facts["priorPeriodReceipt"])
+
+    def test_same_period_note_comparisons_do_not_impute_missing_or_adjustments(self):
+        self.facts["directPrior"]["cfoWon"] += 10
+        notes = official_fixture(self.facts, risk="<P>당기 중 일회성 처분 이익 50억원을 인식하였습니다.</P>")
+        proof, audit = self.build(notes)
+        gap, = audit["comparisonGaps"]["priorComparisonsNeedingReview"]
+        self.assertEqual((gap["field"], gap["state"]), ("cfoWon", "amountMismatch"))
+        self.assertEqual(gap["directReceipt"], self.facts["priorPeriodReceipt"])
+        self.assertFalse(audit["comparisonGaps"]["earnings"]["adjustmentClaimed"])
+        self.assertIsNone(proof)

@@ -77,16 +77,35 @@ def filing_draft(row, facts, raw, when, filings):
     captured = originals.get("documents", []) + events.get("observed", [])
     findings = originals.get("findings", []) + [f for doc in events.get("observed", []) for f in doc["findings"]]
     topics = sorted({f["category"] for f in findings if f["requiresResolution"] and f["category"] in TOPICS})
-    missing = sorted(set(originals.get("gaps", {})) | set(events.get("gaps", {})) |
-                     set(events.get("notOpened", [])))
+    gaps = originals.get("gaps", {}) | events.get("gaps", {})
+    deferred = {r: "originalDocumentOutsideCutoff" if r[:8] >= when.strftime("%Y%m%d") else "eventReviewLimit"
+                for r in events.get("notOpened", [])}
+    deferred.update({r: issue for r, issue in gaps.items() if issue == "originalDocumentOutsideCutoff"})
+    missing = sorted(gaps.keys() - deferred.keys())
+    archives = ((raw or {}).get("originalDocuments") or {}) | ((raw or {}).get("materialEventDocuments") or {})
+    diagnostics = {r: {"issue": issue, "sourceAttempts": archives.get(r, {}).get("sourceAttempts", [])}
+                   for r, issue in sorted(gaps.items()) if r not in deferred}
+    diagnostics.update({r: {"issue": issue} for r, issue in sorted(deferred.items())})
+    diagnostics.update({r: {"status": "recoveredViaAlternate", "sourceAttempts": item["sourceAttempts"]}
+                        for r, item in archives.items() if r not in diagnostics and len(item.get("sourceAttempts", [])) > 1})
+    truncated = {d["receipt"]: d["truncatedActionable"] for d in captured if d["truncatedActionable"]}
+    for receipt, topics_limited in truncated.items():
+        diagnostics.setdefault(receipt, {})["reviewLimitTopics"] = topics_limited
     reasons, checks = [], []
     if row.get("financialStatus") == "financialPass":
         if not facts or not facts.get("ttm"):
             reasons.append("discoveryStatementsUnreconciled")
             checks.append("연간·최근 분기·전년 동기 재무제표의 접수번호와 연결/별도 범위를 대조.")
-        if originals.get("status") != "notesForReview" or missing or any(d["truncatedActionable"] for d in captured):
+        if originals.get("status") != "notesForReview" or missing or deferred or truncated:
             reasons.append("discoveryOriginalsIncomplete")
-            checks.append("누락됐거나 검토 한도를 넘은 주석의 정기·후속 공시 원문을 다시 확보.")
+            if missing or not captured:
+                checks.append("실제로 누락된 정기·후속 공시 원문을 다시 확보.")
+            if deferred:
+                checks.append("기준시점 또는 읽기 한도로 미검토한 후속 공시를 다음 검토에서 확인.")
+            if truncated:
+                checks.append("확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.")
+            if originals.get("status") != "notesForReview" and not (missing or deferred or truncated or not captured):
+                checks.append("확보된 원문에서 해당 회계 범위의 재무 주석을 확인.")
         if topics:
             reasons.append("discoveryUnresolvedNotes")
             checks.extend(TOPICS[t] for t in topics)
@@ -104,7 +123,8 @@ def filing_draft(row, facts, raw, when, filings):
     return {
         "reasonCodes": reasons, "nextChecks": checks, "sources": sources,
         "originalReceipts": sorted({d["receipt"] for d in captured}),
-        "missingOriginalReceipts": missing, "topics": topics,
+        "missingOriginalReceipts": missing, "deferredOriginalReceipts": sorted(deferred),
+        "originalDiagnostics": diagnostics, "topics": topics,
         "statementStatus": (facts or {}).get("status", "reconciled" if (facts or {}).get("ttm") else "notCollected"),
         "documentHashes": {d["receipt"]: d["documentSha256"] for d in captured},
         "actionableFindingIds": sorted({f["id"] for f in findings if f["requiresResolution"]}),

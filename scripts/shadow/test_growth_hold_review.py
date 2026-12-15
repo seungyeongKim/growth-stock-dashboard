@@ -18,6 +18,14 @@ class HoldReview(unittest.TestCase):
         self.assertEqual([r["code"] for r in classified["collectionFailure"]], ["originalFetchFailed"])
         self.assertEqual([r["code"] for r in classified["interpretationNeeded"]], ["autoScopeUnresolved"])
 
+    def test_cutoff_exclusion_is_not_a_collection_failure(self):
+        receipt = "20261215901617"
+        classified = categorize({"status": "held", "reasonCodes": ["discoveryOriginalsIncomplete"]}, None,
+                                {"originalDocuments": {receipt: {"issue": "originalDocumentOutsideCutoff"}}},
+                                {"receiptBasis": {"recent": {"receipt": receipt, "issue": "originalMissingOrUnreadable"}}})
+        self.assertEqual(classified["collectionFailure"], [])
+        self.assertEqual([r["code"] for r in classified["interpretationNeeded"]], ["discoveryOriginalsIncomplete"])
+
     def test_verified_negative_cash_uses_exact_amount_and_period(self):
         receipt = "20261113000008"
         fields = {"cfoWon": 1000, "tangibleSpendWon": 800, "intangibleSpendWon": 200, "leaseSpendWon": 50}

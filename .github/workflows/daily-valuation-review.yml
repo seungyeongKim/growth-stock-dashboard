@@ -15,6 +15,7 @@ on:
           - collect
           - diagnose-originals
           - resume-originals
+          - verify-release
       session_date:
         description: "Optional KRX session date (YYYY-MM-DD, collect only)"
         type: string
@@ -23,12 +24,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: growth-dashboard-main
+  group: ${{ github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || inputs.mode == 'collect' || inputs.mode == 'replay') && 'growth-dashboard-main' || format('growth-review-diagnostic-{0}', github.ref_name) }}
   cancel-in-progress: false
 
 jobs:
   review:
-    if: github.ref_name == github.event.repository.default_branch && inputs.mode != 'diagnose-originals' && inputs.mode != 'resume-originals'
+    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || inputs.mode == 'collect' || inputs.mode == 'replay')
     permissions:
       contents: write
       actions: read
@@ -116,3 +117,28 @@ jobs:
       - name: Read the next batch using the first pass checkpoint
         if: inputs.mode == 'resume-originals'
         run: python3 -Bu scripts/shadow/probe_growth_originals.py --resume-pass 2 --checkpoint "$RUNNER_TEMP/original-note-progress.json"
+  verify-release:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-release'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test read-only review and dashboard contracts
+        run: |
+          python3 -B -m unittest discover -s scripts/shadow -p 'test_*.py'
+          python3 -B -m unittest discover -s scripts -p test_growth_selection_audit.py
+          node --test scripts/test-dashboard-growth-review.js
+          node scripts/check-dashboard.js index.html
+      - name: Replay the sealed valuation archive without posting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir="$RUNNER_TEMP/growth-valuation-replay"
+          gh run download 48533774902 --repo "$GITHUB_REPOSITORY" --name growth-paper-isolated-pilot-1 --dir "$dir"
+          python3 -Bu scripts/shadow/publish-growth-review.py --replay "$dir/state.json" --as-of 2026-12-10T21:30:00+09:00 --output "$dir/review.json"
+          node -e 'const r=require(process.argv[1]); const p=r.companies["005690"]; if(r.executionEnabled!==false||r.counts.calculated!==1||r.counts.held!==11||p.reviewCeilingWon!==2400)process.exit(1)' "$dir/review.json"

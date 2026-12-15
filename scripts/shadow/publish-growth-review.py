@@ -13,6 +13,8 @@ import growth_auto_review as auto_review
 import growth_thesis_review as thesis
 import growth_hold_review as holds
 import growth_hold_rechecks as rechecks
+import growth_candidate_tracking as tracking
+import growth_note_progress as note_progress
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -20,6 +22,7 @@ review, scan, market, filings = paper.review_prices, paper.shadow.scan, paper.re
 ROOT = Path(__file__).resolve().parents[2]
 FEED = ROOT / "data/daily-valuation-review.json"
 MARKET_SCAN = ROOT / "data/market-growth-scan.json"
+HANDOFF = ROOT / "research/growth-selection-handoff-latest.json"
 THESIS_RECORDS = Path(__file__).with_name("growth-thesis-evidence.json")
 SCHEDULE_KST = time(20, 43)
 MAX_CATCH_UP = timedelta(hours=48)
@@ -98,7 +101,8 @@ def replay(path, when, registry, policy):
     return compact(out["asOf"], out["reviewedAsOf"], "archivedVerification", names, out["results"], close)
 
 
-def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None):
+def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None,
+            previous_handoff=None):
     start = datetime.now(scan.KST)
     cutoff = explicit_session_cutoff(start, session_day) if session_day else session_cutoff(start, scheduled_at)
     target = cutoff or start
@@ -196,6 +200,15 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             return {"status": "filingDataShapeNotReconciled"}
 
     results, names, closes, checked, recheck_results = {}, {}, {}, set(), {}
+    note_ledger, note_updates = note_progress.load(previous), {}
+
+    def advance_notes(code, raw, facts):
+        checkpoint, status = note_progress.update(raw, facts, note_ledger.get(code), session_date)
+        if status:
+            note_ledger[code] = checkpoint
+            note_updates[code] = status
+        return any(d["indexedNow"] and d["remainingUnindexed"] for d in (status or {}).values())
+
     thesis_records = thesis_records or {}
     for c, d in docket.items():
         row = rows.get(c, {})
@@ -218,7 +231,9 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                      when, policy, paper)
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
         audit = None
+        continuation = False
         if c in pinned_due and results[c]["status"] == "held":
+            continuation = advance_notes(c, capture.get(c), facts)
             # Recheck the evidence while retaining the pre-existing qualitative hold.
             _, audit = auto_review.build(facts, capture.get(c), quote, when, paper, filings)
             for k in ("reasonCodes", "nextChecks", "sources"):
@@ -227,7 +242,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if c in due:
             recheck_results[c] = rechecks.record(pending, c, {"name": names[c]}, results[c], due[c], target.date(),
                 attempted=c in capture, reconciled=bool((facts or {}).get("ttm")),
-                observed_receipts=(facts or {}).get("sourceReceipts", []))
+                observed_receipts=(facts or {}).get("sourceReceipts", []), note_continuation=continuation)
     drafts, automatic, classifications = {}, {}, registry.get("discoveryReviews", {})
     for c, choice in selected.items():
         row, quote = rows.get(c, {}), verified.get(c, {})
@@ -255,9 +270,10 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             automatic[c] = audit
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, new_raw.get(c), automatic.get(c))
+        continuation = (results[c]["status"] == "held" and advance_notes(c, new_raw.get(c), facts))
         attempt = rechecks.record(pending, c, choice, results[c], due.get(c), target.date(), attempted=c in new_raw,
                                   reconciled=bool((facts or {}).get("ttm")),
-                                  observed_receipts=(facts or {}).get("sourceReceipts", []))
+                                  observed_receipts=(facts or {}).get("sourceReceipts", []), note_continuation=continuation)
         if attempt:
             recheck_results[c] = attempt
     collected = datetime.now(scan.KST)
@@ -273,6 +289,9 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                       "withCloseAndFilings": len(checked & verified.keys())}), flush=True)
     stamp = when.isoformat(timespec="seconds")
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
+    out["filingNoteCheckpoint"] = note_progress.seal(note_ledger, session_date)
+    for code, items in note_updates.items():
+        out["companies"][code]["filingNoteProgress"] = items
     if cutoff:
         out["collectedAt"] = collected.isoformat(timespec="seconds")
     for code, attempt in recheck_results.items():
@@ -299,11 +318,26 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             stage = "valuationEvidencePending"
         stages[stage] += 1
         out["companies"][c]["discovery"] = {k: v for k, v in selected[c].items() if k != "name"} | {
-            k: draft[k] for k in ("statementStatus", "originalReceipts", "missingOriginalReceipts", "topics",
+            k: draft[k] for k in ("statementStatus", "originalReceipts", "missingOriginalReceipts", "deferredOriginalReceipts",
+                                   "originalDiagnostics", "topics",
                                    "documentHashes", "actionableFindingIds")}
         out["companies"][c]["discovery"]["stage"] = stage
+        capture = new_raw.get(c) or {}
+        archives = (capture.get("originalDocuments") or {}) | (capture.get("materialEventDocuments") or {})
+        filing_requested = source_pass and c in new_raw and capture.get("issue") != "dartIssuerOrComparableReportMissing"
+        originals_checked = automatic.get(c, {}).get("checks", {}).get("originals") is True
+        out["companies"][c]["discovery"].update(
+            filingRequestIssued=filing_requested,
+            originalRequestIssued=filing_requested and any(item.get("sourceAttempts") for item in archives.values()),
+            sourceEvidenceReady=filing_requested and reconciled and (originals_checked or results[c]["status"] == "calculated")
+                and not {"discoveryOriginalsIncomplete", "discoveryEventWindowMissing"}.intersection(draft["reasonCodes"]),
+        )
         if c in automatic:
             out["companies"][c]["discovery"]["automaticReview"] = automatic[c]
+    for c, draft in drafts.items():
+        if draft["originalDiagnostics"]:
+            print(json.dumps({"stage": "originalFilingDiagnostics", "code": c,
+                              "receipts": draft["originalDiagnostics"]}), flush=True)
     out["discovery"] = {k: queue[k] for k in ("status", "screenedAt", "eligible")} | {
         "deferred": len(choices.keys() - selected.keys()),
         "reviewedToday": len(drafts),
@@ -313,6 +347,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                      "priced": stages["priced"], "held": len(drafts) - stages["priced"],
                      "stages": dict(stages)},
         "lastAttempted": queue["lastAttempted"] | dict.fromkeys(selected, session_date)}
+    out["discovery"]["candidateTracking"] = tracking.update(previous, previous_handoff, queue, docket,
+                                                         out["companies"], session_date)
     return out
 
 
@@ -340,11 +376,15 @@ def main():
         current_scan = paper.read(MARKET_SCAN) if args.collect else None
     except (OSError, ValueError):
         current_scan = None
+    try:
+        previous_handoff = paper.read(HANDOFF) if args.collect else None
+    except (OSError, ValueError):
+        previous_handoff = None
     previous = paper.read(args.output) if args.output.is_file() else None
     try:
         result = (collect(registry, policy, market_scan=current_scan, previous=previous,
                           scheduled_at=args.scheduled_created_at, session_day=args.session_date,
-                          thesis_records=paper.read(THESIS_RECORDS)) if args.collect else
+                          thesis_records=paper.read(THESIS_RECORDS), previous_handoff=previous_handoff) if args.collect else
                   replay(args.replay, paper.local(args.as_of), registry, policy))
     except SessionAlreadyPublished as exc:
         print(json.dumps({"status": "alreadyPublished", "asOf": str(exc), "executionEnabled": False}), flush=True)
