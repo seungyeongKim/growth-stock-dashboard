@@ -43,6 +43,11 @@ def main():
         raise SystemExit("OpenDART credential is unavailable")
     feed = published("data/daily-valuation-review.json")
     handoff = published("research/growth-selection-handoff-latest.json")
+    scan = published("data/market-growth-scan.json")
+    if scan["updatedAt"] != feed["discovery"]["screenedAt"]:
+        raise ValueError("Market scan does not match incident")
+    scopes = {r["code"]: r["scope"] for code in publisher.paper.read(publisher.paper.ROOT / "growth-paper-policy.json")["entryTracks"]
+              for r in scan["tracks"][code]["items"]}
     receipts, excluded = recoverable_receipts(feed, handoff)
     through = feed["asOf"].replace("-", "")
 
@@ -55,11 +60,20 @@ def main():
         try:
             body = publisher.filings.notes.unwrap(
                 base64.b64decode(raw["zipBase64"], validate=True), receipt)
-            publisher.filings.notes.text_bytes(body)
+            text = publisher.filings.notes.text_bytes(body)
         except (OSError, ValueError, TypeError):
             return observed | {"result": "originalTextUnreadable"}
+        scope = scopes[observed["code"]]
+        if scope not in {"CFS", "OFS"}:
+            raise ValueError("Unexpected accounting scope")
+        try:
+            notes = publisher.filings.notes.inspect(text, receipt, observed["source"], scope)
+        except (OSError, ValueError, TypeError):
+            return observed | {"result": "originalNotesParserFailed"}
         return observed | {"result": "exactOriginalReadable", "documentSha256": publisher.filings.notes.sha(body),
-                           "documentBytes": len(body)}
+                           "documentBytes": len(body), "scope": scope,
+                           "statementNotesLocated": notes["statementNotesLocated"],
+                           "truncatedActionable": notes["truncatedActionable"], "blocksRead": notes["blocksRead"]}
 
     results = publisher.scan.parallel(one, sorted(receipts), workers=2)
     for row in results:
