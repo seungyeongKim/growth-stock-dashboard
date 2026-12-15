@@ -12,8 +12,22 @@ import scan_market_growth as scan
 
 filings = importlib.import_module("build-growth-paper-evidence")
 PERIODS = {"annual": (2025, "11011"), "recent": (2026, "11014"), "prior": (2025, "11014")}
+# Issuer IDs from the public DART viewer of each published recent receipt.
+CORPS = {"064760": "00245472", "099410": "00526678", "114450": "00532059", "166090": "00660750",
+         "216050": "00819073", "396470": "00866451", "417840": "01383229", "419120": "01516368"}
 ACCOUNT_FIELDS = ("account_id", "account_nm", "account_detail", "currency",
                   "thstrm_amount", "thstrm_add_amount", "frmtrm_amount", "frmtrm_add_amount")
+
+
+def query(corp, year, form, scope, key):
+    for base in (scan.DART, scan.DART_ENGLISH):
+        try:
+            return json.loads(scan.fetch(base + "/fnlttSinglAcntAll.json", {
+                "crtfc_key": key, "corp_code": corp, "bsns_year": year, "reprt_code": form, "fs_div": scope,
+            }, attempts=1, timeout=9))
+        except (RuntimeError, ValueError):
+            continue
+    raise RuntimeError("Both OpenDART endpoints unavailable")
 
 
 def request_case(case):
@@ -25,9 +39,7 @@ def request_case(case):
     result = []
     for scope in ("CFS", "OFS"):
         try:
-            data = json.loads(scan.fetch(scan.DART + "/fnlttSinglAcntAll.json", {
-                "crtfc_key": key, "corp_code": corp, "bsns_year": year, "reprt_code": form, "fs_div": scope,
-            }))
+            data = query(corp, year, form, scope, key)
             rows = data.get("list", [])
             attempt = {"scope": scope, "apiStatus": data.get("status"),
                        "apiReceipts": sorted({r["rcept_no"] for r in rows})}
@@ -55,8 +67,7 @@ def main():
         raise SystemExit("DART_API_KEY not configured")
     run = json.loads(Path("data/daily-valuation-review.json").read_text(encoding="utf-8"))
     assert run["asOf"] == "2026-12-14"
-    mapping = scan.dart_codes(key)
-    cases = [(code, mapping[code], period, b, key)
+    cases = [(code, CORPS[code], period, b, key)
              for code, row in run["companies"].items()
              for period, b in row.get("discovery", {}).get("automaticReview", {}).get("receiptBasis", {}).items()
              if "cashTaxPaidWon" in b.get("cashRows", {})]
