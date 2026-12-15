@@ -297,21 +297,50 @@ def select(rows, previous, policy):
     return list(dict.fromkeys(held + candidates))[:policy["filingBatchSize"]], prior
 
 
+def fetch_original(receipt, through, scan, key):
+    if not re.fullmatch(r"\d{14}", receipt) or receipt[:8] >= through:
+        return {"receipt": receipt, "issue": "originalDocumentOutsideCutoff"}
+    attempts = []
+    endpoints = [("ko", scan.DART), ("en", scan.DART_ENGLISH)]
+    for locale, endpoint in endpoints:
+        attempt = {"endpoint": locale}
+        attempts.append(attempt)
+        try:
+            raw = scan.fetch(f"{endpoint}/document.xml", {"crtfc_key": key, "rcept_no": receipt},
+                             attempts=1, timeout=15)
+        except (OSError, RuntimeError, TimeoutError) as exc:
+            http = re.fullmatch(r"/[^\s]+: HTTP ([1-5]\d{2})", str(exc))
+            attempt["issue"] = "originalDocumentHttpFailed" if http else "originalDocumentTransportFailed"
+            if http:
+                attempt["httpStatus"] = int(http[1])
+                if attempt["httpStatus"] in {400, 401, 403, 429}:
+                    break
+            continue
+        status = re.search(rb"<status>\s*([0-9]{3})\s*</status>", raw[:4096]) if not raw.startswith(b"PK") else None
+        if status:
+            attempt.update(issue="originalDocumentApiRejected", dartStatus=status[1].decode("ascii"))
+            if attempt["dartStatus"] not in {"013", "014", "800", "900"}:
+                break
+            continue
+        try:
+            archive = notes.archive_item(raw, receipt)
+        except ValueError as exc:
+            attempt["issue"] = str(exc)
+            # Another endpoint cannot make an oversized original safe to process.
+            if attempt["issue"] == "documentArchiveSizeInvalid" and len(raw) > notes.MAX_ZIP:
+                break
+        else:
+            attempt["result"] = "verifiedArchive"
+            return archive | {"sourceAttempts": attempts}
+    return {"receipt": receipt, "issue": attempts[-1]["issue"], "sourceAttempts": attempts}
+
+
 def collect_raw(rows, codes, period, observed, scan, key, *, source_documents=True):
     through = observed.strftime("%Y%m%d")
 
     def get(path, params):
         result = json.loads(scan.fetch(f"{scan.DART}/{path}.json", {"crtfc_key": key, **params}))
         return {k: result[k] for k in ("status", "list", "total_page", "total_count", "page_no") if k in result}
-
-    def fetch_document(receipt):
-        if not re.fullmatch(r"\d{14}", receipt) or receipt[:8] >= through:
-            return {"receipt": receipt, "issue": "originalDocumentOutsideCutoff"}
-        try:
-            raw = scan.fetch(f"{scan.DART}/document.xml", {"crtfc_key": key, "rcept_no": receipt})
-            return notes.archive_item(raw, receipt)
-        except (OSError, RuntimeError, TypeError, ValueError):
-            return {"receipt": receipt, "issue": "originalDocumentDownloadOrArchiveFailed"}
 
     def company(code):
         row = rows[code]
@@ -340,14 +369,14 @@ def collect_raw(rows, codes, period, observed, scan, key, *, source_documents=Tr
                 prior_receipt = prior["list"][0].get("rcept_no")
                 if isinstance(prior_receipt, str) and re.fullmatch(r"\d{14}", prior_receipt):
                     requested_receipts.add(prior_receipt)
-            documents = {receipt: fetch_document(receipt) for receipt in sorted(requested_receipts)}
+            documents = {receipt: fetch_original(receipt, through, scan, key) for receipt in sorted(requested_receipts)}
             try:
                 flagged = event_coverage(pages, corp, through, m["recentReceipt"])
             except Gap:
                 flagged = []
             event_receipts = [r["receipt"] for r in flagged if r["receipt"][:8] < through][-2:]
             return code, result | {"originalDocuments": documents,
-                                   "materialEventDocuments": {r: fetch_document(r) for r in event_receipts}}
+                                   "materialEventDocuments": {r: fetch_original(r, through, scan, key) for r in event_receipts}}
         except (OSError, RuntimeError, ValueError, TypeError, KeyError, TimeoutError):
             # Do not log request URLs or credentials from external-client exceptions.
             return code, {"issue": "openDartRequestFailed"}

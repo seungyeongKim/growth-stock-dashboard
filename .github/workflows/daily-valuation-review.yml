@@ -8,18 +8,18 @@ on:
     inputs:
       mode:
         type: choice
-        description: "Replay the verified December 10 archive, or collect after today's close"
+        description: "Replay the archive, collect after the close, or diagnose archived originals without publishing"
         default: replay
         options:
           - replay
           - collect
+          - diagnose-originals
       session_date:
         description: "Optional KRX session date (YYYY-MM-DD, collect only)"
         type: string
 
 permissions:
-  contents: write
-  actions: read
+  contents: read
 
 concurrency:
   group: growth-dashboard-main
@@ -27,7 +27,10 @@ concurrency:
 
 jobs:
   review:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == github.event.repository.default_branch && inputs.mode != 'diagnose-originals'
+    permissions:
+      contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 24
     steps:
@@ -90,3 +93,16 @@ jobs:
           name: growth-valuation-replay
           path: ${{ runner.temp }}/growth-valuation-replay/review.json
           retention-days: 30
+  diagnose-originals:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'diagnose-originals'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Probe the seven prior-date originals without publishing
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/shadow/probe_growth_originals.py
