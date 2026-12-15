@@ -215,6 +215,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         names[c] = row.get("name") or d["name"]
         quote = verified.get(c, {})
         closes[c] = quote.get("priceWon")
+        quote_basis = {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")}
         metrics = row.get("metrics")
         capture = new_raw if c in pinned_due else raw
         if c in capture:
@@ -227,15 +228,14 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         # An undated qualitative hold is not point-in-time evidence in a catch-up.
         if delayed and d.get("status") == "hold":
             d = None
-        results[c] = review.evaluate(facts, d, {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")},
-                                     when, policy, paper)
+        results[c] = review.evaluate(facts, d, quote_basis, when, policy, paper)
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
         audit = None
         continuation = False
         if c in pinned_due and results[c]["status"] == "held":
             continuation = advance_notes(c, capture.get(c), facts)
             # Recheck the evidence while retaining the pre-existing qualitative hold.
-            _, audit = auto_review.build(facts, capture.get(c), quote, when, paper, filings)
+            _, audit = auto_review.build(facts, capture.get(c), quote_basis, when, paper, filings)
             for k in ("reasonCodes", "nextChecks", "sources"):
                 results[c][k] = list(dict.fromkeys([*results[c].get(k, []), *audit.get(k, [])]))
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, capture.get(c), audit)
