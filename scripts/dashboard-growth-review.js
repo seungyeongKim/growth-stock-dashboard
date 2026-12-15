@@ -11,7 +11,7 @@
     shareBasisUnreconciled: "발행 주식과 잠재 희석 대조 필요", capitalEventCoverageMissing: "후속 자본 공시 목록 미확인",
     capitalOrScopeEventUnreviewed: "새 자본·연결 범위 공시 확인 필요", capitalTermsUnverified: "희석·상환 조건 미확인",
     normalizedCashOrEarningsNonPositive: "조정 이익 또는 현금 흑자 미충족", periodFinancialsUnreconciled: "회계 기간 비교 불일치",
-    cashTaxOrLeaseUnreconciled: "현금세 또는 리스 원금 확인 필요", cashTaxAssumptionMissing: "현금세 가정 미확인",
+    cashTaxOrLeaseUnreconciled: "현금세 또는 재무활동 리스 지급액 확인 필요", cashTaxAssumptionMissing: "현금세 가정 미확인",
     sameDayCloseUnverified: "두 출처 정규장 종가 미확인", marketCaptureIncomplete: "시장 자료 수집 미완료",
     capitalStressExhaustsValue: "상환 부담을 반영한 유효 가격 없음", earningsAdjustmentsUnverified: "일회성 손익의 귀속·금액 미확인",
     regularPriceAboveCeiling: "종가가 검토 상한보다 높음", regularPriceWithinCeiling: "종가가 검토 상한 이내",
@@ -22,7 +22,7 @@
     autoEarningsUnresolved: "일회성 손익의 금액·귀속 기간 미확인", autoScopeUnresolved: "같은 연결범위인지 미확인",
     autoDilutionUnresolved: "발행주식·잠재주식 미대조", autoEventCoveragePending: "후속 정정·자본 공시 검토 필요",
     originalFetchFailed: "공시 원문 확보 실패", filingFetchFailed: "정밀 재무 또는 후속 공시 목록 수집 실패",
-    reportedPostInvestmentCashNegative: "영업현금에서 투자·리스 원금을 뺀 금액이 음수",
+    reportedPostInvestmentCashNegative: "영업현금에서 투자·재무활동 리스 지급액을 뺀 금액이 음수",
   };
   const holdGroups = {
     collectionFailure: "수집·검증 실패", interpretationNeeded: "해석·대조 필요", confirmedWeakness: "공시에서 확인된 약점"

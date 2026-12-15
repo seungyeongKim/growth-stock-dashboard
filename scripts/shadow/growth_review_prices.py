@@ -25,7 +25,7 @@ NEXT = {
     "capitalOrScopeEventUnreviewed": "새 자본·연결범위 공시 원문에서 발행·상환·회계 영향 확인.",
     "shareBasisUnreconciled": "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조.",
     "periodFinancialsUnreconciled": "지배주주순이익·영업현금·투자지출을 전년 같은 기간 공시와 재대조.",
-    "cashTaxOrLeaseUnreconciled": "현금흐름표의 세금 납부·리스 원금과 손익계산서의 세전이익을 기간별로 확인.",
+    "cashTaxOrLeaseUnreconciled": "현금흐름표의 세금 납부·재무활동 리스 지급액과 손익계산서의 세전이익을 기간별로 확인.",
     "cashTaxAssumptionMissing": "일시적 현금세 효과를 배제할 세율 가정과 공식 근거를 기록.",
     "normalizedCashOrEarningsNonPositive": "다음 공시에서 정상 이익과 세금·투자·리스 차감 후 현금의 흑자를 확인.",
     "capitalStressExhaustsValue": "계약상 상환 일정·최저 전환가와 상환을 감당할 확약 자금을 재검토.",

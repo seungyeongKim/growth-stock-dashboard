@@ -9,7 +9,7 @@ import growth_review_prices as prices
 VERSION = "document-review-v1"
 CHECKS = {
     "autoStatementProofMissing": "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
-    "autoCashReconciliationPending": "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 리스 원금 및 세전이익의 원문 행과 금액 확인.",
+    "autoCashReconciliationPending": "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 재무활동 리스 지급액 및 세전이익의 원문 행과 금액 확인.",
     "autoEarningsUnresolved": "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
     "autoScopeUnresolved": "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
     "autoDilutionUnresolved": "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
@@ -19,6 +19,7 @@ CHECK_CODES = dict(zip(("originals", "cash", "earnings", "scope", "dilution", "e
 STATEMENT = re.compile(r"(?:\d+(?:-\d+)?\.)?(연결)?(현금흐름표|(?:(?:포괄)?손익계산서|손익계산서\(포괄손익계산서\)))")
 UNIT = re.compile(r"\(?단위[:：](원|천원|백만원)\)?")
 UNIT_SCALE = {"원": 1, "천원": 1000, "백만원": 1_000_000}
+CF_ACTIVITY = re.compile(r"(영업|투자|재무)활동(?:으로인한|으로분류된)?현금흐름")
 PROOFS = {
     "earnings": re.compile(r"(?:당기(?:와전기)?|당분기(?:와전분기)?)(?:중|의)(?:인식된)?(?:일회성손익|비경상손익)(?:은|이)(?:없습니다|없음)"),
     "scope": re.compile(r"(?:당기|당분기)(?:중|말현재)(?:연결범위|연결대상종속기업|연결대상종속회사)(?:의)?(?:변동|변동사항)(?:은|이)(?:없습니다|없음)"),
@@ -44,16 +45,25 @@ def source_rows(blocks, scope, interim, filing):
             elif current and current["type"] == target and not current["rows"]:
                 continue
             else:
-                current = {"type": target, "unit": set(), "rows": []}
+                current = {"type": target, "unit": set(), "rows": [], "activity": None}
                 groups.append(current)
         elif kind != "row" and re.match(r"^\d+(?:-\d+)?\.", clean(cells[0])):
             current = None
         elif current and len(cells) <= 2 and any((unit := UNIT.fullmatch(clean(v))) for v in cells):
             current["unit"].add(unit[1])
-        elif current and kind == "row" and (key := labels.get(clean(cells[0]))) and len(cells) >= 2:
-            if (current["type"] == "is") != (key == "pretaxWon"):
-                continue
-            current["rows"].append((key, index, cells))
+        elif current and kind == "row" and len(cells) >= 2:
+            name = clean(cells[0])
+            key = labels.get(name)
+            if current["type"] == "cf":
+                if activity := CF_ACTIVITY.fullmatch(name):
+                    current["activity"] = activity[1]
+                elif "현금및현금성자산" in name:
+                    current["activity"] = None
+                # The generic lease caption is safe only in financing, not within operating cash.
+                elif name == "리스료의지급" and current["activity"] == "재무":
+                    key = "leaseSpendWon"
+            if key and (current["type"] == "is") == (key == "pretaxWon"):
+                current["rows"].append((key, index, cells))
     found = {}
     for group in groups:
         if len(group["unit"]) != 1:
@@ -138,7 +148,8 @@ def build(facts, raw, quote, when, engine, filing):
             audit["receiptBasis"][label] = {"receipt": receipt, "issue": "originalMissingOrUnreadable"}
     docs = audit["receiptBasis"]
     has_originals = all(d.get("statementNotesLocated") and not d.get("truncated") for d in docs.values())
-    cash_ok = has_originals and all(all(d["cashMatch"].values()) for d in docs.values())
+    # Truncated qualitative notes do not invalidate independently reconciled statement amounts.
+    cash_ok = all(all(d.get("cashMatch", {}).get(key) is True for key in CASH_KEYS) for d in docs.values())
     if facts["hasInterim"]:
         cash_ok = cash_ok and all(type((facts["prior"] or {}).get(k)) is int and facts["prior"][k] == (facts["directPrior"] or {}).get(k)
                                   for k in CASH_KEYS)

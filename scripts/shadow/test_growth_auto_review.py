@@ -81,6 +81,30 @@ class AutoReviewTest(unittest.TestCase):
         self.assertEqual(recent["cashRows"]["cashTaxPaidWon"]["won"], -14_940_550)
         self.assertTrue(recent["cashMatch"]["cashTaxPaidWon"])
 
+    def test_generic_lease_caption_is_accepted_only_with_financing_context(self):
+        record = [("text", ["연결 현금흐름표"], ""),
+                  ("text", ["(단위: 원)"], ""),
+                  ("row", ["영업활동 현금흐름", "100", "150"], ""),
+                  ("row", ["리스료의 지급", "(5,212,000)", "0"], "")]
+        unrelated = [("row", ["투자활동현금흐름", "-100", "0"], "")]
+        financing = [("row", ["재무활동으로 인한 현금흐름", "(4,364,214,300)", "(810,750,000)"], ""),
+                     ("row", ["리스료의 지급", "(11,814,300)", "(4,750,000)"], "")]
+        for other in (record, record + unrelated):
+            self.assertNotIn("leaseSpendWon", auto.source_rows(other, "CFS", True, engine.filings))
+        self.assertEqual(auto.source_rows(record + financing, "CFS", True, engine.filings)
+                         ["leaseSpendWon"]["won"], 11_814_300)
+        duplicate = financing + financing[-1:]
+        self.assertNotIn("leaseSpendWon", auto.source_rows(record + duplicate, "CFS", True, engine.filings))
+
+    def test_truncated_notes_preserve_cash_match_but_never_enable_pricing(self):
+        risk = "".join(f"<P>20{i:02d}.01 전환사채를 100억원 발행하였습니다.</P>"
+                       for i in range(auto.notes.LIMIT + 1))
+        proof, audit = self.build(official_fixture(self.facts, risk=risk))
+        self.assertIsNone(proof)
+        self.assertFalse(audit["checks"]["originals"])
+        self.assertTrue(audit["checks"]["cash"])
+        self.assertNotIn("autoCashReconciliationPending", audit["reasonCodes"])
+
     def test_share_mismatch_new_filing_and_missing_prior_prevent_pricing(self):
         self.assertIn("autoDilutionUnresolved", self.build(quote=self.quote | {"listedShares": 1201})[1]["reasonCodes"])
         self.facts["eventFlags"] = [{"receipt": "20261201000005"}]

@@ -117,6 +117,17 @@ class EvidencePipeline(unittest.TestCase):
         row["thstrm_amount"] = "-"
         self.assertIsNone(filings.statement(data, CORP, 2026, "11014", "OFS", RECEIPT)[0]["cashTaxPaidWon"])
 
+    def test_dart_financing_lease_tag_matches_but_generic_label_alone_does_not(self):
+        data = statement("11014", 2026, RECEIPT, {"leaseSpendWon": 11_814_300},
+                         {"leaseSpendWon": 4_750_000})
+        row = data["list"][0]
+        row.update(account_id="dart_PaymentsOfFinanceLeaseLiabilitiesClassifiedAsFinancingActivities",
+                   account_nm="리스료의 지급")
+        current, prior = filings.statement(data, CORP, 2026, "11014", "CFS", RECEIPT)
+        self.assertEqual((current["leaseSpendWon"], prior["leaseSpendWon"]), (11_814_300, 4_750_000))
+        row["account_id"] = "-표준계정코드 미사용-"
+        self.assertIsNone(filings.statement(data, CORP, 2026, "11014", "CFS", RECEIPT)[0]["leaseSpendWon"])
+
     def test_full_pipeline_generates_price_input_and_simulated_intent(self):
         src = envelope()
         review = {"schema": 1, "reviews": {CODE: approval()}}
