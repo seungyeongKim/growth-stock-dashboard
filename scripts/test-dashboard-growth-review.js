@@ -62,3 +62,15 @@ test("dashboard registers overview and per-company entry points", () => {
   assert.match(html, /scripts\/dashboard-growth-review\.js/);
   assert.match(html, /id="companyGrowthReview"/);
 });
+
+test("automatic recheck evidence cannot mislabel a held result as calculated", () => {
+  const feed = load();
+  const [code, row] = Object.entries(feed.companies).find(([, candidate]) => candidate.status === "held");
+  const check = (recheck) => validate({ ...feed, companies: { ...feed.companies, [code]: { ...row, recheck } } });
+  const base = { trigger: "newFiling", checkedOn: "2026-12-14", outcome: "stillHeld",
+    nextCheckOn: "2026-12-28", newReceipts: ["20261211000001"], resolvedReasons: [], newReasons: [] };
+  assert.equal(check(base), true);
+  assert.equal(check({ ...base, outcome: "calculated" }), false);
+  assert.equal(check({ ...base, newReceipts: ["invalid"] }), false);
+  assert.equal(check({ ...base, nextCheckOn: null }), false);
+});

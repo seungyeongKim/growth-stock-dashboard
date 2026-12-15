@@ -17,7 +17,7 @@ TOPICS = {
 
 def plan(scan, history, pinned, when, policy, engine):
     result = {"status": "scanUnavailable", "screenedAt": None, "eligible": 0,
-              "selected": {}, "deferred": 0, "lastAttempted": {}}
+              "selected": {}, "available": {}, "deferred": 0, "lastAttempted": {}}
     try:
         checked = engine.local(scan["updatedAt"])
         result["screenedAt"] = checked.isoformat()
@@ -56,7 +56,8 @@ def plan(scan, history, pinned, when, policy, engine):
         order = sorted(lookup, key=lambda c: (0 if lookup[c][0]["newInTop"] and c not in last else 1,
                                             last.get(c, ""), lookup[c][0]["rank"], lookup[c][1], c))
         return {"status": "ready", "screenedAt": result["screenedAt"], "eligible": len(lookup),
-                "selected": {c: lookup[c][0] for c in order[:limit]}, "deferred": max(0, len(lookup) - limit),
+                "selected": {c: lookup[c][0] for c in order[:limit]}, "available": {c: lookup[c][0] for c in order},
+                "deferred": max(0, len(lookup) - limit),
                 "lastAttempted": last}
     except (KeyError, TypeError, ValueError, AttributeError):
         return result

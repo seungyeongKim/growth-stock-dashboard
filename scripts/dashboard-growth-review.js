@@ -69,6 +69,18 @@
         (key !== "confirmedWeakness" || (typeof entry.source === "string" && /^\d{14}$/.test(entry.receipt) &&
           /^\d{4}-\d{2}-\d{2}$/.test(entry.periodEnd) && Number.isSafeInteger(entry.valueWon) && entry.valueWon < 0)))));
   }
+  const recheckTriggers = { newFiling: "새 공시", collectionRetry: "수집 재시도",
+    firstRecheck: "첫 후속 검토", scheduledRecheck: "정기 재검토" };
+  const recheckOutcomes = { calculated: "검토 가격 산출", collectionFailed: "수집 실패", stillHeld: "보류 유지",
+    notCollected: "새 근거 미확보" };
+  function validRecheck(r) {
+    return r.recheck === undefined || (r.recheck && Object.hasOwn(recheckTriggers, r.recheck.trigger) &&
+      Object.hasOwn(recheckOutcomes, r.recheck.outcome) && /^\d{4}-\d{2}-\d{2}$/.test(r.recheck.checkedOn) &&
+      (r.status === "calculated" ? r.recheck.outcome === "calculated" && r.recheck.nextCheckOn === null :
+        r.recheck.outcome !== "calculated" && /^\d{4}-\d{2}-\d{2}$/.test(r.recheck.nextCheckOn)) &&
+      isTextArray(r.recheck.newReceipts) && r.recheck.newReceipts.every((id) => /^\d{14}$/.test(id)) &&
+      isTextArray(r.recheck.resolvedReasons) && isTextArray(r.recheck.newReasons));
+  }
   function validate(feed) {
     if (!feed || feed.schema !== 1 || feed.executionEnabled !== false ||
         !["dailyCollection", "archivedVerification"].includes(feed.mode) || !/^\d{4}-\d{2}-\d{2}$/.test(feed.asOf) ||
@@ -80,7 +92,7 @@
     return rows.length > 0 && rows.length <= 20 && rows.every(([code, r]) =>
       /^[A-Z0-9]{6}$/.test(code) && r && typeof r.name === "string" && r.name.trim() &&
       strings(r.reasonCodes) && strings(r.nextChecks) && Array.isArray(r.sources) &&
-      validDiscovery(r.discovery) && validThesis(r) && validHold(r) &&
+      validDiscovery(r.discovery) && validThesis(r) && validHold(r) && validRecheck(r) &&
       (r.closeWon === null || positive(r.closeWon)) &&
       (r.status === "held" ? !("reviewCeilingWon" in r) && !("rawReviewCeilingWon" in r) &&
         !("improvementScenarioWon" in r) :
@@ -172,6 +184,25 @@
       detail.append(el("p", `정규장 종가 ${price(r.closeWon)}`));
     }
     renderThesis(detail, r.thesisReview);
+    if (r.recheck) {
+      const item = r.recheck;
+      detail.append(el("p", `자동 재검토 ${item.checkedOn} · ${recheckTriggers[item.trigger]} · ${recheckOutcomes[item.outcome]}`));
+      if (item.resolvedReasons.length) {
+        detail.append(el("p", `해소된 보류 사유: ${item.resolvedReasons.map((code) => labels[code] || code).join(" · ")}`));
+      }
+      if (item.newReasons.length) {
+        detail.append(el("p", `새로 확인할 항목: ${item.newReasons.map((code) => labels[code] || code).join(" · ")}`));
+      }
+      if (item.newReceipts.length) {
+        const links = el("div", null, "link-list");
+        item.newReceipts.forEach((id, index) => {
+          const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${id}`, `재검토 계기 공시 ${index + 1}`);
+          if (link) links.append(link);
+        });
+        detail.append(links);
+      }
+      if (item.nextCheckOn) detail.append(el("p", `${item.nextCheckOn}부터 재검토 예정`));
+    }
     detail.append(el("p", r.status === "held" ? "보류 사유" : "가격 판단", "review-strong"));
     const categorized = renderHold(detail, r.holdDiagnostics);
     if (!categorized) detail.append(el("p", reason(r)));
@@ -234,6 +265,11 @@
       parts.push(`시장 선별 후속 검토 ${current.discovery.reviewedToday}종목 · 대기 ${current.discovery.deferred}종목`);
     } else if (current.discovery) {
       parts.push("최신 시장 선별 자료 미확인 · 기존 추적 종목만");
+    }
+    const rechecks = current.holdRechecks;
+    if (rechecks && Number.isSafeInteger(rechecks.reviewedToday) && Number.isSafeInteger(rechecks.dueDeferred)) {
+      parts.push(`보류 재검토 ${rechecks.reviewedToday}종목 · 차례 대기 ${rechecks.dueDeferred}종목`);
+      if (positive(rechecks.notCollectedToday)) parts.push(`재검토 자료 미확보 ${rechecks.notCollectedToday}종목`);
     }
     if (backup) parts.push("게시본 백업");
     if (current.asOf !== kst.format(new Date())) parts.push("이전 기준일 자료");

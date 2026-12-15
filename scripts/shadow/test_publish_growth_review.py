@@ -65,6 +65,11 @@ class PublishReview(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "both verified close and reconciled filings"):
                 publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan,
                                   scheduled_at=clock.now.return_value)
+            clock.now.return_value = OBSERVED + timedelta(days=1)
+            collector.return_value = {CODE: original_bundle, fresh: original_bundle, second: original_bundle}
+            with patch.object(publisher.rechecks, "notices", return_value={fresh: ["20261201009999"]}) as probe:
+                followup = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan, previous=failed)
+            self.assertIn(fresh, probe.call_args.args[0])
         self.assertFalse(result["executionEnabled"])
         self.assertEqual(result["counts"], {"held": 2, "calculated": 1})
         self.assertEqual(pinned_call.args[1], [CODE])
@@ -101,6 +106,11 @@ class PublishReview(unittest.TestCase):
         self.assertFalse(delayed["collectedAt"].startswith(delayed["asOf"]))
         self.assertEqual(delayed_statement_call.args[3].date(), OBSERVED.date())
         self.assertFalse(delayed["executionEnabled"])
+        self.assertEqual(followup["companies"][fresh]["recheck"]["trigger"], "newFiling")
+        self.assertEqual(followup["companies"][second]["recheck"]["outcome"], "stillHeld")
+        self.assertNotIn("reviewCeilingWon", followup["companies"][second])
+        self.assertIn(fresh, followup["holdRechecks"]["queue"])
+        self.assertEqual(followup["holdRechecks"]["reviewedToday"], 2)
 
     def test_actual_friday_event_registered_on_saturday_targets_friday(self):
         registered = datetime.fromisoformat("2026-12-12T04:29:43+00:00")

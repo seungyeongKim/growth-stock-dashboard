@@ -12,6 +12,7 @@ import growth_discovery_review as discovery
 import growth_auto_review as auto_review
 import growth_thesis_review as thesis
 import growth_hold_review as holds
+import growth_hold_rechecks as rechecks
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -112,14 +113,26 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         raise ValueError("review coverage must contain 1-20 listed codes")
     queue = discovery.plan(market_scan, (previous or {}).get("discovery", {}).get("lastAttempted"),
                            docket, target, policy, paper)
-    selected = queue["selected"]
-    codes = set(docket) | set(selected)
     key = os.getenv("DART_API_KEY") or os.getenv("OPENDART_API_KEY")
     if not key:
         raise ValueError("OpenDART credential is unavailable")
     listings = scan.try_kind()
     if not listings:
         raise ValueError("KIND listing identity unavailable")
+    annual_year, interim = scan.period_plan(target.date())
+    try:
+        mapping = scan.dart_codes(key)
+    except RuntimeError:
+        mapping = scan.filing_codes(key, annual_year, interim, target.date())
+    choices = queue["available"]
+    pending = rechecks.load(previous, docket, choices, target.date(), paper)
+    signals = rechecks.notices(pending, mapping, target.date(), filings, scan, key) if pending else {}
+    slots = min(discovery.DAILY_LIMIT, max(0, discovery.MAX_FEED_ROWS - len(docket)))
+    due, waiting_due = rechecks.select(pending, signals, target.date(), slots)
+    selected = {c: pending[c]["choice"] for c in due if c not in docket}
+    fresh = [c for c in choices if c not in pending]
+    selected.update({c: choices[c] for c in fresh[:slots - len(selected)]})
+    codes = set(docket) | set(selected)
     rows = {code: row for group in listings.values() for code, row in group.items() if code in codes}
     if not rows:
         raise ValueError("No review issuer in the official current roster")
@@ -145,11 +158,6 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                       "coverage": dict(Counter(m.get("status") for m in marks.values()))}), flush=True)
     if not verified:
         raise ValueError(f"No cross-checked KRX closes for {session_date}; retaining the last published result.")
-    annual_year, interim = scan.period_plan(target.date())
-    try:
-        mapping = scan.dart_codes(key)
-    except RuntimeError:
-        mapping = scan.filing_codes(key, annual_year, interim, target.date())
     mapped = [mapping[c] for c in sorted(rows) if c in mapping]
     if not mapped:
         raise ValueError("No current OpenDART issuer mapping")
@@ -167,10 +175,13 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     raw = filings.collect_raw(rows, ready, period, when, scan, key, source_documents=False)
     candidates = [c for c in selected if c in rows and rows[c]["metrics"] and not rows[c].get("excluded") and
                   rows[c]["financialStatus"] == "financialPass" and rows[c].get("track") in policy["entryTracks"]]
-    new_raw = filings.collect_raw(rows, candidates, period, when, scan, key) if candidates else {}
+    pinned_due = [c for c in due if c in docket and (rows.get(c) or {}).get("metrics")]
+    originals_requested = pinned_due + candidates
+    new_raw = filings.collect_raw(rows, originals_requested, period, when, scan, key) if originals_requested else {}
     print(json.dumps({"stage": "financialReview", "datedMetrics": sum(bool(r["metrics"]) for r in rows.values()),
-                      "fullStatementChecks": len(ready) + len(candidates), "screenedQueue": queue["status"],
-                      "newSelected": list(selected), "originalFilingChecks": len(candidates)}), flush=True)
+                      "fullStatementChecks": len(ready) + len(originals_requested), "screenedQueue": queue["status"],
+                      "newSelected": list(selected), "originalFilingChecks": len(originals_requested),
+                      "holdRechecks": list(due)}), flush=True)
 
     def reconcile(c, bundles):
         if c not in bundles:
@@ -184,7 +195,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         except (KeyError, TypeError, ValueError, AttributeError):
             return {"status": "filingDataShapeNotReconciled"}
 
-    results, names, closes, checked = {}, {}, {}, set()
+    results, names, closes, checked, recheck_results = {}, {}, {}, set(), {}
     thesis_records = thesis_records or {}
     for c, d in docket.items():
         row = rows.get(c, {})
@@ -192,8 +203,9 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         quote = verified.get(c, {})
         closes[c] = quote.get("priceWon")
         metrics = row.get("metrics")
-        if c in raw:
-            facts = reconcile(c, raw)
+        capture = new_raw if c in pinned_due else raw
+        if c in capture:
+            facts = reconcile(c, capture)
             if facts and facts.get("ttm") and isinstance(facts.get("eventFlags"), list):
                 checked.add(c)
         else:
@@ -205,7 +217,17 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         results[c] = review.evaluate(facts, d, {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")},
                                      when, policy, paper)
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
-        results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, raw.get(c), None)
+        audit = None
+        if c in pinned_due and results[c]["status"] == "held":
+            # Recheck the evidence while retaining the pre-existing qualitative hold.
+            _, audit = auto_review.build(facts, capture.get(c), quote, when, paper, filings)
+            for k in ("reasonCodes", "nextChecks", "sources"):
+                results[c][k] = list(dict.fromkeys([*results[c].get(k, []), *audit.get(k, [])]))
+        results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, capture.get(c), audit)
+        if c in due:
+            recheck_results[c] = rechecks.record(pending, c, {"name": names[c]}, results[c], due[c], target.date(),
+                attempted=c in capture, reconciled=bool((facts or {}).get("ttm")),
+                observed_receipts=(facts or {}).get("sourceReceipts", []))
     drafts, automatic, classifications = {}, {}, registry.get("discoveryReviews", {})
     for c, choice in selected.items():
         row, quote = rows.get(c, {}), verified.get(c, {})
@@ -233,6 +255,11 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             automatic[c] = audit
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, new_raw.get(c), automatic.get(c))
+        attempt = rechecks.record(pending, c, choice, results[c], due.get(c), target.date(), attempted=c in new_raw,
+                                  reconciled=bool((facts or {}).get("ttm")),
+                                  observed_receipts=(facts or {}).get("sourceReceipts", []))
+        if attempt:
+            recheck_results[c] = attempt
     collected = datetime.now(scan.KST)
     if session_day:
         explicit_session_cutoff(collected, session_day)
@@ -248,6 +275,13 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
     if cutoff:
         out["collectedAt"] = collected.isoformat(timespec="seconds")
+    for code, attempt in recheck_results.items():
+        out["companies"][code]["recheck"] = attempt
+    not_collected = sum(r["outcome"] == "notCollected" for r in recheck_results.values())
+    out["holdRechecks"] = {"reviewedToday": len(recheck_results) - not_collected, "dueDeferred": waiting_due,
+                          "notCollectedToday": not_collected,
+                          "noticeChecks": len(signals), "noticeFailures": sum(v is None for v in signals.values()),
+                          "queue": rechecks.bounded(pending)}
     stages = Counter()
     for c, draft in drafts.items():
         reasons = results[c]["reasonCodes"]
@@ -270,7 +304,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         out["companies"][c]["discovery"]["stage"] = stage
         if c in automatic:
             out["companies"][c]["discovery"]["automaticReview"] = automatic[c]
-    out["discovery"] = {k: queue[k] for k in ("status", "screenedAt", "eligible", "deferred")} | {
+    out["discovery"] = {k: queue[k] for k in ("status", "screenedAt", "eligible")} | {
+        "deferred": len(choices.keys() - selected.keys()),
         "reviewedToday": len(drafts),
         "pipeline": {"queued": len(drafts), "filingsRequested": len(candidates),
                      "statementsReconciled": sum(d["statementStatus"] == "reconciled" for d in drafts.values()),
