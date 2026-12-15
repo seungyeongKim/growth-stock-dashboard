@@ -14,6 +14,7 @@ on:
           - replay
           - collect
           - diagnose-originals
+          - resume-originals
       session_date:
         description: "Optional KRX session date (YYYY-MM-DD, collect only)"
         type: string
@@ -27,7 +28,7 @@ concurrency:
 
 jobs:
   review:
-    if: github.ref_name == github.event.repository.default_branch && inputs.mode != 'diagnose-originals'
+    if: github.ref_name == github.event.repository.default_branch && inputs.mode != 'diagnose-originals' && inputs.mode != 'resume-originals'
     permissions:
       contents: write
       actions: read
@@ -94,7 +95,7 @@ jobs:
           path: ${{ runner.temp }}/growth-valuation-replay/review.json
           retention-days: 30
   diagnose-originals:
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'diagnose-originals'
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -103,6 +104,17 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Probe the seven prior-date originals without publishing
+        if: inputs.mode == 'diagnose-originals'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 -Bu scripts/shadow/probe_growth_originals.py
+      - name: Read first batch from the seven original filings
+        if: inputs.mode == 'resume-originals'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/shadow/probe_growth_originals.py --resume-pass 1 --checkpoint "$RUNNER_TEMP/original-note-progress.json"
+      - name: Read the next batch using the first pass checkpoint
+        if: inputs.mode == 'resume-originals'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/shadow/probe_growth_originals.py --resume-pass 2 --checkpoint "$RUNNER_TEMP/original-note-progress.json"

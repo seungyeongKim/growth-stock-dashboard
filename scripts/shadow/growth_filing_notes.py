@@ -217,13 +217,13 @@ def conversion_offer(blocks):
             "ordinarySharesAtNotice": shares.pop(), "status": "issuanceNoticeNotOutstandingOrResetFloor"}
 
 
-def inspect(text, receipt, source, scope):
+def inspect(text, receipt, source, scope, *, include_actionable_index=False):
     parser = Blocks()
     parser.feed(text)
     parser.flush()
     coverage, findings, seen, row_headers = set(), [], set(), {}
     current = "document"
-    total_actionable = {}
+    total_actionable, actionable_index = {}, []
     for index, (kind, cells, table) in enumerate(parser.blocks, 1):
         if kind != "row" and len(cells[0]) < 90 and (section := heading(cells[0])):
             current = section
@@ -253,6 +253,9 @@ def inspect(text, receipt, source, scope):
             seen.add(fid)
             if required:
                 total_actionable[category] = total_actionable.get(category, 0)+1
+                if include_actionable_index:
+                    actionable_index.append({"id": fid, "category": category, "kind": nature, "section": current,
+                                             "block": index, "amountTokensUnverified": AMOUNT.findall(cell_text)[:8]})
             if sum(1 for r in findings if (r["category"], r["requiresResolution"]) == (category, required)) >= LIMIT:
                 continue
             row = {"id": fid, "category": category, "kind": nature, "requiresResolution": required, "receipt": receipt,
@@ -262,16 +265,19 @@ def inspect(text, receipt, source, scope):
                 row["printedTermsCurrentUnverified"] = dict(numeric)
             findings.append(row)
     base = "연결재무제표주석" if scope == "CFS" else "재무제표주석"
-    return {"receipt": receipt, "source": source, "scope": scope, "observedSections": sorted(coverage),
+    result = {"receipt": receipt, "source": source, "scope": scope, "observedSections": sorted(coverage),
             "statementNotesLocated": base in coverage, "findings": findings,
             "truncatedActionable": sorted(k for k, n in total_actionable.items() if n > LIMIT),
             "conversionOfferDraft": conversion_offer(parser.blocks),
             "blocksRead": len(parser.blocks), "reportedSalesPercentageFields": [
                 {"id": r["id"], "percent": r["printedPercentTokens"][0]}
                 for r in findings if r["kind"] == "reportedSalesMix" and len(r["printedPercentTokens"]) == 1]}
+    if include_actionable_index:
+        result["actionableIndex"] = actionable_index
+    return result
 
 
-def inspect_item(docs, receipt, scope):
+def inspect_item(docs, receipt, scope, *, include_actionable_index=False):
     item = docs.get(receipt, {}) if isinstance(docs, dict) else {}
     if not isinstance(item, dict):
         raise ValueError("documentArchiveShapeInvalid")
@@ -284,7 +290,7 @@ def inspect_item(docs, receipt, scope):
     if item.get("archiveSha256") != sha(raw):
         raise ValueError("documentArchiveHashMismatch")
     body = unwrap(raw, receipt)
-    document = inspect(text_bytes(body), receipt, PUBLIC+receipt, scope)
+    document = inspect(text_bytes(body), receipt, PUBLIC+receipt, scope, include_actionable_index=include_actionable_index)
     return document | {"documentSha256": sha(body)}
 
 
