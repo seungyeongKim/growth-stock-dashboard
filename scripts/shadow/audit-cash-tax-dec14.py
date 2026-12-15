@@ -50,10 +50,10 @@ def request_case(case):
                 attempt.update(matchedScopeAnchors=matched, normalizedApiWon=current["cashTaxPaidWon"],
                                normalizedApiPreviousWon=previous["cashTaxPaidWon"],
                                originalPaidWon=original,
-                               cashFlowTaxRows=[{k: r.get(k) for k in ACCOUNT_FIELDS} for r in rows
-                                                if r.get("sj_div") == "CF" and
-                                                ("tax" in r.get("account_id", "").lower() or
-                                                 "\ubc95\uc778\uc138" in r.get("account_nm", ""))])
+                               normalizedCashFields={k: [current[k], previous[k]]
+                                                     for k in ("leaseSpendWon", "intangibleSpendWon")},
+                               cashFlowRows=[{k: r.get(k) for k in ACCOUNT_FIELDS} for r in rows
+                                             if r.get("sj_div") == "CF"])
         except (RuntimeError, ValueError, KeyError, TypeError, AttributeError) as exc:
             attempt = {"scope": scope, "error": type(exc).__name__}
         result.append(attempt)
@@ -68,13 +68,13 @@ def main():
     run = json.loads(Path("data/daily-valuation-review.json").read_text(encoding="utf-8"))
     assert run["asOf"] == "2026-12-14"
     cases = [(code, CORPS[code], period, b, key)
-             for code, row in run["companies"].items()
+             for code, row in run["companies"].items() if code in {"396470", "099410"}
              for period, b in row.get("discovery", {}).get("automaticReview", {}).get("receiptBasis", {}).items()
              if "cashTaxPaidWon" in b.get("cashRows", {})]
-    if len(cases) != 24:
-        raise RuntimeError("Expected 24 original statement rows")
+    if len(cases) != 6:
+        raise RuntimeError("Expected six original statements")
     output = list(scan.parallel(request_case, cases, workers=4))
-    Path("growth-cash-tax-dec14.json").write_text(
+    Path("growth-cash-flow-gaps-dec14.json").write_text(
         json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"reports": len(output), "reportsWithScopeAnchors": sum(
         any(len(x.get("matchedScopeAnchors", [])) == 2 for x in r["attempts"]) for r in output)}))
