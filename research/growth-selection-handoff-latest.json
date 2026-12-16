@@ -3,7 +3,7 @@
   "scanAt": "2026-12-15T16:00:18+09:00",
   "scanSha256": "d9df488538679f3b955c93e84b73472b3287fa0a64fda7ecad8bdeeb359c768c",
   "matchedReviewDates": [
-    "2026-12-15"
+    "2026-12-16"
   ],
   "executionEnabled": false,
   "universeSource": "KRX KIND",
@@ -24,8 +24,7 @@
   "handoffCounts": {
     "alreadyInReviewRegistry": 12,
     "handoffNotObserved": 39,
-    "reviewCollectionFailed": 6,
-    "reviewEvidencePending": 2
+    "reviewEvidencePending": 8
   },
   "reviewedOutsideThisShortlist": [],
   "longTermFindingAbilityMeasured": false,
@@ -55,8 +54,26 @@
       "name": "하이록코리아",
       "track": "profitLed",
       "rank": 10,
-      "handoff": "handoffNotObserved",
-      "history": []
+      "handoff": "reviewEvidencePending",
+      "history": [
+        {
+          "asOf": "2026-12-16",
+          "stage": "reviewEvidencePending",
+          "reasonCodes": [
+            "autoStatementProofMissing",
+            "autoCashReconciliationPending",
+            "autoEarningsUnresolved",
+            "autoScopeUnresolved",
+            "autoDilutionUnresolved",
+            "discoveryOriginalsIncomplete",
+            "discoveryUnresolvedNotes",
+            "issuerReviewMissing",
+            "periodFinancialsUnreconciled",
+            "cashTaxOrLeaseUnreconciled",
+            "shareBasisUnreconciled"
+          ]
+        }
+      ]
     },
     "025560": {
       "name": "미래산업",
@@ -83,8 +100,26 @@
       "name": "서울평가정보",
       "track": "profitLed",
       "rank": 11,
-      "handoff": "handoffNotObserved",
-      "history": []
+      "handoff": "reviewEvidencePending",
+      "history": [
+        {
+          "asOf": "2026-12-16",
+          "stage": "reviewEvidencePending",
+          "reasonCodes": [
+            "autoStatementProofMissing",
+            "autoCashReconciliationPending",
+            "autoEarningsUnresolved",
+            "autoScopeUnresolved",
+            "autoDilutionUnresolved",
+            "discoveryOriginalsIncomplete",
+            "discoveryUnresolvedNotes",
+            "issuerReviewMissing",
+            "periodFinancialsUnreconciled",
+            "cashTaxOrLeaseUnreconciled",
+            "shareBasisUnreconciled"
+          ]
+        }
+      ]
     },
     "036170": {
       "name": "에이치엠넥스",
@@ -97,11 +132,11 @@
       "name": "광주신세계",
       "track": "profitLed",
       "rank": 8,
-      "handoff": "reviewCollectionFailed",
+      "handoff": "reviewEvidencePending",
       "history": [
         {
-          "asOf": "2026-12-15",
-          "stage": "reviewCollectionFailed",
+          "asOf": "2026-12-16",
+          "stage": "reviewEvidencePending",
           "reasonCodes": [
             "autoStatementProofMissing",
             "autoCashReconciliationPending",
@@ -149,11 +184,11 @@
       "name": "한국정보인증",
       "track": "profitLed",
       "rank": 7,
-      "handoff": "reviewCollectionFailed",
+      "handoff": "reviewEvidencePending",
       "history": [
         {
-          "asOf": "2026-12-15",
-          "stage": "reviewCollectionFailed",
+          "asOf": "2026-12-16",
+          "stage": "reviewEvidencePending",
           "reasonCodes": [
             "autoStatementProofMissing",
             "autoCashReconciliationPending",
@@ -188,30 +223,32 @@
       "name": "티씨케이",
       "track": "profitLed",
       "rank": 1,
+      "handoff": "handoffNotObserved",
+      "history": []
+    },
+    "067310": {
+      "name": "하나마이크론",
+      "track": "salesImproving",
+      "rank": 9,
       "handoff": "reviewEvidencePending",
       "history": [
         {
-          "asOf": "2026-12-15",
+          "asOf": "2026-12-16",
           "stage": "reviewEvidencePending",
           "reasonCodes": [
             "autoStatementProofMissing",
+            "autoCashReconciliationPending",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
             "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "issuerReviewMissing",
+            "periodFinancialsUnreconciled",
             "shareBasisUnreconciled"
           ]
         }
       ]
-    },
-    "067310": {
-      "name": "하나마이크론",
-      "track": "salesImproving",
-      "rank": 9,
-      "handoff": "handoffNotObserved",
-      "history": []
     },
     "071970": {
       "name": "HD현대마린엔진",
@@ -224,80 +261,34 @@
       "name": "제주반도체",
       "track": "verified",
       "rank": 11,
-      "handoff": "handoffNotObserved",
-      "history": []
-    },
-    "080580": {
-      "name": "오킨스전자",
-      "track": "salesImproving",
-      "rank": 10,
-      "handoff": "handoffNotObserved",
-      "history": []
-    },
-    "083650": {
-      "name": "비에이치아이",
-      "track": "salesImproving",
-      "rank": 8,
-      "handoff": "reviewCollectionFailed",
+      "handoff": "reviewEvidencePending",
       "history": [
         {
-          "asOf": "2026-12-15",
-          "stage": "reviewCollectionFailed",
+          "asOf": "2026-12-16",
+          "stage": "reviewEvidencePending",
           "reasonCodes": [
             "autoStatementProofMissing",
-            "autoCashReconciliationPending",
-            "autoEarningsUnresolved",
-            "autoScopeUnresolved",
-            "autoDilutionUnresolved",
-            "discoveryOriginalsIncomplete",
-            "issuerReviewMissing",
-            "shareBasisUnreconciled"
-          ]
-        }
-      ]
-    },
-    "089970": {
-      "name": "브이엠",
-      "track": "verified",
-      "rank": 9,
-      "handoff": "reviewCollectionFailed",
-      "history": [
-        {
-          "asOf": "2026-12-15",
-          "stage": "reviewCollectionFailed",
-          "reasonCodes": [
-            "autoStatementProofMissing",
-            "autoCashReconciliationPending",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
             "autoEventCoveragePending",
             "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
-            "discoveryEventWindowMissing",
+            "discoveryUnresolvedEvents",
             "issuerReviewMissing",
-            "periodFinancialsUnreconciled",
-            "shareBasisUnreconciled",
-            "capitalEventCoverageMissing"
+            "shareBasisUnreconciled"
           ]
         }
       ]
     },
-    "098120": {
-      "name": "마이크로컨텍솔",
-      "track": "verified",
-      "rank": 6,
-      "handoff": "alreadyInReviewRegistry",
-      "history": []
-    },
-    "099410": {
-      "name": "동방선기",
-      "track": "profitLed",
-      "rank": 4,
+    "080580": {
+      "name": "오킨스전자",
+      "track": "salesImproving",
+      "rank": 10,
       "handoff": "reviewEvidencePending",
       "history": [
         {
-          "asOf": "2026-12-15",
+          "asOf": "2026-12-16",
           "stage": "reviewEvidencePending",
           "reasonCodes": [
             "autoStatementProofMissing",
@@ -315,6 +306,34 @@
           ]
         }
       ]
+    },
+    "083650": {
+      "name": "비에이치아이",
+      "track": "salesImproving",
+      "rank": 8,
+      "handoff": "handoffNotObserved",
+      "history": []
+    },
+    "089970": {
+      "name": "브이엠",
+      "track": "verified",
+      "rank": 9,
+      "handoff": "handoffNotObserved",
+      "history": []
+    },
+    "098120": {
+      "name": "마이크로컨텍솔",
+      "track": "verified",
+      "rank": 6,
+      "handoff": "alreadyInReviewRegistry",
+      "history": []
+    },
+    "099410": {
+      "name": "동방선기",
+      "track": "profitLed",
+      "rank": 4,
+      "handoff": "handoffNotObserved",
+      "history": []
     },
     "114450": {
       "name": "그린생명과학",
@@ -348,24 +367,8 @@
       "name": "티에스이",
       "track": "salesImproving",
       "rank": 7,
-      "handoff": "reviewCollectionFailed",
-      "history": [
-        {
-          "asOf": "2026-12-15",
-          "stage": "reviewCollectionFailed",
-          "reasonCodes": [
-            "autoStatementProofMissing",
-            "autoCashReconciliationPending",
-            "autoEarningsUnresolved",
-            "autoScopeUnresolved",
-            "autoDilutionUnresolved",
-            "discoveryOriginalsIncomplete",
-            "discoveryUnresolvedNotes",
-            "issuerReviewMissing",
-            "shareBasisUnreconciled"
-          ]
-        }
-      ]
+      "handoff": "handoffNotObserved",
+      "history": []
     },
     "137940": {
       "name": "넥스트아이",
@@ -483,24 +486,8 @@
       "name": "명인제약",
       "track": "profitLed",
       "rank": 9,
-      "handoff": "reviewCollectionFailed",
-      "history": [
-        {
-          "asOf": "2026-12-15",
-          "stage": "reviewCollectionFailed",
-          "reasonCodes": [
-            "autoStatementProofMissing",
-            "autoCashReconciliationPending",
-            "autoEarningsUnresolved",
-            "autoScopeUnresolved",
-            "autoDilutionUnresolved",
-            "discoveryOriginalsIncomplete",
-            "discoveryUnresolvedNotes",
-            "issuerReviewMissing",
-            "shareBasisUnreconciled"
-          ]
-        }
-      ]
+      "handoff": "handoffNotObserved",
+      "history": []
     },
     "326030": {
       "name": "에스케이바이오팜",
@@ -555,8 +542,23 @@
       "name": "씨어스",
       "track": "verified",
       "rank": 10,
-      "handoff": "handoffNotObserved",
-      "history": []
+      "handoff": "reviewEvidencePending",
+      "history": [
+        {
+          "asOf": "2026-12-16",
+          "stage": "reviewEvidencePending",
+          "reasonCodes": [
+            "autoCashReconciliationPending",
+            "autoEarningsUnresolved",
+            "autoScopeUnresolved",
+            "autoDilutionUnresolved",
+            "discoveryUnresolvedNotes",
+            "issuerReviewMissing",
+            "cashTaxOrLeaseUnreconciled",
+            "shareBasisUnreconciled"
+          ]
+        }
+      ]
     },
     "476080": {
       "name": "M83",
@@ -581,14 +583,13 @@
     }
   },
   "expectedHandoff": {
-    "expectedAsOf": "2026-12-15",
+    "expectedAsOf": "2026-12-16",
     "status": "sameScanLinked",
     "scanAt": "2026-12-15T16:00:18+09:00",
     "handoffCounts": {
       "alreadyInReviewRegistry": 12,
       "handoffNotObserved": 39,
-      "reviewCollectionFailed": 6,
-      "reviewEvidencePending": 2
+      "reviewEvidencePending": 8
     },
     "reviewedOutsideThisShortlist": []
   }
