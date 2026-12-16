@@ -15,6 +15,7 @@ import growth_hold_review as holds
 import growth_hold_rechecks as rechecks
 import growth_candidate_tracking as tracking
 import growth_note_progress as note_progress
+import growth_evidence_ledger as evidence_ledger
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -200,7 +201,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             return {"status": "filingDataShapeNotReconciled"}
 
     results, names, closes, checked, recheck_results = {}, {}, {}, set(), {}
-    note_ledger, note_updates = note_progress.load(previous), {}
+    note_ledger, note_updates, evidence_updates = note_progress.load(previous), {}, {}
 
     def advance_notes(code, raw, facts):
         checkpoint, status = note_progress.update(raw, facts, note_ledger.get(code), session_date)
@@ -208,6 +209,14 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             note_ledger[code] = checkpoint
             note_updates[code] = status
         return any(d["indexedNow"] and d["remainingUnindexed"] for d in (status or {}).values())
+
+    def describe_evidence(code, raw, facts, audit):
+        try:
+            evidence_updates[code] = evidence_ledger.build(session_date, results[code], facts, issuer_name=names[code],
+                                                           audit=audit, progress=note_updates.get(code), raw=raw)
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            # An optional evidence summary must not replace or prevent a valid dated review.
+            print(json.dumps({"stage": "filingEvidenceLedgerUnavailable", "code": code}), flush=True)
 
     thesis_records = thesis_records or {}
     for c, d in docket.items():
@@ -239,6 +248,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             for k in ("reasonCodes", "nextChecks", "sources"):
                 results[c][k] = list(dict.fromkeys([*results[c].get(k, []), *audit.get(k, [])]))
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, capture.get(c), audit)
+        if audit or results[c]["status"] == "calculated":
+            describe_evidence(c, capture.get(c), facts, audit)
         if c in due:
             recheck_results[c] = rechecks.record(pending, c, {"name": names[c]}, results[c], due[c], target.date(),
                 attempted=c in capture, reconciled=bool((facts or {}).get("ttm")),
@@ -271,6 +282,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, new_raw.get(c), automatic.get(c))
         continuation = (results[c]["status"] == "held" and advance_notes(c, new_raw.get(c), facts))
+        describe_evidence(c, new_raw.get(c), facts, automatic.get(c))
         attempt = rechecks.record(pending, c, choice, results[c], due.get(c), target.date(), attempted=c in new_raw,
                                   reconciled=bool((facts or {}).get("ttm")),
                                   observed_receipts=(facts or {}).get("sourceReceipts", []), note_continuation=continuation)
@@ -292,6 +304,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     out["filingNoteCheckpoint"] = note_progress.seal(note_ledger, session_date)
     for code, items in note_updates.items():
         out["companies"][code]["filingNoteProgress"] = items
+    for code, evidence in evidence_updates.items():
+        out["companies"][code]["filingEvidenceLedger"] = evidence
     if cutoff:
         out["collectedAt"] = collected.isoformat(timespec="seconds")
     for code, attempt in recheck_results.items():

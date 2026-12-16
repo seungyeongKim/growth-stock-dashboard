@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { validate } = require("./dashboard-growth-review.js");
+const { validate, filingEvidenceLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
@@ -73,4 +73,17 @@ test("automatic recheck evidence cannot mislabel a held result as calculated", (
   assert.equal(check({ ...base, outcome: "calculated" }), false);
   assert.equal(check({ ...base, newReceipts: ["invalid"] }), false);
   assert.equal(check({ ...base, nextCheckOn: null }), false);
+});
+
+test("optional evidence handles three stages and never renders a held record as priced", () => {
+  const feed = load();
+  const [code, row] = Object.entries(feed.companies).find(([, candidate]) => candidate.status === "held");
+  const topics = { earnings: { state: "observed", nextCheck: "세후 귀속액 대조" },
+    cash: { state: "reconciled", nextCheck: null }, dilution: { state: "notVerified", nextCheck: null } };
+  const ledger = { schema: 1, executionEnabled: false, valuationStatus: "held", topics };
+  assert.deepEqual(filingEvidenceLines({ ...row, filingEvidenceLedger: ledger }).map((line) => line.state),
+    ["공시 표기 확인 · 대조 대기", "대조 완료 · 가격 미반영", "미확인"]);
+  const malformed = { ...row, filingEvidenceLedger: { ...ledger, topics: { ...topics, dilution: { state: "usedByValuation" } } } };
+  assert.deepEqual(filingEvidenceLines(malformed), []);
+  assert.equal(validate({ ...feed, companies: { ...feed.companies, [code]: malformed } }), true);
 });

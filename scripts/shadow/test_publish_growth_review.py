@@ -54,6 +54,9 @@ class PublishReview(unittest.TestCase):
                                 "reviewedActionableFindings": result["companies"][fresh]["discovery"]["actionableFindingIds"]}
             approved = publisher.collect({"valuationReviews": docket, "discoveryReviews": {fresh: bound}},
                                          POLICY, market_scan=new_scan)
+            with patch.object(publisher.evidence_ledger, "build", side_effect=ValueError("optional output unavailable")):
+                without_evidence = publisher.collect({"valuationReviews": docket, "discoveryReviews": {fresh: bound}},
+                                                     POLICY, market_scan=new_scan)
             collector.return_value = {CODE: original_bundle, fresh: {"issue": "openDartRequestFailed"}}
             failed = publisher.collect({"valuationReviews": docket, "discoveryReviews": {fresh: bound}},
                                        POLICY, market_scan=new_scan)
@@ -93,6 +96,9 @@ class PublishReview(unittest.TestCase):
         self.assertEqual(result["companies"][fresh]["discovery"]["statementStatus"], "reconciled")
         self.assertEqual(result["companies"][fresh]["discovery"]["stage"], "valuationEvidencePending")
         self.assertEqual(result["companies"][fresh]["discovery"]["automaticReview"]["status"], "held")
+        note_evidence = result["companies"][fresh]["filingEvidenceLedger"]
+        self.assertEqual(note_evidence["valuationStatus"], "held")
+        self.assertFalse(any(t["state"] == "usedByValuation" for t in note_evidence["topics"].values()))
         self.assertEqual(len(result["companies"][fresh]["discovery"]["originalReceipts"]), 2)
         self.assertNotIn("reviewCeilingWon", result["companies"][fresh])
         self.assertEqual(result["companies"][fresh]["thesisReview"]["evidenceStatus"], "observed")
@@ -109,6 +115,10 @@ class PublishReview(unittest.TestCase):
         self.assertEqual(approved["companies"][fresh]["discovery"]["stage"], "priced")
         self.assertEqual(approved["companies"][fresh]["reviewCeilingWon"],
                          approved["companies"][CODE]["reviewCeilingWon"])
+        self.assertTrue(all(t["state"] == "usedByValuation" for t in
+                            approved["companies"][fresh]["filingEvidenceLedger"]["topics"].values()))
+        self.assertEqual(without_evidence["companies"][fresh]["reviewCeilingWon"], approved["companies"][fresh]["reviewCeilingWon"])
+        self.assertNotIn("filingEvidenceLedger", without_evidence["companies"][fresh])
         self.assertEqual(approved["discovery"]["pipeline"]["priced"], 1)
         self.assertNotIn("automaticReview", approved["companies"][fresh]["discovery"])
         self.assertNotIn("holdDiagnostics", approved["companies"][fresh])

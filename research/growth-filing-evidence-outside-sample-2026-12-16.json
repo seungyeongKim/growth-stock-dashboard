@@ -1,0 +1,59 @@
+{
+  "mode": "readOnlyOutsideSampleFilingEvidence",
+  "incidentBase": "1933aa4c23268d94ac27d7cf4ddf2455de9acabe",
+  "basisAsOf": "2026-12-15",
+  "checkedAt": "2026-12-16T09:25:01+09:00",
+  "coversCompleteOriginals": false,
+  "executionEnabled": false,
+  "usedForValuation": false,
+  "companies": {
+    "227950": {
+      "name": "엔투텍",
+      "receipt": "20261113001062",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001062&dcmNo=11655008&eleId=32&offset=1304196&length=62599&dtd=dart4.xsd",
+      "sha256": "a4c6af046176da14296ca43e749e32d1dd2d2f6ce8e5bbf10ae43e5f6071cfb7",
+      "status": "noTermsVerifiedInThisSection",
+      "terms": []
+    },
+    "025560": {
+      "name": "미래산업",
+      "receipt": "20261113000612",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000612&dcmNo=11653900&eleId=32&offset=1242043&length=57886&dtd=dart4.xsd",
+      "sha256": "b2d4492f33f07bfaeb396936384fe35500eec064abed512bce42b0986963d73d",
+      "status": "noTermsVerifiedInThisSection",
+      "terms": []
+    },
+    "219130": {
+      "name": "타이거일렉",
+      "receipt": "20261116000909",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000909&dcmNo=11659050&eleId=29&offset=444615&length=52648&dtd=dart4.xsd",
+      "sha256": "f93432ea4652bface69461b6de7216384585c65e6be5223e114761af12ad9edb",
+      "status": "reportedTermsMatched",
+      "terms": [
+        {
+          "issuer": "타이거일렉",
+          "series": 1,
+          "issueDate": "2026.05.20",
+          "periodEnd": "2026-09-30",
+          "reportedOutstandingFaceWon": 30000000000,
+          "reportedConversionPriceWon": 58879,
+          "reportedConvertibleShares": 509519,
+          "sourceBlock": 14,
+          "table": 5,
+          "issuerRelation": "parent",
+          "reviewState": "reviewOutstandingTerms",
+          "includedInParentShareBasis": false,
+          "subsequentBalanceAndMinimumPriceVerified": false
+        }
+      ]
+    },
+    "005690": {
+      "name": "파미셀",
+      "receipt": "20261112000058",
+      "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000058&dcmNo=11650481&eleId=28&offset=463030&length=39128&dtd=dart4.xsd",
+      "sha256": "2b3720e774bb0d1e3a067889f15c290a7e4ecbcee675bd8479d69e5f7f431d15",
+      "status": "noTermsVerifiedInThisSection",
+      "terms": []
+    }
+  }
+}

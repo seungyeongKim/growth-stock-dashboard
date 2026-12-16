@@ -164,6 +164,31 @@
     return Object.values(categories).some((items) => items.length > 0);
   }
 
+  const evidenceTopics = { earnings: "일회성 손익", cash: "현금흐름", dilution: "주식 희석" };
+  const evidenceStates = { notVerified: "미확인", observed: "공시 표기 확인 · 대조 대기",
+    reconciled: "대조 완료 · 가격 미반영", usedByValuation: "검토 가격에 반영" };
+
+  function filingEvidenceLines(record) {
+    const e = record.filingEvidenceLedger;
+    if (!e || e.schema !== 1 || e.executionEnabled !== false || e.valuationStatus !== record.status) return [];
+    const rows = Object.entries(evidenceTopics).map(([key, label]) => ({ label, entry: e.topics?.[key] }));
+    if (rows.some(({ entry }) => !entry || !Object.hasOwn(evidenceStates, entry.state) ||
+      (entry.state === "usedByValuation" && record.status !== "calculated"))) return [];
+    return rows.map(({ label, entry }) => ({ label, state: evidenceStates[entry.state],
+      followUp: typeof entry.nextCheck === "string" && entry.nextCheck.length <= 160 ? entry.nextCheck : null }));
+  }
+
+  function renderEvidence(detail, record) {
+    const lines = filingEvidenceLines(record);
+    if (!lines.length) return;
+    const group = el("details", null, "detail-group");
+    group.append(el("summary", "공시 대조 기록"));
+    const list = el("ul");
+    for (const line of lines) list.append(el("li", `${line.label}: ${line.state}${line.followUp ? ` · ${line.followUp}` : ""}`));
+    group.append(list);
+    detail.append(group);
+  }
+
   function fill(detail, r) {
     if (r.discovery) {
       const info = r.discovery;
@@ -183,6 +208,7 @@
     } else if (positive(r.closeWon)) {
       detail.append(el("p", `정규장 종가 ${price(r.closeWon)}`));
     }
+    renderEvidence(detail, r);
     renderThesis(detail, r.thesisReview);
     if (r.recheck) {
       const item = r.recheck;
@@ -319,6 +345,6 @@
     renderCompany();
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { validate };
+  if (typeof module === "object" && module.exports) module.exports = { validate, filingEvidenceLines };
   else window.growthReview = { init, renderCompany };
 })();
