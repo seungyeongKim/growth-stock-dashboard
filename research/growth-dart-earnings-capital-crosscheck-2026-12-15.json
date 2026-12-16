@@ -1,0 +1,506 @@
+{
+  "mode": "readOnlyDartEarningsAndCapitalTrace",
+  "incident": "1933aa4c23268d94ac27d7cf4ddf2455de9acabe",
+  "asOf": "2026-12-15",
+  "periodEnd": "2026-09-30",
+  "executionEnabled": false,
+  "coversFullOriginals": false,
+  "usedForValuation": false,
+  "companies": {
+    "037710": {
+      "name": "광주신세계",
+      "scope": "OFS",
+      "receipt": "20261116001413",
+      "valuationStatusUnchanged": "held",
+      "normalizedOwnerEarningsAdjustmentWon": null,
+      "valuationShareDenominatorApproved": false,
+      "earnings": {
+        "candidates": [
+          {
+            "caption": "유형자산처분손실",
+            "quarterWon": -19619000,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001413&dcmNo=11660422&eleId=53&offset=939858&length=21204&dtd=dart4.xsd",
+              "heading": "26. 기타수익과 기타비용",
+              "receipt": "20261116001413",
+              "sectionSha256": "28a3445c296b81189c85c1709faca6beb49b4be443cc5d21e2d870b2590ab835",
+              "table": 3,
+              "row": 9,
+              "printed": "(32,010)",
+              "value": -32010000,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          }
+        ]
+      },
+      "capital": {
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001413&dcmNo=11660422&eleId=56&offset=994025&length=23861&dtd=dart4.xsd",
+        "heading": "29. 주당이익",
+        "receipt": "20261116001413",
+        "sectionSha256": "cc01ba052b3d5ff3e3e342b7fbb59b876e427fa7e7b57be84563b303dfd45e72",
+        "finding": "issuerStatesNoDilutiveSecuritiesForReportedPeriod",
+        "laterEventsVerified": false
+      }
+    },
+    "053300": {
+      "name": "한국정보인증",
+      "scope": "CFS",
+      "receipt": "20261113000895",
+      "valuationStatusUnchanged": "held",
+      "normalizedOwnerEarningsAdjustmentWon": null,
+      "valuationShareDenominatorApproved": false,
+      "earnings": {
+        "candidates": [
+          {
+            "caption": "유형자산처분이익",
+            "reportedCurrentColumn": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000895&dcmNo=11654588&eleId=56&offset=960116&length=5509&dtd=dart4.xsd",
+              "heading": "29. 기타수익 및 비용 (연결)",
+              "receipt": "20261113000895",
+              "sectionSha256": "98afaee2181565d1ba04f0ba62deed05ef2a7bc62aeb8c25e018dc8625a819af",
+              "table": 3,
+              "row": 5,
+              "printed": "22,922,182",
+              "value": 22922182,
+              "scale": 1
+            },
+            "durationNotExplicitlyLabeled": true,
+            "normalizedOwnerEarningsAdjustmentWon": null
+          }
+        ]
+      },
+      "capital": {
+        "parentQuarterEndOptions": {
+          "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000895&dcmNo=11654588&eleId=50&offset=910897&length=15080&dtd=dart4.xsd",
+          "heading": "23. 주식기준보상 (연결)",
+          "receipt": "20261113000895",
+          "sectionSha256": "8cbd289ca091d91d52b791ab02de75371a627e9a6b382b0befb0aa91bb31fdbe",
+          "table": 5,
+          "row": 6,
+          "printed": "34,473",
+          "value": 34473,
+          "scale": 1
+        },
+        "subsidiaryQuarterEndOptions": {
+          "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000895&dcmNo=11654588&eleId=50&offset=910897&length=15080&dtd=dart4.xsd",
+          "heading": "23. 주식기준보상 (연결)",
+          "receipt": "20261113000895",
+          "sectionSha256": "8cbd289ca091d91d52b791ab02de75371a627e9a6b382b0befb0aa91bb31fdbe",
+          "table": 5,
+          "row": 6,
+          "printed": "161,138",
+          "value": 161138,
+          "scale": 1
+        },
+        "optionSettlementUnverified": true,
+        "subsidiaryBonds": [
+          {
+            "quarterEnd": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261111000395&dcmNo=11649995&eleId=32&offset=1187085&length=57464&dtd=dart4.xsd",
+              "heading": "7. 증권의 발행을 통한 자금조달에 관한 사항",
+              "receipt": "20261111000395",
+              "sectionSha256": "d47371db62be883e97593aed998986e7973617eb9f4f1c55b5fd9a5c1e7da01f",
+              "issuer": "와이즈버즈",
+              "series": 2,
+              "issueDate": "2024.02.28",
+              "outstandingFaceWon": 17462500000,
+              "reportedPriceWon": 5555,
+              "reportedConvertibleShares": 3143564,
+              "table": 5,
+              "row": 3,
+              "issuerIdentityRow": 3
+            },
+            "laterNotice": {
+              "receipt": "20261130900851",
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261130900851&dcmNo=11683576&eleId=0&offset=0&length=0&dtd=HTML",
+              "sectionSha256": "7fe9dbf4fae65a72b0ea98131debd5a43bf66d8ffd16f40e6c580cf26b0944c2",
+              "corpCode": "01236532",
+              "series": 2,
+              "issueDate": "2024-02-28",
+              "acquisitionDate": "2026-11-30",
+              "conversionPriceWon": 5555,
+              "coveredFaceWon": 17462500000,
+              "remainingFaceWon": 0,
+              "paidIncludingInterestWon": 19534121778,
+              "cancellationPlannedNotIndependentlyVerified": true
+            },
+            "state": "issuerReportedNoBalanceAfterAcquisition",
+            "affectsParentShareDenominator": false
+          },
+          {
+            "quarterEnd": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261111000395&dcmNo=11649995&eleId=32&offset=1187085&length=57464&dtd=dart4.xsd",
+              "heading": "7. 증권의 발행을 통한 자금조달에 관한 사항",
+              "receipt": "20261111000395",
+              "sectionSha256": "d47371db62be883e97593aed998986e7973617eb9f4f1c55b5fd9a5c1e7da01f",
+              "issuer": "와이즈버즈",
+              "series": 3,
+              "issueDate": "2024.02.29",
+              "outstandingFaceWon": 16000000000,
+              "reportedPriceWon": 7930,
+              "reportedConvertibleShares": 2017654,
+              "table": 5,
+              "row": 4,
+              "issuerIdentityRow": 4
+            },
+            "laterNotice": {
+              "receipt": "20261130900864",
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261130900864&dcmNo=11683572&eleId=0&offset=0&length=0&dtd=HTML",
+              "sectionSha256": "bc9a1b89d54a6b26ac899d24b2476ca23060be3cc1b5f54e3c96fbf8443f8504",
+              "corpCode": "01236532",
+              "series": 3,
+              "issueDate": "2024-02-29",
+              "acquisitionDate": "2026-11-30",
+              "conversionPriceWon": 7930,
+              "coveredFaceWon": 16000000000,
+              "remainingFaceWon": 0,
+              "paidIncludingInterestWon": 16440000000,
+              "cancellationPlannedNotIndependentlyVerified": true
+            },
+            "state": "issuerReportedNoBalanceAfterAcquisition",
+            "affectsParentShareDenominator": false
+          }
+        ],
+        "afterPeriodAcquisitionNotice": {
+          "receipt": "20261215901617",
+          "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261215901617&dcmNo=11706781&eleId=0&offset=0&length=0&dtd=HTML",
+          "sectionSha256": "ee9a28914b980a6b1b559f93a8fd0a56b1d0774d3fc9c90b85339f7a51446000",
+          "corpCode": "00306454",
+          "target": "(주)아이앤텍",
+          "announcedCostWon": 28890000000,
+          "method": "현금취득",
+          "announcedCompletionDate": "2026-12-17",
+          "completionVerified": false,
+          "excludedFromSameDayApproval": true
+        }
+      }
+    },
+    "083650": {
+      "name": "비에이치아이",
+      "scope": "CFS",
+      "receipt": "20261113000182",
+      "valuationStatusUnchanged": "held",
+      "normalizedOwnerEarningsAdjustmentWon": null,
+      "valuationShareDenominatorApproved": false,
+      "earnings": {
+        "reportedPretaxYearToDate": {
+          "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000182&dcmNo=11652891&eleId=21&offset=239832&length=38629&dtd=dart4.xsd",
+          "heading": "2-2. 연결 포괄손익계산서",
+          "receipt": "20261113000182",
+          "sectionSha256": "4b9d30d86e044cbd9c198645b3c009fc132171ac53b6b5fc3ea18d5a9b30e90f",
+          "table": 2,
+          "row": 14,
+          "printed": "137,465,922,324",
+          "value": 137465922324,
+          "scale": 1
+        },
+        "candidates": [
+          {
+            "caption": "파생상품평가이익(금융수익)",
+            "quarterWon": 43024133000,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000182&dcmNo=11652891&eleId=57&offset=1861918&length=46907&dtd=dart4.xsd",
+              "heading": "31. 금융수익 및 금융비용 (연결)",
+              "receipt": "20261113000182",
+              "sectionSha256": "9bbc47d4fd302802c746af96f41d00aa9dd2a1e4e01cfcec6e63b4830117dbc4",
+              "table": 3,
+              "row": 10,
+              "printed": "43,024,133",
+              "value": 43024133000,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          },
+          {
+            "caption": "파생상품평가손실(금융원가)",
+            "quarterWon": -39566300000,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000182&dcmNo=11652891&eleId=57&offset=1861918&length=46907&dtd=dart4.xsd",
+              "heading": "31. 금융수익 및 금융비용 (연결)",
+              "receipt": "20261113000182",
+              "sectionSha256": "9bbc47d4fd302802c746af96f41d00aa9dd2a1e4e01cfcec6e63b4830117dbc4",
+              "table": 3,
+              "row": 21,
+              "printed": "0",
+              "value": 0,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          },
+          {
+            "caption": "유형자산처분이익",
+            "quarterWon": -7062000,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000182&dcmNo=11652891&eleId=56&offset=1836813&length=25105&dtd=dart4.xsd",
+              "heading": "30. 기타수익 및 기타비용 (연결)",
+              "receipt": "20261113000182",
+              "sectionSha256": "7fc71c3fb15899b8f7d621b94c6043a8aa08c0e010372b230d5778292c161e05",
+              "table": 3,
+              "row": 5,
+              "printed": "14,057",
+              "value": 14057000,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          }
+        ],
+        "grossGainPctOfReportedPretax": 31.3,
+        "allowNettingOrNormalizing": false
+      },
+      "capital": {
+        "status": "issuerSpecificShareBasisUnverified"
+      }
+    },
+    "089970": {
+      "name": "브이엠",
+      "scope": "CFS",
+      "receipt": "20261113000301",
+      "valuationStatusUnchanged": "held",
+      "normalizedOwnerEarningsAdjustmentWon": null,
+      "valuationShareDenominatorApproved": false,
+      "earnings": {
+        "status": "afterTaxAttributableAdjustmentUnverified"
+      },
+      "capital": {
+        "issuer": "브이엠",
+        "quarterEndCommonShares": {
+          "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=7&offset=75440&length=45831&dtd=dart4.xsd",
+          "heading": "4. 주식의 총수 등",
+          "receipt": "20261113000301",
+          "sectionSha256": "be2ee93fd433e869566ac641e183c961d772e37f7485926dba5f7c4f638f473a",
+          "table": 2,
+          "row": 10,
+          "printed": "26,556,065",
+          "value": 26556065,
+          "scale": 1
+        },
+        "convertedOn": "2026-06-23",
+        "convertedPreferredShares": 1554770,
+        "commonSharesAlreadyIssued": {
+          "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=7&offset=75440&length=45831&dtd=dart4.xsd",
+          "heading": "4. 주식의 총수 등",
+          "receipt": "20261113000301",
+          "sectionSha256": "be2ee93fd433e869566ac641e183c961d772e37f7485926dba5f7c4f638f473a",
+          "table": 9,
+          "row": 2,
+          "printed": "1,554,770",
+          "value": 1554770,
+          "scale": 1
+        },
+        "shareBridge": {
+          "opening": {
+            "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=34&offset=431927&length=7244&dtd=dart4.xsd",
+            "heading": "10. 자본금과 주식발행초과금 (연결)",
+            "receipt": "20261113000301",
+            "sectionSha256": "7fbe733d471ce35d40e09615e4b0f49b1e5b8fa9824808eb949ba544f17bf781",
+            "table": 5,
+            "row": 8,
+            "printed": "24,411,695",
+            "value": 24411695,
+            "scale": 1
+          },
+          "converted": {
+            "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=34&offset=431927&length=7244&dtd=dart4.xsd",
+            "heading": "10. 자본금과 주식발행초과금 (연결)",
+            "receipt": "20261113000301",
+            "sectionSha256": "7fbe733d471ce35d40e09615e4b0f49b1e5b8fa9824808eb949ba544f17bf781",
+            "table": 5,
+            "row": 9,
+            "printed": "1,554,770",
+            "value": 1554770,
+            "scale": 1
+          },
+          "optionsExercised": {
+            "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=34&offset=431927&length=7244&dtd=dart4.xsd",
+            "heading": "10. 자본금과 주식발행초과금 (연결)",
+            "receipt": "20261113000301",
+            "sectionSha256": "7fbe733d471ce35d40e09615e4b0f49b1e5b8fa9824808eb949ba544f17bf781",
+            "table": 5,
+            "row": 10,
+            "printed": "589,600",
+            "value": 589600,
+            "scale": 1
+          },
+          "closing": {
+            "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=34&offset=431927&length=7244&dtd=dart4.xsd",
+            "heading": "10. 자본금과 주식발행초과금 (연결)",
+            "receipt": "20261113000301",
+            "sectionSha256": "7fbe733d471ce35d40e09615e4b0f49b1e5b8fa9824808eb949ba544f17bf781",
+            "table": 5,
+            "row": 11,
+            "printed": "26,556,065",
+            "value": 26556065,
+            "scale": 1
+          }
+        },
+        "additionalSharesForThisCompletedConversion": 0,
+        "otherDilutionUnverified": true
+      }
+    },
+    "131290": {
+      "name": "티에스이",
+      "scope": "CFS",
+      "receipt": "20261116001006",
+      "valuationStatusUnchanged": "held",
+      "normalizedOwnerEarningsAdjustmentWon": null,
+      "valuationShareDenominatorApproved": false,
+      "earnings": {
+        "candidates": [
+          {
+            "caption": "파생상품평가이익",
+            "quarterWon": null,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001006&dcmNo=11659272&eleId=58&offset=823833&length=9666&dtd=dart4.xsd",
+              "heading": "33. 금융수익 및 금융비용 (연결)",
+              "receipt": "20261116001006",
+              "sectionSha256": "a375ff62de0733220bf113e22a8e689c1ebe4780d42b249a75dbd760c95dbdf9",
+              "table": 3,
+              "row": 9,
+              "printed": "296,643",
+              "value": 296643000,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          },
+          {
+            "caption": "파생상품평가손실",
+            "quarterWon": null,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001006&dcmNo=11659272&eleId=58&offset=823833&length=9666&dtd=dart4.xsd",
+              "heading": "33. 금융수익 및 금융비용 (연결)",
+              "receipt": "20261116001006",
+              "sectionSha256": "a375ff62de0733220bf113e22a8e689c1ebe4780d42b249a75dbd760c95dbdf9",
+              "table": 3,
+              "row": 15,
+              "printed": "1,269,755",
+              "value": 1269755000,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          },
+          {
+            "caption": "유형자산처분이익",
+            "quarterWon": 810705000,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001006&dcmNo=11659272&eleId=57&offset=815712&length=8121&dtd=dart4.xsd",
+              "heading": "32. 기타수익 및 기타비용 (연결)",
+              "receipt": "20261116001006",
+              "sectionSha256": "9e51c7bd9ca7f4cdda623cea081566ab0cc70c4212b3a88ca929dfabcd1c8b59",
+              "table": 3,
+              "row": 5,
+              "printed": "902,481",
+              "value": 902481000,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          }
+        ]
+      },
+      "capital": {
+        "groupNoteInstruments": [
+          {
+            "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001006&dcmNo=11659272&eleId=45&offset=736283&length=20573&dtd=dart4.xsd",
+            "heading": "20. 전환사채 (연결)",
+            "receipt": "20261116001006",
+            "sectionSha256": "ec3c4390ff117eb7542b381228cea1947e1f551502375fb697d9869a488c6e76",
+            "issuer": "티에스이",
+            "originalFaceWon": 100000000000,
+            "reportedPriceWon": 238664,
+            "reportedConvertibleShares": 418999,
+            "affectsParentShareDenominator": true,
+            "currentFloorAndSettlementUnverified": true
+          },
+          {
+            "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001006&dcmNo=11659272&eleId=45&offset=736283&length=20573&dtd=dart4.xsd",
+            "heading": "20. 전환사채 (연결)",
+            "receipt": "20261116001006",
+            "sectionSha256": "ec3c4390ff117eb7542b381228cea1947e1f551502375fb697d9869a488c6e76",
+            "issuer": "타이거일렉",
+            "originalFaceWon": 30000000000,
+            "reportedPriceWon": 58879,
+            "reportedConvertibleShares": 509519,
+            "affectsParentShareDenominator": false,
+            "currentFloorAndSettlementUnverified": true
+          }
+        ],
+        "subsidiaryIssuerCrosscheck": {
+          "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000909&dcmNo=11659050&eleId=29&offset=444615&length=52648&dtd=dart4.xsd",
+          "heading": "7. 증권의 발행을 통한 자금조달에 관한 사항",
+          "receipt": "20261116000909",
+          "sectionSha256": "f93432ea4652bface69461b6de7216384585c65e6be5223e114761af12ad9edb",
+          "issuer": "타이거일렉",
+          "series": 1,
+          "issueDate": "2026.05.20",
+          "outstandingFaceWon": 30000000000,
+          "reportedPriceWon": 58879,
+          "reportedConvertibleShares": 509519,
+          "table": 5,
+          "row": 3,
+          "issuerIdentityRow": 2
+        }
+      }
+    },
+    "317450": {
+      "name": "명인제약",
+      "scope": "CFS",
+      "receipt": "20261116000964",
+      "valuationStatusUnchanged": "held",
+      "normalizedOwnerEarningsAdjustmentWon": null,
+      "valuationShareDenominatorApproved": false,
+      "earnings": {
+        "candidates": [
+          {
+            "caption": "유형자산처분이익",
+            "quarterWon": 6451000,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000964&dcmNo=11659180&eleId=50&offset=891285&length=18958&dtd=dart4.xsd",
+              "heading": "24. 기타영업외이익과 기타영업외비용 (연결)",
+              "receipt": "20261116000964",
+              "sectionSha256": "c67187a3fe97faa79e509a4fc7655b6fdd13c1c0ebb9fdd05628cf8a4613f583",
+              "table": 3,
+              "row": 5,
+              "printed": "6,451",
+              "value": 6451000,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          },
+          {
+            "caption": "유형자산처분손실",
+            "quarterWon": 8801000,
+            "yearToDate": {
+              "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000964&dcmNo=11659180&eleId=50&offset=891285&length=18958&dtd=dart4.xsd",
+              "heading": "24. 기타영업외이익과 기타영업외비용 (연결)",
+              "receipt": "20261116000964",
+              "sectionSha256": "c67187a3fe97faa79e509a4fc7655b6fdd13c1c0ebb9fdd05628cf8a4613f583",
+              "table": 3,
+              "row": 8,
+              "printed": "8,801",
+              "value": 8801000,
+              "scale": 1000
+            },
+            "basis": "reportedPretaxNoteRow",
+            "normalizedOwnerEarningsAdjustmentWon": null
+          }
+        ]
+      },
+      "capital": {
+        "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000964&dcmNo=11659180&eleId=53&offset=943887&length=11210&dtd=dart4.xsd",
+        "heading": "27. 주당이익 (연결)",
+        "receipt": "20261116000964",
+        "sectionSha256": "f3a583251566d5830497e1a838ac0ef4965e311887301173ff83a967153235ab",
+        "finding": "issuerStatesNoDilutiveSecuritiesForReportedPeriod",
+        "laterEventsVerified": false
+      }
+    }
+  }
+}
