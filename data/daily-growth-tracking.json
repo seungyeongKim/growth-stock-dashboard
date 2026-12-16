@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T16:55:30",
+  "updatedAt": "2026-12-16T13:51:00",
   "sourcePolicy": "공식 공시와 회사 IR을 우선하고, 비공식 시세는 참고값으로만 표시",
   "targets": [
     {
@@ -36,16 +36,31 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "131,100",
-        "changeRate": "1.00",
+        "price": "131,800",
+        "changeRate": "0.84",
         "marketCap": null,
-        "volume": "129,989",
+        "volume": "123,390",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
         "enabled": true,
-        "items": [],
-        "note": "최근 14일 신규 DART 공시 없음"
+        "items": [
+          {
+            "date": "20261216",
+            "title": "현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정              ",
+            "corpName": "산일전기",
+            "receiptNo": "20261216800515",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800515"
+          },
+          {
+            "date": "20261216",
+            "title": "주주명부폐쇄기간또는기준일설정              ",
+            "corpName": "산일전기",
+            "receiptNo": "20261216800512",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800512"
+          }
+        ],
+        "note": "최근 14일 DART 공시 확인"
       },
       "decision": {
         "status": "관찰 유지",
@@ -87,10 +102,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "248,000",
-        "changeRate": "-3.31",
+        "price": "245,000",
+        "changeRate": "-1.80",
         "marketCap": null,
-        "volume": "36,727",
+        "volume": "20,593",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -138,10 +153,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "1,198,000",
-        "changeRate": "-1.96",
+        "price": "1,189,000",
+        "changeRate": "-1.16",
         "marketCap": null,
-        "volume": "37,032",
+        "volume": "12,772",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -189,10 +204,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "146,200",
-        "changeRate": "1.60",
+        "price": "147,000",
+        "changeRate": "0.96",
         "marketCap": null,
-        "volume": "464,228",
+        "volume": "344,308",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -240,10 +255,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "32,200",
-        "changeRate": "1.90",
+        "price": "30,650",
+        "changeRate": "-4.81",
         "marketCap": null,
-        "volume": "1,112,328",
+        "volume": "772,376",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
