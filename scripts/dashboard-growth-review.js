@@ -178,6 +178,41 @@
       followUp: typeof entry.nextCheck === "string" && entry.nextCheck.length <= 160 ? entry.nextCheck : null }));
   }
 
+  function cbEvidenceLines(record) {
+    const cb = record.filingEvidenceLedger?.topics?.dilution?.cbRollforward;
+    const states = {
+      coverageUnavailable: "공시 목록 미확인: 조회 범위와 분기보고서 접수번호 재확인",
+      noRelevantNoticeInWindow: "조회 기간에 관련 후속 공시 없음: 현재 잔액은 미확인",
+      unresolvedNotices: "후속 공시 대조 보류: 전환·정정·발행 조건 또는 원문 확인 필요",
+      reportedBuybackReconciled: "취득 공시 기재 금액 대조 완료: 등록 말소·현재 잔액은 미확인",
+    };
+    if (!cb || cb.usedForValuation !== false || !Object.hasOwn(states, cb.state) || !Array.isArray(cb.bonds)) return [];
+    const dateLike = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+    const amount = (v) => Number.isSafeInteger(v) && v >= 0;
+    const receiptLike = (v) => typeof v === "string" && /^\d{14}$/.test(v);
+    const windowEnd = dateLike(cb.coverageThrough) ? ` (${cb.coverageThrough} 접수분까지)` : "";
+    const lines = [{ text: `전환사채 · ${states[cb.state]}${windowEnd} · 검토 가격 미반영` }];
+    for (const bond of cb.bonds.slice(0, 8)) {
+      if (!bond || !positive(bond.series) || !dateLike(bond.periodEnd) || !amount(bond.quarterEndFaceWon) ||
+          !positive(bond.quarterEndConversionPriceWon)) continue;
+      lines.push({ text: `${bond.series}회차 · ${bond.periodEnd} 잔액 ${won.format(bond.quarterEndFaceWon)}원 · 당시 전환가 ${price(bond.quarterEndConversionPriceWon)}`,
+        receipt: receiptLike(bond.receipt) ? bond.receipt : null });
+      if (cb.state !== "reportedBuybackReconciled" || !dateLike(bond.reportedFaceEffectiveDate) || !amount(bond.reportedFaceAfterLastBuybackWon)) continue;
+      const last = Array.isArray(bond.reconciledBuybacks) ? bond.reconciledBuybacks.at(-1) : null;
+      if (!last || !amount(last.reportedAcquisitionPaymentWon) || !positive(last.conversionPriceWon) || !receiptLike(last.receipt)) continue;
+      lines.push({ text: `${bond.reportedFaceEffectiveDate} 공시상 취득 후 잔액 ${won.format(bond.reportedFaceAfterLastBuybackWon)}원 · 공시 기재 취득금액 ${won.format(last.reportedAcquisitionPaymentWon)}원 · 공시 전환가 ${price(last.conversionPriceWon)}`,
+        receipt: last.receipt });
+    }
+    if (cb.state === "unresolvedNotices" && Array.isArray(cb.unresolvedNotices)) {
+      for (const notice of cb.unresolvedNotices.slice(0, 4)) {
+        if (notice && receiptLike(notice.receipt) && typeof notice.title === "string") {
+          lines.push({ text: `추가 확인: ${notice.title.slice(0, 100)}`, receipt: notice.receipt });
+        }
+      }
+    }
+    return lines;
+  }
+
   function renderEvidence(detail, record) {
     const lines = filingEvidenceLines(record);
     if (!lines.length) return;
@@ -185,6 +220,17 @@
     group.append(el("summary", "공시 대조 기록"));
     const list = el("ul");
     for (const line of lines) list.append(el("li", `${line.label}: ${line.state}${line.followUp ? ` · ${line.followUp}` : ""}`));
+    for (const line of cbEvidenceLines(record)) {
+      const item = el("li", line.text);
+      if (line.receipt) {
+        const link = el("a", " [공시 원문]");
+        link.href = `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${line.receipt}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        item.append(link);
+      }
+      list.append(item);
+    }
     group.append(list);
     detail.append(group);
   }
@@ -345,6 +391,6 @@
     renderCompany();
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { validate, filingEvidenceLines };
+  if (typeof module === "object" && module.exports) module.exports = { validate, filingEvidenceLines, cbEvidenceLines };
   else window.growthReview = { init, renderCompany };
 })();

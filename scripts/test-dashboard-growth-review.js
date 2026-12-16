@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { validate, filingEvidenceLines } = require("./dashboard-growth-review.js");
+const { validate, filingEvidenceLines, cbEvidenceLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
@@ -86,4 +86,21 @@ test("optional evidence handles three stages and never renders a held record as 
   const malformed = { ...row, filingEvidenceLedger: { ...ledger, topics: { ...topics, dilution: { state: "usedByValuation" } } } };
   assert.deepEqual(filingEvidenceLines(malformed), []);
   assert.equal(validate({ ...feed, companies: { ...feed.companies, [code]: malformed } }), true);
+});
+
+test("CB evidence separates a zero reported balance, cash paid, and conversion price", () => {
+  const bond = { series: 2, periodEnd: "2026-09-30", quarterEndFaceWon: 17462500000,
+    quarterEndConversionPriceWon: 5555, receipt: "20261111000395", reportedFaceEffectiveDate: "2026-11-30",
+    reportedFaceAfterLastBuybackWon: 0, reconciledBuybacks: [{ receipt: "20261130900851",
+      conversionPriceWon: 5555, reportedAcquisitionPaymentWon: 19534121778 }] };
+  const cb = { state: "reportedBuybackReconciled", usedForValuation: false, coverageThrough: "2026-12-15", bonds: [bond] };
+  const lines = (cbRollforward) => cbEvidenceLines({ filingEvidenceLedger: { topics: { dilution: { cbRollforward } } } });
+  assert.match(lines(cb)[0].text, /검토 가격 미반영/);
+  assert.match(lines(cb)[2].text, /잔액 0원.*19,534,121,778원.*5,555원/);
+  assert.equal(lines(cb)[2].receipt, "20261130900851");
+  assert.equal(lines({ ...cb, usedForValuation: true }).length, 0);
+  const unresolved = lines({ ...cb, state: "unresolvedNotices", unresolvedNotices: [
+    { receipt: "20261130900851", title: "전환청구권행사" }, { receipt: "javascript:", title: "invalid" }] });
+  assert.deepEqual(unresolved.map((row) => row.receipt), [undefined, "20261111000395", "20261130900851"]);
+  assert.equal(unresolved.some((row) => row.text.includes("잔액 0원")), false);
 });

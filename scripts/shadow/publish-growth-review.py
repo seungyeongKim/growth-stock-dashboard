@@ -16,6 +16,7 @@ import growth_hold_rechecks as rechecks
 import growth_candidate_tracking as tracking
 import growth_note_progress as note_progress
 import growth_evidence_ledger as evidence_ledger
+import growth_cb_rollforward as cb_rollforward
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -218,6 +219,19 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             # An optional evidence summary must not replace or prevent a valid dated review.
             print(json.dumps({"stage": "filingEvidenceLedgerUnavailable", "code": code}), flush=True)
 
+    def follow_cb(code):
+        dilution = evidence_updates[code]["topics"]["dilution"]
+        try:
+            followup = cb_rollforward.capture(dilution["reportedIssueTerms"], mapping.get(code), session_date,
+                                              new_raw.get(code), scan, filings, key)
+        except cb_rollforward.OPERATIONAL_ERRORS:
+            print(json.dumps({"stage": "cbRollforwardUnavailable", "code": code}), flush=True)
+        else:
+            if followup:
+                dilution["cbRollforward"] = followup
+                return followup["state"]
+        return "notAvailable"
+
     thesis_records = thesis_records or {}
     for c, d in docket.items():
         row = rows.get(c, {})
@@ -300,6 +314,12 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     print(json.dumps({"stage": "verifiedSessionEvidence", "session": session_date,
                       "withCloseAndFilings": len(checked & verified.keys())}), flush=True)
     stamp = when.isoformat(timespec="seconds")
+    cb_codes = [code for code, evidence in evidence_updates.items()
+                if any(row.get("issuerRelation") == "parent" and "reportedOutstandingFaceWon" in row
+                       for row in evidence["topics"]["dilution"].get("reportedIssueTerms", []))]
+    if cb_codes:
+        states = Counter(scan.parallel(follow_cb, cb_codes, workers=cb_rollforward.PARALLEL_WORKERS))
+        print(json.dumps({"stage": "cbRollforward", "session": session_date, "states": dict(states)}), flush=True)
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
     out["filingNoteCheckpoint"] = note_progress.seal(note_ledger, session_date)
     for code, items in note_updates.items():
