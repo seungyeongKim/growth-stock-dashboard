@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T05:01:12",
+  "updatedAt": "2026-12-18T01:54:25",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -33,19 +33,9 @@
     "207940": {
       "code": "207940",
       "name": "삼성바이오로직스",
-      "status": "정보",
-      "headline": "수주·매출: [기재정정]단일판매ㆍ공급계약체결              ",
-      "items": [
-        {
-          "date": "20261216",
-          "title": "[기재정정]단일판매ㆍ공급계약체결              ",
-          "receiptNo": "20261216801930",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801930",
-          "category": "수주·매출",
-          "severity": "정보",
-          "impact": "계약 규모·마진·매출 인식 시점 확인"
-        }
-      ]
+      "status": "변화 없음",
+      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
+      "items": []
     },
     "214150": {
       "code": "214150",
@@ -92,9 +82,37 @@
     "000660": {
       "code": "000660",
       "name": "SK하이닉스",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "주의",
+      "headline": "지분변동: 임원ㆍ주요주주특정증권등소유상황보고서",
+      "items": [
+        {
+          "date": "20261217",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "receiptNo": "20261217000584",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000584",
+          "category": "지분변동",
+          "severity": "주의",
+          "impact": "지분 변화 이유와 규모 확인"
+        },
+        {
+          "date": "20261217",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "receiptNo": "20261217000579",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000579",
+          "category": "지분변동",
+          "severity": "주의",
+          "impact": "지분 변화 이유와 규모 확인"
+        },
+        {
+          "date": "20261217",
+          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "receiptNo": "20261217000575",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000575",
+          "category": "지분변동",
+          "severity": "주의",
+          "impact": "지분 변화 이유와 규모 확인"
+        }
+      ]
     },
     "003230": {
       "code": "003230",
