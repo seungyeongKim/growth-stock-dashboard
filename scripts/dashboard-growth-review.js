@@ -195,6 +195,38 @@
       followUp: typeof entry.nextCheck === "string" && entry.nextCheck.length <= 160 ? entry.nextCheck : null }));
   }
 
+  function filingNoteWorkLines(record) {
+    const work = record.filingNoteWork;
+    if (work?.schema !== 1 || work.usedForValuation !== false) return [];
+    const topics = { earnings: "일회성 손익", scope: "연결 범위", dilution: "주식 희석" };
+    const states = { reconciled: "기존 증거 대조 통과", indexPending: "공시 주석 추출 중",
+      interpretationPending: "주석 추출 완료 · 금액 및 적용 여부 대조 필요", basisUnverified: "판단 근거 미확인" };
+    const sources = { sourceUnavailable: "공시 원문 수집 또는 열람 실패", originalUnavailable: "공시 원문 재수집 실패",
+      originalMissingOrUnreadable: "공시 원문 누락 또는 열람 실패", receiptOrScopeNotCurrent: "접수번호 또는 연결 범위 재확인",
+      statementNotesNotLocated: "원문 확보 · 해당 범위 주석을 찾지 못함", documentOrScopeChanged: "원문 또는 연결 범위 변경",
+      indexChanged: "주석 색인 변경", continuityMismatch: "저장 위치 대조 필요" };
+    const receiptLike = (v) => typeof v === "string" && /^\d{14}$/.test(v);
+    const count = (v) => Number.isSafeInteger(v) && v >= 0;
+    const lines = [];
+    for (const [key, label] of Object.entries(topics)) {
+      const item = work.topics?.[key];
+      if (!item || !Object.hasOwn(states, item.state) || !count(item.indexed) || !count(item.remaining)) continue;
+      const next = item.nextIndex;
+      const resume = item.remaining > 0 && receiptLike(next?.receipt) && positive(next.position);
+      const comparison = item.nextComparison;
+      const review = item.state === "interpretationPending" && receiptLike(comparison?.receipt) && positive(comparison.block);
+      const progress = item.indexed || item.remaining ? ` · 추출 ${item.indexed}건 / 남음 ${item.remaining}건` : "";
+      lines.push({ text: `${label}: ${states[item.state]}${progress}${resume ? ` · 이어 읽을 위치 ${next.position}번째` : ""}`,
+        receipt: resume ? next.receipt : review ? comparison.receipt : null });
+    }
+    for (const item of (Array.isArray(work.sourceGaps) ? work.sourceGaps : []).slice(0, 8)) {
+      if (receiptLike(item?.receipt) && Object.hasOwn(sources, item.state)) {
+        lines.push({ text: sources[item.state], receipt: item.receipt });
+      }
+    }
+    return lines;
+  }
+
   function cbEvidenceLines(record) {
     const dilution = record.filingEvidenceLedger?.topics?.dilution;
     const cb = dilution?.cbRollforward;
@@ -253,12 +285,13 @@
 
   function renderEvidence(detail, record) {
     const lines = filingEvidenceLines(record);
-    if (!lines.length) return;
+    const work = filingNoteWorkLines(record);
+    if (!lines.length && !work.length) return;
     const group = el("details", null, "detail-group");
     group.append(el("summary", "공시 대조 기록"));
     const list = el("ul");
     for (const line of lines) list.append(el("li", `${line.label}: ${line.state}${line.followUp ? ` · ${line.followUp}` : ""}`));
-    for (const line of cbEvidenceLines(record)) {
+    for (const line of [...work, ...cbEvidenceLines(record)]) {
       const item = el("li", line.text);
       if (line.receipt) {
         const link = el("a", " [공시 원문]");
@@ -586,7 +619,8 @@
   }
 
   if (typeof module === "object" && module.exports) module.exports = {
-    validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, validateObservations,
+    validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
+    validateObservations,
   };
   else window.growthReview = { init, renderCompany };
 })();

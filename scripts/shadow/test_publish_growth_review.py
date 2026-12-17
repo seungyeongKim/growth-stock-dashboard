@@ -98,6 +98,10 @@ class PublishReview(unittest.TestCase):
             self.assertGreater(next_page["filingNoteContinuity"]["states"]["resumed"], 0)
             self.assertNotIn("continuityMismatch", next_page["filingNoteContinuity"]["states"])
             self.assertNotIn("reviewCeilingWon", next_page["companies"][fresh])
+            earnings = next_page["companies"][fresh]["filingNoteWork"]["topics"]["earnings"]
+            self.assertEqual(earnings["state"], "interpretationPending")
+            self.assertEqual((earnings["indexed"], earnings["remaining"]), (44, 0))
+            self.assertEqual(earnings["nextComparison"]["receipt"], receipt)
             other_queue = first_page | {"filingNoteCheckpoint": first_page["filingNoteCheckpoint"] | {
                 "issuers": {second: first_page["filingNoteCheckpoint"]["issuers"][fresh]}}}
             collector.return_value = {CODE: original_bundle}
@@ -113,6 +117,18 @@ class PublishReview(unittest.TestCase):
             self.assertEqual(resumed_only["counts"], baseline_only["counts"])
             self.assertNotIn("reviewCeilingWon", resumed_only["companies"][second])
             self.assertEqual(resumed_only["cbEvidenceCoverage"], baseline_only["cbEvidenceCoverage"])
+            other_queue["filingNoteCheckpoint"]["issuers"] = first_page["filingNoteCheckpoint"]["issuers"]
+            with (patch.object(publisher.rechecks, "load", return_value={}),
+                  patch.object(publisher.filings, "fetch_original", return_value=many_notes["originalDocuments"][receipt]) as reserve):
+                off_list = publisher.collect({"valuationReviews": docket}, POLICY, previous=other_queue)
+            reserve.assert_called_once()
+            self.assertEqual(reserve.call_args.args[:2], (receipt, clock.now.return_value.strftime("%Y%m%d")))
+            self.assertNotIn(fresh, off_list["companies"])
+            self.assertEqual(off_list["counts"], baseline_only["counts"])
+            reserve = off_list["filingNoteContinuity"]["reservedContinuation"]
+            self.assertEqual((reserve["state"], reserve["code"]), ("resumed", fresh))
+            self.assertGreater(off_list["filingNoteCheckpoint"]["issuers"][fresh]["documents"][receipt]["offset"],
+                               first_position)
             late_code = "123459"
             listing["KOSDAQ"][late_code] = {"code": late_code, "market": "KOSDAQ", "name": "Late"}
             fresh_scan = scan_fixture([(int(fresh), True), (int(late_code), True)])

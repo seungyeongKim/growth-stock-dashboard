@@ -20,6 +20,7 @@ on:
           - diagnose-originals
           - resume-originals
           - verify-note-continuation
+          - verify-note-work
           - verify-release
       session_date:
         description: "Optional KRX session date (YYYY-MM-DD, collect only)"
@@ -116,7 +117,7 @@ jobs:
           path: ${{ runner.temp }}/growth-valuation-replay/review.json
           retention-days: 30
   diagnose-originals:
-    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals' || inputs.mode == 'verify-note-continuation')
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals' || inputs.mode == 'verify-note-continuation' || inputs.mode == 'verify-note-work')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -145,6 +146,11 @@ jobs:
           baseline="$RUNNER_TEMP/growth-review-2026-12-16.json"
           git show 516f97e83074e883c7806ca079efbde00258ee19:data/daily-valuation-review.json > "$baseline"
           python3 -Bu scripts/shadow/probe_growth_reserved_notes.py --baseline "$baseline" --session 2026-12-17
+      - name: Replay the BHI and TSE note index without publishing
+        if: inputs.mode == 'verify-note-work'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/shadow/probe_growth_note_work.py
   verify-release:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-release'
     permissions:

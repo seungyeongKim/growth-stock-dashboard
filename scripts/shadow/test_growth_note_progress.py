@@ -90,6 +90,36 @@ class FilingNoteProgress(unittest.TestCase):
         self.assertFalse(c["clearedForValuation"])
         self.assertEqual(len(inspect_item(archive(), RECEIPT, "OFS")["findings"]), 12)
 
+    def test_work_keeps_source_indexing_and_interpretation_separate(self):
+        doc = indexed()
+        first, start = progress.advance(doc, None, DAY_ONE)
+        second, next_page = progress.advance(doc, first, DAY_TWO)
+        _, complete = progress.advance(doc, second, "2026-12-17")
+        absent = "20260301001234"
+        audit = {"checks": {"earnings": False, "dilution": False}, "receiptBasis": {
+            "recent": {"receipt": RECEIPT}, "annual": {"receipt": absent, "issue": "originalMissingOrUnreadable"}}}
+        for summary, position in ((start, 25), (next_page, 49)):
+            work = progress.review_work({RECEIPT: summary}, audit)
+            topic = work["topics"]["earnings"]
+            self.assertEqual(topic["state"], "indexPending")
+            self.assertEqual(topic["nextIndex"], {"receipt": RECEIPT, "position": position})
+            self.assertEqual(topic["indexed"], position - 1)
+            self.assertEqual(topic["documents"][0]["period"], "recent")
+            self.assertEqual(work["topics"]["dilution"]["state"], "basisUnverified")
+            self.assertEqual(work["sourceGaps"], [{"receipt": absent, "state": "originalMissingOrUnreadable"}])
+        work = progress.review_work({RECEIPT: complete}, audit)
+        topic = work["topics"]["earnings"]
+        self.assertEqual((topic["state"], topic["indexed"], topic["remaining"]), ("interpretationPending", 69, 0))
+        self.assertEqual(topic["nextComparison"]["receipt"], RECEIPT)
+        self.assertFalse(work["usedForValuation"])
+
+    def test_parked_issuer_budget_rotates_after_identity_check(self):
+        codes, previous, rows = self.reserved_fixture()
+        previous["filingNoteCheckpoint"]["issuers"][codes[0]]["lastIdentityCheckedOn"] = DAY_TWO
+        self.assertEqual(progress.reserve_issuers(previous, rows, set(), DAY_TWO), [codes[1]])
+        self.assertEqual(progress.reserve_issuers(previous, rows, {codes[1]}, DAY_TWO), [])
+        self.assertEqual(progress.reserve_issuers(previous, rows, set(), "2026-12-17"), codes[::-1])
+
     def test_same_session_is_idempotent_and_corrections_scope_and_hash_reset(self):
         prior, _ = progress.advance(indexed(), None, DAY_ONE)
         after, same = progress.advance(indexed(), prior, DAY_ONE)

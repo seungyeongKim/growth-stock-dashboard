@@ -173,7 +173,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         fresh = [c for c in choices if c not in pending]
         selected.update({c: choices[c] for c in fresh[:slots - len(selected)]})
     codes = set(selected) if follow_scan else set(docket) | set(selected)
-    rows = {code: row for group in listings.values() for code, row in group.items() if code in codes}
+    roster = {code: row for group in listings.values() for code, row in group.items()}
+    rows = {code: roster[code] for code in sorted(codes & roster.keys())}
     if not rows:
         raise ValueError("No review issuer in the official current roster")
     map_time = cutoff or datetime.now(scan.KST)
@@ -206,6 +207,27 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     when = cutoff or datetime.now(scan.KST)
     if target.date() != when.date() or not annual:
         raise ValueError("No comparable OpenDART annual capture for the target session.")
+    reserve_rows = {}
+    parked = []
+    if not follow_scan and not delayed:
+        parked = note_progress.reserve_issuers(previous, roster.keys() & mapping.keys(), codes, session_date)
+        if parked:
+            try:
+                corps = [mapping[code] for code in parked]
+                reserve_annual = scan.fetch_financials(key, corps, annual_year, "11011", bounded=True)
+                reserve_recent = scan.fetch_financials(key, corps, *interim[:2], bounded=True) if interim else {}
+                reserve_prior = scan.fetch_financials(key, corps, interim[0] - 1, interim[1], bounded=True) if interim else {}
+                for code in parked:
+                    metrics = paper.shadow.metrics(reserve_annual.get(code, {}), reserve_recent.get(code, {}),
+                                                   interim, when.date())[0]["metrics"]
+                    if metrics and interim:
+                        prior = paper.shadow.as_filed(reserve_prior.get(code, {}), when.date())
+                        comparable = scan.interim_statement(prior, metrics["scope"], interim[1])
+                        if comparable:
+                            metrics = metrics | {"priorPeriodReceipt": comparable["receipt"]}
+                    reserve_rows[code] = {"dartCorpCode": mapping[code], "metrics": metrics}
+            except (OSError, RuntimeError, ValueError, TypeError, KeyError):
+                print(json.dumps({"stage": "reservedFilingIdentityUnavailable", "session": session_date}), flush=True)
     period = {"annual": annual_year, "interim": interim}
     period_end = filings.end_for(interim[0], interim[1]) if interim else filings.end_for(annual_year, "11011")
     for c, row in rows.items():
@@ -236,7 +258,9 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             return {"status": "filingDataShapeNotReconciled"}
 
     results, names, closes, checked, recheck_results = {}, {}, {}, set(), {}
-    note_ledger, note_updates, evidence_updates, cb_errors = note_progress.load(previous), {}, {}, set()
+    note_ledger, note_updates, note_audits, evidence_updates, cb_errors = note_progress.load(previous), {}, {}, {}, set()
+    for code in parked:
+        note_ledger[code] = note_ledger[code] | {"lastIdentityCheckedOn": session_date}
 
     def advance_notes(code, raw, facts):
         checkpoint, status = note_progress.update(raw, facts, note_ledger.get(code), session_date)
@@ -246,6 +270,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         return any(d["indexedNow"] and d["remainingUnindexed"] for d in (status or {}).values())
 
     def describe_evidence(code, raw, facts, audit):
+        if audit:
+            note_audits[code] = audit
         try:
             evidence_updates[code] = evidence_ledger.build(session_date, results[code], facts, issuer_name=names[code],
                                                            audit=audit, progress=note_updates.get(code), raw=raw)
@@ -364,7 +390,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     reserved = None
     if not follow_scan and not delayed and datetime.now(scan.KST).date() == when.date():
         native = filings.fetch_original_native if os.environ.get("GITHUB_ACTIONS") == "true" else None
-        reserved = note_progress.resume_reserved(previous, rows, note_updates, note_ledger, session_date,
+        reserved = note_progress.resume_reserved(previous, rows | reserve_rows, note_updates, note_ledger, session_date,
             lambda receipt: filings.fetch_original(receipt, when.strftime("%Y%m%d"), scan, key, fetcher=native), captures=new_raw)
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
     out["cbEvidenceCoverage"] = cb_coverage
@@ -375,7 +401,13 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     out["filingNoteContinuity"] = continuity
     print(json.dumps({"stage": "filingNoteContinuity", "supplement": follow_scan, **continuity}), flush=True)
     for code, items in note_updates.items():
-        out["companies"][code]["filingNoteProgress"] = items
+        # Reserved work can belong to an issuer outside today's published candidates.
+        if code in out["companies"]:
+            out["companies"][code]["filingNoteProgress"] = items
+    for code in sorted((note_updates.keys() | note_audits.keys()) & out["companies"].keys()):
+        work = note_progress.review_work(note_updates.get(code), note_audits.get(code))
+        if work is not None:
+            out["companies"][code]["filingNoteWork"] = work
     for code, evidence in evidence_updates.items():
         out["companies"][code]["filingEvidenceLedger"] = evidence
     if cutoff:
@@ -436,7 +468,6 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     out["discovery"]["candidateTracking"] = tracking.update(previous, previous_handoff, queue, docket,
                                                          out["companies"], session_date)
     try:
-        roster = {c: row for group in listings.values() for c, row in group.items()}
         journal = first_entry.update(previous, out["companies"], roster, verified, when, datetime.now(scan.KST),
                                      archived=entry_history)
     except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):

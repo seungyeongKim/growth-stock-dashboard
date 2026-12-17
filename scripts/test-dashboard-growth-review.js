@@ -3,10 +3,25 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
-  firstEntryLines, validateObservations } = require("./dashboard-growth-review.js");
+  firstEntryLines, filingNoteWorkLines, validateObservations } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("note work distinguishes missing originals, indexing and interpretation without promoting a price", () => {
+  const receipt = "20261116001006";
+  const work = { schema: 1, usedForValuation: false, topics: {
+    earnings: { state: "indexPending", indexed: 12, remaining: 3, nextIndex: { receipt, position: 25 } },
+    dilution: { state: "interpretationPending", indexed: 3, remaining: 0, nextComparison: { receipt, block: 14 } },
+  }, sourceGaps: [{ receipt, state: "sourceUnavailable" }, { receipt: "javascript:alert(1)", state: "sourceUnavailable" }] };
+  const [earnings, dilution, missing, ...extra] = filingNoteWorkLines({ filingNoteWork: work });
+  assert.match(earnings.text, /추출 중.*25번째/);
+  assert.match(dilution.text, /대조 필요/);
+  assert.match(missing.text, /수집 또는 열람 실패/);
+  assert.equal(dilution.receipt, receipt);
+  assert.deepEqual(extra, []);
+  assert.deepEqual(filingNoteWorkLines({ filingNoteWork: { ...work, usedForValuation: true } }), []);
+});
 
 test("public feed preserves holds and cannot represent execution", () => {
   const feed = load();
