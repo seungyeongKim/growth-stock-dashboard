@@ -93,7 +93,7 @@ def industry_groups(rows):
     for row in rows:
         industry, source = row.get("industry"), row.get("industrySource")
         if (row.get("market") not in {"Y", "K"} or row.get("scope") not in {"CFS", "OFS"} or
-                not isinstance(industry, str) or not industry.strip() or source not in {"KIND", "DART", "KIND_DATED"}):
+                not isinstance(industry, str) or not industry.strip() or source not in {"KIND", "DART", "KIND_DATED", "WICS_DATED"}):
             unmatched[key(row)] = row.get("industryEvidenceStatus", "unconfirmedGroup") if not industry else "unconfirmedGroup"
         else:
             groups[row["cohort"], row["market"], source, industry.strip(), row["scope"]].append(row)
