@@ -93,6 +93,15 @@ python -B scripts/shadow/run-growth-paper.py --review-audit C:/path/state.json -
 
 `entryTimingHealth`는 전체 대시보드 게시와 별도로 관측 갱신, 새 관측 없음, 일부 미확인, 이전 비교 기록 보존을 구분한다. 이전 기록을 보존하는 경우 비교 기록 날짜를 새 날짜로 감싸지 않는다.
 
+### 두 진입 경로의 3년 연구 평가
+
+`python -B scripts/shadow/evaluate_growth_entry_timing.py --as-of YYYY-MM-DD`는 대조 장부를 읽고, 비교 대상과 평가 도래·누락 건수를 출력한다. 실제 주문, 대시보드 게시, 비중 계산은 하지 않는다.
+
+- 양쪽 모두 동일한 가상의 100만 원에서 시작한다. 주문 단위 제약 없이 비례 계산하고, 관찰용 거래비용은 매수·평가 시 각각 25bp로 고정한다. 실제 증권사 수수료나 세율이 아니다. 세금, 현금 이자, 배당 재투자는 계산에 넣지 않는다.
+- 신호일로부터 3년이 지난 날 이후의 첫 KRX 거래일 종가로 두 경로를 평가한다. 그날 종가가 확인되지 않으면 다른 날짜로 바꾸지 않는다. 60일 내 상한 이하 진입이 없었음이 확인된 대기 경로는 당시 자금을 모두 현금으로 유지한 사례로 포함한다. 중간 거래일이나 시세가 비어 있으면 현금 보유로 간주하지 않는다.
+- 확인된 분할은 주식 수만 조정하고, [KRX 배당락 기준](https://regulation.krx.co.kr/contents/RGL/03/03010401/RGL03010401.jsp)에 따라 배당락일 전에 보유했고 공통 평가일까지 실제 지급된 세전 배당만 현금에 합산한다. 합병·상장폐지·유상증자 등은 실제 처리 근거와 별도 모델이 없으면 계산을 보류하고, 보류 건을 비교 대상에서 삭제하지 않는다.
+- 종가와 공시 대조 근거가 확보된 경우에만 `--proof`를 추가한다. 근거 JSON은 `schema: 1`, `mode: "equalCapitalEntryTimingResearchV1"`, `executionEnabled: false`, `asOf`, 필요시 공식 `marketCalendar`, 그리고 `cases[caseId]`의 `closingQuote`와 `corporateActions`로 구성한다. `closingQuote`는 공통 거래일의 기존 이중 출처 검증 형식을 사용한다. `corporateActions`에는 `code`, `status: "verifiedComplete"`, 대조한 `from`·`through`, 공식 `sources`, `events`를 넣는다. 이벤트는 `session`·`source`와 함께 `cashDividend`의 `grossWonPerShare`·`paidOn`, 또는 `split`의 `oldShares`·`newShares`를 사용한다. 확인자가 공시 기간과 내용을 실제로 대조해야 하며, 도구는 출처 형식만으로 내용 검증을 대신하지 않는다.
+
 3년 도래 집계는 최초 상한 이내 신호 이후 주식의 상한 이내 정규장 시가와 동일 세션 ETF 시가를 둘 다 확인한 건에 한해, 해당 개장일 3주년부터 센다. 실제 수익률이나 체결은 아직 측정하지 않는다. 상한 초과·시가 미확인 건도 장부에 남기고 성과 표본으로 편입하지 않는다. 주문·예약 시간·기존 매수 검토 가격 기준은 바꾸지 않는다.
 
 2026-12-10 17:50 현지 수집 시험에서 KIND 목록은 2,661개였다. 로컬 OpenDART 키는 없었고 시세 공급원이 2,545개를 확정 종가로 확인하지 못했다. 이 값은 시장 자체가 미개장이라는 뜻이 아니다. 공급원 상태를 정규장 확정 종가로 대신 쓰지 않았으며, 모의 주문 없이 보류했다. 기본 브랜치의 예약 흐름은 별도로 배포하고 DART 접근 및 정규장 가격 입력을 검증해야 한다.
