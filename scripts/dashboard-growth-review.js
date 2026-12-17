@@ -2,6 +2,8 @@
   "use strict";
   const remote = "https://raw.githubusercontent.com/seungyeongKim/growth-stock-dashboard/main/data/daily-valuation-review.json";
   const local = "data/daily-valuation-review.json";
+  const observationFile = "data/growth-observation-lanes.json";
+  const observationRemote = `https://raw.githubusercontent.com/seungyeongKim/growth-stock-dashboard/main/${observationFile}`;
   const won = new Intl.NumberFormat("ko-KR");
   const kst = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
   const labels = {
@@ -28,6 +30,7 @@
     collectionFailure: "수집·검증 실패", interpretationNeeded: "해석·대조 필요", confirmedWeakness: "공시에서 확인된 약점"
   };
   let current = null;
+  let observations = null;
   let state = "loading";
   let backup = false;
 
@@ -334,6 +337,7 @@
     const target = document.getElementById("growthReviewRows");
     if (!target) return;
     target.replaceChildren();
+    renderObservations(target, observations);
     if (!current) return;
     const noteLines = noteContinuityLines(current);
     if (noteLines.length) {
@@ -426,6 +430,70 @@
     });
   }
 
+  const observationRoutes = { salesGrowthOnly: "매출증가율", operatingMarginOnly: "영업이익률" };
+
+  function validateObservations(data) {
+    if (!data || data.schema !== 1 || data.mode !== "matchedObservationOnly" || data.executionEnabled !== false) return false;
+    if (data.status === "awaitingFirstScan") return data.routes === undefined;
+    const { slotsPerRoute: seats, routes, companies, coverage, groups } = data;
+    if (!Number.isFinite(Date.parse(data.scanAt)) || !Number.isSafeInteger(seats) || seats < 0 || seats > 10 ||
+        !companies || !routes || !coverage || !Number.isSafeInteger(coverage.sampled) || coverage.sampled < 0 ||
+        !Number.isSafeInteger(coverage.compared) || coverage.compared < 0 || coverage.compared > coverage.sampled ||
+        !Array.isArray(groups) || groups.length !== seats || !groups.every((group, i) =>
+          group?.slot === i + 1 && Array.isArray(group.codes) && new Set(group.codes).size >= 2)) return false;
+    return Object.keys(observationRoutes).every((route) => Array.isArray(routes[route]) && routes[route].length === seats &&
+      new Set(routes[route].map((entry) => entry?.code)).size === seats && routes[route].every((entry, i) => {
+        const row = companies[entry?.code];
+        return entry?.slot === i + 1 && groups[i].codes.includes(entry.code) && /^[A-Z0-9]{6}$/.test(entry.code) && row?.code === entry.code &&
+          typeof row.name === "string" && row.name.length <= 80 && typeof row.industry === "string" &&
+          row.industry.length <= 100 && [row.salesGrowthPct, row.operatingMarginPct].every(Number.isFinite) &&
+          /^[0-9]{14}$/.test(row.receipt) && row.source === `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${row.receipt}`;
+      }));
+  }
+
+  function renderObservations(target, data) {
+    if (!validateObservations(data)) return;
+    const group = el("details", null, "detail-group");
+    group.append(el("summary", "별도 관찰 후보 · 매수 기준 미반영"));
+    const body = el("div", null, "detail-group-body");
+    if (data.status === "awaitingFirstScan") {
+      body.append(el("p", "첫 주간 수집 대기"));
+    } else {
+      body.append(el("p", `${data.scanAt.slice(0, 10)} · 순환 표본 ${data.coverage.sampled}개사 · 공시 대조 ${data.coverage.compared}개사 · 조건별 ${data.slotsPerRoute}자리`));
+      for (const [route, label] of Object.entries(observationRoutes)) {
+        body.append(el("p", `${label} 상위`, "review-strong"));
+        const list = el("ul");
+        for (const item of data.routes[route]) {
+          const row = data.companies[item.code];
+          const rate = route === "salesGrowthOnly" ? row.salesGrowthPct : row.operatingMarginPct;
+          const detail = { active: "복합 재무 기준 통과", watch: "복합 기준 관찰",
+            annualFail: "복합 진입 기준 미충족", recentFail: "복합 진입 기준 미충족" }[row.compositeStatus] || "복합 기준 자료 미확인";
+          const li = el("li", `${row.name} · ${row.industry} · ${label} ${rate}% · ${detail} `);
+          const link = sourceLink(row.source, "공시");
+          if (link) li.append(link);
+          list.append(li);
+        }
+        if (!data.routes[route].length) list.append(el("li", "이번 표본에 비교 가능한 조합 없음"));
+        body.append(list);
+      }
+    }
+    group.append(body);
+    target.append(group);
+  }
+
+  async function loadObservations(preferRemote) {
+    const urls = preferRemote ? [observationRemote, observationFile] : [observationFile, observationRemote];
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (validateObservations(data)) return data;
+      } catch { /* Observation data is optional. */ }
+    }
+    return null;
+  }
+
   function timeLabel() {
     if (!current) return state === "error" ? "검토 결과 파일을 불러오지 못했습니다." : "검토 자료를 불러오는 중";
     const parts = [`가격 기준 ${current.asOf} 정규장`,
@@ -496,10 +564,12 @@
     document.getElementById("growthReviewTime").textContent = timeLabel();
     renderList();
     renderCompany();
+    observations = await loadObservations(preferRemote);
+    if (observations) renderList();
   }
 
   if (typeof module === "object" && module.exports) module.exports = {
-    validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
+    validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, validateObservations,
   };
   else window.growthReview = { init, renderCompany };
 })();

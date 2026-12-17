@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
-  firstEntryLines } = require("./dashboard-growth-review.js");
+  firstEntryLines, validateObservations } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
@@ -155,4 +155,20 @@ test("first-entry evidence shows an observed opening, never a fill or performanc
   assert.match(rows(observed)[0], /시가 상한 이내 2,350원.*ETF 시가 40,000원/);
   assert.deepEqual(rows({ ...observed, performanceMeasured: true }), []);
   assert.deepEqual(rows({ ...observed, executionEnabled: true }), []);
+});
+
+test("single-metric observations need matching slots and cannot enable execution", () => {
+  const base = { schema: 1, mode: "matchedObservationOnly", executionEnabled: false };
+  const a = "000001", b = "000002", receipt = "20261110000001";
+  const row = { name: "Sample", industry: "Parts", salesGrowthPct: 20, operatingMarginPct: 7,
+    receipt, source: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${receipt}` };
+  const feed = { ...base, scanAt: "2026-12-17T20:11:00+09:00", slotsPerRoute: 1,
+    coverage: { sampled: 2, compared: 2 }, groups: [{ slot: 1, codes: [a, b] }],
+    routes: { salesGrowthOnly: [{ slot: 1, code: a }], operatingMarginOnly: [{ slot: 1, code: b }] },
+    companies: { [a]: { ...row, code: a }, [b]: { ...row, code: b } } };
+  assert.equal(validateObservations({ ...base, status: "awaitingFirstScan" }), true);
+  assert.equal(validateObservations(feed), true);
+  assert.equal(validateObservations({ ...feed, executionEnabled: true }), false);
+  assert.equal(validateObservations({ ...feed, groups: [{ slot: 1, codes: [a, "000003"] }] }), false);
+  assert.equal(validateObservations({ ...feed, companies: { ...feed.companies, [b]: { ...row, code: b, source: "https://example.com" } } }), false);
 });

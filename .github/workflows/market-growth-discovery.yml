@@ -1,19 +1,26 @@
 name: Market growth discovery
+run-name: ${{ inputs.mode == 'verify-observation' && 'Growth observation read-only diagnostic' || 'Market growth discovery' }}
 
 on:
   schedule:
     - cron: "11 11 * * 3"
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: publish
+        options: [publish, verify-observation]
 
 permissions:
   contents: write
 
 concurrency:
-  group: growth-dashboard-main
+  group: ${{ inputs.mode == 'verify-observation' && format('growth-observation-diagnostic-{0}', github.ref_name) || 'growth-dashboard-main' }}
   cancel-in-progress: false
 
 jobs:
   scan:
+    if: github.event_name == 'schedule' || (github.ref_name == github.event.repository.default_branch && inputs.mode == 'publish')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -23,6 +30,7 @@ jobs:
           python3 -B -m unittest discover -s scripts -p test_market_growth.py
           python3 -B -m unittest discover -s scripts -p test_growth_selection_audit.py
           python3 -B -m unittest discover -s scripts -p test_growth_rank_validation.py
+          python3 -B -m unittest discover -s scripts -p test_growth_observation_lanes.py
       - name: Check market data sources
         timeout-minutes: 3
         env:
@@ -31,7 +39,7 @@ jobs:
       - name: Collect market and filing data
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: python3 -Bu scripts/scan_market_growth.py --audit-output research/growth-selection-latest.json
+        run: python3 -Bu scripts/scan_market_growth.py --audit-output research/growth-selection-latest.json --observation-output data/growth-observation-lanes.json
       - name: Save the prospective rank comparison
         run: |
           report="$RUNNER_TEMP/growth-rank-comparison.json"
@@ -47,4 +55,26 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update market growth candidates"
-          file_pattern: "index.html data/market-growth-scan.json research/growth-selection-latest.json research/growth-rank-comparison-latest.json"
+          file_pattern: "index.html data/market-growth-scan.json data/growth-observation-lanes.json research/growth-selection-latest.json research/growth-rank-comparison-latest.json"
+  verify-observation:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-observation'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the research-only screen
+        run: python3 -B -m unittest discover -s scripts -p test_growth_observation_lanes.py
+      - name: Read the bounded KIND and OpenDART sample without publishing
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/probe_growth_observation.py --output "$RUNNER_TEMP/growth-observation-diagnostic.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: growth-observation-diagnostic
+          path: ${{ runner.temp }}/growth-observation-diagnostic.json
+          retention-days: 30

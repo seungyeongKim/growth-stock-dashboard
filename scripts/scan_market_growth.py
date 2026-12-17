@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
@@ -21,6 +22,7 @@ import xml.etree.ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 
 import growth_selection_audit as audit
+import growth_observation_lanes as observation
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -279,16 +281,16 @@ def accounts_by_company(rows):
     return by_company
 
 
-def fetch_financials(key, codes, year, report):
+def fetch_financials(key, codes, year, report, *, bounded=False):
     batches = [codes[i:i + BATCH_SIZE] for i in range(0, len(codes), BATCH_SIZE)]
 
     def batch(corp_codes):
         try:
             data = json.loads(fetch(DART + "/fnlttMultiAcnt.json", {
                 "crtfc_key": key, "corp_code": ",".join(corp_codes), "bsns_year": year, "reprt_code": report,
-            }, attempts=1 if len(corp_codes) > 5 else 2, timeout=15))
+            }, attempts=1 if bounded or len(corp_codes) > 5 else 2, timeout=8 if bounded else 15))
         except RuntimeError as error:
-            if len(corp_codes) <= 5 or "connection failed" not in str(error):
+            if bounded or len(corp_codes) <= 5 or "connection failed" not in str(error):
                 raise
             midpoint = len(corp_codes) // 2
             return batch(corp_codes[:midpoint]) + batch(corp_codes[midpoint:])
@@ -492,13 +494,39 @@ def ranked_tracks(qualified, previous):
     return results
 
 
+def publish_observations(path, eligible, mappings, annuals, quarterly, annual_year, interim, now, key):
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        stamp = previous.get("scanAt")
+        if isinstance(stamp, str) and stamp[:10] >= now.date().isoformat():
+            print(json.dumps({"stage": "observationLanes", "status": "alreadyFrozen"}), flush=True)
+            return
+        report = observation.collect(eligible, mappings, annuals, quarterly, annual_year, interim, now, previous,
+                                     lambda codes, year, form: fetch_financials(key, codes, year, form, bounded=True), financial_screen)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
+            temp = Path(file.name)
+            json.dump(report, file, ensure_ascii=False, separators=(",", ":"))
+            file.write("\n")
+        temp.replace(path)
+    except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError) as error:
+        print(json.dumps({"stage": "observationLanes", "status": "unavailable", "failureType": type(error).__name__}), flush=True)
+    else:
+        print(json.dumps({"stage": "observationLanes", "slotsPerRoute": report["slotsPerRoute"],
+                          "executionEnabled": False, **report["coverage"]}), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--probe", action="store_true", help="Verify upstreams without publishing or scanning the full market")
     parser.add_argument("--audit-output", type=Path, help="Record every screening decision separately from the dashboard")
+    parser.add_argument("--observation-output", type=Path, help="Record an independent matched research sample")
     args = parser.parse_args()
     if args.audit_output and (args.probe or args.audit_output.resolve() == OUTPUT.resolve()):
         parser.error("--audit-output requires a full scan and a separate path")
+    if args.observation_output and (args.probe or args.observation_output.resolve() in
+                                    {p.resolve() for p in (OUTPUT, args.audit_output) if p is not None}):
+        parser.error("--observation-output requires a full scan and a separate path")
     key = os.environ.get("DART_API_KEY") or os.environ.get("OPENDART_API_KEY")
     if not key:
         raise SystemExit("DART_API_KEY is required; prior scan is unchanged.")
@@ -607,6 +635,11 @@ def main():
         args.audit_output.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n",
                                     encoding="utf-8")
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.observation_output:
+        if used_kind:
+            publish_observations(args.observation_output, eligible, mappings, annuals, quarterly, annual_year, interim, now, key)
+        else:
+            print(json.dumps({"stage": "observationLanes", "status": "kindIndustryUnavailable"}), flush=True)
     print(f"Listings: {sum(payload['markets'].values())}; DART batches targeted: {len(eligible)} companies; qualified: {len(qualified)}")
     for track, result in tracks.items():
         print(f"{track}: {result['qualified']} qualified, {len(result['items'])} selected, {result['outsideWatchlist']} outside watchlist")
