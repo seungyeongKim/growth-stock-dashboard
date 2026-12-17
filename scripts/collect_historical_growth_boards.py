@@ -11,15 +11,13 @@ import re
 import sys
 
 from compare_growth_selection_matched import cohort_rows
-from compare_growth_wics_archived import MARKET_NAMES, canonical, previous_weekday
+from compare_growth_wics_archived import BOARD_MODE, DART_ORIGINALS, MARKET_NAMES, canonical, previous_weekday
 from scan_market_growth import DART, fetch, parallel
 
 sys.path.insert(0, str(Path(__file__).with_name("shadow")))
 from growth_filing_notes import Blocks, text_bytes, unwrap
 
 
-MODE = "historicalDartListingMarketEvidence"
-SOURCE = "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019003"
 DATE_CELL = re.compile(r"\s*(\d{4})\D+(\d{1,2})\D+(\d{1,2})[^\d]*")
 PART_II = re.compile(r"(?:II|Ⅱ|2)\s*[.．]\s*사업의\s*(?:내용|개요)")
 MARKET_WORD = r"유가증권시장|코스피시장|코스피|코스닥시장|코스닥"
@@ -117,7 +115,7 @@ def collect(path, key, limit):
         print(json.dumps({"cohort": cohort["year"], "processed": sum(counts.values()), "statuses": dict(counts)}), flush=True)
         if counts["dartStatus020"] or counts["dartStatus010"] or counts["dartStatus011"] or counts["dartStatus012"]:
             raise RuntimeError("OpenDART permission or request limit reached; stop this run")
-    return {"schema": 1, "mode": MODE, "executionEnabled": False, "source": SOURCE, "tradeDate": day.isoformat(),
+    return {"schema": 1, "mode": BOARD_MODE, "executionEnabled": False, "source": DART_ORIGINALS, "tradeDate": day.isoformat(),
             "cohortSha256": sha256(data).hexdigest(), "checked": len(rows), "statuses": dict(counts), "records": evidence}
 
 

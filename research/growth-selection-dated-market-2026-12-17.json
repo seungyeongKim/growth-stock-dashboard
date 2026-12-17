@@ -1,0 +1,1821 @@
+{
+  "mode": "datedWicsAndDartListingMarketResearchOnly",
+  "executionEnabled": false,
+  "pricePerformanceMeasured": false,
+  "filingSourceRun": "https://github.com/seungyeongKim/growth-stock-dashboard/actions/runs/45557103694",
+  "wicsSource": "https://www.wiseindex.com/About/WICS",
+  "inputs": [
+    {
+      "cutoff": "2016-11-20",
+      "wicsSession": "2016-11-18",
+      "cohortSha256": "109028ed93eb263f839b352030a339ab0f853473f00f309835efa8a7f9f05edb",
+      "filingRows": 374,
+      "reasonCounts": {
+        "wicsMemberMissing": 13,
+        "issuerIdentityUnconfirmed": 6,
+        "historicalMarketUnconfirmed": 355
+      },
+      "datedIndustryMatched": 355,
+      "confirmedBoard": 0,
+      "marketCorrections": 0,
+      "verifiedGrowthWinners": 0,
+      "wicsResponses": [
+        {
+          "sector": "G1010",
+          "rows": 24,
+          "sha256": "29e293aa8c0e9feb5adae49137037bd822517b628f69e91d0e834482620a2aaa"
+        },
+        {
+          "sector": "G1510",
+          "rows": 216,
+          "sha256": "f507b6ed59364e8c7b160c294b04fb9dc291ea31e7397cfbc1833a7a51b45c35"
+        },
+        {
+          "sector": "G2010",
+          "rows": 272,
+          "sha256": "8a4efb5ee66b1a3525e0286068300177df8a4bca022d559dae68a5f2daa3e304"
+        },
+        {
+          "sector": "G2020",
+          "rows": 17,
+          "sha256": "9067d672d54715dd36f02af78481454923d4561c353aa77cf43cd47b116f9c33"
+        },
+        {
+          "sector": "G2030",
+          "rows": 31,
+          "sha256": "09b2d4c1dd9da56748c241eae0619d191d18b23f77d5d114e0f18825c0603f24"
+        },
+        {
+          "sector": "G2510",
+          "rows": 132,
+          "sha256": "8ce0bf6ff515695645c974f78d8a96d5803d21384d2919bfb364782c05ba96d9"
+        },
+        {
+          "sector": "G2520",
+          "rows": 110,
+          "sha256": "a3f4b828f222bc549dd02acf96714bdd268e8a77a9e3152122c933506c06237d"
+        },
+        {
+          "sector": "G2530",
+          "rows": 15,
+          "sha256": "1ac47a383bc02c20284f50c79091c9b3ea0b3572610dece665fc8571b52f89b3"
+        },
+        {
+          "sector": "G2550",
+          "rows": 33,
+          "sha256": "7c50725152053ec9e9ceb4351630be5eab8e4bced9e5e7dc25cd3c6872458f38"
+        },
+        {
+          "sector": "G2560",
+          "rows": 15,
+          "sha256": "803943073da2b391424bc7a304b355ecc0ec78385374232fd0322119ed4b8421"
+        },
+        {
+          "sector": "G3010",
+          "rows": 3,
+          "sha256": "8ee1f2a76cd9804c271b3ca175365da9af02b1c0573dd9aedce903e8994b3b50"
+        },
+        {
+          "sector": "G3020",
+          "rows": 74,
+          "sha256": "97cc142c3c6d6c219f6c5570a6fcad3f564c0cdeaf984c5c15158c1e360802a6"
+        },
+        {
+          "sector": "G3030",
+          "rows": 6,
+          "sha256": "292bc07e3e89f92e0c194d025e518e4d0aa03de7652d3e1644242325aafb88f7"
+        },
+        {
+          "sector": "G3510",
+          "rows": 36,
+          "sha256": "5042c560542cc8c5b21389e59392959f121749b0603a343d6589aafc04cc2e2e"
+        },
+        {
+          "sector": "G3520",
+          "rows": 143,
+          "sha256": "47b490cb71d3da736cea8688f74bd05ce4884f74867830251a8e8998f34e6045"
+        },
+        {
+          "sector": "G4010",
+          "rows": 10,
+          "sha256": "4c5d44ffc5d9063a04df58a7bc0bc553825491004142b102a9c399fdca715d27"
+        },
+        {
+          "sector": "G4020",
+          "rows": 22,
+          "sha256": "ed81175c119d561e9f2976d588fbd446e3224d1e1c3ceee047c8d0e39c301946"
+        },
+        {
+          "sector": "G4030",
+          "rows": 16,
+          "sha256": "ff2d3f2854ef4ca04d3ecc755f7ccffdb0e106851af5e0062064a7b36cdde494"
+        },
+        {
+          "sector": "G4040",
+          "rows": 14,
+          "sha256": "be847038c5717f34b517c3750e68617c88277ed5ed14d823a0d956e0f8014c1d"
+        },
+        {
+          "sector": "G4050",
+          "rows": 5,
+          "sha256": "5f91f1bbcf4f0597081626f6d620c4b997d148b582bf35ec3e5532c2d6437157"
+        },
+        {
+          "sector": "G4510",
+          "rows": 127,
+          "sha256": "a6ef82c753390e3f181b28858e43530f8648fd86ea4c458afe0db9989e79fef6"
+        },
+        {
+          "sector": "G4520",
+          "rows": 190,
+          "sha256": "3c8e1b22263db1671abc03470d642b749139a53b80ed9a61371bf10a6f91ca46"
+        },
+        {
+          "sector": "G4530",
+          "rows": 92,
+          "sha256": "17ddffc6da81e6e4b2c718fe06a444df4b70bfa3ccd5e4b0a57dfc5b36c15cfd"
+        },
+        {
+          "sector": "G4535",
+          "rows": 41,
+          "sha256": "ed086351bd0bf31775b08b7bfbc8f6617e70250cf6beafc8114811d4f700f395"
+        },
+        {
+          "sector": "G4540",
+          "rows": 79,
+          "sha256": "d24b672fcc43db752b0ccf174a91a0f14a44c990807aa685ea5a79821b482ce6"
+        },
+        {
+          "sector": "G5010",
+          "rows": 6,
+          "sha256": "0aeb534e515c8a95e4a0157b980a59024f0143de6b7d8458897ef5430fe65447"
+        },
+        {
+          "sector": "G5020",
+          "rows": 0,
+          "sha256": "ba0897196ee972bf55a218f911d2c02eb2f32e05576a2173b81722d90fd31fc7"
+        },
+        {
+          "sector": "G5510",
+          "rows": 19,
+          "sha256": "f2cd088ff0812d895c991f7015a615b863ebfe665f63523e460f1addcf96d8f1"
+        }
+      ],
+      "boardEvidence": {
+        "source": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019003",
+        "sha256": "fb50905372e23bb8a638155df0437fc695e307ccceaa11eff3fc975a0ea5e68d",
+        "originalChecks": {
+          "marketNotExplicitInOriginal": 325,
+          "documentTransportUnavailable": 41,
+          "dartStatus014": 8
+        },
+        "sourceMethods": {}
+      }
+    },
+    {
+      "cutoff": "2019-11-20",
+      "wicsSession": "2019-11-20",
+      "cohortSha256": "e7b14ca0e7321e2cb7fa5627c94c3135231b62d97e3db99d81f315229d52db2a",
+      "filingRows": 371,
+      "reasonCounts": {
+        "verified": 267,
+        "historicalMarketUnconfirmed": 92,
+        "issuerIdentityUnconfirmed": 7,
+        "wicsMemberMissing": 5
+      },
+      "datedIndustryMatched": 359,
+      "confirmedBoard": 267,
+      "marketCorrections": 2,
+      "verifiedGrowthWinners": 82,
+      "wicsResponses": [
+        {
+          "sector": "G1010",
+          "rows": 25,
+          "sha256": "c1ff023347a8ec996fe593ec7d197b17f8a120aa17eacc36fdcbc9bf5657acf7"
+        },
+        {
+          "sector": "G1510",
+          "rows": 219,
+          "sha256": "544466f706f7d8e21b4d51f43c17d206c34f1d128b9190c8c2ef361cf433e733"
+        },
+        {
+          "sector": "G2010",
+          "rows": 287,
+          "sha256": "2e7f670eacd50731d8353fafd6cb913d804f9d5b38ee730ae4dce5e82ad0ed7f"
+        },
+        {
+          "sector": "G2020",
+          "rows": 23,
+          "sha256": "d5d8d7098dfc916196497efbafdac6b68d55eb948f30bd9caa0c19274c609787"
+        },
+        {
+          "sector": "G2030",
+          "rows": 36,
+          "sha256": "5b1b8da4101fab590e0782359e4bec81a17dad98ba64cfce5ead3ce17e533807"
+        },
+        {
+          "sector": "G2510",
+          "rows": 133,
+          "sha256": "f329b0d6772e5992dc3d77f78d48eb82b0a7cb6a2f61a15424bb1cd0f4fec800"
+        },
+        {
+          "sector": "G2520",
+          "rows": 132,
+          "sha256": "ee5aaf1acfaa0ace221b9f57a19972ef5fc407fe7be2545d9245ec49f7930e13"
+        },
+        {
+          "sector": "G2530",
+          "rows": 17,
+          "sha256": "dcd696fad91fd045696d548cdcd89d5da15bf7f104d4ba9def13a948c4c13f1a"
+        },
+        {
+          "sector": "G2550",
+          "rows": 37,
+          "sha256": "b5530187dc5779b281b4009f799c38f42c60a072acc1b327eed6a47e6e25cb12"
+        },
+        {
+          "sector": "G2560",
+          "rows": 18,
+          "sha256": "57c9849870b18dee4a97f9dc5dec2f7ebdd961bbd7368cb1850e20a06ac9c720"
+        },
+        {
+          "sector": "G3010",
+          "rows": 8,
+          "sha256": "157e9b3a1de5530ff2778f525c33893c2e0e95e5f1859c19729ba4e878c3a3f7"
+        },
+        {
+          "sector": "G3020",
+          "rows": 81,
+          "sha256": "36cd2d5d87c9505f99cf58299302562560eee5a8893f78001341050ee15fb172"
+        },
+        {
+          "sector": "G3030",
+          "rows": 7,
+          "sha256": "9f0a3f83caba4854fe05a5b664620893349c3f5fc15fd2cbc43ddce0bd4f7bc3"
+        },
+        {
+          "sector": "G3510",
+          "rows": 52,
+          "sha256": "4333cd0c7c6cd3dae63fa944e5d9c71b1b2b3967d0551073c0567bf3fbf0fbfc"
+        },
+        {
+          "sector": "G3520",
+          "rows": 178,
+          "sha256": "546e5fb235c93baf06b679ea61fe23d6ff5b69f13f31df6f08fb36e68be1ef99"
+        },
+        {
+          "sector": "G4010",
+          "rows": 9,
+          "sha256": "ec966b6bacae621c677d8f5203e96ea4eae221ce5d8e48a95adba4a2ef2af846"
+        },
+        {
+          "sector": "G4020",
+          "rows": 21,
+          "sha256": "6e97d7957f25820a0c4fb4945634014eb5c6296797378f5361d8b272dc349bae"
+        },
+        {
+          "sector": "G4030",
+          "rows": 22,
+          "sha256": "1ace047da29446284131015d7c475098fee0386c42e28eed98175d457b6b591e"
+        },
+        {
+          "sector": "G4040",
+          "rows": 14,
+          "sha256": "4f992526289292ac84c4325eff13630fb2b5ac8455a94854f05fca90d97b9cdd"
+        },
+        {
+          "sector": "G4050",
+          "rows": 5,
+          "sha256": "b3e8e0ebeec35c71c4e69bc399fa5f6ff88e8dc3d7e023f91d048f4728e3fea9"
+        },
+        {
+          "sector": "G4510",
+          "rows": 105,
+          "sha256": "14787f8d4400e3bf306d02ce7493c2e23e85b1eb02b27780a859f28ff91cb916"
+        },
+        {
+          "sector": "G4520",
+          "rows": 195,
+          "sha256": "0dfcca1b825af0fcf9c1eb88499120a415a2be0690af36778e2053a711ac4ee0"
+        },
+        {
+          "sector": "G4530",
+          "rows": 107,
+          "sha256": "79d75fe6958c7a91a4f1d90b04fd6293156129f9b56815882a43e851899ae16b"
+        },
+        {
+          "sector": "G4535",
+          "rows": 55,
+          "sha256": "c2a8951908c4449546bd8c0f43d9a92aa8d58814461207c2a5cb45f379b4f76d"
+        },
+        {
+          "sector": "G4540",
+          "rows": 88,
+          "sha256": "9e44639e7e2d446a4405e9243e7af2cc8618b43703cd07821ef103305aff9b99"
+        },
+        {
+          "sector": "G5010",
+          "rows": 7,
+          "sha256": "f7995b02646c19d6ba5f34d7d18647414df5143addd7019d9279e5196ac798bf"
+        },
+        {
+          "sector": "G5020",
+          "rows": 99,
+          "sha256": "55f1006bd7d2027b47017c2ae4c55984b9cecf55bcbcde08563efc0e1ddc23ce"
+        },
+        {
+          "sector": "G5510",
+          "rows": 19,
+          "sha256": "5f1ec19a485299789f334806d497b7ddac492e0f6a331b84c04d53237acb2225"
+        }
+      ],
+      "boardEvidence": {
+        "source": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019003",
+        "sha256": "544d39bfe41725073c99f3cc6227b2a14d5341cbd7f30d9eea0901ccfbe8a11d",
+        "originalChecks": {
+          "verified": 276,
+          "marketNotExplicitInOriginal": 72,
+          "dartStatus014": 3,
+          "documentTransportUnavailable": 20
+        },
+        "sourceMethods": {
+          "issuerListingTable": 276
+        }
+      }
+    },
+    {
+      "cutoff": "2021-11-20",
+      "wicsSession": "2021-11-19",
+      "cohortSha256": "35a6b7961eb7f15524085d9ea123411136da7cb7146169bb091c5cf01a4776dd",
+      "filingRows": 375,
+      "reasonCounts": {
+        "historicalMarketUnconfirmed": 80,
+        "verified": 276,
+        "issuerIdentityUnconfirmed": 10,
+        "wicsMemberMissing": 9
+      },
+      "datedIndustryMatched": 356,
+      "confirmedBoard": 276,
+      "marketCorrections": 2,
+      "verifiedGrowthWinners": 50,
+      "wicsResponses": [
+        {
+          "sector": "G1010",
+          "rows": 28,
+          "sha256": "e849b5d0041525c4019334f2cf5decf82651bb572d59ceace3fe460138f91474"
+        },
+        {
+          "sector": "G1510",
+          "rows": 228,
+          "sha256": "7fd5343542e52c1920c8223885d32856dd86078ea70b0296171aaa8e881d6888"
+        },
+        {
+          "sector": "G2010",
+          "rows": 289,
+          "sha256": "bc06954727f79ee87941c664976ae2851dd9c483f0f7e7d745bd604271399122"
+        },
+        {
+          "sector": "G2020",
+          "rows": 21,
+          "sha256": "4cda6abbdf36c1f89ff282e002ff4617cc2d2ac73ce6451c7a353ef6d3eaf6f5"
+        },
+        {
+          "sector": "G2030",
+          "rows": 43,
+          "sha256": "ed71591e645705444c0e684897a1cb16be5cdae182b5a1e1d5a56527c6236d3c"
+        },
+        {
+          "sector": "G2510",
+          "rows": 131,
+          "sha256": "ec0439beca0b0cd863d9a104e5548d3f1a8a03be080531989fb9efd747f9d144"
+        },
+        {
+          "sector": "G2520",
+          "rows": 146,
+          "sha256": "f8ab64df2ddf05477fbefcf7cc32684b0cc189e19b934f00de59e770936ce46f"
+        },
+        {
+          "sector": "G2530",
+          "rows": 18,
+          "sha256": "63ea88a04726a1a152cad04eecc433397e2f6733078b8aca9e3fb86138d33616"
+        },
+        {
+          "sector": "G2550",
+          "rows": 30,
+          "sha256": "637bbf52b339c62223071c610fccdc6107165f827b0116971da19a87cd06c34e"
+        },
+        {
+          "sector": "G2560",
+          "rows": 18,
+          "sha256": "091a57f366a1b1b1db177827df8f5cf5a7c6c0c2956b9de558b76918f010fb8d"
+        },
+        {
+          "sector": "G3010",
+          "rows": 7,
+          "sha256": "05b811a69011bf68238352e2b21a936b7abcfab500062929b1a6b21ba196278c"
+        },
+        {
+          "sector": "G3020",
+          "rows": 88,
+          "sha256": "bf8dbc096960f2cafc9212bef6461cbc15455c6f911b7d216a5759cb31bba273"
+        },
+        {
+          "sector": "G3030",
+          "rows": 8,
+          "sha256": "20de20cdb637434813f8f1a5cab4cd46e9702e55f4544bcc226442940784e2d5"
+        },
+        {
+          "sector": "G3510",
+          "rows": 79,
+          "sha256": "79530ddb24b03e26dbdc8d1b03af71daafa3bf585d7ef2ccd13a9f065d660506"
+        },
+        {
+          "sector": "G3520",
+          "rows": 210,
+          "sha256": "6dc83a055d44d7f0aac0e639adce175fabb23eb14d57578e603dfa9ada137132"
+        },
+        {
+          "sector": "G4010",
+          "rows": 11,
+          "sha256": "74a4a4c93fc7e1a2cef600d0cf2578a4139de5e96a19db6b0128ef154f5e7484"
+        },
+        {
+          "sector": "G4020",
+          "rows": 23,
+          "sha256": "99a5feb75cc172940bf2494f4e9587b3d8b0edcb6ab72748142a9983c8974003"
+        },
+        {
+          "sector": "G4030",
+          "rows": 80,
+          "sha256": "8cb38dcc6de6425b9e73716499f82df6d16aec6f06f348ef5d7c6009190819a5"
+        },
+        {
+          "sector": "G4040",
+          "rows": 15,
+          "sha256": "5f021c02e6fd194ba33b4fd44947372406302415ca6624a1214d9ed9db0940b6"
+        },
+        {
+          "sector": "G4050",
+          "rows": 20,
+          "sha256": "098a0024dbcc5800aa795286f32dbeef6f364ea57a0071d8fc87b74f0223cf72"
+        },
+        {
+          "sector": "G4510",
+          "rows": 125,
+          "sha256": "47137a7f5c1bd1cbee4418b5a4210ec352ec3fe82b3b1ffe3ef3d113752f295d"
+        },
+        {
+          "sector": "G4520",
+          "rows": 199,
+          "sha256": "2e2eb113f5933bf0ba8886f16125df58874a6d60cb87feabfc565419d9515f1b"
+        },
+        {
+          "sector": "G4530",
+          "rows": 119,
+          "sha256": "90159e59a02c07e1d337089209ff337a09902d72285504620fff604d8a951bf0"
+        },
+        {
+          "sector": "G4535",
+          "rows": 54,
+          "sha256": "c64d94639b7a1c88936b382ac0ac8feee70d283cf5dc39d3ef707b0da7ddb1a8"
+        },
+        {
+          "sector": "G4540",
+          "rows": 88,
+          "sha256": "a08f78ec857291878f36fa598271fa0b23d2681606b12819e2ae7ef30ede3f26"
+        },
+        {
+          "sector": "G5010",
+          "rows": 8,
+          "sha256": "2e7e2eb8183347f6c22d5a9425e3005523b9e3b0a20e54f5f9bbfccde35ccc02"
+        },
+        {
+          "sector": "G5020",
+          "rows": 108,
+          "sha256": "79be12a3195e6063738f325bcf613a32dccc90971ec17ed0134a5665aa3f0dc6"
+        },
+        {
+          "sector": "G5510",
+          "rows": 19,
+          "sha256": "d98f93ace7ca9d94803e27ebd85f6b5faabcfd4bc5884fd6c7def0b715c23198"
+        }
+      ],
+      "boardEvidence": {
+        "source": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019003",
+        "sha256": "f85ea7143a44ee7254537da83750b7f8236b62c6fa27394ed18850cebe30dc70",
+        "originalChecks": {
+          "documentTransportUnavailable": 35,
+          "verified": 288,
+          "marketNotExplicitInOriginal": 52
+        },
+        "sourceMethods": {
+          "issuerListingTable": 288
+        }
+      }
+    }
+  ],
+  "datedClassificationControlPassed": true,
+  "strictDatedMarket": {
+    "equalQuota": {
+      "maxRevenueRatio": 2.0,
+      "matchedCandidates": 87,
+      "matchedKnownWinners": 23,
+      "matchedUnknownOutcomes": 4,
+      "knownWinnersOutsideComparison": {
+        "noCompositePass": 108,
+        "noEligibleSizePeerOutsideComposite": 1
+      },
+      "matchedWinnerOverlap": {
+        "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 5,
+        "salesGrowthOnly": 2,
+        "none": 14,
+        "operatingMarginOnly+compositeFinancialGate": 1,
+        "compositeFinancialGate": 1
+      },
+      "methods": {
+        "salesGrowthOnly": {
+          "selected": 25,
+          "hits": 7,
+          "knownFailures": 17,
+          "unknown": 1,
+          "precisionObservedPct": 29.17,
+          "precisionBoundsPct": [
+            28.0,
+            32.0
+          ],
+          "missedKnownInMatchedPool": 16,
+          "recallMatchedPct": 30.43,
+          "missedKnownInAnalysedCohorts": 125
+        },
+        "operatingMarginOnly": {
+          "selected": 25,
+          "hits": 6,
+          "knownFailures": 18,
+          "unknown": 1,
+          "precisionObservedPct": 25.0,
+          "precisionBoundsPct": [
+            24.0,
+            28.0
+          ],
+          "missedKnownInMatchedPool": 17,
+          "recallMatchedPct": 26.09,
+          "missedKnownInAnalysedCohorts": 126
+        },
+        "compositeFinancialGate": {
+          "selected": 25,
+          "hits": 7,
+          "knownFailures": 17,
+          "unknown": 1,
+          "precisionObservedPct": 29.17,
+          "precisionBoundsPct": [
+            28.0,
+            32.0
+          ],
+          "missedKnownInMatchedPool": 16,
+          "recallMatchedPct": 30.43,
+          "missedKnownInAnalysedCohorts": 125
+        }
+      },
+      "cohorts": [
+        {
+          "year": 2019,
+          "analysed": 267,
+          "matchedCandidates": 42,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            },
+            "operatingMarginOnly": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            },
+            "compositeFinancialGate": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            }
+          }
+        },
+        {
+          "year": 2021,
+          "analysed": 276,
+          "matchedCandidates": 45,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 12,
+              "hits": 1,
+              "knownFailures": 11,
+              "unknown": 0,
+              "precisionObservedPct": 8.33,
+              "precisionBoundsPct": [
+                8.33,
+                8.33
+              ],
+              "missedKnownInMatchedPool": 6,
+              "recallMatchedPct": 14.29,
+              "missedKnownInAnalysedCohorts": 49
+            },
+            "operatingMarginOnly": {
+              "selected": 12,
+              "hits": 0,
+              "knownFailures": 12,
+              "unknown": 0,
+              "precisionObservedPct": 0.0,
+              "precisionBoundsPct": [
+                0.0,
+                0.0
+              ],
+              "missedKnownInMatchedPool": 7,
+              "recallMatchedPct": 0.0,
+              "missedKnownInAnalysedCohorts": 50
+            },
+            "compositeFinancialGate": {
+              "selected": 12,
+              "hits": 1,
+              "knownFailures": 11,
+              "unknown": 0,
+              "precisionObservedPct": 8.33,
+              "precisionBoundsPct": [
+                8.33,
+                8.33
+              ],
+              "missedKnownInMatchedPool": 6,
+              "recallMatchedPct": 14.29,
+              "missedKnownInAnalysedCohorts": 49
+            }
+          }
+        }
+      ]
+    },
+    "includingAbstentions": {
+      "maxRevenueRatio": 2.0,
+      "eligibleForGroupComparison": 422,
+      "outsideComparison": {
+        "noSameGroupSizePeer": 121
+      },
+      "knownGrowthOutsideComparison": 25,
+      "knownGrowthWithinComparison": 107,
+      "groupsWithNoCompositePass": 105,
+      "methods": {
+        "salesGrowthOnly": {
+          "availableSlots": 128,
+          "selected": 128,
+          "abstained": 0,
+          "hits": 32,
+          "missesAmongPicked": 89,
+          "outcomeUnknown": 7,
+          "missedKnownGrowthWithinComparison": 75
+        },
+        "operatingMarginOnly": {
+          "availableSlots": 128,
+          "selected": 128,
+          "abstained": 0,
+          "hits": 23,
+          "missesAmongPicked": 95,
+          "outcomeUnknown": 10,
+          "missedKnownGrowthWithinComparison": 84
+        },
+        "compositeFinancialGate": {
+          "availableSlots": 128,
+          "selected": 23,
+          "abstained": 105,
+          "hits": 5,
+          "missesAmongPicked": 17,
+          "outcomeUnknown": 1,
+          "missedKnownGrowthWithinComparison": 102
+        }
+      },
+      "growthHitsWhereCompositeAbstained": {
+        "operatingMarginOnly": 19,
+        "salesGrowthOnly": 27
+      },
+      "cohorts": {
+        "2019": {
+          "salesGrowthOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 23,
+            "missesAmongPicked": 38,
+            "outcomeUnknown": 3
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 16,
+            "missesAmongPicked": 44,
+            "outcomeUnknown": 4
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 64,
+            "selected": 10,
+            "abstained": 54,
+            "hits": 4,
+            "missesAmongPicked": 5,
+            "outcomeUnknown": 1
+          }
+        },
+        "2021": {
+          "salesGrowthOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 9,
+            "missesAmongPicked": 51,
+            "outcomeUnknown": 4
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 7,
+            "missesAmongPicked": 51,
+            "outcomeUnknown": 6
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 64,
+            "selected": 13,
+            "abstained": 51,
+            "hits": 1,
+            "missesAmongPicked": 12,
+            "outcomeUnknown": 0
+          }
+        }
+      }
+    }
+  },
+  "sizeSensitivity": [
+    {
+      "equalQuota": {
+        "maxRevenueRatio": 1.5,
+        "matchedCandidates": 52,
+        "matchedKnownWinners": 12,
+        "matchedUnknownOutcomes": 3,
+        "knownWinnersOutsideComparison": {
+          "noCompositePass": 117,
+          "noEligibleSizePeerOutsideComposite": 3
+        },
+        "matchedWinnerOverlap": {
+          "none": 5,
+          "salesGrowthOnly": 2,
+          "operatingMarginOnly+compositeFinancialGate": 1,
+          "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 3,
+          "compositeFinancialGate": 1
+        },
+        "methods": {
+          "salesGrowthOnly": {
+            "selected": 18,
+            "hits": 5,
+            "knownFailures": 12,
+            "unknown": 1,
+            "precisionObservedPct": 29.41,
+            "precisionBoundsPct": [
+              27.78,
+              33.33
+            ],
+            "missedKnownInMatchedPool": 7,
+            "recallMatchedPct": 41.67,
+            "missedKnownInAnalysedCohorts": 127
+          },
+          "operatingMarginOnly": {
+            "selected": 18,
+            "hits": 4,
+            "knownFailures": 13,
+            "unknown": 1,
+            "precisionObservedPct": 23.53,
+            "precisionBoundsPct": [
+              22.22,
+              27.78
+            ],
+            "missedKnownInMatchedPool": 8,
+            "recallMatchedPct": 33.33,
+            "missedKnownInAnalysedCohorts": 128
+          },
+          "compositeFinancialGate": {
+            "selected": 18,
+            "hits": 5,
+            "knownFailures": 12,
+            "unknown": 1,
+            "precisionObservedPct": 29.41,
+            "precisionBoundsPct": [
+              27.78,
+              33.33
+            ],
+            "missedKnownInMatchedPool": 7,
+            "recallMatchedPct": 41.67,
+            "missedKnownInAnalysedCohorts": 127
+          }
+        },
+        "cohorts": [
+          {
+            "year": 2019,
+            "analysed": 267,
+            "matchedCandidates": 23,
+            "methods": {
+              "salesGrowthOnly": {
+                "selected": 8,
+                "hits": 4,
+                "knownFailures": 3,
+                "unknown": 1,
+                "precisionObservedPct": 57.14,
+                "precisionBoundsPct": [
+                  50.0,
+                  62.5
+                ],
+                "missedKnownInMatchedPool": 3,
+                "recallMatchedPct": 57.14,
+                "missedKnownInAnalysedCohorts": 78
+              },
+              "operatingMarginOnly": {
+                "selected": 8,
+                "hits": 4,
+                "knownFailures": 3,
+                "unknown": 1,
+                "precisionObservedPct": 57.14,
+                "precisionBoundsPct": [
+                  50.0,
+                  62.5
+                ],
+                "missedKnownInMatchedPool": 3,
+                "recallMatchedPct": 57.14,
+                "missedKnownInAnalysedCohorts": 78
+              },
+              "compositeFinancialGate": {
+                "selected": 8,
+                "hits": 4,
+                "knownFailures": 3,
+                "unknown": 1,
+                "precisionObservedPct": 57.14,
+                "precisionBoundsPct": [
+                  50.0,
+                  62.5
+                ],
+                "missedKnownInMatchedPool": 3,
+                "recallMatchedPct": 57.14,
+                "missedKnownInAnalysedCohorts": 78
+              }
+            }
+          },
+          {
+            "year": 2021,
+            "analysed": 276,
+            "matchedCandidates": 29,
+            "methods": {
+              "salesGrowthOnly": {
+                "selected": 10,
+                "hits": 1,
+                "knownFailures": 9,
+                "unknown": 0,
+                "precisionObservedPct": 10.0,
+                "precisionBoundsPct": [
+                  10.0,
+                  10.0
+                ],
+                "missedKnownInMatchedPool": 4,
+                "recallMatchedPct": 20.0,
+                "missedKnownInAnalysedCohorts": 49
+              },
+              "operatingMarginOnly": {
+                "selected": 10,
+                "hits": 0,
+                "knownFailures": 10,
+                "unknown": 0,
+                "precisionObservedPct": 0.0,
+                "precisionBoundsPct": [
+                  0.0,
+                  0.0
+                ],
+                "missedKnownInMatchedPool": 5,
+                "recallMatchedPct": 0.0,
+                "missedKnownInAnalysedCohorts": 50
+              },
+              "compositeFinancialGate": {
+                "selected": 10,
+                "hits": 1,
+                "knownFailures": 9,
+                "unknown": 0,
+                "precisionObservedPct": 10.0,
+                "precisionBoundsPct": [
+                  10.0,
+                  10.0
+                ],
+                "missedKnownInMatchedPool": 4,
+                "recallMatchedPct": 20.0,
+                "missedKnownInAnalysedCohorts": 49
+              }
+            }
+          }
+        ]
+      },
+      "includingAbstentions": {
+        "maxRevenueRatio": 1.5,
+        "eligibleForGroupComparison": 376,
+        "outsideComparison": {
+          "noSameGroupSizePeer": 167
+        },
+        "knownGrowthOutsideComparison": 35,
+        "knownGrowthWithinComparison": 97,
+        "groupsWithNoCompositePass": 123,
+        "methods": {
+          "salesGrowthOnly": {
+            "availableSlots": 142,
+            "selected": 142,
+            "abstained": 0,
+            "hits": 36,
+            "missesAmongPicked": 100,
+            "outcomeUnknown": 6,
+            "missedKnownGrowthWithinComparison": 61
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 142,
+            "selected": 142,
+            "abstained": 0,
+            "hits": 26,
+            "missesAmongPicked": 108,
+            "outcomeUnknown": 8,
+            "missedKnownGrowthWithinComparison": 71
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 142,
+            "selected": 19,
+            "abstained": 123,
+            "hits": 6,
+            "missesAmongPicked": 12,
+            "outcomeUnknown": 1,
+            "missedKnownGrowthWithinComparison": 91
+          }
+        },
+        "growthHitsWhereCompositeAbstained": {
+          "salesGrowthOnly": 30,
+          "operatingMarginOnly": 22
+        },
+        "cohorts": {
+          "2019": {
+            "salesGrowthOnly": {
+              "availableSlots": 67,
+              "selected": 67,
+              "abstained": 0,
+              "hits": 27,
+              "missesAmongPicked": 36,
+              "outcomeUnknown": 4
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 67,
+              "selected": 67,
+              "abstained": 0,
+              "hits": 17,
+              "missesAmongPicked": 47,
+              "outcomeUnknown": 3
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 67,
+              "selected": 8,
+              "abstained": 59,
+              "hits": 5,
+              "missesAmongPicked": 2,
+              "outcomeUnknown": 1
+            }
+          },
+          "2021": {
+            "salesGrowthOnly": {
+              "availableSlots": 75,
+              "selected": 75,
+              "abstained": 0,
+              "hits": 9,
+              "missesAmongPicked": 64,
+              "outcomeUnknown": 2
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 75,
+              "selected": 75,
+              "abstained": 0,
+              "hits": 9,
+              "missesAmongPicked": 61,
+              "outcomeUnknown": 5
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 75,
+              "selected": 11,
+              "abstained": 64,
+              "hits": 1,
+              "missesAmongPicked": 10,
+              "outcomeUnknown": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "equalQuota": {
+        "maxRevenueRatio": 3.0,
+        "matchedCandidates": 108,
+        "matchedKnownWinners": 28,
+        "matchedUnknownOutcomes": 5,
+        "knownWinnersOutsideComparison": {
+          "noCompositePass": 103,
+          "noEligibleSizePeerOutsideComposite": 1
+        },
+        "matchedWinnerOverlap": {
+          "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 4,
+          "salesGrowthOnly": 3,
+          "none": 18,
+          "operatingMarginOnly+compositeFinancialGate": 2,
+          "compositeFinancialGate": 1
+        },
+        "methods": {
+          "salesGrowthOnly": {
+            "selected": 28,
+            "hits": 7,
+            "knownFailures": 19,
+            "unknown": 2,
+            "precisionObservedPct": 26.92,
+            "precisionBoundsPct": [
+              25.0,
+              32.14
+            ],
+            "missedKnownInMatchedPool": 21,
+            "recallMatchedPct": 25.0,
+            "missedKnownInAnalysedCohorts": 125
+          },
+          "operatingMarginOnly": {
+            "selected": 28,
+            "hits": 6,
+            "knownFailures": 20,
+            "unknown": 2,
+            "precisionObservedPct": 23.08,
+            "precisionBoundsPct": [
+              21.43,
+              28.57
+            ],
+            "missedKnownInMatchedPool": 22,
+            "recallMatchedPct": 21.43,
+            "missedKnownInAnalysedCohorts": 126
+          },
+          "compositeFinancialGate": {
+            "selected": 28,
+            "hits": 7,
+            "knownFailures": 20,
+            "unknown": 1,
+            "precisionObservedPct": 25.93,
+            "precisionBoundsPct": [
+              25.0,
+              28.57
+            ],
+            "missedKnownInMatchedPool": 21,
+            "recallMatchedPct": 25.0,
+            "missedKnownInAnalysedCohorts": 125
+          }
+        },
+        "cohorts": [
+          {
+            "year": 2019,
+            "analysed": 267,
+            "matchedCandidates": 54,
+            "methods": {
+              "salesGrowthOnly": {
+                "selected": 14,
+                "hits": 6,
+                "knownFailures": 7,
+                "unknown": 1,
+                "precisionObservedPct": 46.15,
+                "precisionBoundsPct": [
+                  42.86,
+                  50.0
+                ],
+                "missedKnownInMatchedPool": 13,
+                "recallMatchedPct": 31.58,
+                "missedKnownInAnalysedCohorts": 76
+              },
+              "operatingMarginOnly": {
+                "selected": 14,
+                "hits": 6,
+                "knownFailures": 7,
+                "unknown": 1,
+                "precisionObservedPct": 46.15,
+                "precisionBoundsPct": [
+                  42.86,
+                  50.0
+                ],
+                "missedKnownInMatchedPool": 13,
+                "recallMatchedPct": 31.58,
+                "missedKnownInAnalysedCohorts": 76
+              },
+              "compositeFinancialGate": {
+                "selected": 14,
+                "hits": 6,
+                "knownFailures": 7,
+                "unknown": 1,
+                "precisionObservedPct": 46.15,
+                "precisionBoundsPct": [
+                  42.86,
+                  50.0
+                ],
+                "missedKnownInMatchedPool": 13,
+                "recallMatchedPct": 31.58,
+                "missedKnownInAnalysedCohorts": 76
+              }
+            }
+          },
+          {
+            "year": 2021,
+            "analysed": 276,
+            "matchedCandidates": 54,
+            "methods": {
+              "salesGrowthOnly": {
+                "selected": 14,
+                "hits": 1,
+                "knownFailures": 12,
+                "unknown": 1,
+                "precisionObservedPct": 7.69,
+                "precisionBoundsPct": [
+                  7.14,
+                  14.29
+                ],
+                "missedKnownInMatchedPool": 8,
+                "recallMatchedPct": 11.11,
+                "missedKnownInAnalysedCohorts": 49
+              },
+              "operatingMarginOnly": {
+                "selected": 14,
+                "hits": 0,
+                "knownFailures": 13,
+                "unknown": 1,
+                "precisionObservedPct": 0.0,
+                "precisionBoundsPct": [
+                  0.0,
+                  7.14
+                ],
+                "missedKnownInMatchedPool": 9,
+                "recallMatchedPct": 0.0,
+                "missedKnownInAnalysedCohorts": 50
+              },
+              "compositeFinancialGate": {
+                "selected": 14,
+                "hits": 1,
+                "knownFailures": 13,
+                "unknown": 0,
+                "precisionObservedPct": 7.14,
+                "precisionBoundsPct": [
+                  7.14,
+                  7.14
+                ],
+                "missedKnownInMatchedPool": 8,
+                "recallMatchedPct": 11.11,
+                "missedKnownInAnalysedCohorts": 49
+              }
+            }
+          }
+        ]
+      },
+      "includingAbstentions": {
+        "maxRevenueRatio": 3.0,
+        "eligibleForGroupComparison": 454,
+        "outsideComparison": {
+          "noSameGroupSizePeer": 89
+        },
+        "knownGrowthOutsideComparison": 17,
+        "knownGrowthWithinComparison": 115,
+        "groupsWithNoCompositePass": 93,
+        "methods": {
+          "salesGrowthOnly": {
+            "availableSlots": 117,
+            "selected": 117,
+            "abstained": 0,
+            "hits": 28,
+            "missesAmongPicked": 82,
+            "outcomeUnknown": 7,
+            "missedKnownGrowthWithinComparison": 87
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 117,
+            "selected": 117,
+            "abstained": 0,
+            "hits": 26,
+            "missesAmongPicked": 84,
+            "outcomeUnknown": 7,
+            "missedKnownGrowthWithinComparison": 89
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 117,
+            "selected": 24,
+            "abstained": 93,
+            "hits": 5,
+            "missesAmongPicked": 18,
+            "outcomeUnknown": 1,
+            "missedKnownGrowthWithinComparison": 110
+          }
+        },
+        "growthHitsWhereCompositeAbstained": {
+          "operatingMarginOnly": 23,
+          "salesGrowthOnly": 23
+        },
+        "cohorts": {
+          "2019": {
+            "salesGrowthOnly": {
+              "availableSlots": 55,
+              "selected": 55,
+              "abstained": 0,
+              "hits": 21,
+              "missesAmongPicked": 31,
+              "outcomeUnknown": 3
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 55,
+              "selected": 55,
+              "abstained": 0,
+              "hits": 18,
+              "missesAmongPicked": 34,
+              "outcomeUnknown": 3
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 55,
+              "selected": 10,
+              "abstained": 45,
+              "hits": 4,
+              "missesAmongPicked": 5,
+              "outcomeUnknown": 1
+            }
+          },
+          "2021": {
+            "salesGrowthOnly": {
+              "availableSlots": 62,
+              "selected": 62,
+              "abstained": 0,
+              "hits": 7,
+              "missesAmongPicked": 51,
+              "outcomeUnknown": 4
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 62,
+              "selected": 62,
+              "abstained": 0,
+              "hits": 8,
+              "missesAmongPicked": 50,
+              "outcomeUnknown": 4
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 62,
+              "selected": 14,
+              "abstained": 48,
+              "hits": 1,
+              "missesAmongPicked": 13,
+              "outcomeUnknown": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "listingTableOnlySensitivity": {
+    "equalQuota": {
+      "maxRevenueRatio": 2.0,
+      "matchedCandidates": 87,
+      "matchedKnownWinners": 23,
+      "matchedUnknownOutcomes": 4,
+      "knownWinnersOutsideComparison": {
+        "noCompositePass": 108,
+        "noEligibleSizePeerOutsideComposite": 1
+      },
+      "matchedWinnerOverlap": {
+        "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 5,
+        "salesGrowthOnly": 2,
+        "none": 14,
+        "operatingMarginOnly+compositeFinancialGate": 1,
+        "compositeFinancialGate": 1
+      },
+      "methods": {
+        "salesGrowthOnly": {
+          "selected": 25,
+          "hits": 7,
+          "knownFailures": 17,
+          "unknown": 1,
+          "precisionObservedPct": 29.17,
+          "precisionBoundsPct": [
+            28.0,
+            32.0
+          ],
+          "missedKnownInMatchedPool": 16,
+          "recallMatchedPct": 30.43,
+          "missedKnownInAnalysedCohorts": 125
+        },
+        "operatingMarginOnly": {
+          "selected": 25,
+          "hits": 6,
+          "knownFailures": 18,
+          "unknown": 1,
+          "precisionObservedPct": 25.0,
+          "precisionBoundsPct": [
+            24.0,
+            28.0
+          ],
+          "missedKnownInMatchedPool": 17,
+          "recallMatchedPct": 26.09,
+          "missedKnownInAnalysedCohorts": 126
+        },
+        "compositeFinancialGate": {
+          "selected": 25,
+          "hits": 7,
+          "knownFailures": 17,
+          "unknown": 1,
+          "precisionObservedPct": 29.17,
+          "precisionBoundsPct": [
+            28.0,
+            32.0
+          ],
+          "missedKnownInMatchedPool": 16,
+          "recallMatchedPct": 30.43,
+          "missedKnownInAnalysedCohorts": 125
+        }
+      },
+      "cohorts": [
+        {
+          "year": 2019,
+          "analysed": 267,
+          "matchedCandidates": 42,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            },
+            "operatingMarginOnly": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            },
+            "compositeFinancialGate": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            }
+          }
+        },
+        {
+          "year": 2021,
+          "analysed": 276,
+          "matchedCandidates": 45,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 12,
+              "hits": 1,
+              "knownFailures": 11,
+              "unknown": 0,
+              "precisionObservedPct": 8.33,
+              "precisionBoundsPct": [
+                8.33,
+                8.33
+              ],
+              "missedKnownInMatchedPool": 6,
+              "recallMatchedPct": 14.29,
+              "missedKnownInAnalysedCohorts": 49
+            },
+            "operatingMarginOnly": {
+              "selected": 12,
+              "hits": 0,
+              "knownFailures": 12,
+              "unknown": 0,
+              "precisionObservedPct": 0.0,
+              "precisionBoundsPct": [
+                0.0,
+                0.0
+              ],
+              "missedKnownInMatchedPool": 7,
+              "recallMatchedPct": 0.0,
+              "missedKnownInAnalysedCohorts": 50
+            },
+            "compositeFinancialGate": {
+              "selected": 12,
+              "hits": 1,
+              "knownFailures": 11,
+              "unknown": 0,
+              "precisionObservedPct": 8.33,
+              "precisionBoundsPct": [
+                8.33,
+                8.33
+              ],
+              "missedKnownInMatchedPool": 6,
+              "recallMatchedPct": 14.29,
+              "missedKnownInAnalysedCohorts": 49
+            }
+          }
+        }
+      ]
+    },
+    "includingAbstentions": {
+      "maxRevenueRatio": 2.0,
+      "eligibleForGroupComparison": 422,
+      "outsideComparison": {
+        "noSameGroupSizePeer": 121
+      },
+      "knownGrowthOutsideComparison": 25,
+      "knownGrowthWithinComparison": 107,
+      "groupsWithNoCompositePass": 105,
+      "methods": {
+        "salesGrowthOnly": {
+          "availableSlots": 128,
+          "selected": 128,
+          "abstained": 0,
+          "hits": 32,
+          "missesAmongPicked": 89,
+          "outcomeUnknown": 7,
+          "missedKnownGrowthWithinComparison": 75
+        },
+        "operatingMarginOnly": {
+          "availableSlots": 128,
+          "selected": 128,
+          "abstained": 0,
+          "hits": 23,
+          "missesAmongPicked": 95,
+          "outcomeUnknown": 10,
+          "missedKnownGrowthWithinComparison": 84
+        },
+        "compositeFinancialGate": {
+          "availableSlots": 128,
+          "selected": 23,
+          "abstained": 105,
+          "hits": 5,
+          "missesAmongPicked": 17,
+          "outcomeUnknown": 1,
+          "missedKnownGrowthWithinComparison": 102
+        }
+      },
+      "growthHitsWhereCompositeAbstained": {
+        "operatingMarginOnly": 19,
+        "salesGrowthOnly": 27
+      },
+      "cohorts": {
+        "2019": {
+          "salesGrowthOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 23,
+            "missesAmongPicked": 38,
+            "outcomeUnknown": 3
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 16,
+            "missesAmongPicked": 44,
+            "outcomeUnknown": 4
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 64,
+            "selected": 10,
+            "abstained": 54,
+            "hits": 4,
+            "missesAmongPicked": 5,
+            "outcomeUnknown": 1
+          }
+        },
+        "2021": {
+          "salesGrowthOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 9,
+            "missesAmongPicked": 51,
+            "outcomeUnknown": 4
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 7,
+            "missesAmongPicked": 51,
+            "outcomeUnknown": 6
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 64,
+            "selected": 13,
+            "abstained": 51,
+            "hits": 1,
+            "missesAmongPicked": 12,
+            "outcomeUnknown": 0
+          }
+        }
+      }
+    }
+  },
+  "issuerSensitivity": {
+    "equalQuota": {
+      "maxRevenueRatio": 2.0,
+      "matchedCandidates": 77,
+      "matchedKnownWinners": 22,
+      "matchedUnknownOutcomes": 4,
+      "knownWinnersOutsideComparison": {
+        "noCompositePass": 99,
+        "noEligibleSizePeerOutsideComposite": 1
+      },
+      "matchedWinnerOverlap": {
+        "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 5,
+        "salesGrowthOnly": 2,
+        "none": 13,
+        "operatingMarginOnly+compositeFinancialGate": 1,
+        "compositeFinancialGate": 1
+      },
+      "methods": {
+        "salesGrowthOnly": {
+          "selected": 23,
+          "hits": 7,
+          "knownFailures": 15,
+          "unknown": 1,
+          "precisionObservedPct": 31.82,
+          "precisionBoundsPct": [
+            30.43,
+            34.78
+          ],
+          "missedKnownInMatchedPool": 15,
+          "recallMatchedPct": 31.82,
+          "missedKnownInAnalysedCohorts": 115
+        },
+        "operatingMarginOnly": {
+          "selected": 23,
+          "hits": 6,
+          "knownFailures": 16,
+          "unknown": 1,
+          "precisionObservedPct": 27.27,
+          "precisionBoundsPct": [
+            26.09,
+            30.43
+          ],
+          "missedKnownInMatchedPool": 16,
+          "recallMatchedPct": 27.27,
+          "missedKnownInAnalysedCohorts": 116
+        },
+        "compositeFinancialGate": {
+          "selected": 23,
+          "hits": 7,
+          "knownFailures": 15,
+          "unknown": 1,
+          "precisionObservedPct": 31.82,
+          "precisionBoundsPct": [
+            30.43,
+            34.78
+          ],
+          "missedKnownInMatchedPool": 15,
+          "recallMatchedPct": 31.82,
+          "missedKnownInAnalysedCohorts": 115
+        }
+      },
+      "cohorts": [
+        {
+          "year": 2019,
+          "analysed": 267,
+          "matchedCandidates": 42,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            },
+            "operatingMarginOnly": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            },
+            "compositeFinancialGate": {
+              "selected": 13,
+              "hits": 6,
+              "knownFailures": 6,
+              "unknown": 1,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                46.15,
+                53.85
+              ],
+              "missedKnownInMatchedPool": 10,
+              "recallMatchedPct": 37.5,
+              "missedKnownInAnalysedCohorts": 76
+            }
+          }
+        },
+        {
+          "year": 2021,
+          "analysed": 218,
+          "matchedCandidates": 35,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 10,
+              "hits": 1,
+              "knownFailures": 9,
+              "unknown": 0,
+              "precisionObservedPct": 10.0,
+              "precisionBoundsPct": [
+                10.0,
+                10.0
+              ],
+              "missedKnownInMatchedPool": 5,
+              "recallMatchedPct": 16.67,
+              "missedKnownInAnalysedCohorts": 39
+            },
+            "operatingMarginOnly": {
+              "selected": 10,
+              "hits": 0,
+              "knownFailures": 10,
+              "unknown": 0,
+              "precisionObservedPct": 0.0,
+              "precisionBoundsPct": [
+                0.0,
+                0.0
+              ],
+              "missedKnownInMatchedPool": 6,
+              "recallMatchedPct": 0.0,
+              "missedKnownInAnalysedCohorts": 40
+            },
+            "compositeFinancialGate": {
+              "selected": 10,
+              "hits": 1,
+              "knownFailures": 9,
+              "unknown": 0,
+              "precisionObservedPct": 10.0,
+              "precisionBoundsPct": [
+                10.0,
+                10.0
+              ],
+              "missedKnownInMatchedPool": 5,
+              "recallMatchedPct": 16.67,
+              "missedKnownInAnalysedCohorts": 39
+            }
+          }
+        }
+      ]
+    },
+    "includingAbstentions": {
+      "maxRevenueRatio": 2.0,
+      "eligibleForGroupComparison": 364,
+      "outsideComparison": {
+        "noSameGroupSizePeer": 121
+      },
+      "knownGrowthOutsideComparison": 23,
+      "knownGrowthWithinComparison": 99,
+      "groupsWithNoCompositePass": 93,
+      "methods": {
+        "salesGrowthOnly": {
+          "availableSlots": 113,
+          "selected": 113,
+          "abstained": 0,
+          "hits": 32,
+          "missesAmongPicked": 75,
+          "outcomeUnknown": 6,
+          "missedKnownGrowthWithinComparison": 67
+        },
+        "operatingMarginOnly": {
+          "availableSlots": 113,
+          "selected": 113,
+          "abstained": 0,
+          "hits": 21,
+          "missesAmongPicked": 84,
+          "outcomeUnknown": 8,
+          "missedKnownGrowthWithinComparison": 78
+        },
+        "compositeFinancialGate": {
+          "availableSlots": 113,
+          "selected": 20,
+          "abstained": 93,
+          "hits": 5,
+          "missesAmongPicked": 14,
+          "outcomeUnknown": 1,
+          "missedKnownGrowthWithinComparison": 94
+        }
+      },
+      "growthHitsWhereCompositeAbstained": {
+        "operatingMarginOnly": 17,
+        "salesGrowthOnly": 27
+      },
+      "cohorts": {
+        "2019": {
+          "salesGrowthOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 23,
+            "missesAmongPicked": 38,
+            "outcomeUnknown": 3
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 64,
+            "selected": 64,
+            "abstained": 0,
+            "hits": 16,
+            "missesAmongPicked": 44,
+            "outcomeUnknown": 4
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 64,
+            "selected": 10,
+            "abstained": 54,
+            "hits": 4,
+            "missesAmongPicked": 5,
+            "outcomeUnknown": 1
+          }
+        },
+        "2021": {
+          "salesGrowthOnly": {
+            "availableSlots": 49,
+            "selected": 49,
+            "abstained": 0,
+            "hits": 9,
+            "missesAmongPicked": 37,
+            "outcomeUnknown": 3
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 49,
+            "selected": 49,
+            "abstained": 0,
+            "hits": 5,
+            "missesAmongPicked": 40,
+            "outcomeUnknown": 4
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 49,
+            "selected": 10,
+            "abstained": 39,
+            "hits": 1,
+            "missesAmongPicked": 9,
+            "outcomeUnknown": 0
+          }
+        }
+      }
+    }
+  },
+  "boardEvidenceRun": 49990549407
+}
