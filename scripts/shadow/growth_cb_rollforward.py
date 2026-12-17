@@ -50,7 +50,7 @@ def number(value):
 def baselines(terms):
     rows = []
     for term in terms:
-        if (term.get("issuerRelation") != "parent" or not integer(term.get("series"), 1) or
+        if (term.get("issuerRelation") != "parent" or term.get("balanceScaleWon", 1) != 1 or not integer(term.get("series"), 1) or
                 not integer(term.get("reportedOutstandingFaceWon"), 0) or
                 not integer(term.get("reportedConversionPriceWon"), 1) or
                 not matches(RECEIPT, term.get("receipt")) or not matches(SHA, term.get("documentSha256"))):

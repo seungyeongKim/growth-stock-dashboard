@@ -237,6 +237,7 @@
       originalCollectionFailed: "원문 수집 실패: 보고서 접수번호와 수집 상태 재확인",
       originalVerificationFailed: "원문 검증 실패: 접수번호 및 문서 무결성 재확인",
       balanceTableUnreconciled: "잔액 근거는 있으나 회차·발행사·단위·금액 대조 미완료",
+      parentBalanceReportedInScaledUnits: "기말 잔액 표기 확인 · 원 단위 잔액과 후속 변동 미대조",
       otherIssuerBalanceOnly: "확인된 잔액은 타 발행사 것: 이 회사의 잔액은 미확인",
       issueTermsOnly: "발행 당시 조건만 확인: 기준일 잔액은 미확인",
       noBalanceEvidenceObserved: "읽은 자료에서 잔액표 미확인: CB 없음으로 판단하지 않음",
@@ -256,6 +257,18 @@
         (positive(base.unmatchedTables) ? "전환사채 · 일부 잔액표 추가 대조 필요" : null) :
         `전환사채 · ${baselineStates[base.state]}`;
       if (text) lines.push({ text, receipt: receiptLike(base.receipt) ? base.receipt : null });
+    }
+    if (base?.state === "parentBalanceReportedInScaledUnits" && base.usedForValuation === false &&
+        Array.isArray(dilution.reportedIssueTerms)) {
+      for (const term of dilution.reportedIssueTerms.slice(0, 8)) {
+        if (!term || term.issuerRelation !== "parent" || term.includedInParentShareBasis !== false ||
+            ![1000, 1000000].includes(term.balanceScaleWon) || !positive(term.series) ||
+            !Number.isSafeInteger(term.reportedOutstandingFaceWon) || term.reportedOutstandingFaceWon < 0 ||
+            !positive(term.reportedConversionPriceWon) || !receiptLike(term.receipt) ||
+            !/^\d{4}-\d{2}-\d{2}$/.test(term.periodEnd)) continue;
+        lines.push({ text: `${term.series}회차 · ${term.periodEnd} 기말 표기 ${won.format(term.reportedOutstandingFaceWon / term.balanceScaleWon)}${term.balanceScaleWon === 1000 ? "천원" : "백만원"} · 당시 전환가 ${price(term.reportedConversionPriceWon)} · 현재 잔액 미확인`,
+          receipt: term.receipt });
+      }
     }
     if (!hasTimeline) return lines;
     const dateLike = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -283,6 +296,19 @@
     return lines;
   }
 
+  function derivativeEvidenceLine(record) {
+    const item = record.filingEvidenceLedger?.topics?.earnings?.derivativeBridge;
+    if (!item || item.usedForValuation !== false || item.normalizedOwnerEarningsAdjustmentWon !== null ||
+        item.basis !== "interimYearToDatePretaxFinanceLines" || !/^\d{14}$/.test(item.receipt)) return null;
+    const parts = ["valuationGainWon", "valuationLossWon", "tradingGainWon", "tradingLossWon"]
+      .map((k) => item.components?.[k]?.won);
+    if (parts.some((n) => !Number.isSafeInteger(n) || n < 0)) return null;
+    const [vg, vl, tg, tl] = parts;
+    if (!Number.isSafeInteger(item.derivativeNetWon) || vg - vl + tg - tl !== item.derivativeNetWon) return null;
+    return { text: `누적 세전 파생상품 · 평가 순액 ${won.format(vg - vl)}원 · 거래 순액 ${won.format(tg - tl)}원 · 합계 ${won.format(item.derivativeNetWon)}원 · 세후 귀속 조정 미확인`,
+      receipt: item.receipt };
+  }
+
   function renderEvidence(detail, record) {
     const lines = filingEvidenceLines(record);
     const work = filingNoteWorkLines(record);
@@ -291,7 +317,7 @@
     group.append(el("summary", "공시 대조 기록"));
     const list = el("ul");
     for (const line of lines) list.append(el("li", `${line.label}: ${line.state}${line.followUp ? ` · ${line.followUp}` : ""}`));
-    for (const line of [...work, ...cbEvidenceLines(record)]) {
+    for (const line of [...work, derivativeEvidenceLine(record), ...cbEvidenceLines(record)].filter(Boolean)) {
       const item = el("li", line.text);
       if (line.receipt) {
         const link = el("a", " [공시 원문]");
@@ -676,7 +702,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines,
+    validateObservations, entryTimingLines, derivativeEvidenceLine,
   };
   else window.growthReview = { init, renderCompany };
 })();

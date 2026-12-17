@@ -5,6 +5,7 @@ from datetime import date
 import re
 
 import growth_filing_notes as notes
+from growth_derivative_bridge import interim_bridge
 
 
 TOPICS = ("earnings", "cash", "dilution")
@@ -79,7 +80,8 @@ def issue_terms(blocks, parent_name):
 def funding_review(blocks, parent_name, period_end):
     """Bind the standard debt table to its nearby dated unit row and explicit issuer listing."""
     year, month, day = (int(x) for x in date.fromisoformat(period_end).isoformat().split("-"))
-    marker = re.compile(rf"기준일[:：]{year}년0?{month}월0?{day}일.*단위[:：]원[,，]주")
+    marker = re.compile(rf"기준일[:：]{year}년0?{month}월0?{day}일.*단위[:：](원|천원|백만원)[,，]주")
+    scales = {"원": 1, "천원": 1000, "백만원": 1_000_000}
     tables = {}
     for location, (kind, cells, table) in enumerate(blocks, 1):
         if kind == "row" and table:
@@ -98,10 +100,11 @@ def funding_review(blocks, parent_name, period_end):
                 {"회차", "전환가능주식수"} <= headers or any(BALANCE_HINT.search(c) for c in headers)):
             continue
         candidate_tables += 1
-        if (not BALANCE_HEADERS <= headers or
-                not any(marker.search(notes.compact(" ".join(r))) for _, r in tables.get(table - 1, []))):
+        units = {match[1] for _, r in tables.get(table - 1, []) if (match := marker.search(notes.compact(" ".join(r))))}
+        if not BALANCE_HEADERS <= headers or len(units) != 1:
             unmatched_tables += 1
             continue
+        scale = scales[units.pop()]
         matched, rejected = False, False
         for location, row in rows:
             if not row or "전환사채" not in notes.compact(row[0]):
@@ -114,6 +117,8 @@ def funding_review(blocks, parent_name, period_end):
                 rejected = True
                 continue
             strike, balance, shares = (printed_integer(row[i], "") for i in (8, 9, 10))
+            if balance is not None:
+                balance *= scale
             if not positive(strike) or balance is None or shares is None or balance // strike != shares:
                 rejected = True
                 continue
@@ -126,7 +131,7 @@ def funding_review(blocks, parent_name, period_end):
             relation = "issuerUnbound" if not parent else "parent" if issuer == parent else "otherIssuer"
             result.append({"issuer": issuer, "series": int(row[1]), "issueDate": row[2], "periodEnd": period_end,
                            "reportedOutstandingFaceWon": balance, "reportedConversionPriceWon": strike,
-                           "reportedConvertibleShares": shares, "sourceBlock": location, "table": table,
+                           "reportedConvertibleShares": shares, "sourceBlock": location, "table": table, "balanceScaleWon": scale,
                            "issuerRelation": relation, "reviewState": share_activity_context(issuer=relation, retained_before=bool(balance)),
                            "includedInParentShareBasis": False, "subsequentBalanceAndMinimumPriceVerified": False})
         if not matched or rejected:
@@ -144,9 +149,12 @@ def classify_balance(blocks, period, issuer_name):
     issue = issue_terms(blocks, issuer_name)
     balances, observed = funding_review(blocks, issuer_name, period)
     count = sum(b["issuerRelation"] == "parent" for b in balances)
+    exact = sum(b["issuerRelation"] == "parent" and b["balanceScaleWon"] == 1 for b in balances)
     other = sum(b["issuerRelation"] == "otherIssuer" for b in balances)
-    if count:
+    if exact:
         state = "reviewableParentBalance"
+    elif count:
+        state = "parentBalanceReportedInScaledUnits"
     elif observed["unmatchedTables"] or (observed["balanceTextHint"] and not balances) or any(
             b["issuerRelation"] == "issuerUnbound" for b in balances):
         state = "balanceTableUnreconciled"
@@ -205,6 +213,10 @@ def original_review(raw, facts, session, issuer_name):
         return [], context | {"state": "originalVerificationFailed"}
     digest = notes.sha(body)
     terms, diagnostic = classify_balance(parser.blocks, period, issuer_name)
+    derivative = interim_bridge(parser.blocks, facts.get("scope")) if facts.get("hasInterim") is True else None
+    if derivative is not None:
+        diagnostic["derivativeBridge"] = derivative | {"receipt": receipt, "documentSha256": digest,
+                                                       "source": notes.PUBLIC + receipt, "periodEnd": period}
     return [r | {"receipt": receipt, "documentSha256": digest, "source": notes.PUBLIC + receipt}
             for r in terms], context | {"documentSha256": digest} | diagnostic
 
@@ -256,6 +268,7 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
         gaps = {}
     found = topic_rows(progress, facts, session)
     terms, cb_baseline = original_review(raw, facts, session, issuer_name)
+    derivative = cb_baseline.pop("derivativeBridge", None)
     cash_details = gaps.get("cashRowsNeedingReview", [])
     prior_details = gaps.get("priorComparisonsNeedingReview", [])
     deep = {k: {} for k in TOPICS}
@@ -263,6 +276,8 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
         deep[category]["noteReferences"] = list(found[category].values())[:8]
         if category == "earnings":
             deep[category]["noteGroups"] = gaps.get("earnings", {}).get("noteGroups", [])
+            if derivative:
+                deep[category]["derivativeBridge"] = derivative
         else:
             deep[category]["shareBasis"] = gaps.get("shareBasis")
             deep[category]["cbBaseline"] = cb_baseline
@@ -273,7 +288,7 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
     deep["cash"]["priorDifferences"] = [r for r in prior_details if r.get("state") == "amountMismatch"][:6]
     deep["cash"]["unverifiedRows"] = sum(r.get("state") != "amountMismatch" for r in cash_details + prior_details)
     observed = {
-        "earnings": bool(found["earnings"] or deep["earnings"]["noteGroups"]),
+        "earnings": bool(found["earnings"] or deep["earnings"]["noteGroups"] or derivative),
         "cash": any(row.get("cashRows") for row in documents.values()),
         "dilution": bool(found["dilution"] or terms or (facts.get("reportedShares") or {}).get("allIssuedSharesFloor")),
     }
@@ -287,6 +302,10 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
             diffs = deep["cash"]["differences"] + deep["cash"]["priorDifferences"]
             if diffs:
                 issue = "금액 불일치: " + "·".join(dict.fromkeys(FIELDS.get(r["field"], r["field"]) for r in diffs)) + " 원문과 재무표 재대조."
+        elif k == "earnings" and derivative:
+            issue = "파생상품 세전 순액은 확인. 대응 계약 손익과 개별 세금 효과·비지배지분을 대조해 세후 귀속액을 확인."
+        elif k == "dilution" and cb_baseline["state"] == "parentBalanceReportedInScaledUnits":
+            issue = "기말 CB 표 단위 확인. 모회사 원 단위 잔액·후속 변동·실효 전환가 및 상환 조건을 대조."
         topics[k] = {"state": "usedByValuation" if used else "reconciled" if checks.get(k) is True else
                              "observed" if observed[k] else "notVerified",
                      "nextCheck": None if used or checks.get(k) is True else issue} | deep[k]

@@ -3,6 +3,7 @@ from pathlib import Path
 import unittest
 
 import growth_evidence_ledger as ledger
+import growth_cb_rollforward as cb
 import growth_review_prices as prices
 from test_build_growth_paper_evidence import original
 
@@ -115,6 +116,45 @@ class EvidenceLedgerTests(unittest.TestCase):
         _, partial = ledger.classify_balance(weak, "2026-09-30", "타이거일렉")
         self.assertEqual((partial["state"], partial["parentBalanceCount"], partial["unmatchedTables"]),
                          ("reviewableParentBalance", 1, 1))
+
+    def test_scaled_period_end_balance_is_displayed_but_not_a_rollforward_seed(self):
+        rows = [("row", ["(기준일 :", "2026년 09월 30일", ")", "(단위 : 백만원, 주)"], 4),
+                ("row", ["종류", "회차", "발행일", "만기일", "권면", "종류", "기간", "조건", "미상환사채"], 5),
+                ("row", ["전환비율 (%)", "전환가액", "권면", "전환가능주식수"], 5),
+                ("row", ["무보증 사모 전환사채", "1", "2026.07.22", "2031.07.22", "100,000", "보통주",
+                         "2027.07.22 ~ 2031.06.22", "100", "238,664", "100,000", "418,999", "-"], 5),
+                ("row", ["발행회사", "증권종류", "발행방법", "발행일자", "권면", "이자율", "등급", "만기일", "상환 여부", "주관회사"], 8),
+                ("row", ["(주)티에스이", "회사채", "사모", "2026.07.22", "100,000", "0", "-", "2031.07.22", "미상환", "-"], 8)]
+        terms, diagnostic = ledger.classify_balance(rows, "2026-09-30", "티에스이")
+        term, = terms
+        self.assertEqual(diagnostic["state"], "parentBalanceReportedInScaledUnits")
+        self.assertEqual((term["reportedOutstandingFaceWon"], term["balanceScaleWon"]), (100_000_000_000, 1_000_000))
+        self.assertEqual(cb.baselines([term | {"receipt": RECEIPT, "documentSha256": "a" * 64}]), [])
+        self.assertFalse(term["includedInParentShareBasis"])
+
+    def test_derivative_net_shows_both_sides_of_same_period_without_implying_adjustment(self):
+        rows = [
+            ["당분기", "(단위 : 천원)"], ["", "3개월", "누적"],
+            ["파생상품평가이익(금융수익)", "75", "120"], ["파생상품평가손실(금융원가)", "(20)", "0"],
+            ["파생상품거래이익(금융수익)", "0", "10"], ["파생상품거래손실(금융원가)", "0", "30"],
+        ]
+        heading = [("heading", ["연결재무제표 주석"], None)]
+        table = [("row", row, 1) for row in rows]
+        bridge = ledger.interim_bridge(heading + table, "CFS")
+        self.assertEqual(bridge["derivativeNetWon"], 100_000)
+        self.assertIsNone(bridge["normalizedOwnerEarningsAdjustmentWon"])
+        self.assertIsNone(ledger.interim_bridge(heading + table, "OFS"))
+        self.assertIsNone(ledger.interim_bridge(heading + table[:-1], "CFS"))
+        self.assertIsNone(ledger.interim_bridge(heading + table + [table[-1]], "CFS"))
+        raw = {"originalDocuments": {RECEIPT: original(RECEIPT, "<TITLE>연결재무제표 주석</TITLE><TABLE>" +
+                                                        "".join("<TR>" + "".join(f"<TD>{c}</TD>" for c in r) + "</TR>"
+                                                                for r in rows) + "</TABLE>")}}
+        facts = {"scope": "CFS", "periodEnd": "2026-09-30", "recentReceipt": RECEIPT, "hasInterim": True}
+        result = prices.held(["issuerReviewMissing"])
+        evidence = ledger.build(DAY, result, facts, raw=raw)
+        self.assertEqual(evidence["topics"]["earnings"]["derivativeBridge"]["derivativeNetWon"], 100_000)
+        self.assertIn("세금", evidence["topics"]["earnings"]["nextCheck"])
+        self.assertEqual(evidence["valuationStatus"], "held")
 
     def test_missing_document_is_not_a_missing_or_unreadable_balance_table(self):
         facts = {"scope": "OFS", "periodEnd": "2026-09-30", "recentReceipt": RECEIPT}

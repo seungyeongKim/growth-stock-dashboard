@@ -3,10 +3,27 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
-  firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines } = require("./dashboard-growth-review.js");
+  firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("disclosure bridge shows derivative offsets and scaled CB evidence without approving valuation", () => {
+  const receipt = "20261116001006";
+  const bridge = { receipt, basis: "interimYearToDatePretaxFinanceLines", usedForValuation: false,
+    normalizedOwnerEarningsAdjustmentWon: null, derivativeNetWon: 320, components: {
+      valuationGainWon: { won: 430 }, valuationLossWon: { won: 0 },
+      tradingGainWon: { won: 70 }, tradingLossWon: { won: 180 } } };
+  const record = (d) => ({ filingEvidenceLedger: { topics: { earnings: { derivativeBridge: d }, dilution: {
+    cbBaseline: { state: "parentBalanceReportedInScaledUnits", receipt, usedForValuation: false },
+    reportedIssueTerms: [{ receipt, series: 1, periodEnd: "2026-09-30", issuerRelation: "parent",
+      includedInParentShareBasis: false, reportedOutstandingFaceWon: 100000000000, balanceScaleWon: 1000000,
+      reportedConversionPriceWon: 238664 }],
+  } } } });
+  assert.match(derivativeEvidenceLine(record(bridge)).text, /평가 순액 430원.*거래 순액 -110원.*세후 귀속 조정 미확인/);
+  assert.equal(derivativeEvidenceLine(record({ ...bridge, derivativeNetWon: 430 })), null);
+  assert.match(cbEvidenceLines(record(bridge)).at(-1).text, /100,000백만원.*238,664원.*현재 잔액 미확인/);
+});
 
 test("entry timing shows both dates and prices only as opening observations", () => {
   const row = { name: "Sample", signalDate: "2026-12-17", ceilingWon: 2400, waitThrough: "2027-02-15",
