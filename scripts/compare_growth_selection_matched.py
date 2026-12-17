@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 
 from scan_market_growth import financial_track, passes_annual_screen
+import growth_industry_archive as industry_archive
 
 
 ACTIVE = {"verified", "profitLed", "salesImproving"}
@@ -92,8 +93,8 @@ def industry_groups(rows):
     for row in rows:
         industry, source = row.get("industry"), row.get("industrySource")
         if (row.get("market") not in {"Y", "K"} or row.get("scope") not in {"CFS", "OFS"} or
-                not isinstance(industry, str) or not industry.strip() or source not in {"KIND", "DART"}):
-            unmatched[key(row)] = "unconfirmedGroup"
+                not isinstance(industry, str) or not industry.strip() or source not in {"KIND", "DART", "KIND_DATED"}):
+            unmatched[key(row)] = row.get("industryEvidenceStatus", "unconfirmedGroup") if not industry else "unconfirmedGroup"
         else:
             groups[row["cohort"], row["market"], source, industry.strip(), row["scope"]].append(row)
     return groups, unmatched
@@ -204,7 +205,23 @@ def earlier_issuer_rows(rows):
     return list(kept.values())
 
 
-def evaluate(paths):
+def dated_industries(rows, cutoff, directory):
+    day = date.fromisoformat(cutoff)
+    path = directory / f"{day}.json"
+    snapshot = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    classified = industry_archive.validate(snapshot, day) if snapshot is not None else None
+    status, updated = Counter(), []
+    for row in rows:
+        label, reason = industry_archive.attribution(classified, row)
+        status[reason] += 1
+        updated.append(row | {"industry": label, "industrySource": "KIND_DATED" if label else None,
+                              "industryEvidenceStatus": reason})
+    return updated, {"status": "available" if snapshot is not None else "cutoffSnapshotMissing",
+                     "snapshotSha256": snapshot["snapshotSha256"] if snapshot is not None else None,
+                     "issuerCounts": dict(status)}
+
+
+def evaluate(paths, *, industry_archives=None):
     rows, inputs, years = [], [], set()
     for path in paths:
         data = path.read_bytes()
@@ -213,17 +230,26 @@ def evaluate(paths):
         if raw["year"] in years:
             raise ValueError("duplicate cohort year")
         years.add(raw["year"])
+        evidence = None
+        if industry_archives is not None:
+            accepted, evidence = dated_industries(accepted, raw["cutoff"], industry_archives)
         rows.extend(accepted)
         inputs.append({"cohort": raw["year"], "file": path.name, "sha256": sha256(data).hexdigest(),
                        "cutoff": raw["cutoff"], "originalSampled": raw["sampled"], "archivedRows": len(raw["rows"]),
-                       "archivedExclusions": raw["counts"], "rejectedHere": rejected})
+                       "archivedExclusions": raw["counts"], "rejectedHere": rejected} |
+                      ({"industryEvidence": evidence} if evidence is not None else {}))
     if not rows:
         raise ValueError("no audited historical filing inputs")
     measured = [outcome(row) for row in rows]
+    industry_mode = "datedKindRequired" if industry_archives is not None else "collectionTimeIndustryExploratory"
+    industry_limit = ("Only an exact-cutoff KIND observation with matching issuer and market can assign industry. Missing cohorts are not compared."
+                      if industry_archives is not None else
+                      "Archived industry is attributed at collection, not independently verified as of the historical date.")
     return {"mode": "historicalMatchedFinancialScreensResearchOnly", "executionEnabled": False, "sourceRun": SOURCE,
+            "industryMode": industry_mode,
             "outcomeRule": "Both baseline-to-year-three revenue and operating profit CAGR at least 10%; no year-one filter.",
             "design": "Exact cohort, board, archived industry/source and CFS/OFS; ascending baseline Q3 revenue partition; equal slots equal to composite passes in each cell with an outside candidate; overlapping picks allowed.",
-            "limits": ["Archived industry is attributed at collection, not independently verified as of the historical date.",
+            "limits": [industry_limit,
                        "Tests the current financial gate only, not PER, volume ranking, price caps, or returns.",
                        "Archive excludes initially loss-making issuers and the cohorts were previously inspected; not confirmatory."],
             "inputs": sorted(inputs, key=lambda x: x["cohort"]), "analysed": len(rows),
@@ -239,8 +265,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cohorts", nargs="+", type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--industry-archives", type=Path,
+                        help="Strict mode: require KIND evidence from the exact cutoff date; never substitute a later label")
     args = parser.parse_args()
-    report = evaluate(args.cohorts)
+    if args.industry_archives is not None and not args.industry_archives.is_dir():
+        parser.error("--industry-archives must be an existing directory")
+    report = evaluate(args.cohorts, industry_archives=args.industry_archives)
     with args.output.open("x", encoding="utf-8", newline="\n") as file:
         json.dump(report, file, ensure_ascii=False, indent=2)
         file.write("\n")

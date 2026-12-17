@@ -23,6 +23,7 @@ from zipfile import BadZipFile, ZipFile
 
 import growth_selection_audit as audit
 import growth_observation_lanes as observation
+import growth_industry_archive as industry_archive
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -521,7 +522,13 @@ def main():
     parser.add_argument("--probe", action="store_true", help="Verify upstreams without publishing or scanning the full market")
     parser.add_argument("--audit-output", type=Path, help="Record every screening decision separately from the dashboard")
     parser.add_argument("--observation-output", type=Path, help="Record an independent matched research sample")
+    parser.add_argument("--industry-archive", type=Path, help="Archive the actual KIND industry observation date")
+    parser.add_argument("--industry-only", action="store_true", help="Collect current industry evidence without a market scan")
     args = parser.parse_args()
+    if args.industry_only and (not args.industry_archive or args.probe or args.audit_output or args.observation_output):
+        parser.error("--industry-only requires only --industry-archive")
+    if args.probe and args.industry_archive:
+        parser.error("--probe does not archive industry classifications")
     if args.audit_output and (args.probe or args.audit_output.resolve() == OUTPUT.resolve()):
         parser.error("--audit-output requires a full scan and a separate path")
     if args.observation_output and (args.probe or args.observation_output.resolve() in
@@ -554,8 +561,23 @@ def main():
             mapping_source = "OpenDART 정기공시 검색"
     print(f"Loaded {len(mappings)} OpenDART issuer identifiers", flush=True)
     print("Loading KIND market listings", flush=True)
+    kind_started = dt.datetime.now(KST) if args.industry_archive else None
     markets = try_kind()
     used_kind = markets is not None
+    if args.industry_archive:
+        try:
+            if not used_kind:
+                raise ValueError("KIND unavailable; alternative quote feed cannot verify industry")
+            report = industry_archive.freeze(markets, mappings, kind_started, dt.datetime.now(KST), mapping_source)
+            status = industry_archive.save(args.industry_archive, report)
+            details = {"snapshotSha256": report["snapshotSha256"], **report["coverage"]} if status == "archived" else {}
+            print(json.dumps({"stage": "industryArchive", "status": status, "date": report["date"], **details}), flush=True)
+        except (KeyError, OSError, TypeError, ValueError) as error:
+            print(json.dumps({"stage": "industryArchive", "status": "unavailable", "reason": str(error)}), flush=True)
+            if args.industry_only:
+                raise
+        if args.industry_only:
+            return
     quote_sets = parallel(lambda market: market_prices(market, set(markets[market]) if used_kind else None), list(MARKETS), workers=2)
     if not used_kind:
         markets = listed_from_quotes(quote_sets, mappings)

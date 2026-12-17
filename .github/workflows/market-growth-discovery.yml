@@ -1,5 +1,5 @@
 name: Market growth discovery
-run-name: ${{ inputs.mode == 'verify-observation' && 'Growth observation read-only diagnostic' || 'Market growth discovery' }}
+run-name: ${{ inputs.mode == 'verify-observation' && 'Growth observation read-only diagnostic' || inputs.mode == 'verify-industry' && 'Growth industry read-only diagnostic' || 'Market growth discovery' }}
 
 on:
   schedule:
@@ -9,13 +9,13 @@ on:
       mode:
         type: choice
         default: publish
-        options: [publish, verify-observation]
+        options: [publish, verify-observation, verify-industry]
 
 permissions:
   contents: write
 
 concurrency:
-  group: ${{ inputs.mode == 'verify-observation' && format('growth-observation-diagnostic-{0}', github.ref_name) || 'growth-dashboard-main' }}
+  group: ${{ (inputs.mode == 'verify-observation' || inputs.mode == 'verify-industry') && format('growth-market-diagnostic-{0}-{1}', inputs.mode, github.ref_name) || 'growth-dashboard-main' }}
   cancel-in-progress: false
 
 jobs:
@@ -31,6 +31,7 @@ jobs:
           python3 -B -m unittest discover -s scripts -p test_growth_selection_audit.py
           python3 -B -m unittest discover -s scripts -p test_growth_rank_validation.py
           python3 -B -m unittest discover -s scripts -p test_growth_observation_lanes.py
+          python3 -B -m unittest discover -s scripts -p test_growth_industry_archive.py
       - name: Check market data sources
         timeout-minutes: 3
         env:
@@ -39,7 +40,11 @@ jobs:
       - name: Collect market and filing data
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: python3 -Bu scripts/scan_market_growth.py --audit-output research/growth-selection-latest.json --observation-output data/growth-observation-lanes.json
+        run: >-
+          python3 -Bu scripts/scan_market_growth.py
+          --audit-output research/growth-selection-latest.json
+          --observation-output data/growth-observation-lanes.json
+          --industry-archive research/growth-industry-snapshots
       - name: Save the prospective rank comparison
         run: |
           report="$RUNNER_TEMP/growth-rank-comparison.json"
@@ -55,7 +60,7 @@ jobs:
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update market growth candidates"
-          file_pattern: "index.html data/market-growth-scan.json data/growth-observation-lanes.json research/growth-selection-latest.json research/growth-rank-comparison-latest.json"
+          file_pattern: "index.html data/market-growth-scan.json data/growth-observation-lanes.json research/growth-selection-latest.json research/growth-rank-comparison-latest.json research/growth-industry-snapshots/"
   verify-observation:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-observation'
     permissions:
@@ -77,4 +82,29 @@ jobs:
         with:
           name: growth-observation-diagnostic
           path: ${{ runner.temp }}/growth-observation-diagnostic.json
+          retention-days: 30
+  verify-industry:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-industry'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify dated industry and market scan contracts
+        run: |
+          python3 -B -m unittest discover -s scripts -p test_growth_industry_archive.py
+          python3 -B -m unittest discover -s scripts -p test_compare_growth_selection_matched.py
+          python3 -B -m unittest discover -s scripts -p test_market_growth.py
+      - name: Archive real KIND evidence outside the publishing checkout
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/scan_market_growth.py --industry-only --industry-archive "$RUNNER_TEMP/growth-industry-snapshots"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-industry-diagnostic
+          path: ${{ runner.temp }}/growth-industry-snapshots/*.json
+          if-no-files-found: error
           retention-days: 30
