@@ -7,6 +7,7 @@ import subprocess
 
 import growth_entry_timing as timing
 import growth_first_entry as entry
+import growth_krx_calendar as krx
 import growth_regular_close as regular
 
 
@@ -25,18 +26,22 @@ def main():
     case = entry.freeze(code, feed["companies"][code], board, mark, observed, captured)
     if case is None:
         raise ValueError("Historical close did not verify the archived comparison anchor")
-    roster, pairs = {code: row}, {}
+    roster, pairs, quote_status = {code: row}, {}, {}
+    calendar = {str(observed.year): krx.fetch(observed.year, datetime.now(regular.KST))}
     for offset in range(3):
         session = observed + timedelta(days=offset)
         quotes = {code: regular.inspect_historical(row, session)} if offset else {code: mark}
-        pairs = timing.update(pairs, [case], roster, quotes, session)
-    report = timing.serialize(pairs, session.date().isoformat())
+        quote_status[session.date().isoformat()] = quotes[code].get("status")
+        pairs = timing.update(pairs, [case], roster, quotes, session, calendar=calendar)
+    report = timing.serialize(pairs, session.date().isoformat(), calendar)
     timing.load(report, session.date(), {case["caseId"]: case})
     [comparison] = timing.preview(report)["recent"]
-    if (comparison["immediate"]["state"] != "observedOpen" or
-            comparison["waitForCeiling"] != {"state": "waiting", "unverifiedWeekdays": 0}):
-        raise ValueError("Expected two verified sessions above the frozen ceiling")
+    if (comparison["immediate"]["state"] != "observedOpen" or comparison["waitForCeiling"]["state"] != "waiting" or
+            comparison["waitForCeiling"]["unverifiedCalendarDays"] or
+            comparison["waitForCeiling"]["missingTradingDayQuotes"] != int(quote_status[session.date().isoformat()] != "closeObserved")):
+        raise ValueError("Expected a verified first opening and separately classified second-day quote coverage")
     print(json.dumps({"stage": "realHistoricalEntryTiming", "comparison": comparison,
+                      "quoteStatus": quote_status,
                       "executionEnabled": False, "publishesData": False, "performanceMeasured": False}), flush=True)
 
 

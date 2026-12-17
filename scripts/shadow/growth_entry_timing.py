@@ -4,6 +4,8 @@ from collections import Counter
 from datetime import date, datetime, time, timedelta
 
 import growth_first_entry as entry
+import growth_first_entry_ledger as ledger
+import growth_krx_calendar as krx
 
 
 SCHEMA = 1
@@ -68,15 +70,17 @@ def check_row(row, as_of):
 def load(saved, through, archived):
     if saved is None:
         return {}
-    if (saved.get("schema") != SCHEMA or saved.get("mode") != MODE or saved.get("asOf") != through.isoformat() or
+    observed = date.fromisoformat(saved["asOf"])
+    if (saved.get("schema") != SCHEMA or saved.get("mode") != MODE or through is None or observed > through or
             saved.get("executionEnabled") is not False or saved.get("performanceMeasured") is not False or
             not isinstance(saved.get("pairs"), dict)):
         raise ValueError("Invalid entry timing ledger")
+    krx.validate(saved.get("marketCalendar", {}))
     known = earliest(archived.values())
     for key, row in saved["pairs"].items():
         if key not in known or anchor(known[key]) != {k: v for k, v in row.items() if k != "openings"}:
             raise ValueError("Timing comparison is not bound to the original valuation basis")
-        check_row(row, through)
+        check_row(row, observed)
     return saved["pairs"]
 
 
@@ -87,25 +91,40 @@ def earliest(cases):
     return first
 
 
-def summarize(row, as_of):
-    first, limit = row["firstCandidateSession"], row["ceilingWon"]
+def first_session(row, calendar):
+    return krx.next_session(date.fromisoformat(row["firstCandidateSession"]), date.fromisoformat(row["waitThrough"]), calendar)
+
+
+def summarize(row, as_of, calendar=None):
+    calendar = calendar or {}
+    start, limit = row["firstCandidateSession"], row["ceilingWon"]
+    first, schedule = first_session(row, calendar)
     events = row["openings"]
     immediate = events.get(first, {})
-    immediate_state = ("observedOpen" if immediate.get("status") == "verifiedOpen" else
+    immediate_state = ("calendarUnverified" if schedule == "unknown" else "noTradingSession" if first is None else
+                       "observedOpen" if immediate.get("status") == "verifiedOpen" else
                        "shareBasisChanged" if immediate.get("status") == "shareBasisChanged" else
                        "notYetObserved" if first > as_of else "firstOpenUnverified")
     direct = {"state": immediate_state, "session": first}
     if immediate_state == "observedOpen":
         direct["openWon"] = immediate["openWon"]
-    change = next((day for day, mark in sorted(events.items()) if mark["status"] == "shareBasisChanged"), None)
-    hit = next((day for day, mark in sorted(events.items()) if mark["status"] == "verifiedOpen" and
+    confirmed = {day: mark for day, mark in events.items() if krx.state(date.fromisoformat(day), calendar) == "scheduled"}
+    change = next((day for day, mark in sorted(confirmed.items()) if mark["status"] == "shareBasisChanged"), None)
+    hit = next((day for day, mark in sorted(confirmed.items()) if mark["status"] == "verifiedOpen" and
                 mark["openWon"] <= limit and (change is None or day < change)), None)
     through = min(as_of, row["waitThrough"], hit or change or as_of)
-    missing = sum(events.get(day, {}).get("status") != "verifiedOpen"
-                  for day in dates(date.fromisoformat(first), date.fromisoformat(through)) if day != change)
+    gaps = Counter()
+    for day in dates(date.fromisoformat(start), date.fromisoformat(through)):
+        market = krx.state(date.fromisoformat(day), calendar)
+        if market != "scheduled":
+            gaps[market] += 1
+        elif day not in confirmed or confirmed[day]["status"] == "openUnverified":
+            gaps["missingQuote"] += 1
+    missing = gaps["unknown"] + gaps["missingQuote"]
     waiting = {"state": "observedOpenAtOrBelowCeiling" if hit else "shareBasisChanged" if change else
                ("windowUnverified" if missing else "noQualifyingObservedOpen") if as_of >= row["waitThrough"] else "waiting",
-               "unverifiedWeekdays": missing}
+               "unverifiedWeekdays": missing, "unverifiedCalendarDays": gaps["unknown"],
+               "missingTradingDayQuotes": gaps["missingQuote"], "confirmedClosedWeekdays": gaps["closed"]}
     if hit:
         waiting.update(session=hit, openWon=events[hit]["openWon"])
     return {"caseId": row["caseId"], "code": row["code"], "name": row["name"], "signalDate": row["signalDate"],
@@ -122,22 +141,33 @@ def observe(row, quote, observed):
     return {"status": "verifiedOpen", "openWon": quote["witnesses"]["daum"]["ohlc"][0], "quote": quote}
 
 
-def update(saved, cases, roster, quotes, observed, *, get_stock=entry.regular.inspect_historical):
+def update(saved, cases, roster, quotes, observed, *, calendar=None, activity=None, get_stock=entry.regular.inspect_historical):
+    calendar = calendar or {}
+    activity = activity if activity is not None else Counter()
     day = observed.date()
     session = day.isoformat()
     pairs = {key: row | {"openings": row["openings"].copy()} for key, row in saved.items()}
     for key, case in earliest(cases).items():
-        if key not in pairs and case["signalDate"] <= session <= case["nextWeekday"]:
-            pairs[key] = anchor(case) | {"openings": {}}
+        if key not in pairs:
+            new = anchor(case) | {"openings": {}}
+            first, schedule = first_session(new, calendar)
+            if case["signalDate"] <= session <= (first if schedule == "scheduled" else case["nextWeekday"]):
+                pairs[key] = new
+                activity["newPairs"] += 1
     usable = 0
     cache = {}
 
     def capture(row, stamp):
         nonlocal usable
         when = observed if stamp == session else datetime.combine(date.fromisoformat(stamp), time(23, 59), entry.regular.KST)
+        market = krx.state(when.date(), calendar)
+        if market != "scheduled":
+            activity["marketClosed" if market == "closed" else "calendarUnverified"] += 1
+            return None
         code = row["code"]
         market_row = roster.get(code) or {}
         if market_row.get("market") != row["market"]:
+            activity["issuerUnavailable"] += 1
             return None
         key = code, stamp
         if key not in cache:
@@ -145,17 +175,20 @@ def update(saved, cases, roster, quotes, observed, *, get_stock=entry.regular.in
                 cache[key] = quotes[code]
             else:
                 if usable >= MAX_CHECKS:
+                    activity["quoteDeferred"] += 1
                     return None
                 usable += 1
                 try:
                     cache[key] = get_stock(market_row, when)
                 except entry.SOURCE_ERRORS:
                     cache[key] = {}
-        return observe(row, cache[key], when)
+        item = observe(row, cache[key], when)
+        activity[item["status"]] += 1
+        return item
 
     ordered = sorted(pairs.values(), key=lambda r: (max(r["openings"], default=r["signalDate"]), r["signalDate"], r["code"]))
     for row in ordered:
-        state = summarize(row, session)["waitForCeiling"]["state"]
+        state = summarize(row, session, calendar)["waitForCeiling"]["state"]
         if (row["firstCandidateSession"] <= session <= row["waitThrough"] and day.weekday() < 5 and
                 state in {"waiting", "windowUnverified", "noQualifyingObservedOpen"} and
                 row["openings"].get(session, {}).get("status") not in TERMINAL):
@@ -166,29 +199,93 @@ def update(saved, cases, roster, quotes, observed, *, get_stock=entry.regular.in
     # Revisit a recent missing first or waiting session, without treating a weekday as a verified trading day.
     retry_start = day - timedelta(days=RETRY_DAYS)
     for row in ordered:
-        state = summarize(row, session)["waitForCeiling"]
+        state = summarize(row, session, calendar)["waitForCeiling"]
         start = max(retry_start, date.fromisoformat(row["firstCandidateSession"]))
         stop = min(day - timedelta(days=1), date.fromisoformat(row["waitThrough"]),
                    date.fromisoformat(state["session"]) if state.get("session") else day)
         if state["state"] == "shareBasisChanged":
             continue
         for stamp in dates(start, stop):
+            if krx.state(date.fromisoformat(stamp), calendar) == "closed":
+                continue
             if row["openings"].get(stamp, {}).get("status") in TERMINAL:
                 continue
             if item := capture(row, stamp):
                 row["openings"][stamp] = item
-            break
+                break
+            if krx.state(date.fromisoformat(stamp), calendar) != "unknown":
+                break
     return pairs
 
 
-def serialize(pairs, as_of):
+def health(as_of, state, activity=None, reason=None):
+    counts = dict(activity or {})
+    status = ("carriedForward" if reason and state else "notAvailable" if reason else
+              "incomplete" if any(counts.get(k) for k in (
+                  "openUnverified", "quoteDeferred", "issuerUnavailable", "calendarUnverified", "calendarFetchFailed")) else
+              "updated" if any(counts.get(k) for k in ("verifiedOpen", "newPairs", "shareBasisChanged"))
+              else "checkedNoNewObservations")
+    latest_open = max((day for row in (state or {}).get("pairs", {}).values()
+                       for day, item in row["openings"].items() if item["status"] == "verifiedOpen"), default=None)
+    return {"asOf": as_of, "status": status, "observationsAsOf": state.get("asOf") if state else None,
+            "latestVerifiedOpenSession": latest_open,
+            "counts": counts, "reason": reason}
+
+
+def refresh_calendar(saved, cases, session, captured, *, fetch=krx.fetch):
+    years = set()
+    anchors = [*saved.values(), *(anchor(case) for case in earliest(cases).values())]
+    earliest_date = session - timedelta(days=RETRY_DAYS)
+    for row in anchors:
+        expires = date.fromisoformat(row["waitThrough"])
+        if expires < earliest_date:
+            continue
+        start = date.fromisoformat(row["firstCandidateSession"])
+        end = min(expires, session + timedelta(days=7))
+        begin = max(earliest_date, start)
+        if begin <= end:
+            years.update(day.year for day in (begin, end))
+    results, missed = {}, 0
+    for year in sorted(years):
+        try:
+            results[str(year)] = fetch(year, captured)
+        except (OSError, ValueError, TypeError, KeyError):
+            missed += 1
+    return results, missed
+
+
+def refresh_comparison(prior, saved, archived, journal, roster, quotes, observed, captured, *,
+                       fetch_calendar=krx.fetch, get_stock=entry.regular.inspect_historical):
+    session = observed.date().isoformat()
+    failure = "firstEntryJournalUnavailable"
+    activity = Counter()
+    if journal is not None and journal.get("asOf") == session:
+        failure = "comparisonProcessingFailed"
+        try:
+            cases = ledger.merge(archived, journal)
+            fresh, missed = refresh_calendar(saved, cases.values(), observed.date(), captured, fetch=fetch_calendar)
+            if missed:
+                activity["calendarFetchFailed"] = missed
+            calendar = ((prior or {}).get("marketCalendar") or {}) | fresh
+            pairs = update(saved, cases.values(), roster, quotes, observed, calendar=calendar, activity=activity,
+                           get_stock=get_stock)
+            state = serialize(pairs, session, calendar)
+            load(state, observed.date(), cases)
+        except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
+            pass
+        else:
+            return {"entryTimingComparison": state, "entryTimingHealth": health(session, state, activity)}
+    return {"entryTimingHealth": health(session, prior, reason=failure)}
+
+
+def serialize(pairs, as_of, calendar=None):
     return {"schema": SCHEMA, "mode": MODE, "asOf": as_of, "executionEnabled": False,
-            "performanceMeasured": False, "pairs": pairs}
+            "performanceMeasured": False, "pairs": pairs, "marketCalendar": calendar or {}}
 
 
 def preview(state):
-    rows = [summarize(r, state["asOf"]) for r in state["pairs"].values()]
+    rows = [summarize(r, state["asOf"], state.get("marketCalendar")) for r in state["pairs"].values()]
     rows.sort(key=lambda r: (r["signalDate"], r["code"]), reverse=True)
-    return {k: v for k, v in state.items() if k != "pairs"} | {
+    return {k: v for k, v in state.items() if k not in {"pairs", "marketCalendar"}} | {
         "waitCalendarDays": WAIT_DAYS, "commonHorizonYears": 3, "total": len(rows),
         "waitStates": dict(Counter(r["waitForCeiling"]["state"] for r in rows)), "recent": rows[:5]}

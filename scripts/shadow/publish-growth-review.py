@@ -113,7 +113,7 @@ def replay(path, when, registry, policy):
 
 
 def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None,
-            previous_handoff=None, follow_scan=False, entry_history=None, entry_comparisons=None):
+            previous_handoff=None, follow_scan=False, entry_history=None, entry_comparisons=None, entry_timing_saved=None):
     start = datetime.now(scan.KST)
     if (scheduled_at is not None and not follow_scan and previous and previous.get("schema") == 1 and
             previous.get("executionEnabled") is False and previous.get("mode") == "dailyCollection"):
@@ -479,18 +479,11 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                           "newObservations": journal["newObservations"], "retainedCases": len(journal["cases"])}), flush=True)
     if journal is not None:
         out["firstEntryEvidence"] = journal
-    if journal is not None and journal["asOf"] == session_date and entry_comparisons is not None:
-        try:
-            entry_cases = entry_ledger.merge(entry_history, journal)
-            timing = entry_timing.update(entry_comparisons, entry_cases.values(), roster, verified, when)
-            state = entry_timing.serialize(timing, session_date)
-            entry_timing.load(state, when.date(), entry_cases)
-        except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
-            print(json.dumps({"stage": "entryTimingUnavailable", "asOf": session_date}), flush=True)
-        else:
-            out["entryTimingComparison"] = state
-            print(json.dumps({"stage": "entryTimingComparison", "asOf": session_date, "pairs": len(timing),
-                              "executionEnabled": False, "performanceMeasured": False}), flush=True)
+    if entry_comparisons is not None:
+        result = entry_timing.refresh_comparison(entry_timing_saved, entry_comparisons, entry_history, journal,
+                                                roster, verified, when, datetime.now(scan.KST))
+        out.update(result)
+        print(json.dumps({"stage": "entryTimingHealth", **result["entryTimingHealth"]}), flush=True)
     if follow_scan:
         completed = datetime.now(scan.KST)
         if not scan_followup.before_next_open(completed, target.date()):
@@ -550,7 +543,8 @@ def main():
                           scheduled_at=args.scheduled_created_at, session_day=args.session_date,
                           thesis_records=paper.read(THESIS_RECORDS), previous_handoff=previous_handoff,
                           follow_scan=args.follow_market_scan, entry_history=archive,
-                          entry_comparisons=timing_archive) if args.collect or args.follow_market_scan else
+                          entry_comparisons=timing_archive, entry_timing_saved=timing_saved)
+              if args.collect or args.follow_market_scan else
                   replay(args.replay, paper.local(args.as_of), registry, policy))
     except SessionAlreadyPublished as exc:
         print(json.dumps({"status": "alreadyPublished", "asOf": str(exc), "executionEnabled": False}), flush=True)
@@ -569,16 +563,24 @@ def main():
             archive = entry_ledger.merge(archive, journal)
             result["firstEntryEvidence"] = entry_ledger.preview(journal, archive)
             ledger_record = entry_ledger.serialize(archive, day)
-            timing_state = result.pop("entryTimingComparison", None)
-            if timing_state is None and timing_saved is not None:
-                timing_state = entry_timing.serialize(timing_archive, day.isoformat())
+            timing_state = result.get("entryTimingComparison")
+            if not isinstance(timing_state, dict) or "pairs" not in timing_state:
+                timing_state = timing_saved
+            health = result.get("entryTimingHealth") or entry_timing.health(
+                day.isoformat(), timing_state, reason=None if timing_state and timing_state is not timing_saved else "comparisonNotProduced")
             if timing_state is not None:
                 entry_timing.load(timing_state, day, archive)
                 ledger_record["entryTimingComparison"] = timing_state
-                result["entryTimingComparison"] = entry_timing.preview(timing_state)
+            ledger_record["entryTimingHealth"] = health
+            result["entryTimingHealth"] = health
             paper.write(args.first_entry_ledger, ledger_record)
         except (AttributeError, KeyError, OSError, TypeError, ValueError) as exc:
             p.error(f"Cannot preserve first-entry evidence safely: {exc}")
+    if timing_state := result.get("entryTimingComparison"):
+        if "pairs" in timing_state:
+            result["entryTimingComparison"] = entry_timing.preview(timing_state)
+    elif timing_saved is not None and result.get("entryTimingHealth", {}).get("status") == "carriedForward":
+        result["entryTimingComparison"] = entry_timing.preview(timing_saved)
     paper.write(args.output, result)
     if args.follow_market_scan:
         followup = result["scanFollowup"]

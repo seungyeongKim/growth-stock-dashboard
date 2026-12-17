@@ -491,16 +491,30 @@
 
   function entryTimingLines(feed) {
     const data = feed?.entryTimingComparison;
-    if (!data || data.schema !== 1 || data.mode !== "sameSignalOpenOnly" || data.executionEnabled !== false ||
-        data.performanceMeasured !== false || data.asOf !== feed.asOf || !Array.isArray(data.recent) ||
-        !positive(data.waitCalendarDays) || !positive(data.commonHorizonYears) ||
-        !Number.isSafeInteger(data.total) || data.total < 0) return [];
+    const health = feed?.entryTimingHealth;
     const dateLike = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+    const healthStates = { updated: "관측 기록 갱신", checkedNoNewObservations: "점검 완료 · 새 관측 없음",
+      incomplete: "점검 일부 미완료", carriedForward: "갱신 실패 · 이전 관측 기록 유지", notAvailable: "비교 기록 미갱신" };
+    const healthLines = [];
+    if (health && health.asOf === feed.asOf && Object.hasOwn(healthStates, health.status)) {
+      const observed = dateLike(health.observationsAsOf) ? ` · 비교 기록 기준 ${health.observationsAsOf}` : "";
+      const latest = dateLike(health.latestVerifiedOpenSession) ? ` · 마지막 시가 확인 ${health.latestVerifiedOpenSession}` : "";
+      const counts = { verifiedOpen: "시가 확인", openUnverified: "거래일 시가 미확인", marketClosed: "공식 휴장",
+        calendarFetchFailed: "달력 수집 실패", calendarUnverified: "거래일 달력 미확인", quoteDeferred: "시세 확인 이월" };
+      const details = Object.entries(counts).filter(([key]) => positive(health.counts?.[key]))
+        .map(([key, label]) => `${label} ${health.counts[key]}건`);
+      healthLines.push(`${healthStates[health.status]}${observed}${latest}${details.length ? " · " + details.join(" · ") : ""}`);
+    }
+    const carried = health?.status === "carriedForward" && healthLines.length && data?.asOf === health.observationsAsOf;
+    if (!data || data.schema !== 1 || data.mode !== "sameSignalOpenOnly" || data.executionEnabled !== false ||
+        data.performanceMeasured !== false || (!carried && data.asOf !== feed.asOf) || !Array.isArray(data.recent) ||
+        !positive(data.waitCalendarDays) || !positive(data.commonHorizonYears) ||
+        !Number.isSafeInteger(data.total) || data.total < 0) return healthLines;
     const immediate = { notYetObserved: "다음 정규장 시가 대기", firstOpenUnverified: "다음 정규장 시가 미확인",
-      shareBasisChanged: "상장주식 수 변경" };
+      shareBasisChanged: "상장주식 수 변경", calendarUnverified: "다음 거래일 미확인", noTradingSession: "기간 내 거래일 없음" };
     const waiting = { waiting: "관찰 중", shareBasisChanged: "상장주식 수 변경으로 중단",
       windowUnverified: "기간 종료 · 미확인 평일 있음", noQualifyingObservedOpen: "기간 종료 · 관측 시가 상한 초과" };
-    const lines = [`${data.total}건 · 최대 ${data.waitCalendarDays}일 관찰 · 공통 평가 ${data.commonHorizonYears}년 · 체결·수익률 미측정`];
+    const lines = [...healthLines, `${data.total}건 · 최대 ${data.waitCalendarDays}일 관찰 · 공통 평가 ${data.commonHorizonYears}년 · 체결·수익률 미측정`];
     for (const r of data.recent.slice(0, 5)) {
       if (!r || typeof r.name !== "string" || !dateLike(r.signalDate) || !dateLike(r.waitThrough) ||
           !dateLike(r.commonReviewOnOrAfter) || !positive(r.ceilingWon)) continue;
@@ -511,7 +525,12 @@
       const y = b?.state === "observedOpenAtOrBelowCeiling" && b.openWon <= r.ceilingWon ? open(b) :
         Object.hasOwn(waiting, b?.state) && waiting[b.state];
       if (!x || !y) continue;
-      const gaps = positive(b?.unverifiedWeekdays) ? ` · 휴장·시세 미확인 평일 ${b.unverifiedWeekdays}일 포함` : "";
+      const gapParts = [];
+      if (positive(b?.unverifiedCalendarDays)) gapParts.push(`거래일 미확인 ${b.unverifiedCalendarDays}일`);
+      if (positive(b?.missingTradingDayQuotes)) gapParts.push(`거래일 시가 미확인 ${b.missingTradingDayQuotes}일`);
+      if (positive(b?.confirmedClosedWeekdays)) gapParts.push(`공식 휴장 ${b.confirmedClosedWeekdays}일`);
+      if (!gapParts.length && positive(b?.unverifiedWeekdays)) gapParts.push(`휴장·시세 미확인 평일 ${b.unverifiedWeekdays}일 포함`);
+      const gaps = gapParts.length ? ` · ${gapParts.join(" · ")}` : "";
       lines.push(`${r.signalDate} · ${r.name.slice(0, 50)} · 상한 ${price(r.ceilingWon)} · 바로: ${x} · 대기: ${y}${gaps} · 평가 예정 ${r.commonReviewOnOrAfter} 이후`);
     }
     return lines;

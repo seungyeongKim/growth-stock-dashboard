@@ -106,4 +106,8 @@ class DurableFirstEntryLedger(unittest.TestCase):
                                         "firstEntryEvidence": next_journal, "executionEnabled": False}
                 publish.main()
                 self.assertEqual(collect.call_args.kwargs["entry_comparisons"], pairs)
-                self.assertEqual(publish.paper.read(path)["entryTimingComparison"]["pairs"], pairs)
+                durable = publish.paper.read(path)
+                self.assertEqual(durable["through"], THU.date().isoformat())
+                self.assertEqual(durable["entryTimingComparison"], timing_state)
+                self.assertEqual(durable["entryTimingHealth"]["status"], "carriedForward")
+                self.assertEqual(publish.paper.read(feed)["entryTimingComparison"]["asOf"], WED.date().isoformat())

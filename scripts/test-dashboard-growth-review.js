@@ -21,6 +21,19 @@ test("entry timing shows both dates and prices only as opening observations", ()
   assert.deepEqual(lines({ ...timing, performanceMeasured: true }), []);
 });
 
+test("timing status distinguishes absent, carried, healthy with no prices, and missing market data", () => {
+  const feed = { asOf: "2026-12-21" };
+  const entryTimingComparison = { schema: 1, mode: "sameSignalOpenOnly", executionEnabled: false,
+    performanceMeasured: false, asOf: "2026-12-18", total: 0, waitCalendarDays: 60, commonHorizonYears: 3, recent: [] };
+  const report = (status, counts, asOf = "2026-12-18") => entryTimingLines({ ...feed, entryTimingComparison,
+    entryTimingHealth: { asOf: feed.asOf, status, counts, observationsAsOf: asOf, latestVerifiedOpenSession: asOf } });
+  assert.deepEqual(entryTimingLines({ ...feed, entryTimingComparison }), []);
+  assert.match(report("carriedForward", {})[0], /갱신 실패.*2026-12-18/);
+  assert.equal(report("carriedForward", {}).length, 2);
+  assert.match(report("checkedNoNewObservations", {}, feed.asOf)[0], /새 관측 없음/);
+  assert.match(report("incomplete", { openUnverified: 1, marketClosed: 1 })[0], /거래일 시가 미확인 1건.*공식 휴장 1건/);
+});
+
 test("note work distinguishes missing originals, indexing and interpretation without promoting a price", () => {
   const receipt = "20261116001006";
   const work = { schema: 1, usedForValuation: false, topics: {
