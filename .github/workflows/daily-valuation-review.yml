@@ -19,6 +19,7 @@ on:
           - collect
           - diagnose-originals
           - resume-originals
+          - verify-note-continuation
           - verify-release
       session_date:
         description: "Optional KRX session date (YYYY-MM-DD, collect only)"
@@ -115,7 +116,7 @@ jobs:
           path: ${{ runner.temp }}/growth-valuation-replay/review.json
           retention-days: 30
   diagnose-originals:
-    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals')
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals' || inputs.mode == 'verify-note-continuation')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -136,6 +137,14 @@ jobs:
       - name: Read the next batch using the first pass checkpoint
         if: inputs.mode == 'resume-originals'
         run: python3 -Bu scripts/shadow/probe_growth_originals.py --resume-pass 2 --checkpoint "$RUNNER_TEMP/original-note-progress.json"
+      - name: Reopen an unfinished prior-session filing without publishing
+        if: inputs.mode == 'verify-note-continuation'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          baseline="$RUNNER_TEMP/growth-review-2026-12-16.json"
+          git show 516f97e83074e883c7806ca079efbde00258ee19:data/daily-valuation-review.json > "$baseline"
+          python3 -Bu scripts/shadow/probe_growth_reserved_notes.py --baseline "$baseline" --session 2026-12-17
   verify-release:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-release'
     permissions:

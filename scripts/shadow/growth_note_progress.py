@@ -140,6 +140,62 @@ def continuation_state(old, report, saved, *, attempted, day):
     return "continuityMismatch"
 
 
+def resume_reserved(previous, rows, updates, ledger, day, fetch_original, *, captures=None):
+    """Spend at most one extra original check; never promote evidence or change a valuation."""
+    old = load(previous)
+    parked = list(unfinished(old))
+    if not parked:
+        return {"state": "noUnfinishedDocuments"}
+    eligible = []
+    today = date.fromisoformat(day)
+    for code, receipt, document in parked:
+        report = updates.get(code, {}).get(receipt)
+        saved = ledger.get(code, {}).get("documents", {}).get(receipt)
+        if continuation_state(document, report, saved, attempted=False, day=day) == "resumed":
+            return {"state": "normalQueueResumed"}
+        row = rows.get(code, {})
+        metrics = row.get("metrics") or {}
+        try:
+            seen = date.fromisoformat(old[code]["lastSeenOn"])
+            last = date.fromisoformat(document.get("lastReservedOn") or document["lastIndexedOn"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if (report is None and row.get("dartCorpCode") and 0 <= (today - seen).days <= KEEP_DAYS and last < today and
+                document.get("scope") in {"CFS", "OFS"} and metrics.get("scope") == document["scope"] and
+                receipt in (metrics.get("annualReceipt"), metrics.get("recentReceipt")) and receipt[:8] < day.replace("-", "")):
+            eligible.append((last, code, receipt, document))
+    if not eligible:
+        return {"state": "noEligibleCurrentReceipt"}
+    _, code, receipt, prior = min(eligible, key=lambda entry: entry[:3])
+    result = {"code": code, "receipt": receipt, "previousOffset": prior["offset"],
+              "previousRemaining": prior["total"] - prior["offset"], "clearedForValuation": False}
+    try:
+        item = ((captures or {}).get(code, {}).get("originalDocuments") or {}).get(receipt)
+        if item is None:
+            item = fetch_original(receipt)
+        doc = notes.inspect_item({receipt: item}, receipt, prior["scope"], include_actionable_index=True)
+        proposed, report = advance(doc, prior, day)
+        state = continuation_state(prior, report, proposed, attempted=True, day=day)
+    except (OSError, RuntimeError, KeyError, TypeError, ValueError):
+        report = {"status": "sourceUnavailable", "source": notes.PUBLIC + receipt,
+                  "requiresSemanticReview": True, "clearedForValuation": False}
+        state = "originalUnavailable"
+    issuer = ledger.get(code) or old[code]
+    current = issuer["documents"].copy()
+    if state == "resumed":
+        current[receipt] = proposed
+        issuer = issuer | {"lastSeenOn": day}
+    else:
+        current[receipt] = (current.get(receipt) or prior) | {"lastReservedOn": day}
+        # A changed identity is reported as such; its first page is not published as a continuation.
+        report.pop("page", None)
+        report.update(indexedNow=0, remainingUnindexed=result["previousRemaining"], reservedCheckState=state)
+    ledger[code] = issuer | {"documents": current}
+    updates.setdefault(code, {})[receipt] = report
+    return result | {"state": state, "indexedNow": report["indexedNow"], "remainingUnindexed": report["remainingUnindexed"],
+                     "priorCheckpointReused": state == "resumed", "indexedBefore": report.get("indexedBefore")}
+
+
 def continuity(previous, updates, checkpoint, attempted, day):
     """Report what happened to previously unfinished notes without rescheduling or reading any filing."""
     states, examples = Counter(), []

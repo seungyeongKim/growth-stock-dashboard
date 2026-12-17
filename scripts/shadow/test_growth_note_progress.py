@@ -1,5 +1,6 @@
 from copy import deepcopy
 import unittest
+from unittest.mock import Mock
 
 import growth_note_progress as progress
 from test_build_growth_paper_evidence import original
@@ -21,6 +22,59 @@ def indexed(receipt=RECEIPT, *, changed="", scope="OFS"):
 
 
 class FilingNoteProgress(unittest.TestCase):
+    def reserved_fixture(self):
+        codes = ["000001", "000002"]
+        first, _ = progress.advance(indexed(), None, DAY_ONE)
+        old = {c: {"lastSeenOn": DAY_ONE, "documents": {RECEIPT: deepcopy(first)}} for c in codes}
+        previous = {"executionEnabled": False, "filingNoteCheckpoint": progress.seal(old, DAY_ONE)}
+        rows = {c: {"dartCorpCode": "01234567", "metrics": {"scope": "OFS", "recentReceipt": RECEIPT}} for c in codes}
+        return codes, previous, rows
+
+    def test_reserved_advance_uses_one_original_and_only_the_same_receipt(self):
+        codes, previous, rows = self.reserved_fixture()
+        updates, ledger = {}, progress.load(previous)
+        fetch = Mock(return_value=archive()[RECEIPT])
+        report = progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, fetch)
+        fetch.assert_called_once_with(RECEIPT)
+        self.assertEqual((report["state"], report["code"], report["indexedBefore"], report["indexedNow"],
+                          report["previousRemaining"], report["remainingUnindexed"]), ("resumed", codes[0], 24, 24, 45, 21))
+        self.assertIs(report["priorCheckpointReused"], True)
+        self.assertIs(report["clearedForValuation"], False)
+        self.assertEqual(ledger[codes[1]], progress.load(previous)[codes[1]])
+        report = progress.continuity(previous, updates, progress.seal(ledger, DAY_TWO), set(), DAY_TWO)
+        self.assertEqual(report["states"], {"resumed": 1, "notSelectedThisRun": 1})
+        self.assertEqual(report["indexedItemsThisRun"], 24)
+        self.assertEqual(progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, fetch), {"state": "normalQueueResumed"})
+
+    def test_reserved_rotation_and_identity_change_do_not_advance_or_reuse(self):
+        a, previous, rows = self.reserved_fixture()
+        updates, ledger = {}, progress.load(previous)
+        source = Mock(return_value=archive(changed="<P>정정 내용</P>")[RECEIPT])
+        result = progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, source)
+        self.assertEqual((result["state"], result["indexedNow"], ledger[a[0]]["documents"][RECEIPT]["offset"]),
+                         ("documentOrScopeChanged", 0, 24))
+        checkpoint = progress.seal(ledger, DAY_TWO)
+        previous = previous | {"filingNoteCheckpoint": checkpoint}
+        source.side_effect = OSError("unavailable")
+        updates = {}
+        result = progress.resume_reserved(previous, rows, updates, ledger, "2026-12-17", source)
+        self.assertEqual((result["state"], result["code"]), ("originalUnavailable", a[1]))
+        self.assertEqual(ledger[a[1]]["documents"][RECEIPT]["offset"], 24)
+
+    def test_reserved_skips_replaced_receipts_or_scope_and_does_not_redownload_a_capture(self):
+        codes, previous, rows = self.reserved_fixture()
+        source = Mock(side_effect=AssertionError("no extra request"))
+        rows[codes[0]]["metrics"]["scope"] = "CFS"
+        rows[codes[1]]["metrics"]["recentReceipt"] = "20261117000001"
+        ledger, updates = progress.load(previous), {}
+        report = progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, source)
+        self.assertEqual(report, {"state": "noEligibleCurrentReceipt"})
+        rows[codes[1]]["metrics"]["annualReceipt"] = RECEIPT
+        report = progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, source,
+                                          captures={codes[1]: {"originalDocuments": archive()}})
+        self.assertEqual((report["state"], report["code"]), ("resumed", codes[1]))
+        source.assert_not_called()
+
     def test_restart_reads_the_next_page_not_the_first_page(self):
         doc = indexed()
         first, a = progress.advance(doc, None, DAY_ONE)

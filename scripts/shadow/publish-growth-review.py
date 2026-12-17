@@ -351,10 +351,17 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     cb_coverage = {"eligibleCount": len(cb_codes), "baselineStates": dict(baseline_states), "states": dict(states),
                    "usedForValuation": False}
     print(json.dumps({"stage": "cbRollforward", "session": session_date, **cb_coverage}), flush=True)
+    reserved = None
+    if not follow_scan and not delayed and datetime.now(scan.KST).date() == when.date():
+        native = filings.fetch_original_native if os.environ.get("GITHUB_ACTIONS") == "true" else None
+        reserved = note_progress.resume_reserved(previous, rows, note_updates, note_ledger, session_date,
+            lambda receipt: filings.fetch_original(receipt, when.strftime("%Y%m%d"), scan, key, fetcher=native), captures=new_raw)
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
     out["cbEvidenceCoverage"] = cb_coverage
     out["filingNoteCheckpoint"] = note_progress.seal(note_ledger, session_date)
     continuity = note_progress.continuity(previous, note_updates, out["filingNoteCheckpoint"], set(originals_requested), session_date)
+    if reserved is not None:
+        continuity["reservedContinuation"] = reserved
     out["filingNoteContinuity"] = continuity
     print(json.dumps({"stage": "filingNoteContinuity", "supplement": follow_scan, **continuity}), flush=True)
     for code, items in note_updates.items():

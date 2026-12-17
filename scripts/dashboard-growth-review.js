@@ -410,6 +410,16 @@
     for (const [state, label] of Object.entries(labels)) {
       if (positive(report.states[state])) lines.push(`${label}: ${report.states[state]}건`);
     }
+    const reserved = report.reservedContinuation;
+    if (reserved?.clearedForValuation === false && /^[A-Z0-9]{6}$/.test(reserved.code) && /^[0-9]{14}$/.test(reserved.receipt)) {
+      if (reserved.state === "resumed" && reserved.priorCheckpointReused === true && count(reserved.previousOffset) &&
+          positive(reserved.indexedNow) && count(reserved.remainingUnindexed) &&
+          reserved.previousOffset === reserved.indexedBefore && reserved.previousRemaining === reserved.remainingUnindexed + reserved.indexedNow) {
+        lines.push(`우선 이어읽기 ${reserved.code} · ${reserved.previousOffset} → ${reserved.previousOffset + reserved.indexedNow}번째 · 남은 ${reserved.remainingUnindexed}개`);
+      } else if (reserved.state !== "resumed" && Object.hasOwn(labels, reserved.state)) {
+        lines.push(`우선 확인 ${reserved.code} · ${labels[reserved.state]}`);
+      }
+    }
     return lines;
   }
 

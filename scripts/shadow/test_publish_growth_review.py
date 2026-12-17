@@ -98,6 +98,21 @@ class PublishReview(unittest.TestCase):
             self.assertGreater(next_page["filingNoteContinuity"]["states"]["resumed"], 0)
             self.assertNotIn("continuityMismatch", next_page["filingNoteContinuity"]["states"])
             self.assertNotIn("reviewCeilingWon", next_page["companies"][fresh])
+            other_queue = first_page | {"filingNoteCheckpoint": first_page["filingNoteCheckpoint"] | {
+                "issuers": {second: first_page["filingNoteCheckpoint"]["issuers"][fresh]}}}
+            collector.return_value = {CODE: original_bundle}
+            with (patch.object(publisher.rechecks, "load", return_value={}),
+                  patch.object(publisher.filings, "fetch_original", return_value=many_notes["originalDocuments"][receipt]) as reserve):
+                resumed_only = publisher.collect({"valuationReviews": docket}, POLICY, previous=other_queue)
+                baseline_only = publisher.collect({"valuationReviews": docket}, POLICY)
+            reserve.assert_called_once()
+            summary = resumed_only["filingNoteContinuity"]["reservedContinuation"]
+            self.assertEqual((summary["state"], summary["code"], summary["receipt"], summary["indexedBefore"]),
+                             ("resumed", second, receipt, first_position))
+            self.assertEqual(resumed_only["companies"][CODE], baseline_only["companies"][CODE])
+            self.assertEqual(resumed_only["counts"], baseline_only["counts"])
+            self.assertNotIn("reviewCeilingWon", resumed_only["companies"][second])
+            self.assertEqual(resumed_only["cbEvidenceCoverage"], baseline_only["cbEvidenceCoverage"])
             late_code = "123459"
             listing["KOSDAQ"][late_code] = {"code": late_code, "market": "KOSDAQ", "name": "Late"}
             fresh_scan = scan_fixture([(int(fresh), True), (int(late_code), True)])

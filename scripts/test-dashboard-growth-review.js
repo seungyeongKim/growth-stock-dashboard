@@ -144,6 +144,11 @@ test("filing continuation distinguishes verified progress, wait, and failures", 
   assert.match(lines[4], /불일치: 1건/);
   assert.deepEqual(report({ ...audit, asOf: "2026-01-01" }), []);
   assert.deepEqual(report({ ...audit, executionEnabled: true }), []);
+  const reservedContinuation = { state: "resumed", code: "000660", receipt: "20260317000635", previousOffset: 24,
+    indexedBefore: 24, indexedNow: 24, previousRemaining: 45, remainingUnindexed: 21,
+    clearedForValuation: false, priorCheckpointReused: true };
+  assert.match(report({ ...audit, reservedContinuation }).at(-1), /000660.*24.*48.*21개/);
+  assert.deepEqual(report({ ...audit, reservedContinuation: { ...reservedContinuation, indexedBefore: 1 } }), lines);
 });
 
 test("first-entry evidence shows an observed opening, never a fill or performance", () => {
