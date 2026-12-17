@@ -2,12 +2,22 @@ name: Historical growth criteria backtest
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        default: cohort
+        options: [cohort, historical-board-evidence]
+      sample_limit:
+        description: "Optional per-cohort original-filing limit for a read-only trial"
+        type: number
+        default: 0
 
 permissions:
   contents: read
 
 jobs:
   cohort:
+    if: inputs.mode != 'historical-board-evidence'
     runs-on: ubuntu-latest
     timeout-minutes: 24
     strategy:
@@ -26,3 +36,40 @@ jobs:
           name: historical-growth-${{ matrix.year }}
           path: historical/cohort-${{ matrix.year }}.json
           if-no-files-found: error
+  historical-board-evidence:
+    if: inputs.mode == 'historical-board-evidence'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2016, 2019, 2021]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify listing evidence contract
+        run: python3 -B -m unittest discover -s scripts -p test_collect_historical_growth_boards.py
+      - name: Reopen historical filings without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          YEAR: ${{ matrix.year }}
+          LIMIT: ${{ inputs.sample_limit }}
+        run: |
+          dir="$RUNNER_TEMP/historical-board-evidence"
+          gh run download 45557103694 --repo "$GITHUB_REPOSITORY" --name "historical-growth-$YEAR" --dir "$dir"
+          args=()
+          if [[ "$LIMIT" != "0" ]]; then args+=(--sample-limit "$LIMIT"); fi
+          python3 -Bu scripts/collect_historical_growth_boards.py "$dir/cohort-$YEAR.json" \
+            --output "$dir/boards-$YEAR.json" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-growth-boards-${{ matrix.year }}
+          path: ${{ runner.temp }}/historical-board-evidence/boards-${{ matrix.year }}.json
+          if-no-files-found: error
+          retention-days: 30
