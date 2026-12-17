@@ -1,0 +1,16 @@
+{
+  "basis": "Regular-session unadjusted opens in KRW. Npay daily quote API and Yahoo Finance daily charts agreed on the dates, open, high, low, close and volume. No reinvested distributions.",
+  "checkedOn": "2026-12-17",
+  "069500": {
+    "naverSource": "https://m.stock.naver.com/domestic/stock/069500/price",
+    "yahooSource": "https://finance.yahoo.com/quote/069500.KS/history/",
+    "2023-11-21": {"naverOpen": 33730, "yahooOpen": 33730},
+    "2026-11-20": {"naverOpen": 77370, "yahooOpen": 77370}
+  },
+  "229200": {
+    "naverSource": "https://m.stock.naver.com/domestic/stock/229200/price",
+    "yahooSource": "https://finance.yahoo.com/quote/229200.KS/history/",
+    "2023-11-21": {"naverOpen": 12945, "yahooOpen": 12945},
+    "2026-11-20": {"naverOpen": 10820, "yahooOpen": 10820}
+  }
+}

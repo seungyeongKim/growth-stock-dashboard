@@ -1,0 +1,1590 @@
+{
+  "mode": "growthStrategyValidationResearchOnly",
+  "executionEnabled": false,
+  "selection": {
+    "sourceRun": "https://github.com/seungyeongKim/growth-stock-dashboard/actions/runs/45557103694",
+    "archivedIndustryLabelsOnly": true,
+    "inputs": {
+      "2016": "109028ed93eb263f839b352030a339ab0f853473f00f309835efa8a7f9f05edb",
+      "2019": "e7b14ca0e7321e2cb7fa5627c94c3135231b62d97e3db99d81f315229d52db2a",
+      "2021": "35a6b7961eb7f15524085d9ea123411136da7cb7146169bb091c5cf01a4776dd"
+    },
+    "rule": "One seat per shared cohort, board, scope, archived industry and revenue cell of two or more. No eligible composite means abstain.",
+    "primary": {
+      "maxRevenueRatio": 2.0,
+      "eligibleForGroupComparison": 547,
+      "outsideComparison": {
+        "noSameGroupSizePeer": 573
+      },
+      "knownGrowthOutsideComparison": 116,
+      "knownGrowthWithinComparison": 122,
+      "groupsWithNoCompositePass": 173,
+      "methods": {
+        "salesGrowthOnly": {
+          "availableSlots": 202,
+          "selected": 202,
+          "abstained": 0,
+          "hits": 43,
+          "missesAmongPicked": 149,
+          "outcomeUnknown": 10,
+          "missedKnownGrowthWithinComparison": 79
+        },
+        "operatingMarginOnly": {
+          "availableSlots": 202,
+          "selected": 202,
+          "abstained": 0,
+          "hits": 38,
+          "missesAmongPicked": 151,
+          "outcomeUnknown": 13,
+          "missedKnownGrowthWithinComparison": 84
+        },
+        "compositeFinancialGate": {
+          "availableSlots": 202,
+          "selected": 29,
+          "abstained": 173,
+          "hits": 6,
+          "missesAmongPicked": 22,
+          "outcomeUnknown": 1,
+          "missedKnownGrowthWithinComparison": 116
+        }
+      },
+      "growthHitsWhereCompositeAbstained": {
+        "salesGrowthOnly": 34,
+        "operatingMarginOnly": 32
+      },
+      "cohorts": {
+        "2016": {
+          "salesGrowthOnly": {
+            "availableSlots": 58,
+            "selected": 58,
+            "abstained": 0,
+            "hits": 8,
+            "missesAmongPicked": 46,
+            "outcomeUnknown": 4
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 58,
+            "selected": 58,
+            "abstained": 0,
+            "hits": 4,
+            "missesAmongPicked": 50,
+            "outcomeUnknown": 4
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 58,
+            "selected": 10,
+            "abstained": 48,
+            "hits": 2,
+            "missesAmongPicked": 7,
+            "outcomeUnknown": 1
+          }
+        },
+        "2019": {
+          "salesGrowthOnly": {
+            "availableSlots": 66,
+            "selected": 66,
+            "abstained": 0,
+            "hits": 25,
+            "missesAmongPicked": 38,
+            "outcomeUnknown": 3
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 66,
+            "selected": 66,
+            "abstained": 0,
+            "hits": 23,
+            "missesAmongPicked": 38,
+            "outcomeUnknown": 5
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 66,
+            "selected": 10,
+            "abstained": 56,
+            "hits": 4,
+            "missesAmongPicked": 6,
+            "outcomeUnknown": 0
+          }
+        },
+        "2021": {
+          "salesGrowthOnly": {
+            "availableSlots": 78,
+            "selected": 78,
+            "abstained": 0,
+            "hits": 10,
+            "missesAmongPicked": 65,
+            "outcomeUnknown": 3
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 78,
+            "selected": 78,
+            "abstained": 0,
+            "hits": 11,
+            "missesAmongPicked": 63,
+            "outcomeUnknown": 4
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 78,
+            "selected": 9,
+            "abstained": 69,
+            "hits": 0,
+            "missesAmongPicked": 9,
+            "outcomeUnknown": 0
+          }
+        }
+      },
+      "growthExamplesWhereCompositeAbstained": [
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2016,
+          "code": "017890",
+          "name": "한국알콜",
+          "baselineReceipt": "20161114000675",
+          "outcome": {
+            "hit": true,
+            "receipt": "20191114000991",
+            "salesCagrPct": 14.72,
+            "operatingCagrPct": 14.06
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2016,
+          "code": "017890",
+          "name": "한국알콜",
+          "baselineReceipt": "20161114000675",
+          "outcome": {
+            "hit": true,
+            "receipt": "20191114000991",
+            "salesCagrPct": 14.72,
+            "operatingCagrPct": 14.06
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2016,
+          "code": "080220",
+          "name": "제주반도체",
+          "baselineReceipt": "20161114001673",
+          "outcome": {
+            "hit": true,
+            "receipt": "20191114000419",
+            "salesCagrPct": 44.52,
+            "operatingCagrPct": 78.61
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2016,
+          "code": "064260",
+          "name": "다날",
+          "baselineReceipt": "20161114000291",
+          "outcome": {
+            "hit": true,
+            "receipt": "20191114000183",
+            "salesCagrPct": 13.76,
+            "operatingCagrPct": 81.72
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2016,
+          "code": "105740",
+          "name": "디케이락",
+          "baselineReceipt": "20161114001081",
+          "outcome": {
+            "hit": true,
+            "receipt": "20191114000967",
+            "salesCagrPct": 11.92,
+            "operatingCagrPct": 41.58
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2016,
+          "code": "138080",
+          "name": "오이솔루션",
+          "baselineReceipt": "20161111000204",
+          "outcome": {
+            "hit": true,
+            "receipt": "20191114000750",
+            "salesCagrPct": 46.54,
+            "operatingCagrPct": 512.14
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "081150",
+          "name": "티플랙스",
+          "baselineReceipt": "20191114001485",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114002513",
+            "salesCagrPct": 24.66,
+            "operatingCagrPct": 86.76
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "128660",
+          "name": "피제이메탈",
+          "baselineReceipt": "20191114001740",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001483",
+            "salesCagrPct": 25.01,
+            "operatingCagrPct": 37.01
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "031330",
+          "name": "에스에이엠티",
+          "baselineReceipt": "20191114001307",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001486",
+            "salesCagrPct": 26.64,
+            "operatingCagrPct": 33.84
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "031330",
+          "name": "에스에이엠티",
+          "baselineReceipt": "20191114001307",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001486",
+            "salesCagrPct": 26.64,
+            "operatingCagrPct": 33.84
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "048910",
+          "name": "대원미디어",
+          "baselineReceipt": "20191113000220",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000644",
+            "salesCagrPct": 20.34,
+            "operatingCagrPct": 65.36
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "048910",
+          "name": "대원미디어",
+          "baselineReceipt": "20191113000220",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000644",
+            "salesCagrPct": 20.34,
+            "operatingCagrPct": 65.36
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "121600",
+          "name": "나노신소재",
+          "baselineReceipt": "20191112000319",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001246",
+            "salesCagrPct": 18.08,
+            "operatingCagrPct": 50.29
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "119610",
+          "name": "인터로조",
+          "baselineReceipt": "20191114001153",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114002410",
+            "salesCagrPct": 10.71,
+            "operatingCagrPct": 11.51
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "119610",
+          "name": "인터로조",
+          "baselineReceipt": "20191114001153",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114002410",
+            "salesCagrPct": 10.71,
+            "operatingCagrPct": 11.51
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "206640",
+          "name": "바디텍메드",
+          "baselineReceipt": "20191113000202",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000517",
+            "salesCagrPct": 18.43,
+            "operatingCagrPct": 17.83
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "206640",
+          "name": "바디텍메드",
+          "baselineReceipt": "20191113000202",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000517",
+            "salesCagrPct": 18.43,
+            "operatingCagrPct": 17.83
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "006620",
+          "name": "동구바이오제약",
+          "baselineReceipt": "20191114001564",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000902",
+            "salesCagrPct": 17.71,
+            "operatingCagrPct": 60.17
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "085910",
+          "name": "네오티스",
+          "baselineReceipt": "20191114000250",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000615",
+            "salesCagrPct": 28.26,
+            "operatingCagrPct": 85.52
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "067570",
+          "name": "엔브이에이치코리아",
+          "baselineReceipt": "20191114000173",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000430",
+            "salesCagrPct": 14.44,
+            "operatingCagrPct": 29.67
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "067570",
+          "name": "엔브이에이치코리아",
+          "baselineReceipt": "20191114000173",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000430",
+            "salesCagrPct": 14.44,
+            "operatingCagrPct": 29.67
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "033100",
+          "name": "제룡전기",
+          "baselineReceipt": "20191113000112",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221111000024",
+            "salesCagrPct": 20.31,
+            "operatingCagrPct": 39.41
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "098120",
+          "name": "마이크로컨텍솔",
+          "baselineReceipt": "20191114001216",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000956",
+            "salesCagrPct": 23.79,
+            "operatingCagrPct": 263.64
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "045300",
+          "name": "성우테크론",
+          "baselineReceipt": "20191114000066",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000553",
+            "salesCagrPct": 12.03,
+            "operatingCagrPct": 36.16
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "038460",
+          "name": "바이오스마트",
+          "baselineReceipt": "20191114001643",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001166",
+            "salesCagrPct": 34.76,
+            "operatingCagrPct": 25.25
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "219130",
+          "name": "타이거일렉",
+          "baselineReceipt": "20191114001843",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001259",
+            "salesCagrPct": 21.39,
+            "operatingCagrPct": 149.56
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "219130",
+          "name": "타이거일렉",
+          "baselineReceipt": "20191114001843",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001259",
+            "salesCagrPct": 21.39,
+            "operatingCagrPct": 149.56
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "125210",
+          "name": "아모그린텍",
+          "baselineReceipt": "20191114000661",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000434",
+            "salesCagrPct": 13.33,
+            "operatingCagrPct": 49.46
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "058470",
+          "name": "리노공업",
+          "baselineReceipt": "20191113000182",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000126",
+            "salesCagrPct": 31.47,
+            "operatingCagrPct": 39.66
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "064290",
+          "name": "인텍플러스",
+          "baselineReceipt": "20191114002190",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001414",
+            "salesCagrPct": 48.01,
+            "operatingCagrPct": 78.8
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "071280",
+          "name": "로체시스템즈",
+          "baselineReceipt": "20191114000868",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000552",
+            "salesCagrPct": 23.33,
+            "operatingCagrPct": 86.62
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "241790",
+          "name": "티이엠씨씨엔에스",
+          "baselineReceipt": "20191112000312",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221107000006",
+            "salesCagrPct": 28.38,
+            "operatingCagrPct": 25.56
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "083450",
+          "name": "GST",
+          "baselineReceipt": "20191114000156",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000136",
+            "salesCagrPct": 25.59,
+            "operatingCagrPct": 44.02
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "008370",
+          "name": "원풍",
+          "baselineReceipt": "20191114000476",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000127",
+            "salesCagrPct": 10.65,
+            "operatingCagrPct": 66.37
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "052900",
+          "name": "KX하이텍",
+          "baselineReceipt": "20191114001495",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001995",
+            "salesCagrPct": 39.61,
+            "operatingCagrPct": 39.02
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "071090",
+          "name": "하이스틸",
+          "baselineReceipt": "20191113000544",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221111000629",
+            "salesCagrPct": 11.48,
+            "operatingCagrPct": 77.48
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "009160",
+          "name": "SIMPAC",
+          "baselineReceipt": "20191114002298",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221111000762",
+            "salesCagrPct": 15.76,
+            "operatingCagrPct": 89.13
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "009160",
+          "name": "SIMPAC",
+          "baselineReceipt": "20191114002298",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221111000762",
+            "salesCagrPct": 15.76,
+            "operatingCagrPct": 89.13
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "004560",
+          "name": "현대비앤지스틸",
+          "baselineReceipt": "20191114001698",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221111000795",
+            "salesCagrPct": 21.07,
+            "operatingCagrPct": 24.38
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "004560",
+          "name": "현대비앤지스틸",
+          "baselineReceipt": "20191114001698",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221111000795",
+            "salesCagrPct": 21.07,
+            "operatingCagrPct": 24.38
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "002310",
+          "name": "아세아제지",
+          "baselineReceipt": "20191114001562",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114001305",
+            "salesCagrPct": 13.72,
+            "operatingCagrPct": 14.48
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "008490",
+          "name": "서흥",
+          "baselineReceipt": "20191113000301",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221111000836",
+            "salesCagrPct": 13.32,
+            "operatingCagrPct": 12.66
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "092220",
+          "name": "KEC",
+          "baselineReceipt": "20191114001855",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000442",
+            "salesCagrPct": 10.48,
+            "operatingCagrPct": 170.48
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "111770",
+          "name": "영원무역",
+          "baselineReceipt": "20191114001288",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000369",
+            "salesCagrPct": 16.14,
+            "operatingCagrPct": 45.89
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2019,
+          "code": "015230",
+          "name": "대창단조",
+          "baselineReceipt": "20191114001795",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221111000414",
+            "salesCagrPct": 11.85,
+            "operatingCagrPct": 34.92
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2019,
+          "code": "033530",
+          "name": "SJG세종",
+          "baselineReceipt": "20191114000809",
+          "outcome": {
+            "hit": true,
+            "receipt": "20221114000959",
+            "salesCagrPct": 15.47,
+            "operatingCagrPct": 89.78
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "002290",
+          "name": "삼일기업공사",
+          "baselineReceipt": "20211115000527",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114000823",
+            "salesCagrPct": 14.23,
+            "operatingCagrPct": 10.11
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "002290",
+          "name": "삼일기업공사",
+          "baselineReceipt": "20211115000527",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114000823",
+            "salesCagrPct": 14.23,
+            "operatingCagrPct": 10.11
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "226340",
+          "name": "본느",
+          "baselineReceipt": "20211115001481",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114001694",
+            "salesCagrPct": 10.07,
+            "operatingCagrPct": 117.37
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "018290",
+          "name": "브이티",
+          "baselineReceipt": "20211112000592",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114002071",
+            "salesCagrPct": 30.65,
+            "operatingCagrPct": 69.62
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "036670",
+          "name": "삼양케이씨아이",
+          "baselineReceipt": "20211115001776",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241113000408",
+            "salesCagrPct": 13.56,
+            "operatingCagrPct": 13.33
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "025880",
+          "name": "케이씨피드",
+          "baselineReceipt": "20211112000958",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114002969",
+            "salesCagrPct": 11.37,
+            "operatingCagrPct": 29.16
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "025880",
+          "name": "케이씨피드",
+          "baselineReceipt": "20211112000958",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114002969",
+            "salesCagrPct": 11.37,
+            "operatingCagrPct": 29.16
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "158430",
+          "name": "아톤",
+          "baselineReceipt": "20211115000218",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114000325",
+            "salesCagrPct": 12.36,
+            "operatingCagrPct": 19.16
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "054950",
+          "name": "제이브이엠",
+          "baselineReceipt": "20211112000628",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114001289",
+            "salesCagrPct": 12.25,
+            "operatingCagrPct": 36.45
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "290120",
+          "name": "DH오토리드",
+          "baselineReceipt": "20211115000935",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114001219",
+            "salesCagrPct": 16.24,
+            "operatingCagrPct": 26.25
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "038460",
+          "name": "바이오스마트",
+          "baselineReceipt": "20211115001400",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114002640",
+            "salesCagrPct": 36.98,
+            "operatingCagrPct": 22.87
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "052420",
+          "name": "오성첨단소재",
+          "baselineReceipt": "20211112000928",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114001368",
+            "salesCagrPct": 16.91,
+            "operatingCagrPct": 64.65
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "003230",
+          "name": "삼양식품",
+          "baselineReceipt": "20211115002391",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114001621",
+            "salesCagrPct": 40.62,
+            "operatingCagrPct": 80.35
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "161890",
+          "name": "한국콜마",
+          "baselineReceipt": "20211115001620",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114001418",
+            "salesCagrPct": 16.28,
+            "operatingCagrPct": 39.59
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "192820",
+          "name": "코스맥스",
+          "baselineReceipt": "20211115001389",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114001836",
+            "salesCagrPct": 11.18,
+            "operatingCagrPct": 13.73
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "010690",
+          "name": "화신",
+          "baselineReceipt": "20211115001884",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114001871",
+            "salesCagrPct": 11.38,
+            "operatingCagrPct": 33.58
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "010100",
+          "name": "한국무브넥스",
+          "baselineReceipt": "20211115000120",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114000481",
+            "salesCagrPct": 17.25,
+            "operatingCagrPct": 32.47
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "090460",
+          "name": "비에이치",
+          "baselineReceipt": "20211115000071",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114000751",
+            "salesCagrPct": 25.89,
+            "operatingCagrPct": 49.46
+          }
+        },
+        {
+          "method": "salesGrowthOnly",
+          "cohort": 2021,
+          "code": "009200",
+          "name": "무림페이퍼",
+          "baselineReceipt": "20211115001135",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114002570",
+            "salesCagrPct": 11.37,
+            "operatingCagrPct": 57.7
+          }
+        },
+        {
+          "method": "operatingMarginOnly",
+          "cohort": 2021,
+          "code": "009200",
+          "name": "무림페이퍼",
+          "baselineReceipt": "20211115001135",
+          "outcome": {
+            "hit": true,
+            "receipt": "20241114002570",
+            "salesCagrPct": 11.37,
+            "operatingCagrPct": 57.7
+          }
+        }
+      ]
+    },
+    "sizeSensitivity": [
+      {
+        "maxRevenueRatio": 1.5,
+        "eligibleForGroupComparison": 428,
+        "outsideComparison": {
+          "noSameGroupSizePeer": 692
+        },
+        "knownGrowthOutsideComparison": 136,
+        "knownGrowthWithinComparison": 102,
+        "groupsWithNoCompositePass": 156,
+        "methods": {
+          "salesGrowthOnly": {
+            "availableSlots": 176,
+            "selected": 176,
+            "abstained": 0,
+            "hits": 41,
+            "missesAmongPicked": 127,
+            "outcomeUnknown": 8,
+            "missedKnownGrowthWithinComparison": 61
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 176,
+            "selected": 176,
+            "abstained": 0,
+            "hits": 38,
+            "missesAmongPicked": 127,
+            "outcomeUnknown": 11,
+            "missedKnownGrowthWithinComparison": 64
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 176,
+            "selected": 20,
+            "abstained": 156,
+            "hits": 6,
+            "missesAmongPicked": 13,
+            "outcomeUnknown": 1,
+            "missedKnownGrowthWithinComparison": 96
+          }
+        },
+        "growthHitsWhereCompositeAbstained": {
+          "operatingMarginOnly": 33,
+          "salesGrowthOnly": 35
+        },
+        "cohorts": {
+          "2016": {
+            "salesGrowthOnly": {
+              "availableSlots": 57,
+              "selected": 57,
+              "abstained": 0,
+              "hits": 7,
+              "missesAmongPicked": 46,
+              "outcomeUnknown": 4
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 57,
+              "selected": 57,
+              "abstained": 0,
+              "hits": 6,
+              "missesAmongPicked": 47,
+              "outcomeUnknown": 4
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 57,
+              "selected": 9,
+              "abstained": 48,
+              "hits": 2,
+              "missesAmongPicked": 6,
+              "outcomeUnknown": 1
+            }
+          },
+          "2019": {
+            "salesGrowthOnly": {
+              "availableSlots": 54,
+              "selected": 54,
+              "abstained": 0,
+              "hits": 23,
+              "missesAmongPicked": 28,
+              "outcomeUnknown": 3
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 54,
+              "selected": 54,
+              "abstained": 0,
+              "hits": 20,
+              "missesAmongPicked": 30,
+              "outcomeUnknown": 4
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 54,
+              "selected": 5,
+              "abstained": 49,
+              "hits": 3,
+              "missesAmongPicked": 2,
+              "outcomeUnknown": 0
+            }
+          },
+          "2021": {
+            "salesGrowthOnly": {
+              "availableSlots": 65,
+              "selected": 65,
+              "abstained": 0,
+              "hits": 11,
+              "missesAmongPicked": 53,
+              "outcomeUnknown": 1
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 65,
+              "selected": 65,
+              "abstained": 0,
+              "hits": 12,
+              "missesAmongPicked": 50,
+              "outcomeUnknown": 3
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 65,
+              "selected": 6,
+              "abstained": 59,
+              "hits": 1,
+              "missesAmongPicked": 5,
+              "outcomeUnknown": 0
+            }
+          }
+        }
+      },
+      {
+        "maxRevenueRatio": 3.0,
+        "eligibleForGroupComparison": 644,
+        "outsideComparison": {
+          "noSameGroupSizePeer": 476
+        },
+        "knownGrowthOutsideComparison": 91,
+        "knownGrowthWithinComparison": 147,
+        "groupsWithNoCompositePass": 192,
+        "methods": {
+          "salesGrowthOnly": {
+            "availableSlots": 222,
+            "selected": 222,
+            "abstained": 0,
+            "hits": 46,
+            "missesAmongPicked": 168,
+            "outcomeUnknown": 8,
+            "missedKnownGrowthWithinComparison": 101
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 222,
+            "selected": 222,
+            "abstained": 0,
+            "hits": 48,
+            "missesAmongPicked": 160,
+            "outcomeUnknown": 14,
+            "missedKnownGrowthWithinComparison": 99
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 222,
+            "selected": 30,
+            "abstained": 192,
+            "hits": 7,
+            "missesAmongPicked": 22,
+            "outcomeUnknown": 1,
+            "missedKnownGrowthWithinComparison": 140
+          }
+        },
+        "growthHitsWhereCompositeAbstained": {
+          "operatingMarginOnly": 42,
+          "salesGrowthOnly": 37
+        },
+        "cohorts": {
+          "2016": {
+            "salesGrowthOnly": {
+              "availableSlots": 71,
+              "selected": 71,
+              "abstained": 0,
+              "hits": 9,
+              "missesAmongPicked": 60,
+              "outcomeUnknown": 2
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 71,
+              "selected": 71,
+              "abstained": 0,
+              "hits": 7,
+              "missesAmongPicked": 59,
+              "outcomeUnknown": 5
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 71,
+              "selected": 11,
+              "abstained": 60,
+              "hits": 2,
+              "missesAmongPicked": 8,
+              "outcomeUnknown": 1
+            }
+          },
+          "2019": {
+            "salesGrowthOnly": {
+              "availableSlots": 68,
+              "selected": 68,
+              "abstained": 0,
+              "hits": 25,
+              "missesAmongPicked": 40,
+              "outcomeUnknown": 3
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 68,
+              "selected": 68,
+              "abstained": 0,
+              "hits": 23,
+              "missesAmongPicked": 41,
+              "outcomeUnknown": 4
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 68,
+              "selected": 9,
+              "abstained": 59,
+              "hits": 4,
+              "missesAmongPicked": 5,
+              "outcomeUnknown": 0
+            }
+          },
+          "2021": {
+            "salesGrowthOnly": {
+              "availableSlots": 83,
+              "selected": 83,
+              "abstained": 0,
+              "hits": 12,
+              "missesAmongPicked": 68,
+              "outcomeUnknown": 3
+            },
+            "operatingMarginOnly": {
+              "availableSlots": 83,
+              "selected": 83,
+              "abstained": 0,
+              "hits": 18,
+              "missesAmongPicked": 60,
+              "outcomeUnknown": 5
+            },
+            "compositeFinancialGate": {
+              "availableSlots": 83,
+              "selected": 10,
+              "abstained": 73,
+              "hits": 1,
+              "missesAmongPicked": 9,
+              "outcomeUnknown": 0
+            }
+          }
+        }
+      }
+    ],
+    "deduplicatedIssuers": {
+      "maxRevenueRatio": 2.0,
+      "eligibleForGroupComparison": 380,
+      "outsideComparison": {
+        "noSameGroupSizePeer": 483
+      },
+      "knownGrowthOutsideComparison": 92,
+      "knownGrowthWithinComparison": 81,
+      "groupsWithNoCompositePass": 120,
+      "methods": {
+        "salesGrowthOnly": {
+          "availableSlots": 145,
+          "selected": 145,
+          "abstained": 0,
+          "hits": 29,
+          "missesAmongPicked": 108,
+          "outcomeUnknown": 8,
+          "missedKnownGrowthWithinComparison": 52
+        },
+        "operatingMarginOnly": {
+          "availableSlots": 145,
+          "selected": 145,
+          "abstained": 0,
+          "hits": 27,
+          "missesAmongPicked": 109,
+          "outcomeUnknown": 9,
+          "missedKnownGrowthWithinComparison": 54
+        },
+        "compositeFinancialGate": {
+          "availableSlots": 145,
+          "selected": 25,
+          "abstained": 120,
+          "hits": 6,
+          "missesAmongPicked": 18,
+          "outcomeUnknown": 1,
+          "missedKnownGrowthWithinComparison": 75
+        }
+      },
+      "growthHitsWhereCompositeAbstained": {
+        "salesGrowthOnly": 21,
+        "operatingMarginOnly": 21
+      },
+      "cohorts": {
+        "2016": {
+          "salesGrowthOnly": {
+            "availableSlots": 58,
+            "selected": 58,
+            "abstained": 0,
+            "hits": 8,
+            "missesAmongPicked": 46,
+            "outcomeUnknown": 4
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 58,
+            "selected": 58,
+            "abstained": 0,
+            "hits": 4,
+            "missesAmongPicked": 50,
+            "outcomeUnknown": 4
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 58,
+            "selected": 10,
+            "abstained": 48,
+            "hits": 2,
+            "missesAmongPicked": 7,
+            "outcomeUnknown": 1
+          }
+        },
+        "2019": {
+          "salesGrowthOnly": {
+            "availableSlots": 46,
+            "selected": 46,
+            "abstained": 0,
+            "hits": 16,
+            "missesAmongPicked": 27,
+            "outcomeUnknown": 3
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 46,
+            "selected": 46,
+            "abstained": 0,
+            "hits": 17,
+            "missesAmongPicked": 26,
+            "outcomeUnknown": 3
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 46,
+            "selected": 8,
+            "abstained": 38,
+            "hits": 4,
+            "missesAmongPicked": 4,
+            "outcomeUnknown": 0
+          }
+        },
+        "2021": {
+          "salesGrowthOnly": {
+            "availableSlots": 41,
+            "selected": 41,
+            "abstained": 0,
+            "hits": 5,
+            "missesAmongPicked": 35,
+            "outcomeUnknown": 1
+          },
+          "operatingMarginOnly": {
+            "availableSlots": 41,
+            "selected": 41,
+            "abstained": 0,
+            "hits": 6,
+            "missesAmongPicked": 33,
+            "outcomeUnknown": 2
+          },
+          "compositeFinancialGate": {
+            "availableSlots": 41,
+            "selected": 7,
+            "abstained": 34,
+            "hits": 0,
+            "missesAmongPicked": 7,
+            "outcomeUnknown": 0
+          }
+        }
+      }
+    }
+  },
+  "exactEntryEvidence": {
+    "companyDayCounts": {
+      "held": 58,
+      "aboveCeiling": 2
+    },
+    "uniquePricedIssuers": 1,
+    "sameDateCloseSignals": 0,
+    "nextSessionsVerified": 0,
+    "executedOrders": 0,
+    "comparableReturns": null,
+    "returnStatus": "noObservedCloseSignal",
+    "publications": [
+      {
+        "session": "2026-12-10",
+        "source": "52a5f327a436d4fae7ed02fb81b744ac5e622c23",
+        "timing": "notFirstDailyPublication"
+      },
+      {
+        "session": "2026-12-14",
+        "source": "e11bde0df6259910061a9f64ed89b62322ef9452",
+        "timing": "backfill",
+        "collectedAt": "2026-12-15T09:33:36+09:00",
+        "counts": {
+          "held": 20
+        },
+        "priced": []
+      },
+      {
+        "session": "2026-12-15",
+        "source": "1933aa4c23268d94ac27d7cf4ddf2455de9acabe",
+        "timing": "sameDate",
+        "collectedAt": "2026-12-15T21:43:27+09:00",
+        "counts": {
+          "held": 19,
+          "aboveCeiling": 1
+        },
+        "priced": [
+          {
+            "code": "005690",
+            "name": "파미셀",
+            "closeWon": 9280,
+            "reviewCeilingWon": 2400,
+            "state": "aboveCeiling"
+          }
+        ]
+      },
+      {
+        "session": "2026-12-16",
+        "source": "516f97e83074e883c7806ca079efbde00258ee19",
+        "timing": "sameDate",
+        "collectedAt": "2026-12-16T21:42:43+09:00",
+        "counts": {
+          "held": 19,
+          "aboveCeiling": 1
+        },
+        "priced": [
+          {
+            "code": "005690",
+            "name": "파미셀",
+            "closeWon": 9320,
+            "reviewCeilingWon": 2400,
+            "state": "aboveCeiling"
+          }
+        ]
+      }
+    ]
+  },
+  "firstEntryProxy": {
+    "proxyOnly": true,
+    "caseCount": 9,
+    "common": 8,
+    "priceWaitFills": 3,
+    "buyFirst": {
+      "n": 8,
+      "meanPct": -7.42,
+      "medianPct": -18.68
+    },
+    "waitForPrice": {
+      "n": 8,
+      "meanPct": 6.22,
+      "medianPct": 0.0
+    },
+    "waitMinusBuyWithoutOneCasePp": [
+      7.65,
+      20.27
+    ],
+    "sameDatesWithVerifiedETF": {
+      "buyFirst": {
+        "n": 7,
+        "meanPct": -2.26,
+        "medianPct": -14.75
+      },
+      "waitForPrice": {
+        "n": 7,
+        "meanPct": 7.11,
+        "medianPct": 0
+      },
+      "benchmarkETF": {
+        "n": 7,
+        "meanPct": 45.34,
+        "medianPct": -16.83
+      }
+    },
+    "limitations": "Fixed basic EPS proxy, no distributions/taxes, does not establish current policy fills or performance.",
+    "rows": [
+      {
+        "code": "010040",
+        "name": "한국내화",
+        "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114001304",
+        "status": "proxyOnly",
+        "market": "Y",
+        "buyFirst": -55.56,
+        "waitForPrice": 0,
+        "benchmarkETF": 128.23633,
+        "waitFill": null,
+        "buyDrawdownPct": -57.32,
+        "waitDrawdownPct": 0
+      },
+      {
+        "code": "300720",
+        "name": "한일시멘트",
+        "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114002188",
+        "status": "proxyOnly",
+        "market": "Y",
+        "buyFirst": 20.22,
+        "waitForPrice": 25.67,
+        "benchmarkETF": 128.23633,
+        "waitFill": "2024-01-05",
+        "buyDrawdownPct": -38.69,
+        "waitDrawdownPct": -38.69
+      },
+      {
+        "code": "373220",
+        "name": "LG에너지솔루션",
+        "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114001430",
+        "status": "notComparable"
+      },
+      {
+        "code": "037270",
+        "name": "YG PLUS",
+        "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114001124",
+        "status": "proxyOnly",
+        "market": "Y",
+        "buyFirst": -22.6,
+        "waitForPrice": 0,
+        "benchmarkETF": 128.23633,
+        "waitFill": null,
+        "buyDrawdownPct": -73.31,
+        "waitDrawdownPct": 0
+      },
+      {
+        "code": "050890",
+        "name": "쏠리드",
+        "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114002043",
+        "status": "proxyOnly",
+        "market": "K",
+        "buyFirst": 32.78,
+        "waitForPrice": 0,
+        "benchmarkETF": -16.83248,
+        "waitFill": null,
+        "buyDrawdownPct": -60.85,
+        "waitDrawdownPct": 0
+      },
+      {
+        "code": "063440",
+        "name": "SM Life Design",
+        "filing": "https://kind.krx.co.kr/external/2023/11/07/000395/20231107000756/11013.htm",
+        "status": "proxyOnly",
+        "market": null,
+        "buyFirst": -43.55,
+        "waitForPrice": 0,
+        "benchmarkETF": null,
+        "waitFill": null,
+        "buyDrawdownPct": -51.97,
+        "waitDrawdownPct": 0
+      },
+      {
+        "code": "065510",
+        "name": "휴비츠",
+        "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231113000693",
+        "status": "proxyOnly",
+        "market": "K",
+        "buyFirst": -57.58,
+        "waitForPrice": -57.58,
+        "benchmarkETF": -16.83248,
+        "waitFill": "2023-11-21",
+        "buyDrawdownPct": -70.1,
+        "waitDrawdownPct": -70.1
+      },
+      {
+        "code": "122870",
+        "name": "와이지엔터테인먼트",
+        "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114001046",
+        "status": "proxyOnly",
+        "market": "K",
+        "buyFirst": -14.75,
+        "waitForPrice": 0,
+        "benchmarkETF": -16.83248,
+        "waitFill": null,
+        "buyDrawdownPct": -65.5,
+        "waitDrawdownPct": 0
+      },
+      {
+        "code": "032940",
+        "name": "원익",
+        "filing": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231114000660",
+        "status": "proxyOnly",
+        "market": "K",
+        "buyFirst": 81.7,
+        "waitForPrice": 81.7,
+        "benchmarkETF": -16.83248,
+        "waitFill": "2023-11-21",
+        "buyDrawdownPct": -70.12,
+        "waitDrawdownPct": -70.12
+      }
+    ],
+    "inputSha256": {
+      "proxy": "0c751808897abf6d42b09d3291b864459576d88df2544717db2f7a265599a7f9",
+      "market": "322d8fc8377fdb859c5ffe9c3b808e0bdefa215cfb876bd950005d1d0e3650bf",
+      "etf": "d9407e858e2b0dcf704664f52d601e244d0d8321a72a3f54a6706dc165186731"
+    }
+  }
+}

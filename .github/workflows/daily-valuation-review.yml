@@ -149,6 +149,7 @@ jobs:
           python3 -B -m unittest discover -s scripts/shadow -p 'test_*.py'
           python3 -B -m unittest discover -s scripts -p test_growth_selection_audit.py
           python3 -B -m unittest discover -s scripts -p test_compare_growth_selection_matched.py
+          python3 -B -m unittest discover -s scripts -p test_check_growth_strategy_gaps.py
           python3 -B -m unittest discover -s scripts -p test_market_growth.py
           node --test scripts/test-dashboard-growth-review.js
           node scripts/check-dashboard.js index.html
