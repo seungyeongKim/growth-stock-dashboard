@@ -422,12 +422,19 @@
       sessionGapNotVerified: "다음 거래일 확인 필요", shareBasisChanged: "상장주식수 변동으로 비교 보류",
       openAboveCeiling: "시가 상한 초과", openAtOrBelowCeiling: "시가 상한 이내",
     };
-    return journal.cases.filter((r) => r && typeof r.name === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.signalDate) &&
+    const rows = journal.cases.filter((r) => r && typeof r.name === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.signalDate) &&
       positive(r.closeWon) && positive(r.reviewBasis?.reviewCeilingWon) && Object.hasOwn(states, r.status)).slice(0, 5).map((r) => {
       const opening = positive(r.openingPriceWon) && r.openingIsNotAFill === true ? ` ${price(r.openingPriceWon)}` : "";
       const etf = opening && positive(r.etfOpen?.openWon) ? ` · 지수 ETF 시가 ${price(r.etfOpen.openWon)}` : "";
       return `${r.signalDate} · ${r.name.slice(0, 50)} · 종가 ${price(r.closeWon)} / 상한 ${price(r.reviewBasis.reviewCeilingWon)} · ${states[r.status]}${opening}${etf}`;
     });
+    const counts = journal.longTerm;
+    if (counts && [counts.archivedCases, counts.verifiedOpeningPairs, counts.dueForThreeYearReview]
+      .every((n) => Number.isSafeInteger(n) && n >= 0) && counts.archivedCases >= counts.verifiedOpeningPairs &&
+      counts.verifiedOpeningPairs >= counts.dueForThreeYearReview) {
+      rows.unshift(`장기 장부 ${counts.archivedCases}건 · 주식·ETF 시가 대조 ${counts.verifiedOpeningPairs}건 · 3년 도래 ${counts.dueForThreeYearReview}건`);
+    }
+    return rows;
   }
 
   const observationRoutes = { salesGrowthOnly: "매출증가율", operatingMarginOnly: "영업이익률" };

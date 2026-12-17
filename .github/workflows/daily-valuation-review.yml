@@ -87,8 +87,9 @@ jobs:
           elif [[ -n "$SESSION_DATE" ]]; then
             args+=(--session-date "$SESSION_DATE")
           fi
-          python3 -Bu scripts/shadow/publish-growth-review.py "${args[@]}"
-          git add -- data/daily-valuation-review.json
+          ledger=research/growth-first-entry-ledger.json
+          python3 -Bu scripts/shadow/publish-growth-review.py "${args[@]}" --first-entry-ledger "$ledger"
+          git add -- data/daily-valuation-review.json "$ledger"
           if git diff --cached --quiet; then exit 0; fi
           if [[ "$GITHUB_EVENT_NAME" != "workflow_run" && -f research/growth-selection-latest.json ]]; then
             report="$RUNNER_TEMP/growth-selection-handoff.json"

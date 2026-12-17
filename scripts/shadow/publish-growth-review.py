@@ -19,6 +19,7 @@ import growth_evidence_ledger as evidence_ledger
 import growth_cb_rollforward as cb_rollforward
 import growth_scan_followup as scan_followup
 import growth_first_entry as first_entry
+import growth_first_entry_ledger as entry_ledger
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -106,7 +107,7 @@ def replay(path, when, registry, policy):
 
 
 def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None,
-            previous_handoff=None, follow_scan=False):
+            previous_handoff=None, follow_scan=False, entry_history=None):
     start = datetime.now(scan.KST)
     if follow_scan:
         cutoff, scanned = scan_followup.basis(previous, market_scan, start, policy["entryTracks"], paper.local)
@@ -419,7 +420,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                                          out["companies"], session_date)
     try:
         roster = {c: row for group in listings.values() for c, row in group.items()}
-        journal = first_entry.update(previous, out["companies"], roster, verified, when, datetime.now(scan.KST))
+        journal = first_entry.update(previous, out["companies"], roster, verified, when, datetime.now(scan.KST),
+                                     archived=entry_history)
     except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
         journal = (previous or {}).get("firstEntryEvidence")
         print(json.dumps({"stage": "firstEntryEvidenceUnavailable", "session": session_date}), flush=True)
@@ -448,6 +450,7 @@ def main():
                    help="GitHub run creation timestamp with timezone (scheduled collection only).")
     p.add_argument("--session-date", type=date.fromisoformat, help="Explicit finished KRX session for manual collection.")
     p.add_argument("--output", type=Path, default=FEED)
+    p.add_argument("--first-entry-ledger", type=Path, help="Preserve first-entry evidence in a separate durable ledger")
     args = p.parse_args()
     if bool(args.as_of) != bool(args.replay):
         p.error("--as-of is required only for an archive replay")
@@ -455,6 +458,8 @@ def main():
         p.error("--scheduled-created-at requires --collect")
     if args.session_date and (not args.collect or args.scheduled_created_at):
         p.error("--session-date requires --collect and cannot be combined with --scheduled-created-at")
+    if args.first_entry_ledger and (args.replay or args.first_entry_ledger.resolve() == args.output.resolve()):
+        p.error("A separate first-entry ledger is supported for live collection only")
     policy = paper.read(paper.ROOT / "growth-paper-policy.json")
     registry = paper.read(paper.ROOT / "growth-paper-evidence.json")
     paper.policy_check(policy)
@@ -467,11 +472,20 @@ def main():
     except (OSError, ValueError):
         previous_handoff = None
     previous = paper.read(args.output) if args.output.is_file() else None
+    ledger_day, archive = None, None
+    if args.first_entry_ledger:
+        try:
+            ledger_day, archive = entry_ledger.read(paper.read(args.first_entry_ledger))
+            if ledger_day is None and (journal := (previous or {}).get("firstEntryEvidence")):
+                archive = entry_ledger.merge(archive, journal)
+                ledger_day = date.fromisoformat(journal["asOf"])
+        except (AttributeError, KeyError, OSError, TypeError, ValueError) as exc:
+            p.error(f"Cannot validate the existing first-entry ledger: {exc}")
     try:
         result = (collect(registry, policy, market_scan=current_scan, previous=previous,
                           scheduled_at=args.scheduled_created_at, session_day=args.session_date,
                           thesis_records=paper.read(THESIS_RECORDS), previous_handoff=previous_handoff,
-                          follow_scan=args.follow_market_scan) if args.collect or args.follow_market_scan else
+                          follow_scan=args.follow_market_scan, entry_history=archive) if args.collect or args.follow_market_scan else
                   replay(args.replay, paper.local(args.as_of), registry, policy))
     except SessionAlreadyPublished as exc:
         print(json.dumps({"status": "alreadyPublished", "asOf": str(exc), "executionEnabled": False}), flush=True)
@@ -482,6 +496,16 @@ def main():
     if previous:
         if previous["asOf"] > result["asOf"] or paper.local(previous["observedAt"]) > paper.local(result["observedAt"]):
             p.error("Refusing to replace a newer published valuation")
+    if archive is not None and (journal := result.get("firstEntryEvidence")) and journal["asOf"] == result["asOf"]:
+        try:
+            day = date.fromisoformat(journal["asOf"])
+            if ledger_day and ledger_day > day:
+                raise ValueError("Refusing to move the ledger date backwards")
+            archive = entry_ledger.merge(archive, journal)
+            result["firstEntryEvidence"] = entry_ledger.preview(journal, archive)
+            paper.write(args.first_entry_ledger, entry_ledger.serialize(archive, day))
+        except (AttributeError, KeyError, OSError, TypeError, ValueError) as exc:
+            p.error(f"Cannot preserve first-entry evidence safely: {exc}")
     paper.write(args.output, result)
     if args.follow_market_scan:
         followup = result["scanFollowup"]

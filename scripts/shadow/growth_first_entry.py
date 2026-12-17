@@ -129,10 +129,12 @@ def previous_cases(previous, day):
     return cleaned
 
 
-def update(previous, companies, listings, quotes, observed, captured, *, get_stock=regular.inspect_historical, get_etf=etf_open):
+def update(previous, companies, listings, quotes, observed, captured, *, archived=None,
+           get_stock=regular.inspect_historical, get_etf=etf_open):
     day = observed.date()
     session = day.isoformat()
-    cases = previous_cases(previous, day)
+    cases = previous_cases(previous, day) if archived is None else [r.copy() for r in archived.values()
+                                                                    if r["status"] == "waitingForRegularOpen"]
     etfs, inspected = {}, {}
     counts = Counter()
     for r in cases:
@@ -163,7 +165,7 @@ def update(previous, companies, listings, quotes, observed, captured, *, get_sto
                 r["benchmarkStatus"] = "openingRecorded" if r["etfOpen"] else "openingUnverified"
             counts[r["status"]] += 1
 
-    seen = {(r["caseId"], r["phase"]) for r in cases}
+    seen = {(r["caseId"], r["phase"]) for r in cases} if archived is None else set(archived)
     for code, row in sorted(companies.items()):
         board = (listings.get(code) or {}).get("market")
         try:
@@ -176,4 +178,4 @@ def update(previous, companies, listings, quotes, observed, captured, *, get_sto
             counts[case["phase"]] += 1
     cases.sort(key=lambda r: (r["signalDate"], r["code"], r["phase"]), reverse=True)
     return {"schema": SCHEMA, "asOf": session, "executionEnabled": False, "newObservations": dict(counts),
-            "cases": cases[:MAX_RECORDS], "performanceMeasured": False}
+            "cases": cases[:MAX_RECORDS] if archived is None else cases, "performanceMeasured": False}

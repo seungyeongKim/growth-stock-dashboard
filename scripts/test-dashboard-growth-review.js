@@ -155,6 +155,9 @@ test("first-entry evidence shows an observed opening, never a fill or performanc
   assert.match(rows(observed)[0], /시가 상한 이내 2,350원.*ETF 시가 40,000원/);
   assert.deepEqual(rows({ ...observed, performanceMeasured: true }), []);
   assert.deepEqual(rows({ ...observed, executionEnabled: true }), []);
+  const longTerm = { archivedCases: 85, verifiedOpeningPairs: 12, dueForThreeYearReview: 3 };
+  assert.match(rows({ ...observed, cases: [], longTerm })[0], /장기 장부 85건.*3년 도래 3건/);
+  assert.deepEqual(rows({ ...observed, cases: [], longTerm: { ...longTerm, dueForThreeYearReview: 91 } }), []);
 });
 
 test("single-metric observations need matching slots and cannot enable execution", () => {
