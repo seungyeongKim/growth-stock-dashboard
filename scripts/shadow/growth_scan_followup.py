@@ -66,7 +66,7 @@ def append(previous, supplement, scanned, completed, verified, note_state, hold_
         raise ValueError("Supplement would replace an existing valuation; no data was changed.")
     rows = supplement["companies"]
     diagnostics = {k: supplement[k] for k in ("cbEvidenceCoverage", "filingNoteContinuity") if k in supplement}
-    first_entry = {"firstEntryEvidence": supplement["firstEntryEvidence"]} if "firstEntryEvidence" in supplement else {}
+    first_entry = {k: supplement[k] for k in ("firstEntryEvidence", "entryTimingComparison") if k in supplement}
     return previous | {
         "filingNoteCheckpoint": note_state,
         "holdRechecks": previous.get("holdRechecks", {}) | {"queue": hold_queue},

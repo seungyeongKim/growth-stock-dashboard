@@ -8,6 +8,7 @@ from unittest.mock import Mock, patch
 
 import growth_first_entry as entry
 import growth_first_entry_ledger as ledger
+import growth_entry_timing as timing
 from test_growth_first_entry import BOARD, CODE, ROSTER, THU, WED, mark, review
 
 
@@ -80,3 +81,29 @@ class DurableFirstEntryLedger(unittest.TestCase):
                     self.assertEqual(collect.call_args.kwargs["entry_history"], before)
                     self.assertEqual(publish.paper.read(feed)["firstEntryEvidence"]["cases"], [])
             self.assertEqual(ledger.read(publish.paper.read(path)), (THU.date(), expected))
+
+    def test_timing_uses_the_same_durable_ledger_even_if_public_preview_is_empty(self):
+        publish = import_module("publish-growth-review")
+        initial, archived = self.advance({}, WED, price=2500)
+        pairs = timing.update({}, archived.values(), ROSTER, {}, WED)
+        timing_state = timing.serialize(pairs, WED.date().isoformat())
+        with TemporaryDirectory() as tmp:
+            path, feed = Path(tmp) / "ledger.json", Path(tmp) / "feed.json"
+            publish.paper.write(path, {"schema": 1, "mode": ledger.MODE, "through": None, "cases": [],
+                                      "executionEnabled": False, "performanceMeasured": False})
+            with patch.object(sys, "argv", ["publish", "--collect", "--first-entry-ledger", str(path), "--output", str(feed)]), \
+                    patch.object(entry, "MAX_RECORDS", 0), patch.object(publish, "collect") as collect:
+                collect.return_value = {"asOf": WED.date().isoformat(), "observedAt": WED.isoformat(),
+                                        "firstEntryEvidence": initial, "entryTimingComparison": timing_state,
+                                        "executionEnabled": False}
+                publish.main()
+                self.assertEqual(publish.paper.read(path)["entryTimingComparison"], timing_state)
+                public = publish.paper.read(feed)["entryTimingComparison"]
+                self.assertEqual(public["total"], 1)
+                self.assertNotIn("pairs", public)
+                next_journal, _ = self.advance(archived, THU, takes=False)
+                collect.return_value = {"asOf": THU.date().isoformat(), "observedAt": THU.isoformat(),
+                                        "firstEntryEvidence": next_journal, "executionEnabled": False}
+                publish.main()
+                self.assertEqual(collect.call_args.kwargs["entry_comparisons"], pairs)
+                self.assertEqual(publish.paper.read(path)["entryTimingComparison"]["pairs"], pairs)

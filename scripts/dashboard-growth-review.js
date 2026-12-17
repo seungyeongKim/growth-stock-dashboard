@@ -390,6 +390,15 @@
       audit.append(list);
       target.append(audit);
     }
+    const timingLines = entryTimingLines(current);
+    if (timingLines.length) {
+      const audit = el("details", null, "detail-group");
+      audit.append(el("summary", "바로 진입 vs 검토 상한 대기 · 시가 관측"));
+      const list = el("ul", null, "detail-group-body");
+      for (const line of timingLines) list.append(el("li", line));
+      audit.append(list);
+      target.append(audit);
+    }
     const entries = Object.entries(current.companies);
     const supplemental = supplementalEntries(current);
     const filter = document.getElementById("growthReviewFilter").value;
@@ -478,6 +487,34 @@
       rows.unshift(`장기 장부 ${counts.archivedCases}건 · 주식·ETF 시가 대조 ${counts.verifiedOpeningPairs}건 · 3년 도래 ${counts.dueForThreeYearReview}건`);
     }
     return rows;
+  }
+
+  function entryTimingLines(feed) {
+    const data = feed?.entryTimingComparison;
+    if (!data || data.schema !== 1 || data.mode !== "sameSignalOpenOnly" || data.executionEnabled !== false ||
+        data.performanceMeasured !== false || data.asOf !== feed.asOf || !Array.isArray(data.recent) ||
+        !positive(data.waitCalendarDays) || !positive(data.commonHorizonYears) ||
+        !Number.isSafeInteger(data.total) || data.total < 0) return [];
+    const dateLike = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+    const immediate = { notYetObserved: "다음 정규장 시가 대기", firstOpenUnverified: "다음 정규장 시가 미확인",
+      shareBasisChanged: "상장주식 수 변경" };
+    const waiting = { waiting: "관찰 중", shareBasisChanged: "상장주식 수 변경으로 중단",
+      windowUnverified: "기간 종료 · 미확인 평일 있음", noQualifyingObservedOpen: "기간 종료 · 관측 시가 상한 초과" };
+    const lines = [`${data.total}건 · 최대 ${data.waitCalendarDays}일 관찰 · 공통 평가 ${data.commonHorizonYears}년 · 체결·수익률 미측정`];
+    for (const r of data.recent.slice(0, 5)) {
+      if (!r || typeof r.name !== "string" || !dateLike(r.signalDate) || !dateLike(r.waitThrough) ||
+          !dateLike(r.commonReviewOnOrAfter) || !positive(r.ceilingWon)) continue;
+      const a = r.immediate;
+      const b = r.waitForCeiling;
+      const open = (obs) => dateLike(obs?.session) && positive(obs.openWon) ? `${obs.session} ${price(obs.openWon)}` : null;
+      const x = a?.state === "observedOpen" ? open(a) : Object.hasOwn(immediate, a?.state) && immediate[a.state];
+      const y = b?.state === "observedOpenAtOrBelowCeiling" && b.openWon <= r.ceilingWon ? open(b) :
+        Object.hasOwn(waiting, b?.state) && waiting[b.state];
+      if (!x || !y) continue;
+      const gaps = positive(b?.unverifiedWeekdays) ? ` · 휴장·시세 미확인 평일 ${b.unverifiedWeekdays}일 포함` : "";
+      lines.push(`${r.signalDate} · ${r.name.slice(0, 50)} · 상한 ${price(r.ceilingWon)} · 바로: ${x} · 대기: ${y}${gaps} · 평가 예정 ${r.commonReviewOnOrAfter} 이후`);
+    }
+    return lines;
   }
 
   const observationRoutes = { salesGrowthOnly: "매출증가율", operatingMarginOnly: "영업이익률" };
@@ -620,7 +657,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations,
+    validateObservations, entryTimingLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

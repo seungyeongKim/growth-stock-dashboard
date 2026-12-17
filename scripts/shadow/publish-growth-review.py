@@ -20,6 +20,7 @@ import growth_cb_rollforward as cb_rollforward
 import growth_scan_followup as scan_followup
 import growth_first_entry as first_entry
 import growth_first_entry_ledger as entry_ledger
+import growth_entry_timing as entry_timing
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -112,7 +113,7 @@ def replay(path, when, registry, policy):
 
 
 def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None,
-            previous_handoff=None, follow_scan=False, entry_history=None):
+            previous_handoff=None, follow_scan=False, entry_history=None, entry_comparisons=None):
     start = datetime.now(scan.KST)
     if (scheduled_at is not None and not follow_scan and previous and previous.get("schema") == 1 and
             previous.get("executionEnabled") is False and previous.get("mode") == "dailyCollection"):
@@ -478,6 +479,18 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                           "newObservations": journal["newObservations"], "retainedCases": len(journal["cases"])}), flush=True)
     if journal is not None:
         out["firstEntryEvidence"] = journal
+    if journal is not None and journal["asOf"] == session_date and entry_comparisons is not None:
+        try:
+            entry_cases = entry_ledger.merge(entry_history, journal)
+            timing = entry_timing.update(entry_comparisons, entry_cases.values(), roster, verified, when)
+            state = entry_timing.serialize(timing, session_date)
+            entry_timing.load(state, when.date(), entry_cases)
+        except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
+            print(json.dumps({"stage": "entryTimingUnavailable", "asOf": session_date}), flush=True)
+        else:
+            out["entryTimingComparison"] = state
+            print(json.dumps({"stage": "entryTimingComparison", "asOf": session_date, "pairs": len(timing),
+                              "executionEnabled": False, "performanceMeasured": False}), flush=True)
     if follow_scan:
         completed = datetime.now(scan.KST)
         if not scan_followup.before_next_open(completed, target.date()):
@@ -520,10 +533,13 @@ def main():
     except (OSError, ValueError):
         previous_handoff = None
     previous = paper.read(args.output) if args.output.is_file() else None
-    ledger_day, archive = None, None
+    ledger_day, archive, timing_archive, timing_saved = None, None, None, None
     if args.first_entry_ledger:
         try:
-            ledger_day, archive = entry_ledger.read(paper.read(args.first_entry_ledger))
+            persisted = paper.read(args.first_entry_ledger)
+            ledger_day, archive = entry_ledger.read(persisted)
+            timing_saved = persisted.get("entryTimingComparison")
+            timing_archive = entry_timing.load(timing_saved, ledger_day, archive)
             if ledger_day is None and (journal := (previous or {}).get("firstEntryEvidence")):
                 archive = entry_ledger.merge(archive, journal)
                 ledger_day = date.fromisoformat(journal["asOf"])
@@ -533,7 +549,8 @@ def main():
         result = (collect(registry, policy, market_scan=current_scan, previous=previous,
                           scheduled_at=args.scheduled_created_at, session_day=args.session_date,
                           thesis_records=paper.read(THESIS_RECORDS), previous_handoff=previous_handoff,
-                          follow_scan=args.follow_market_scan, entry_history=archive) if args.collect or args.follow_market_scan else
+                          follow_scan=args.follow_market_scan, entry_history=archive,
+                          entry_comparisons=timing_archive) if args.collect or args.follow_market_scan else
                   replay(args.replay, paper.local(args.as_of), registry, policy))
     except SessionAlreadyPublished as exc:
         print(json.dumps({"status": "alreadyPublished", "asOf": str(exc), "executionEnabled": False}), flush=True)
@@ -551,7 +568,15 @@ def main():
                 raise ValueError("Refusing to move the ledger date backwards")
             archive = entry_ledger.merge(archive, journal)
             result["firstEntryEvidence"] = entry_ledger.preview(journal, archive)
-            paper.write(args.first_entry_ledger, entry_ledger.serialize(archive, day))
+            ledger_record = entry_ledger.serialize(archive, day)
+            timing_state = result.pop("entryTimingComparison", None)
+            if timing_state is None and timing_saved is not None:
+                timing_state = entry_timing.serialize(timing_archive, day.isoformat())
+            if timing_state is not None:
+                entry_timing.load(timing_state, day, archive)
+                ledger_record["entryTimingComparison"] = timing_state
+                result["entryTimingComparison"] = entry_timing.preview(timing_state)
+            paper.write(args.first_entry_ledger, ledger_record)
         except (AttributeError, KeyError, OSError, TypeError, ValueError) as exc:
             p.error(f"Cannot preserve first-entry evidence safely: {exc}")
     paper.write(args.output, result)

@@ -21,6 +21,7 @@ on:
           - resume-originals
           - verify-note-continuation
           - verify-note-work
+          - verify-entry-timing
           - verify-release
       session_date:
         description: "Optional KRX session date (YYYY-MM-DD, collect only)"
@@ -117,7 +118,7 @@ jobs:
           path: ${{ runner.temp }}/growth-valuation-replay/review.json
           retention-days: 30
   diagnose-originals:
-    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals' || inputs.mode == 'verify-note-continuation' || inputs.mode == 'verify-note-work')
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals' || inputs.mode == 'verify-note-continuation' || inputs.mode == 'verify-note-work' || inputs.mode == 'verify-entry-timing')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -151,6 +152,9 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 -Bu scripts/shadow/probe_growth_note_work.py
+      - name: Replay a dated immediate and wait-for-ceiling comparison
+        if: inputs.mode == 'verify-entry-timing'
+        run: python3 -Bu scripts/shadow/probe_growth_entry_timing.py
   verify-release:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-release'
     permissions:

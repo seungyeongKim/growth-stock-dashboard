@@ -3,10 +3,23 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
-  firstEntryLines, filingNoteWorkLines, validateObservations } = require("./dashboard-growth-review.js");
+  firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("entry timing shows both dates and prices only as opening observations", () => {
+  const row = { name: "Sample", signalDate: "2026-12-17", ceilingWon: 2400, waitThrough: "2027-02-15",
+    commonReviewOnOrAfter: "2029-12-17", immediate: { state: "observedOpen", session: "2026-12-18", openWon: 2600 },
+    waitForCeiling: { state: "observedOpenAtOrBelowCeiling", session: "2026-12-21", openWon: 2300, unverifiedWeekdays: 1 } };
+  const timing = { schema: 1, mode: "sameSignalOpenOnly", executionEnabled: false, performanceMeasured: false,
+    asOf: "2026-12-21", total: 1, waitCalendarDays: 60, commonHorizonYears: 3, recent: [row] };
+  const lines = (data) => entryTimingLines({ asOf: "2026-12-21", entryTimingComparison: data });
+  assert.match(lines(timing)[0], /체결·수익률 미측정/);
+  assert.match(lines(timing)[1], /바로: 2026-12-18 2,600원.*대기: 2026-12-21 2,300원.*미확인 평일 1일/);
+  assert.equal(lines({ ...timing, recent: [{ ...row, waitForCeiling: { ...row.waitForCeiling, openWon: 2500 } }] }).length, 1);
+  assert.deepEqual(lines({ ...timing, performanceMeasured: true }), []);
+});
 
 test("note work distinguishes missing originals, indexing and interpretation without promoting a price", () => {
   const receipt = "20261116001006";
