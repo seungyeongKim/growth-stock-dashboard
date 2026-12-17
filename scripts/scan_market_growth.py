@@ -341,6 +341,12 @@ def interim_statement(records, scope, report):
     return None
 
 
+def passes_annual_screen(sales_growth, preceding_growth, op_margin, net_margin):
+    if preceding_growth <= 0:
+        return False
+    return sales_growth >= MIN_GROWTH or (sales_growth > 0 and op_margin >= HIGH_MARGIN and net_margin >= MIN_MARGIN)
+
+
 def annual_prefilter(annual):
     # Use consolidated statements whenever the relevant rows exist. Do not
     # rescue a failing consolidated company with a better separate statement.
@@ -349,8 +355,7 @@ def annual_prefilter(annual):
     if not yearly:
         return "annualMissing", None
     sales_growth, preceding_growth, op_margin, net_margin = yearly["values"]
-    if preceding_growth <= 0 or not (sales_growth >= MIN_GROWTH or (
-            sales_growth > 0 and op_margin >= HIGH_MARGIN and net_margin >= MIN_MARGIN)):
+    if not passes_annual_screen(sales_growth, preceding_growth, op_margin, net_margin):
         return "annualFail", None
     return scope, yearly
 
@@ -371,6 +376,19 @@ def ranking_baseline(facts, annual, quarterly, period, annual_year):
             "source": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={receipt}"} | values
 
 
+def financial_track(sales_growth, op_margin, net_margin, recent_growth, recent_op, recent_net, margin_delta, op_growth):
+    if margin_delta <= MAX_MARGIN_DROP:
+        return None
+    if min(sales_growth, recent_growth) >= MIN_GROWTH and min(op_margin, net_margin, recent_op, recent_net) >= MIN_MARGIN:
+        return "verified"
+    if (recent_growth > 0 and min(op_margin, recent_op) >= HIGH_MARGIN and min(net_margin, recent_net) >= MIN_MARGIN
+            and op_growth is not None and op_growth >= MIN_PROFIT_GROWTH and op_growth > recent_growth):
+        return "profitLed"
+    if sales_growth >= MIN_GROWTH and recent_growth >= HIGH_SALES_GROWTH:
+        return "salesImproving" if margin_delta >= MIN_MARGIN_IMPROVEMENT and min(recent_op, recent_net) > 0 else "salesWatch"
+    return None
+
+
 def financial_screen(annual, interim, report):
     scope, yearly = annual_prefilter(annual)
     if not yearly:
@@ -385,16 +403,8 @@ def financial_screen(annual, interim, report):
     recent_growth, recent_op, recent_net, prior_margin = current["values"]
     margin_delta = recent_op - prior_margin
     op_growth = current["opGrowth"]
-    if margin_delta <= MAX_MARGIN_DROP:
-        return "recentFail", None
-    if min(sales_growth, recent_growth) >= MIN_GROWTH and min(op_margin, net_margin, recent_op, recent_net) >= MIN_MARGIN:
-        track = "verified"
-    elif (recent_growth > 0 and min(op_margin, recent_op) >= HIGH_MARGIN and min(net_margin, recent_net) >= MIN_MARGIN
-            and op_growth is not None and op_growth >= MIN_PROFIT_GROWTH and op_growth > recent_growth):
-        track = "profitLed"
-    elif sales_growth >= MIN_GROWTH and recent_growth >= HIGH_SALES_GROWTH:
-        track = "salesImproving" if margin_delta >= MIN_MARGIN_IMPROVEMENT and min(recent_op, recent_net) > 0 else "salesWatch"
-    else:
+    track = financial_track(sales_growth, op_margin, net_margin, recent_growth, recent_op, recent_net, margin_delta, op_growth)
+    if track is None:
         return "recentFail", None
     return "financialPass", {
         "track": track,

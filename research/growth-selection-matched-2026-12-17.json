@@ -1,0 +1,6025 @@
+{
+  "mode": "historicalMatchedFinancialScreensResearchOnly",
+  "executionEnabled": false,
+  "sourceRun": "https://github.com/seungyeongKim/growth-stock-dashboard/actions/runs/45557103694",
+  "outcomeRule": "Both baseline-to-year-three revenue and operating profit CAGR at least 10%; no year-one filter.",
+  "design": "Exact cohort, board, archived industry/source and CFS/OFS; ascending baseline Q3 revenue partition; equal slots equal to composite passes in each cell with an outside candidate; overlapping picks allowed.",
+  "limits": [
+    "Archived industry is attributed at collection, not independently verified as of the historical date.",
+    "Tests the current financial gate only, not PER, volume ranking, price caps, or returns.",
+    "Archive excludes initially loss-making issuers and the cohorts were previously inspected; not confirmatory."
+  ],
+  "inputs": [
+    {
+      "cohort": 2016,
+      "file": "cohort-2016.json",
+      "sha256": "109028ed93eb263f839b352030a339ab0f853473f00f309835efa8a7f9f05edb",
+      "cutoff": "2016-11-20",
+      "originalSampled": 650,
+      "archivedRows": 374,
+      "archivedExclusions": {
+        "noComparableBaseline": 109,
+        "onlyLaterRevision": 46,
+        "initialLoss": 108,
+        "financialOrFiscalExcluded": 13
+      },
+      "rejectedHere": {}
+    },
+    {
+      "cohort": 2019,
+      "file": "cohort-2019.json",
+      "sha256": "e7b14ca0e7321e2cb7fa5627c94c3135231b62d97e3db99d81f315229d52db2a",
+      "cutoff": "2019-11-20",
+      "originalSampled": 650,
+      "archivedRows": 371,
+      "archivedExclusions": {
+        "onlyLaterRevision": 55,
+        "noComparableBaseline": 82,
+        "initialLoss": 128,
+        "financialOrFiscalExcluded": 14
+      },
+      "rejectedHere": {}
+    },
+    {
+      "cohort": 2021,
+      "file": "cohort-2021.json",
+      "sha256": "35a6b7961eb7f15524085d9ea123411136da7cb7146169bb091c5cf01a4776dd",
+      "cutoff": "2021-11-20",
+      "originalSampled": 650,
+      "archivedRows": 375,
+      "archivedExclusions": {
+        "noComparableBaseline": 92,
+        "onlyLaterRevision": 33,
+        "initialLoss": 137,
+        "financialOrFiscalExcluded": 13
+      },
+      "rejectedHere": {}
+    }
+  ],
+  "analysed": 1120,
+  "uniqueIssuers": 863,
+  "unknownOutcomes": 50,
+  "knownWinners": 238,
+  "archivedTrackDisagreements": 0,
+  "primary": {
+    "maxRevenueRatio": 2.0,
+    "matchedCandidates": 94,
+    "matchedKnownWinners": 20,
+    "matchedUnknownOutcomes": 2,
+    "knownWinnersOutsideComparison": {
+      "noCompositePass": 212,
+      "noEligibleSizePeerOutsideComposite": 6
+    },
+    "matchedWinnerOverlap": {
+      "none": 10,
+      "salesGrowthOnly": 4,
+      "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 5,
+      "operatingMarginOnly+compositeFinancialGate": 1
+    },
+    "methods": {
+      "salesGrowthOnly": {
+        "selected": 30,
+        "hits": 9,
+        "knownFailures": 20,
+        "unknown": 1,
+        "precisionObservedPct": 31.03,
+        "precisionBoundsPct": [
+          30.0,
+          33.33
+        ],
+        "missedKnownInMatchedPool": 11,
+        "recallMatchedPct": 45.0,
+        "missedKnownInAnalysedCohorts": 229
+      },
+      "operatingMarginOnly": {
+        "selected": 30,
+        "hits": 6,
+        "knownFailures": 23,
+        "unknown": 1,
+        "precisionObservedPct": 20.69,
+        "precisionBoundsPct": [
+          20.0,
+          23.33
+        ],
+        "missedKnownInMatchedPool": 14,
+        "recallMatchedPct": 30.0,
+        "missedKnownInAnalysedCohorts": 232
+      },
+      "compositeFinancialGate": {
+        "selected": 30,
+        "hits": 6,
+        "knownFailures": 23,
+        "unknown": 1,
+        "precisionObservedPct": 20.69,
+        "precisionBoundsPct": [
+          20.0,
+          23.33
+        ],
+        "missedKnownInMatchedPool": 14,
+        "recallMatchedPct": 30.0,
+        "missedKnownInAnalysedCohorts": 232
+      }
+    },
+    "cohorts": [
+      {
+        "year": 2016,
+        "analysed": 374,
+        "matchedCandidates": 36,
+        "methods": {
+          "salesGrowthOnly": {
+            "selected": 10,
+            "hits": 4,
+            "knownFailures": 5,
+            "unknown": 1,
+            "precisionObservedPct": 44.44,
+            "precisionBoundsPct": [
+              40.0,
+              50.0
+            ],
+            "missedKnownInMatchedPool": 3,
+            "recallMatchedPct": 57.14,
+            "missedKnownInAnalysedCohorts": 48
+          },
+          "operatingMarginOnly": {
+            "selected": 10,
+            "hits": 2,
+            "knownFailures": 7,
+            "unknown": 1,
+            "precisionObservedPct": 22.22,
+            "precisionBoundsPct": [
+              20.0,
+              30.0
+            ],
+            "missedKnownInMatchedPool": 5,
+            "recallMatchedPct": 28.57,
+            "missedKnownInAnalysedCohorts": 50
+          },
+          "compositeFinancialGate": {
+            "selected": 10,
+            "hits": 2,
+            "knownFailures": 7,
+            "unknown": 1,
+            "precisionObservedPct": 22.22,
+            "precisionBoundsPct": [
+              20.0,
+              30.0
+            ],
+            "missedKnownInMatchedPool": 5,
+            "recallMatchedPct": 28.57,
+            "missedKnownInAnalysedCohorts": 50
+          }
+        }
+      },
+      {
+        "year": 2019,
+        "analysed": 371,
+        "matchedCandidates": 32,
+        "methods": {
+          "salesGrowthOnly": {
+            "selected": 10,
+            "hits": 4,
+            "knownFailures": 6,
+            "unknown": 0,
+            "precisionObservedPct": 40.0,
+            "precisionBoundsPct": [
+              40.0,
+              40.0
+            ],
+            "missedKnownInMatchedPool": 7,
+            "recallMatchedPct": 36.36,
+            "missedKnownInAnalysedCohorts": 115
+          },
+          "operatingMarginOnly": {
+            "selected": 10,
+            "hits": 4,
+            "knownFailures": 6,
+            "unknown": 0,
+            "precisionObservedPct": 40.0,
+            "precisionBoundsPct": [
+              40.0,
+              40.0
+            ],
+            "missedKnownInMatchedPool": 7,
+            "recallMatchedPct": 36.36,
+            "missedKnownInAnalysedCohorts": 115
+          },
+          "compositeFinancialGate": {
+            "selected": 10,
+            "hits": 4,
+            "knownFailures": 6,
+            "unknown": 0,
+            "precisionObservedPct": 40.0,
+            "precisionBoundsPct": [
+              40.0,
+              40.0
+            ],
+            "missedKnownInMatchedPool": 7,
+            "recallMatchedPct": 36.36,
+            "missedKnownInAnalysedCohorts": 115
+          }
+        }
+      },
+      {
+        "year": 2021,
+        "analysed": 375,
+        "matchedCandidates": 26,
+        "methods": {
+          "salesGrowthOnly": {
+            "selected": 10,
+            "hits": 1,
+            "knownFailures": 9,
+            "unknown": 0,
+            "precisionObservedPct": 10.0,
+            "precisionBoundsPct": [
+              10.0,
+              10.0
+            ],
+            "missedKnownInMatchedPool": 1,
+            "recallMatchedPct": 50.0,
+            "missedKnownInAnalysedCohorts": 66
+          },
+          "operatingMarginOnly": {
+            "selected": 10,
+            "hits": 0,
+            "knownFailures": 10,
+            "unknown": 0,
+            "precisionObservedPct": 0.0,
+            "precisionBoundsPct": [
+              0.0,
+              0.0
+            ],
+            "missedKnownInMatchedPool": 2,
+            "recallMatchedPct": 0.0,
+            "missedKnownInAnalysedCohorts": 67
+          },
+          "compositeFinancialGate": {
+            "selected": 10,
+            "hits": 0,
+            "knownFailures": 10,
+            "unknown": 0,
+            "precisionObservedPct": 0.0,
+            "precisionBoundsPct": [
+              0.0,
+              0.0
+            ],
+            "missedKnownInMatchedPool": 2,
+            "recallMatchedPct": 0.0,
+            "missedKnownInAnalysedCohorts": 67
+          }
+        }
+      }
+    ],
+    "cells": [
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "기타 화학제품 제조업",
+        "scope": "CFS",
+        "candidateCount": 4,
+        "maxRevenueRatio": 1.736,
+        "picks": {
+          "salesGrowthOnly": [
+            "137950"
+          ],
+          "operatingMarginOnly": [
+            "137950"
+          ],
+          "compositeFinancialGate": [
+            "123330"
+          ]
+        }
+      },
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "기타 화학제품 제조업",
+        "scope": "OFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.42,
+        "picks": {
+          "salesGrowthOnly": [
+            "092730"
+          ],
+          "operatingMarginOnly": [
+            "092730"
+          ],
+          "compositeFinancialGate": [
+            "092730"
+          ]
+        }
+      },
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "소프트웨어 개발 및 공급업",
+        "scope": "CFS",
+        "candidateCount": 5,
+        "maxRevenueRatio": 1.9214,
+        "picks": {
+          "salesGrowthOnly": [
+            "049470"
+          ],
+          "operatingMarginOnly": [
+            "030520"
+          ],
+          "compositeFinancialGate": [
+            "049470"
+          ]
+        }
+      },
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "의료용 기기 제조업",
+        "scope": "CFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.5164,
+        "picks": {
+          "salesGrowthOnly": [
+            "115480"
+          ],
+          "operatingMarginOnly": [
+            "041830"
+          ],
+          "compositeFinancialGate": [
+            "041830"
+          ]
+        }
+      },
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "의약품 제조업",
+        "scope": "OFS",
+        "candidateCount": 5,
+        "maxRevenueRatio": 1.4249,
+        "picks": {
+          "salesGrowthOnly": [
+            "131030"
+          ],
+          "operatingMarginOnly": [
+            "131030"
+          ],
+          "compositeFinancialGate": [
+            "131030"
+          ]
+        }
+      },
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "전자부품 제조업",
+        "scope": "CFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.9646,
+        "picks": {
+          "salesGrowthOnly": [
+            "214430"
+          ],
+          "operatingMarginOnly": [
+            "214430"
+          ],
+          "compositeFinancialGate": [
+            "214430"
+          ]
+        }
+      },
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "전자부품 제조업",
+        "scope": "CFS",
+        "candidateCount": 7,
+        "maxRevenueRatio": 1.7357,
+        "picks": {
+          "salesGrowthOnly": [
+            "155650",
+            "177830"
+          ],
+          "operatingMarginOnly": [
+            "037950",
+            "155650"
+          ],
+          "compositeFinancialGate": [
+            "037950",
+            "155650"
+          ]
+        }
+      },
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+        "scope": "CFS",
+        "candidateCount": 4,
+        "maxRevenueRatio": 1.5971,
+        "picks": {
+          "salesGrowthOnly": [
+            "060540"
+          ],
+          "operatingMarginOnly": [
+            "049430"
+          ],
+          "compositeFinancialGate": [
+            "049430"
+          ]
+        }
+      },
+      {
+        "cohort": 2016,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "특수 목적용 기계 제조업",
+        "scope": "OFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.1276,
+        "picks": {
+          "salesGrowthOnly": [
+            "089140"
+          ],
+          "operatingMarginOnly": [
+            "089140"
+          ],
+          "compositeFinancialGate": [
+            "141000"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "가정용 기기 제조업",
+        "scope": "OFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.6614,
+        "picks": {
+          "salesGrowthOnly": [
+            "037070"
+          ],
+          "operatingMarginOnly": [
+            "037070"
+          ],
+          "compositeFinancialGate": [
+            "037070"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "기초 화학물질 제조업",
+        "scope": "CFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.8965,
+        "picks": {
+          "salesGrowthOnly": [
+            "278280"
+          ],
+          "operatingMarginOnly": [
+            "278280"
+          ],
+          "compositeFinancialGate": [
+            "278280"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "기초 화학물질 제조업",
+        "scope": "OFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.8026,
+        "picks": {
+          "salesGrowthOnly": [
+            "120240"
+          ],
+          "operatingMarginOnly": [
+            "101240"
+          ],
+          "compositeFinancialGate": [
+            "120240"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "소프트웨어 개발 및 공급업",
+        "scope": "CFS",
+        "candidateCount": 4,
+        "maxRevenueRatio": 1.9063,
+        "picks": {
+          "salesGrowthOnly": [
+            "201490"
+          ],
+          "operatingMarginOnly": [
+            "201490"
+          ],
+          "compositeFinancialGate": [
+            "201490"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "소프트웨어 개발 및 공급업",
+        "scope": "CFS",
+        "candidateCount": 5,
+        "maxRevenueRatio": 1.7866,
+        "picks": {
+          "salesGrowthOnly": [
+            "067160"
+          ],
+          "operatingMarginOnly": [
+            "067160"
+          ],
+          "compositeFinancialGate": [
+            "067160"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업",
+        "scope": "CFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.9624,
+        "picks": {
+          "salesGrowthOnly": [
+            "093320"
+          ],
+          "operatingMarginOnly": [
+            "093320"
+          ],
+          "compositeFinancialGate": [
+            "093320"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "전자부품 제조업",
+        "scope": "CFS",
+        "candidateCount": 6,
+        "maxRevenueRatio": 1.9015,
+        "picks": {
+          "salesGrowthOnly": [
+            "263600"
+          ],
+          "operatingMarginOnly": [
+            "101160"
+          ],
+          "compositeFinancialGate": [
+            "101160"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "특수 목적용 기계 제조업",
+        "scope": "CFS",
+        "candidateCount": 4,
+        "maxRevenueRatio": 1.1237,
+        "picks": {
+          "salesGrowthOnly": [
+            "137400"
+          ],
+          "operatingMarginOnly": [
+            "039440"
+          ],
+          "compositeFinancialGate": [
+            "137400"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "Y",
+        "industrySource": "KIND",
+        "industry": "의약품 제조업",
+        "scope": "CFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.5373,
+        "picks": {
+          "salesGrowthOnly": [
+            "234080"
+          ],
+          "operatingMarginOnly": [
+            "234080"
+          ],
+          "compositeFinancialGate": [
+            "234080"
+          ]
+        }
+      },
+      {
+        "cohort": 2019,
+        "market": "Y",
+        "industrySource": "KIND",
+        "industry": "자동차 신품 부품 제조업",
+        "scope": "CFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.2405,
+        "picks": {
+          "salesGrowthOnly": [
+            "011330"
+          ],
+          "operatingMarginOnly": [
+            "011330"
+          ],
+          "compositeFinancialGate": [
+            "011330"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "소프트웨어 개발 및 공급업",
+        "scope": "CFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.5884,
+        "picks": {
+          "salesGrowthOnly": [
+            "290270"
+          ],
+          "operatingMarginOnly": [
+            "100030"
+          ],
+          "compositeFinancialGate": [
+            "290270"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "소프트웨어 개발 및 공급업",
+        "scope": "CFS",
+        "candidateCount": 5,
+        "maxRevenueRatio": 1.9025,
+        "picks": {
+          "salesGrowthOnly": [
+            "203650"
+          ],
+          "operatingMarginOnly": [
+            "079940"
+          ],
+          "compositeFinancialGate": [
+            "079940"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "의료용 기기 제조업",
+        "scope": "CFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.772,
+        "picks": {
+          "salesGrowthOnly": [
+            "149980"
+          ],
+          "operatingMarginOnly": [
+            "149980"
+          ],
+          "compositeFinancialGate": [
+            "039860"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "의료용 기기 제조업",
+        "scope": "CFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.9263,
+        "picks": {
+          "salesGrowthOnly": [
+            "214680"
+          ],
+          "operatingMarginOnly": [
+            "058110"
+          ],
+          "compositeFinancialGate": [
+            "214680"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "의료용 기기 제조업",
+        "scope": "CFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.5349,
+        "picks": {
+          "salesGrowthOnly": [
+            "039840"
+          ],
+          "operatingMarginOnly": [
+            "039840"
+          ],
+          "compositeFinancialGate": [
+            "100120"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "의료용품 및 기타 의약 관련제품 제조업",
+        "scope": "CFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.722,
+        "picks": {
+          "salesGrowthOnly": [
+            "352770"
+          ],
+          "operatingMarginOnly": [
+            "352770"
+          ],
+          "compositeFinancialGate": [
+            "352770"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "일반 목적용 기계 제조업",
+        "scope": "OFS",
+        "candidateCount": 2,
+        "maxRevenueRatio": 1.8692,
+        "picks": {
+          "salesGrowthOnly": [
+            "068330"
+          ],
+          "operatingMarginOnly": [
+            "068330"
+          ],
+          "compositeFinancialGate": [
+            "068330"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "K",
+        "industrySource": "KIND",
+        "industry": "전자부품 제조업",
+        "scope": "OFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.5496,
+        "picks": {
+          "salesGrowthOnly": [
+            "213420",
+            "058470"
+          ],
+          "operatingMarginOnly": [
+            "058470",
+            "213420"
+          ],
+          "compositeFinancialGate": [
+            "213420",
+            "058470"
+          ]
+        }
+      },
+      {
+        "cohort": 2021,
+        "market": "Y",
+        "industrySource": "KIND",
+        "industry": "의약품 제조업",
+        "scope": "CFS",
+        "candidateCount": 3,
+        "maxRevenueRatio": 1.5713,
+        "picks": {
+          "salesGrowthOnly": [
+            "000220"
+          ],
+          "operatingMarginOnly": [
+            "016580"
+          ],
+          "compositeFinancialGate": [
+            "016580"
+          ]
+        }
+      }
+    ],
+    "knownWinners": [
+      {
+        "cohort": 2016,
+        "code": "001250",
+        "name": "GS글로벌",
+        "industry": "상품 종합 도매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001359",
+        "baselineSalesGrowthPct": 2.2297016956230364,
+        "baselineOperatingMarginPct": 1.3839643150914036,
+        "year3": {
+          "hit": true,
+          "receipt": "20191113000577",
+          "salesCagrPct": 19.85,
+          "operatingCagrPct": 23.14
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "001820",
+        "name": "삼화콘덴서공업",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001868",
+        "baselineSalesGrowthPct": 9.419827586205622,
+        "baselineOperatingMarginPct": 5.61146247684673,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001582",
+          "salesCagrPct": 15.13,
+          "operatingCagrPct": 71.76
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "003960",
+        "name": "사조대림",
+        "industry": "수산물 가공 및 저장 처리업",
+        "currentTrack": "salesWatch",
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000459",
+        "baselineSalesGrowthPct": 37.530053528162014,
+        "baselineOperatingMarginPct": 3.690283040379383,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114002130",
+          "salesCagrPct": 10.27,
+          "operatingCagrPct": 12.41
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "004170",
+        "name": "신세계",
+        "industry": "종합 소매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000818",
+        "baselineSalesGrowthPct": 13.039820283085321,
+        "baselineOperatingMarginPct": 7.0399036316854815,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001844",
+          "salesCagrPct": 30.71,
+          "operatingCagrPct": 23.34
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "005960",
+        "name": "동부건설",
+        "industry": "토목 건설업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000861",
+        "baselineSalesGrowthPct": -16.164884386555595,
+        "baselineOperatingMarginPct": 3.3165250619602036,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000752",
+          "salesCagrPct": 22.98,
+          "operatingCagrPct": 30.4
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "006060",
+        "name": "화승인더스트리",
+        "industry": "상품 종합 도매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001387",
+        "baselineSalesGrowthPct": 34.76800986108006,
+        "baselineOperatingMarginPct": 7.296166817125775,
+        "year3": {
+          "hit": true,
+          "receipt": "20191113000397",
+          "salesCagrPct": 11.16,
+          "operatingCagrPct": 10.8
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "009150",
+        "name": "삼성전기",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001679",
+        "baselineSalesGrowthPct": -2.622209827267452,
+        "baselineOperatingMarginPct": 1.5121853940833663,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001298",
+          "salesCagrPct": 10.67,
+          "operatingCagrPct": 100.08
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "010240",
+        "name": "흥국",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000322",
+        "baselineSalesGrowthPct": -12.683456256396758,
+        "baselineOperatingMarginPct": 8.513232726328496,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000927",
+          "salesCagrPct": 20.66,
+          "operatingCagrPct": 25.45
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "012610",
+        "name": "경인양행",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000857",
+        "baselineSalesGrowthPct": 2.114437820865385,
+        "baselineOperatingMarginPct": 4.2563769417324115,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000649",
+          "salesCagrPct": 10.28,
+          "operatingCagrPct": 23.17
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "016590",
+        "name": "신대양제지",
+        "industry": "골판지, 종이 상자 및 종이용기 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001686",
+        "baselineSalesGrowthPct": -11.723490984465323,
+        "baselineOperatingMarginPct": 2.3768279326486996,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001766",
+          "salesCagrPct": 31.9,
+          "operatingCagrPct": 144.96
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "017890",
+        "name": "한국알콜",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000675",
+        "baselineSalesGrowthPct": 0.6559814859611834,
+        "baselineOperatingMarginPct": 12.094838985805536,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000991",
+          "salesCagrPct": 14.72,
+          "operatingCagrPct": 14.06
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "019180",
+        "name": "티에이치엔",
+        "industry": "기타 전기장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114002466",
+        "baselineSalesGrowthPct": 11.72061207734407,
+        "baselineOperatingMarginPct": 3.28303517939602,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000719",
+          "salesCagrPct": 10.97,
+          "operatingCagrPct": 31.04
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "021650",
+        "name": "한국큐빅",
+        "industry": "플라스틱제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000493",
+        "baselineSalesGrowthPct": 10.358646899424398,
+        "baselineOperatingMarginPct": 2.206551877674334,
+        "year3": {
+          "hit": true,
+          "receipt": "20191111000199",
+          "salesCagrPct": 10.43,
+          "operatingCagrPct": 32.52
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "031430",
+        "name": "신세계인터내셔날",
+        "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001993",
+        "baselineSalesGrowthPct": 4.319727248832408,
+        "baselineOperatingMarginPct": 1.5912295895236805,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001973",
+          "salesCagrPct": 12.13,
+          "operatingCagrPct": 75.6
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "035510",
+        "name": "신세계I&C",
+        "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114002175",
+        "baselineSalesGrowthPct": 14.693113908808286,
+        "baselineOperatingMarginPct": 2.793634555769476,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114002384",
+          "salesCagrPct": 14.14,
+          "operatingCagrPct": 25.3
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "036540",
+        "name": "SFA반도체",
+        "industry": "반도체 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000424",
+        "baselineSalesGrowthPct": -27.005600880087187,
+        "baselineOperatingMarginPct": 1.5969851474949992,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000964",
+          "salesCagrPct": 12.22,
+          "operatingCagrPct": 74.78
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "036890",
+        "name": "진성티이씨",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001490",
+        "baselineSalesGrowthPct": -1.263559471062206,
+        "baselineOperatingMarginPct": 6.8540545238934145,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001607",
+          "salesCagrPct": 27.44,
+          "operatingCagrPct": 34.48
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "038460",
+        "name": "바이오스마트",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20161114002017",
+        "baselineSalesGrowthPct": 11.666254657412466,
+        "baselineOperatingMarginPct": 1.06758554690802,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001643",
+          "salesCagrPct": 38.3,
+          "operatingCagrPct": 112.03
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "044450",
+        "name": "KSS해운",
+        "industry": "해상 운송업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000118",
+        "baselineSalesGrowthPct": -3.9540155282641294,
+        "baselineOperatingMarginPct": 22.453672399030054,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000051",
+          "salesCagrPct": 17.78,
+          "operatingCagrPct": 16.8
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "045100",
+        "name": "한양이엔지",
+        "industry": "건축기술, 엔지니어링 및 관련 기술 서비스업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000614",
+        "baselineSalesGrowthPct": -9.659528520800563,
+        "baselineOperatingMarginPct": 6.497009108742759,
+        "year3": {
+          "hit": true,
+          "receipt": "20191113000218",
+          "salesCagrPct": 16.21,
+          "operatingCagrPct": 17.36
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "047310",
+        "name": "파워로직스",
+        "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000575",
+        "baselineSalesGrowthPct": -11.09922699276925,
+        "baselineOperatingMarginPct": 1.1377040599578263,
+        "year3": {
+          "hit": true,
+          "receipt": "20191113000004",
+          "salesCagrPct": 31.82,
+          "operatingCagrPct": 120.1
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "053690",
+        "name": "한미글로벌",
+        "industry": "건축기술, 엔지니어링 및 관련 기술 서비스업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114002172",
+        "baselineSalesGrowthPct": -5.86906092766028,
+        "baselineOperatingMarginPct": 6.153101546505197,
+        "year3": {
+          "hit": true,
+          "receipt": "20191111000286",
+          "salesCagrPct": 26.55,
+          "operatingCagrPct": 46.23
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "056190",
+        "name": "SFA",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000427",
+        "baselineSalesGrowthPct": 115.99002219466499,
+        "baselineOperatingMarginPct": 6.699305507816433,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000878",
+          "salesCagrPct": 10.19,
+          "operatingCagrPct": 35.77
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "056360",
+        "name": "코위버",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000345",
+        "baselineSalesGrowthPct": 12.081952621803458,
+        "baselineOperatingMarginPct": 3.1918176894841817,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000318",
+          "salesCagrPct": 23.6,
+          "operatingCagrPct": 55.81
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "059090",
+        "name": "미코",
+        "industry": "반도체 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114002192",
+        "baselineSalesGrowthPct": 8.225202798430894,
+        "baselineOperatingMarginPct": 11.302834639684702,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000152",
+          "salesCagrPct": 21.07,
+          "operatingCagrPct": 41.3
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "060540",
+        "name": "에스에이티",
+        "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+        "currentTrack": "salesWatch",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly"
+        ],
+        "baselineReceipt": "20161114001747",
+        "baselineSalesGrowthPct": 287.0605364136992,
+        "baselineOperatingMarginPct": 4.019875851648197,
+        "year3": {
+          "hit": true,
+          "receipt": "20191112000183",
+          "salesCagrPct": 19.61,
+          "operatingCagrPct": 41.86
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "064260",
+        "name": "다날",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000291",
+        "baselineSalesGrowthPct": 19.379354605085926,
+        "baselineOperatingMarginPct": 1.9847636569963272,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000183",
+          "salesCagrPct": 13.76,
+          "operatingCagrPct": 81.72
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "064820",
+        "name": "케이프",
+        "industry": "선박 및 보트 건조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000082",
+        "baselineSalesGrowthPct": 291.70748751641617,
+        "baselineOperatingMarginPct": 7.17841320085775,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000145",
+          "salesCagrPct": 63.45,
+          "operatingCagrPct": 53.64
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "067170",
+        "name": "오텍",
+        "industry": "자동차 재제조 부품 제조업",
+        "currentTrack": "salesImproving",
+        "matched": false,
+        "notMatchedReason": "noEligibleSizePeerOutsideComposite",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000385",
+        "baselineSalesGrowthPct": 29.262364100824634,
+        "baselineOperatingMarginPct": 4.252457169442788,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000740",
+          "salesCagrPct": 13.55,
+          "operatingCagrPct": 14.46
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "068270",
+        "name": "셀트리온",
+        "industry": "기초 의약물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001705",
+        "baselineSalesGrowthPct": 6.120531309734836,
+        "baselineOperatingMarginPct": 38.567051784102766,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114002279",
+          "salesCagrPct": 17.32,
+          "operatingCagrPct": 14.0
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "079940",
+        "name": "가비아",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20161114001154",
+        "baselineSalesGrowthPct": 7.4645181043412085,
+        "baselineOperatingMarginPct": 12.720592315929865,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000840",
+          "salesCagrPct": 11.92,
+          "operatingCagrPct": 15.71
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "080010",
+        "name": "이상네트웍스",
+        "industry": "상품 중개업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000075",
+        "baselineSalesGrowthPct": -6.677207727635269,
+        "baselineOperatingMarginPct": 19.933760388191555,
+        "year3": {
+          "hit": true,
+          "receipt": "20191113000480",
+          "salesCagrPct": 15.53,
+          "operatingCagrPct": 11.53
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "080220",
+        "name": "제주반도체",
+        "industry": "반도체 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001673",
+        "baselineSalesGrowthPct": 9.137862014389333,
+        "baselineOperatingMarginPct": 1.5542306861871686,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000419",
+          "salesCagrPct": 44.52,
+          "operatingCagrPct": 78.61
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "080420",
+        "name": "모다이노칩",
+        "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001694",
+        "baselineSalesGrowthPct": 35.08616154548973,
+        "baselineOperatingMarginPct": 9.439049765012559,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001348",
+          "salesCagrPct": 30.22,
+          "operatingCagrPct": 31.54
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "081660",
+        "name": "미스토홀딩스",
+        "industry": "생활용품 도매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114002598",
+        "baselineSalesGrowthPct": -9.683156547961268,
+        "baselineOperatingMarginPct": 6.752126653135821,
+        "year3": {
+          "hit": true,
+          "receipt": "20191111000346",
+          "salesCagrPct": 68.83,
+          "operatingCagrPct": 117.77
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "082210",
+        "name": "옵트론텍",
+        "industry": "사진장비 및 광학기기 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000790",
+        "baselineSalesGrowthPct": 9.35642976806648,
+        "baselineOperatingMarginPct": 9.895419518743465,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000540",
+          "salesCagrPct": 22.58,
+          "operatingCagrPct": 21.35
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "083450",
+        "name": "GST",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000735",
+        "baselineSalesGrowthPct": -22.784757465515483,
+        "baselineOperatingMarginPct": 1.810157515936225,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000156",
+          "salesCagrPct": 29.58,
+          "operatingCagrPct": 147.4
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "089010",
+        "name": "켐트로닉스",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000937",
+        "baselineSalesGrowthPct": -8.200793137575465,
+        "baselineOperatingMarginPct": 0.08885635047394276,
+        "year3": {
+          "hit": true,
+          "receipt": "20191113000024",
+          "salesCagrPct": 18.16,
+          "operatingCagrPct": 422.14
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "091580",
+        "name": "상신이디피",
+        "industry": "일차전지 및 이차전지 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000482",
+        "baselineSalesGrowthPct": 3.9490162561653634,
+        "baselineOperatingMarginPct": 0.2225305227166466,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000818",
+          "salesCagrPct": 21.39,
+          "operatingCagrPct": 256.38
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "091700",
+        "name": "파트론",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001788",
+        "baselineSalesGrowthPct": 2.3519163836242987,
+        "baselineOperatingMarginPct": 5.484639568010264,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001265",
+          "salesCagrPct": 18.8,
+          "operatingCagrPct": 42.05
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "092300",
+        "name": "현우산업",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161110000002",
+        "baselineSalesGrowthPct": 14.364946601091413,
+        "baselineOperatingMarginPct": 4.160676496917679,
+        "year3": {
+          "hit": true,
+          "receipt": "20191112000005",
+          "salesCagrPct": 11.69,
+          "operatingCagrPct": 12.91
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "092730",
+        "name": "네오팜",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": "salesImproving",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly",
+          "operatingMarginOnly",
+          "compositeFinancialGate"
+        ],
+        "baselineReceipt": "20161111000655",
+        "baselineSalesGrowthPct": 30.581373118060174,
+        "baselineOperatingMarginPct": 26.53781867670839,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001907",
+          "salesCagrPct": 26.26,
+          "operatingCagrPct": 30.3
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "094480",
+        "name": "갤럭시아머니트리",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20161102000085",
+        "baselineSalesGrowthPct": 39.017686219234676,
+        "baselineOperatingMarginPct": 9.109394376951458,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000359",
+          "salesCagrPct": 17.7,
+          "operatingCagrPct": 23.94
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "096530",
+        "name": "씨젠",
+        "industry": "의료용품 및 기타 의약 관련제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001984",
+        "baselineSalesGrowthPct": 11.175244830667957,
+        "baselineOperatingMarginPct": 14.191666659570199,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001758",
+          "salesCagrPct": 18.09,
+          "operatingCagrPct": 31.54
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "099320",
+        "name": "쎄트렉아이",
+        "industry": "항공기,우주선 및 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000182",
+        "baselineSalesGrowthPct": 10.23509620808452,
+        "baselineOperatingMarginPct": 5.3598676616688925,
+        "year3": {
+          "hit": true,
+          "receipt": "20191112000007",
+          "salesCagrPct": 30.17,
+          "operatingCagrPct": 83.82
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "105740",
+        "name": "디케이락",
+        "industry": "일반 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001081",
+        "baselineSalesGrowthPct": -4.194227843301785,
+        "baselineOperatingMarginPct": 7.520809705659068,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000967",
+          "salesCagrPct": 11.92,
+          "operatingCagrPct": 41.58
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "115480",
+        "name": "씨유메디칼",
+        "industry": "의료용 기기 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly"
+        ],
+        "baselineReceipt": "20161114001960",
+        "baselineSalesGrowthPct": 115.77169764322817,
+        "baselineOperatingMarginPct": 1.7922193963076802,
+        "year3": {
+          "hit": true,
+          "receipt": "20191113000133",
+          "salesCagrPct": 16.53,
+          "operatingCagrPct": 56.58
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "122450",
+        "name": "KX",
+        "industry": "텔레비전 방송업",
+        "currentTrack": "salesWatch",
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114000170",
+        "baselineSalesGrowthPct": 31.03649086714036,
+        "baselineOperatingMarginPct": 15.930701940156538,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001784",
+          "salesCagrPct": 13.85,
+          "operatingCagrPct": 16.63
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "128660",
+        "name": "피제이메탈",
+        "industry": "1차 비철금속 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161114001264",
+        "baselineSalesGrowthPct": -16.45920415216956,
+        "baselineOperatingMarginPct": 0.5920041609074804,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114001740",
+          "salesCagrPct": 17.54,
+          "operatingCagrPct": 103.34
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "131030",
+        "name": "옵투스제약",
+        "industry": "의약품 제조업",
+        "currentTrack": "verified",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly",
+          "operatingMarginOnly",
+          "compositeFinancialGate"
+        ],
+        "baselineReceipt": "20161111000150",
+        "baselineSalesGrowthPct": 12.696173369103755,
+        "baselineOperatingMarginPct": 25.855919404556182,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000483",
+          "salesCagrPct": 10.47,
+          "operatingCagrPct": 12.98
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "137400",
+        "name": "피엔티",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000744",
+        "baselineSalesGrowthPct": 16.821528176326172,
+        "baselineOperatingMarginPct": 7.68999808554646,
+        "year3": {
+          "hit": true,
+          "receipt": "20191113000045",
+          "salesCagrPct": 52.38,
+          "operatingCagrPct": 36.76
+        }
+      },
+      {
+        "cohort": 2016,
+        "code": "138080",
+        "name": "오이솔루션",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20161111000204",
+        "baselineSalesGrowthPct": 20.811306319586397,
+        "baselineOperatingMarginPct": 0.3958306332114195,
+        "year3": {
+          "hit": true,
+          "receipt": "20191114000750",
+          "salesCagrPct": 46.54,
+          "operatingCagrPct": 512.14
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "000490",
+        "name": "대동",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000745",
+        "baselineSalesGrowthPct": 32.274517876697914,
+        "baselineOperatingMarginPct": 5.95524328329453,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002116",
+          "salesCagrPct": 18.07,
+          "operatingCagrPct": 25.2
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "000660",
+        "name": "SK하이닉스",
+        "industry": "반도체 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002661",
+        "baselineSalesGrowthPct": -34.23269457797944,
+        "baselineOperatingMarginPct": 12.34413706558068,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001566",
+          "salesCagrPct": 22.57,
+          "operatingCagrPct": 52.06
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "001130",
+        "name": "대한제분",
+        "industry": "곡물가공품, 전분 및 전분제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000438",
+        "baselineSalesGrowthPct": 9.39055669160425,
+        "baselineOperatingMarginPct": 3.261569277802915,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001677",
+          "salesCagrPct": 12.75,
+          "operatingCagrPct": 15.2
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "002030",
+        "name": "아세아",
+        "industry": "회사 본부 및 경영 컨설팅 서비스업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001798",
+        "baselineSalesGrowthPct": -4.052340165171836,
+        "baselineOperatingMarginPct": 9.952929775043723,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000849",
+          "salesCagrPct": 10.37,
+          "operatingCagrPct": 14.94
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "002310",
+        "name": "아세아제지",
+        "industry": "골판지, 종이 상자 및 종이용기 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001562",
+        "baselineSalesGrowthPct": -9.495364033768293,
+        "baselineOperatingMarginPct": 11.03084281458853,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001305",
+          "salesCagrPct": 13.72,
+          "operatingCagrPct": 14.48
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "002600",
+        "name": "조흥",
+        "industry": "기타 식품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000397",
+        "baselineSalesGrowthPct": 13.78417888997465,
+        "baselineOperatingMarginPct": 6.5604256949193225,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000104",
+          "salesCagrPct": 17.29,
+          "operatingCagrPct": 14.78
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "003670",
+        "name": "포스코퓨처엠",
+        "industry": "일차전지 및 이차전지 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002258",
+        "baselineSalesGrowthPct": 7.783975279072725,
+        "baselineOperatingMarginPct": 6.0731297533068265,
+        "year3": {
+          "hit": true,
+          "receipt": "20221117000030",
+          "salesCagrPct": 31.97,
+          "operatingCagrPct": 34.63
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "004560",
+        "name": "현대비앤지스틸",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001698",
+        "baselineSalesGrowthPct": 2.1090099230015436,
+        "baselineOperatingMarginPct": 4.315520716137501,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000795",
+          "salesCagrPct": 21.07,
+          "operatingCagrPct": 24.38
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "004690",
+        "name": "삼천리",
+        "industry": "연료용 가스 제조 및 배관공급업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002509",
+        "baselineSalesGrowthPct": 4.3990318029295254,
+        "baselineOperatingMarginPct": 3.1169824216208815,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000903",
+          "salesCagrPct": 15.65,
+          "operatingCagrPct": 21.24
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "004890",
+        "name": "동일산업",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002062",
+        "baselineSalesGrowthPct": -6.372231305510718,
+        "baselineOperatingMarginPct": 1.545573707696515,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002321",
+          "salesCagrPct": 11.85,
+          "operatingCagrPct": 79.23
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "005290",
+        "name": "동진쎄미켐",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000265",
+        "baselineSalesGrowthPct": 1.0328017306514443,
+        "baselineOperatingMarginPct": 11.385878935268673,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001899",
+          "salesCagrPct": 18.74,
+          "operatingCagrPct": 28.98
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "005690",
+        "name": "파미셀",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191112000249",
+        "baselineSalesGrowthPct": 17.604049730420552,
+        "baselineOperatingMarginPct": 6.724032609740771,
+        "year3": {
+          "hit": true,
+          "receipt": "20221108000044",
+          "salesCagrPct": 29.25,
+          "operatingCagrPct": 85.91
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "006620",
+        "name": "동구바이오제약",
+        "industry": "의약품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001564",
+        "baselineSalesGrowthPct": 16.115884121568193,
+        "baselineOperatingMarginPct": 4.1645406968876815,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000902",
+          "salesCagrPct": 17.71,
+          "operatingCagrPct": 60.17
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "007770",
+        "name": "한일화학",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20191113000140",
+        "baselineSalesGrowthPct": -28.833599988278248,
+        "baselineOperatingMarginPct": 2.6325603976582177,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000497",
+          "salesCagrPct": 12.12,
+          "operatingCagrPct": 45.3
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "007810",
+        "name": "코리아써키트",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191118000038",
+        "baselineSalesGrowthPct": -0.7672999622981316,
+        "baselineOperatingMarginPct": 1.5272788754282998,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001098",
+          "salesCagrPct": 45.66,
+          "operatingCagrPct": 156.83
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "008370",
+        "name": "원풍",
+        "industry": "플라스틱제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000476",
+        "baselineSalesGrowthPct": 0.6207937436847327,
+        "baselineOperatingMarginPct": 3.409849351666394,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000127",
+          "salesCagrPct": 10.65,
+          "operatingCagrPct": 66.37
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "008490",
+        "name": "서흥",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000301",
+        "baselineSalesGrowthPct": 16.11742414274317,
+        "baselineOperatingMarginPct": 11.1610658786858,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000836",
+          "salesCagrPct": 13.32,
+          "operatingCagrPct": 12.66
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "008830",
+        "name": "대동기어",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000623",
+        "baselineSalesGrowthPct": 8.048968139021568,
+        "baselineOperatingMarginPct": 1.9361040502860976,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000323",
+          "salesCagrPct": 15.29,
+          "operatingCagrPct": 34.05
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "008970",
+        "name": "KBI동양철관",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000764",
+        "baselineSalesGrowthPct": -1.400577395129955,
+        "baselineOperatingMarginPct": 1.4193619025454618,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000468",
+          "salesCagrPct": 17.11,
+          "operatingCagrPct": 50.94
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "009160",
+        "name": "SIMPAC",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002298",
+        "baselineSalesGrowthPct": 78.22610557300621,
+        "baselineOperatingMarginPct": 4.7484319204645455,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000762",
+          "salesCagrPct": 15.76,
+          "operatingCagrPct": 89.13
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "009270",
+        "name": "신원",
+        "industry": "봉제의복 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002057",
+        "baselineSalesGrowthPct": 16.723922845373373,
+        "baselineOperatingMarginPct": 1.3596218024254634,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000368",
+          "salesCagrPct": 13.64,
+          "operatingCagrPct": 62.32
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "010100",
+        "name": "한국무브넥스",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001249",
+        "baselineSalesGrowthPct": -3.6736483100110027,
+        "baselineOperatingMarginPct": 1.230381585266325,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000364",
+          "salesCagrPct": 12.9,
+          "operatingCagrPct": 51.45
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "011070",
+        "name": "LG이노텍",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001791",
+        "baselineSalesGrowthPct": -3.8672605660631,
+        "baselineOperatingMarginPct": 3.6327821758018466,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001040",
+          "salesCagrPct": 34.69,
+          "operatingCagrPct": 78.45
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "011780",
+        "name": "금호석유화학",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002394",
+        "baselineSalesGrowthPct": -10.39802962217287,
+        "baselineOperatingMarginPct": 9.277644310472938,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001967",
+          "salesCagrPct": 18.62,
+          "operatingCagrPct": 43.22
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "012620",
+        "name": "원일특강",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000334",
+        "baselineSalesGrowthPct": -1.4798477284593443,
+        "baselineOperatingMarginPct": 3.600750643997624,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002802",
+          "salesCagrPct": 14.15,
+          "operatingCagrPct": 23.87
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "013720",
+        "name": "청보",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000048",
+        "baselineSalesGrowthPct": 4.705017032916378,
+        "baselineOperatingMarginPct": 1.8458280765908905,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000332",
+          "salesCagrPct": 14.06,
+          "operatingCagrPct": 87.94
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "015230",
+        "name": "대창단조",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001795",
+        "baselineSalesGrowthPct": -8.31530215552346,
+        "baselineOperatingMarginPct": 6.935890777550602,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000414",
+          "salesCagrPct": 11.85,
+          "operatingCagrPct": 34.92
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "015890",
+        "name": "태경산업",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002207",
+        "baselineSalesGrowthPct": -7.397238073257401,
+        "baselineOperatingMarginPct": 2.8180359871122995,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001410",
+          "salesCagrPct": 12.8,
+          "operatingCagrPct": 58.22
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "020120",
+        "name": "키다리스튜디오",
+        "industry": "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191118000130",
+        "baselineSalesGrowthPct": 15.8580746419142,
+        "baselineOperatingMarginPct": 2.775688733098865,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001004",
+          "salesCagrPct": 55.19,
+          "operatingCagrPct": 130.37
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "023450",
+        "name": "동남합성",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000577",
+        "baselineSalesGrowthPct": -12.268552336600209,
+        "baselineOperatingMarginPct": 7.81128241013315,
+        "year3": {
+          "hit": true,
+          "receipt": "20221110000168",
+          "salesCagrPct": 15.84,
+          "operatingCagrPct": 15.18
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "023600",
+        "name": "삼보판지",
+        "industry": "펄프, 종이 및 판지 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000899",
+        "baselineSalesGrowthPct": -2.464032625287146,
+        "baselineOperatingMarginPct": 13.043017504254895,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000652",
+          "salesCagrPct": 17.37,
+          "operatingCagrPct": 14.54
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "025540",
+        "name": "한국단자공업",
+        "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001888",
+        "baselineSalesGrowthPct": 5.095697485935223,
+        "baselineOperatingMarginPct": 3.851051098895295,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001114",
+          "salesCagrPct": 14.88,
+          "operatingCagrPct": 19.33
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "029460",
+        "name": "케이씨",
+        "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001148",
+        "baselineSalesGrowthPct": -3.6240604343919958,
+        "baselineOperatingMarginPct": 12.36280077495001,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002480",
+          "salesCagrPct": 17.84,
+          "operatingCagrPct": 20.52
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "031330",
+        "name": "에스에이엠티",
+        "industry": "기계장비 및 관련 물품 도매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001307",
+        "baselineSalesGrowthPct": 9.927848648539705,
+        "baselineOperatingMarginPct": 2.884150717024415,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001486",
+          "salesCagrPct": 26.64,
+          "operatingCagrPct": 33.84
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "031980",
+        "name": "피에스케이홀딩스",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000509",
+        "baselineSalesGrowthPct": -37.5193741985796,
+        "baselineOperatingMarginPct": 1.9820724971051307,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000153",
+          "salesCagrPct": 14.79,
+          "operatingCagrPct": 136.3
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "033100",
+        "name": "제룡전기",
+        "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000112",
+        "baselineSalesGrowthPct": -4.339368588701963,
+        "baselineOperatingMarginPct": 9.224665154439812,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000024",
+          "salesCagrPct": 20.31,
+          "operatingCagrPct": 39.41
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "033290",
+        "name": "로젠",
+        "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000861",
+        "baselineSalesGrowthPct": 17.957034845419102,
+        "baselineOperatingMarginPct": 18.854074456126106,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001587",
+          "salesCagrPct": 44.72,
+          "operatingCagrPct": 14.01
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "033530",
+        "name": "SJG세종",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000809",
+        "baselineSalesGrowthPct": 11.986396389457777,
+        "baselineOperatingMarginPct": 0.2818836425583288,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000959",
+          "salesCagrPct": 15.47,
+          "operatingCagrPct": 89.78
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "035900",
+        "name": "JYP Ent.",
+        "industry": "오디오물 출판 및 원판 녹음업",
+        "currentTrack": "verified",
+        "matched": false,
+        "notMatchedReason": "noEligibleSizePeerOutsideComposite",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001337",
+        "baselineSalesGrowthPct": 25.571998772447337,
+        "baselineOperatingMarginPct": 26.973236576522723,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001018",
+          "salesCagrPct": 27.58,
+          "operatingCagrPct": 33.28
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "036200",
+        "name": "유니셈",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002216",
+        "baselineSalesGrowthPct": -29.644384130745472,
+        "baselineOperatingMarginPct": 10.262727075171663,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111001024",
+          "salesCagrPct": 17.04,
+          "operatingCagrPct": 23.99
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "036890",
+        "name": "진성티이씨",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20191114001607",
+        "baselineSalesGrowthPct": 5.47578939850116,
+        "baselineOperatingMarginPct": 8.052401426547942,
+        "year3": {
+          "hit": true,
+          "receipt": "20221110000436",
+          "salesCagrPct": 12.68,
+          "operatingCagrPct": 23.76
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "037460",
+        "name": "삼지전자",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002515",
+        "baselineSalesGrowthPct": 7.578079253076001,
+        "baselineOperatingMarginPct": 2.3241377132471976,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000662",
+          "salesCagrPct": 24.25,
+          "operatingCagrPct": 33.51
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "038460",
+        "name": "바이오스마트",
+        "industry": "전자부품 제조업",
+        "currentTrack": "salesWatch",
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001643",
+        "baselineSalesGrowthPct": 40.34913288663453,
+        "baselineOperatingMarginPct": 3.846950832403453,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001166",
+          "salesCagrPct": 34.76,
+          "operatingCagrPct": 25.25
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "039030",
+        "name": "이오테크닉스",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002031",
+        "baselineSalesGrowthPct": -28.790803952615786,
+        "baselineOperatingMarginPct": 4.329025791061379,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000154",
+          "salesCagrPct": 29.88,
+          "operatingCagrPct": 125.06
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "043910",
+        "name": "자연과환경",
+        "industry": "시멘트, 석회, 플라스터 및 그 제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001548",
+        "baselineSalesGrowthPct": 17.422295397413777,
+        "baselineOperatingMarginPct": 1.2426363849060955,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000991",
+          "salesCagrPct": 34.97,
+          "operatingCagrPct": 43.5
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "045300",
+        "name": "성우테크론",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000066",
+        "baselineSalesGrowthPct": -25.035862132263176,
+        "baselineOperatingMarginPct": 6.598115601225871,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000553",
+          "salesCagrPct": 12.03,
+          "operatingCagrPct": 36.16
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "047050",
+        "name": "포스코인터내셔널",
+        "industry": "상품 중개업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002015",
+        "baselineSalesGrowthPct": -2.0890415974232557,
+        "baselineOperatingMarginPct": 2.746410899017883,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000781",
+          "salesCagrPct": 17.55,
+          "operatingCagrPct": 13.06
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "048910",
+        "name": "대원미디어",
+        "industry": "기타 전문 도매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000220",
+        "baselineSalesGrowthPct": 18.183432244489037,
+        "baselineOperatingMarginPct": 2.6562541899931813,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000644",
+          "salesCagrPct": 20.34,
+          "operatingCagrPct": 65.36
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "051160",
+        "name": "지어소프트",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": "salesWatch",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20191113000659",
+        "baselineSalesGrowthPct": 25.467093158510927,
+        "baselineOperatingMarginPct": 0.6005467089777011,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000131",
+          "salesCagrPct": 40.9,
+          "operatingCagrPct": 47.69
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "051490",
+        "name": "나라엠앤디",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000503",
+        "baselineSalesGrowthPct": -1.5470713987667517,
+        "baselineOperatingMarginPct": 1.2747987233641822,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000609",
+          "salesCagrPct": 13.75,
+          "operatingCagrPct": 87.29
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "051910",
+        "name": "LG화학",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002713",
+        "baselineSalesGrowthPct": 1.5523720122852354,
+        "baselineOperatingMarginPct": 4.361953560368591,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002594",
+          "salesCagrPct": 21.56,
+          "operatingCagrPct": 44.83
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "052900",
+        "name": "KX하이텍",
+        "industry": "플라스틱제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001495",
+        "baselineSalesGrowthPct": -3.6608439217836866,
+        "baselineOperatingMarginPct": 8.67280616628823,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001995",
+          "salesCagrPct": 39.61,
+          "operatingCagrPct": 39.02
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "053160",
+        "name": "프리엠스",
+        "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000348",
+        "baselineSalesGrowthPct": -29.82898990600209,
+        "baselineOperatingMarginPct": 0.9972039542946959,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000393",
+          "salesCagrPct": 15.06,
+          "operatingCagrPct": 53.3
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "054040",
+        "name": "한국컴퓨터",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20191114000642",
+        "baselineSalesGrowthPct": 22.290197169955857,
+        "baselineOperatingMarginPct": 8.572637923389834,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000472",
+          "salesCagrPct": 52.88,
+          "operatingCagrPct": 19.94
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "054800",
+        "name": "아이디스홀딩스",
+        "industry": "기타 전문 서비스업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002335",
+        "baselineSalesGrowthPct": -5.557171012746482,
+        "baselineOperatingMarginPct": 9.956746137033749,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000331",
+          "salesCagrPct": 19.12,
+          "operatingCagrPct": 25.34
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "058430",
+        "name": "포스코스틸리온",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001840",
+        "baselineSalesGrowthPct": -3.8965179725249834,
+        "baselineOperatingMarginPct": 1.3473895695185079,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001390",
+          "salesCagrPct": 13.02,
+          "operatingCagrPct": 80.9
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "058470",
+        "name": "리노공업",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000182",
+        "baselineSalesGrowthPct": 0.25085919706548876,
+        "baselineOperatingMarginPct": 37.23722374433489,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000126",
+          "salesCagrPct": 31.47,
+          "operatingCagrPct": 39.66
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "059120",
+        "name": "아진엑스텍",
+        "industry": "반도체 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001455",
+        "baselineSalesGrowthPct": -29.437197006083203,
+        "baselineOperatingMarginPct": 7.494219999626138,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001200",
+          "salesCagrPct": 24.38,
+          "operatingCagrPct": 32.89
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "061040",
+        "name": "알에프텍",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191111000021",
+        "baselineSalesGrowthPct": 16.591335897993588,
+        "baselineOperatingMarginPct": 4.285608214651643,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000116",
+          "salesCagrPct": 10.79,
+          "operatingCagrPct": 18.57
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "064290",
+        "name": "인텍플러스",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002190",
+        "baselineSalesGrowthPct": 140.56500535353845,
+        "baselineOperatingMarginPct": 10.249366503922747,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001414",
+          "salesCagrPct": 48.01,
+          "operatingCagrPct": 78.8
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "066570",
+        "name": "LG전자",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002244",
+        "baselineSalesGrowthPct": 1.482510128177675,
+        "baselineOperatingMarginPct": 5.047763786130873,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001014",
+          "salesCagrPct": 10.03,
+          "operatingCagrPct": 14.26
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "067160",
+        "name": "SOOP",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": "verified",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly",
+          "operatingMarginOnly",
+          "compositeFinancialGate"
+        ],
+        "baselineReceipt": "20191113000456",
+        "baselineSalesGrowthPct": 39.40135377082082,
+        "baselineOperatingMarginPct": 23.640152449583592,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001626",
+          "salesCagrPct": 23.6,
+          "operatingCagrPct": 31.52
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "067570",
+        "name": "엔브이에이치코리아",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000173",
+        "baselineSalesGrowthPct": 39.370814069306306,
+        "baselineOperatingMarginPct": 2.858134482824276,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000430",
+          "salesCagrPct": 14.44,
+          "operatingCagrPct": 29.67
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "068940",
+        "name": "셀피글로벌",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002337",
+        "baselineSalesGrowthPct": 2.8131453688289167,
+        "baselineOperatingMarginPct": 0.79993421225388,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001060",
+          "salesCagrPct": 16.52,
+          "operatingCagrPct": 132.51
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "069460",
+        "name": "대호에이엘",
+        "industry": "1차 비철금속 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001172",
+        "baselineSalesGrowthPct": -10.213049064982432,
+        "baselineOperatingMarginPct": 0.7764413854881907,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001184",
+          "salesCagrPct": 14.03,
+          "operatingCagrPct": 124.75
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "071090",
+        "name": "하이스틸",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000544",
+        "baselineSalesGrowthPct": 29.34006740087342,
+        "baselineOperatingMarginPct": 1.380392390608546,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000629",
+          "salesCagrPct": 11.48,
+          "operatingCagrPct": 77.48
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "071280",
+        "name": "로체시스템즈",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000868",
+        "baselineSalesGrowthPct": 6.045670062360477,
+        "baselineOperatingMarginPct": 6.515599601601407,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000552",
+          "salesCagrPct": 23.33,
+          "operatingCagrPct": 86.62
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "074430",
+        "name": "아미노로직스",
+        "industry": "기초 의약물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000618",
+        "baselineSalesGrowthPct": 3.8086099930408706,
+        "baselineOperatingMarginPct": 16.637865701585294,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000334",
+          "salesCagrPct": 14.96,
+          "operatingCagrPct": 42.24
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "074600",
+        "name": "원익QnC",
+        "industry": "유리 및 유리제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000939",
+        "baselineSalesGrowthPct": -0.21270288820490157,
+        "baselineOperatingMarginPct": 9.140757397782712,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001106",
+          "salesCagrPct": 43.9,
+          "operatingCagrPct": 82.1
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "079370",
+        "name": "제우스",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20191114001301",
+        "baselineSalesGrowthPct": -28.90554386646414,
+        "baselineOperatingMarginPct": 5.537604736888402,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001345",
+          "salesCagrPct": 12.58,
+          "operatingCagrPct": 31.3
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "079550",
+        "name": "LIG디펜스앤에어로스페이스",
+        "industry": "무기 및 총포탄 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001584",
+        "baselineSalesGrowthPct": -3.817933519050434,
+        "baselineOperatingMarginPct": 2.8812709110619483,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000324",
+          "salesCagrPct": 16.47,
+          "operatingCagrPct": 74.48
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "081150",
+        "name": "티플랙스",
+        "industry": "1차 비철금속 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001485",
+        "baselineSalesGrowthPct": 7.617590004922525,
+        "baselineOperatingMarginPct": 2.8607146452749417,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002513",
+          "salesCagrPct": 24.66,
+          "operatingCagrPct": 86.76
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "083450",
+        "name": "GST",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000156",
+        "baselineSalesGrowthPct": 17.61491451488467,
+        "baselineOperatingMarginPct": 12.598896264186019,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000136",
+          "salesCagrPct": 25.59,
+          "operatingCagrPct": 44.02
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "084010",
+        "name": "대한제강",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001121",
+        "baselineSalesGrowthPct": -4.18653635106043,
+        "baselineOperatingMarginPct": 4.20511479029935,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000643",
+          "salesCagrPct": 28.04,
+          "operatingCagrPct": 73.83
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "084730",
+        "name": "팅크웨어",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000094",
+        "baselineSalesGrowthPct": -1.4889985478838026,
+        "baselineOperatingMarginPct": 2.5080510572830983,
+        "year3": {
+          "hit": true,
+          "receipt": "20221110000013",
+          "salesCagrPct": 22.49,
+          "operatingCagrPct": 11.82
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "085910",
+        "name": "네오티스",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000250",
+        "baselineSalesGrowthPct": -9.579530970589554,
+        "baselineOperatingMarginPct": 5.498047640954343,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000615",
+          "salesCagrPct": 28.26,
+          "operatingCagrPct": 85.52
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "086060",
+        "name": "진바이오텍",
+        "industry": "산업용 농·축산물 및 동·식물 도매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000385",
+        "baselineSalesGrowthPct": -6.8240013238360655,
+        "baselineOperatingMarginPct": 1.2161677693035322,
+        "year3": {
+          "hit": true,
+          "receipt": "20221108000001",
+          "salesCagrPct": 10.85,
+          "operatingCagrPct": 14.21
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "086670",
+        "name": "비엠티",
+        "industry": "일반 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000562",
+        "baselineSalesGrowthPct": -12.181714700866532,
+        "baselineOperatingMarginPct": 7.8611706329860915,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000062",
+          "salesCagrPct": 24.16,
+          "operatingCagrPct": 68.73
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "089030",
+        "name": "테크윙",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001136",
+        "baselineSalesGrowthPct": -5.83470066803503,
+        "baselineOperatingMarginPct": 11.773020455781483,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000231",
+          "salesCagrPct": 17.62,
+          "operatingCagrPct": 47.8
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "091120",
+        "name": "이엠텍",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001933",
+        "baselineSalesGrowthPct": 11.461443385612311,
+        "baselineOperatingMarginPct": 0.6842254251976776,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000867",
+          "salesCagrPct": 16.0,
+          "operatingCagrPct": 182.06
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "092220",
+        "name": "KEC",
+        "industry": "반도체 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001855",
+        "baselineSalesGrowthPct": -9.625449019304869,
+        "baselineOperatingMarginPct": 0.62373602000014,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000442",
+          "salesCagrPct": 10.48,
+          "operatingCagrPct": 170.48
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "092460",
+        "name": "한라IMS",
+        "industry": "선박 및 보트 건조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000875",
+        "baselineSalesGrowthPct": 49.30219178198015,
+        "baselineOperatingMarginPct": 4.008533602454651,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000909",
+          "salesCagrPct": 24.93,
+          "operatingCagrPct": 81.86
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "093320",
+        "name": "케이아이엔엑스",
+        "industry": "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업",
+        "currentTrack": "verified",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly",
+          "operatingMarginOnly",
+          "compositeFinancialGate"
+        ],
+        "baselineReceipt": "20191114001256",
+        "baselineSalesGrowthPct": 14.211130885865733,
+        "baselineOperatingMarginPct": 25.741881885523917,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000938",
+          "salesCagrPct": 20.01,
+          "operatingCagrPct": 18.16
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "093520",
+        "name": "매커스",
+        "industry": "기계장비 및 관련 물품 도매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000175",
+        "baselineSalesGrowthPct": -39.289235765141264,
+        "baselineOperatingMarginPct": 10.869181376576925,
+        "year3": {
+          "hit": true,
+          "receipt": "20221110000243",
+          "salesCagrPct": 48.25,
+          "operatingCagrPct": 73.39
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "095500",
+        "name": "미래나노텍",
+        "industry": "플라스틱제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001140",
+        "baselineSalesGrowthPct": 3.4898110872110437,
+        "baselineOperatingMarginPct": 0.901059061741293,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000626",
+          "salesCagrPct": 20.81,
+          "operatingCagrPct": 117.37
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "098120",
+        "name": "마이크로컨텍솔",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001216",
+        "baselineSalesGrowthPct": 25.14122584263071,
+        "baselineOperatingMarginPct": 0.5296345594175836,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000956",
+          "salesCagrPct": 23.79,
+          "operatingCagrPct": 263.64
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "100590",
+        "name": "머큐리",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002309",
+        "baselineSalesGrowthPct": -18.448465636644144,
+        "baselineOperatingMarginPct": 2.714020743845948,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111001019",
+          "salesCagrPct": 13.04,
+          "operatingCagrPct": 25.41
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "101160",
+        "name": "월덱스",
+        "industry": "전자부품 제조업",
+        "currentTrack": "verified",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "operatingMarginOnly",
+          "compositeFinancialGate"
+        ],
+        "baselineReceipt": "20191113000125",
+        "baselineSalesGrowthPct": 12.34218781527691,
+        "baselineOperatingMarginPct": 20.046534534602905,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000673",
+          "salesCagrPct": 27.85,
+          "operatingCagrPct": 29.57
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "103140",
+        "name": "풍산",
+        "industry": "1차 비철금속 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002607",
+        "baselineSalesGrowthPct": -14.340559871751465,
+        "baselineOperatingMarginPct": 1.4002281880819292,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001419",
+          "salesCagrPct": 22.91,
+          "operatingCagrPct": 97.7
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "104700",
+        "name": "한국철강",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001801",
+        "baselineSalesGrowthPct": -4.469241918484391,
+        "baselineOperatingMarginPct": 2.6437341323450805,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000990",
+          "salesCagrPct": 13.98,
+          "operatingCagrPct": 86.63
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "104830",
+        "name": "원익머트리얼즈",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20191114000284",
+        "baselineSalesGrowthPct": -4.153380690225669,
+        "baselineOperatingMarginPct": 17.407320897933527,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000082",
+          "salesCagrPct": 33.79,
+          "operatingCagrPct": 31.85
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "108320",
+        "name": "LX세미콘",
+        "industry": "반도체 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000252",
+        "baselineSalesGrowthPct": 12.160778295786214,
+        "baselineOperatingMarginPct": 3.5359310231510843,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001156",
+          "salesCagrPct": 38.69,
+          "operatingCagrPct": 138.2
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "109080",
+        "name": "옵티시스",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001016",
+        "baselineSalesGrowthPct": -14.56651657154695,
+        "baselineOperatingMarginPct": 8.943791608312953,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001271",
+          "salesCagrPct": 15.26,
+          "operatingCagrPct": 64.7
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "111770",
+        "name": "영원무역",
+        "industry": "상품 종합 도매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001288",
+        "baselineSalesGrowthPct": 13.016171561261569,
+        "baselineOperatingMarginPct": 11.057942341525772,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000369",
+          "salesCagrPct": 16.14,
+          "operatingCagrPct": 45.89
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "119610",
+        "name": "인터로조",
+        "industry": "의료용 기기 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001153",
+        "baselineSalesGrowthPct": 17.475978458283294,
+        "baselineOperatingMarginPct": 24.00622675145103,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002410",
+          "salesCagrPct": 10.71,
+          "operatingCagrPct": 11.51
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "121600",
+        "name": "나노신소재",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191112000319",
+        "baselineSalesGrowthPct": -1.1000496822817005,
+        "baselineOperatingMarginPct": 10.363207207564551,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001246",
+          "salesCagrPct": 18.08,
+          "operatingCagrPct": 50.29
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "122450",
+        "name": "KX",
+        "industry": "텔레비전 방송업",
+        "currentTrack": "verified",
+        "matched": false,
+        "notMatchedReason": "noEligibleSizePeerOutsideComposite",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001784",
+        "baselineSalesGrowthPct": 29.405400009990647,
+        "baselineOperatingMarginPct": 17.128029795687148,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002640",
+          "salesCagrPct": 10.37,
+          "operatingCagrPct": 26.2
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "125210",
+        "name": "아모그린텍",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000661",
+        "baselineSalesGrowthPct": 11.854699879510038,
+        "baselineOperatingMarginPct": 3.137780198111426,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000434",
+          "salesCagrPct": 13.33,
+          "operatingCagrPct": 49.46
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "126600",
+        "name": "BGF에코머티리얼즈",
+        "industry": "합성고무 및 플라스틱 물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000139",
+        "baselineSalesGrowthPct": 19.707676859474606,
+        "baselineOperatingMarginPct": 5.168593043328946,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001385",
+          "salesCagrPct": 12.02,
+          "operatingCagrPct": 19.96
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "128660",
+        "name": "피제이메탈",
+        "industry": "1차 비철금속 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001740",
+        "baselineSalesGrowthPct": 6.715531227473774,
+        "baselineOperatingMarginPct": 3.0649530077479104,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001483",
+          "salesCagrPct": 25.01,
+          "operatingCagrPct": 37.01
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "131970",
+        "name": "두산테스나",
+        "industry": "그외 기타 전문, 과학 및 기술 서비스업",
+        "currentTrack": "verified",
+        "matched": false,
+        "notMatchedReason": "noEligibleSizePeerOutsideComposite",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000100",
+        "baselineSalesGrowthPct": 47.05082362670907,
+        "baselineOperatingMarginPct": 24.958256500522104,
+        "year3": {
+          "hit": true,
+          "receipt": "20221110000431",
+          "salesCagrPct": 37.64,
+          "operatingCagrPct": 33.94
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "142210",
+        "name": "유니트론텍",
+        "industry": "자동차 부품 및 내장품 판매업",
+        "currentTrack": "salesWatch",
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000309",
+        "baselineSalesGrowthPct": 27.544789551252013,
+        "baselineOperatingMarginPct": 3.53262629581361,
+        "year3": {
+          "hit": true,
+          "receipt": "20221110000092",
+          "salesCagrPct": 24.12,
+          "operatingCagrPct": 39.39
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "171010",
+        "name": "램테크놀러지",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000429",
+        "baselineSalesGrowthPct": 39.56759380739429,
+        "baselineOperatingMarginPct": 13.594447128364399,
+        "year3": {
+          "hit": true,
+          "receipt": "20221110000123",
+          "salesCagrPct": 16.09,
+          "operatingCagrPct": 11.99
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "173130",
+        "name": "오파스넷",
+        "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000755",
+        "baselineSalesGrowthPct": 45.326102549412745,
+        "baselineOperatingMarginPct": 2.097816774382496,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000102",
+          "salesCagrPct": 13.2,
+          "operatingCagrPct": 56.76
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "182360",
+        "name": "큐브엔터",
+        "industry": "오디오물 출판 및 원판 녹음업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002360",
+        "baselineSalesGrowthPct": -10.81258190140366,
+        "baselineOperatingMarginPct": 2.2141848115817147,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000627",
+          "salesCagrPct": 52.61,
+          "operatingCagrPct": 104.17
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "194370",
+        "name": "제이에스코퍼레이션",
+        "industry": "가죽, 가방 및 유사제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001399",
+        "baselineSalesGrowthPct": 31.59528870151536,
+        "baselineOperatingMarginPct": 5.02293518826211,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000223",
+          "salesCagrPct": 59.35,
+          "operatingCagrPct": 85.73
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "206640",
+        "name": "바디텍메드",
+        "industry": "의료용품 및 기타 의약 관련제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191113000202",
+        "baselineSalesGrowthPct": 11.871151324049098,
+        "baselineOperatingMarginPct": 19.360916159441167,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000517",
+          "salesCagrPct": 18.43,
+          "operatingCagrPct": 17.83
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "213420",
+        "name": "덕산네오룩스",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191111000151",
+        "baselineSalesGrowthPct": 0.2088797420628493,
+        "baselineOperatingMarginPct": 16.49393128351364,
+        "year3": {
+          "hit": true,
+          "receipt": "20221110000096",
+          "salesCagrPct": 22.21,
+          "operatingCagrPct": 44.42
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "214430",
+        "name": "아이쓰리시스템",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191108000367",
+        "baselineSalesGrowthPct": -24.001809122100777,
+        "baselineOperatingMarginPct": 0.5500239194901128,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000103",
+          "salesCagrPct": 14.36,
+          "operatingCagrPct": 162.02
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "216050",
+        "name": "인크로스",
+        "industry": "광고업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001724",
+        "baselineSalesGrowthPct": -8.870261352462478,
+        "baselineOperatingMarginPct": 33.47755839653937,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001322",
+          "salesCagrPct": 14.77,
+          "operatingCagrPct": 16.81
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "219130",
+        "name": "타이거일렉",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114001843",
+        "baselineSalesGrowthPct": -0.7235219296061616,
+        "baselineOperatingMarginPct": 0.9568696943133026,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001259",
+          "salesCagrPct": 21.39,
+          "operatingCagrPct": 149.56
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "225530",
+        "name": "HC보광산업",
+        "industry": "기타 비금속 광물제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000673",
+        "baselineSalesGrowthPct": 30.30145424723501,
+        "baselineOperatingMarginPct": 10.921483747249303,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000175",
+          "salesCagrPct": 23.79,
+          "operatingCagrPct": 47.15
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "230240",
+        "name": "에치에프알",
+        "industry": "통신 및 방송 장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000117",
+        "baselineSalesGrowthPct": 27.443529872711874,
+        "baselineOperatingMarginPct": 1.4283640133915376,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000027",
+          "salesCagrPct": 38.33,
+          "operatingCagrPct": 269.5
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "241790",
+        "name": "티이엠씨씨엔에스",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191112000312",
+        "baselineSalesGrowthPct": -13.139937592025788,
+        "baselineOperatingMarginPct": 17.897795721868718,
+        "year3": {
+          "hit": true,
+          "receipt": "20221107000006",
+          "salesCagrPct": 28.38,
+          "operatingCagrPct": 25.56
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "253450",
+        "name": "스튜디오드래곤",
+        "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191114002248",
+        "baselineSalesGrowthPct": 33.58762385092066,
+        "baselineOperatingMarginPct": 8.81379360935359,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001188",
+          "salesCagrPct": 10.98,
+          "operatingCagrPct": 25.09
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "263600",
+        "name": "덕우전자",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly"
+        ],
+        "baselineReceipt": "20191111000214",
+        "baselineSalesGrowthPct": 29.48426877299402,
+        "baselineOperatingMarginPct": 7.852998164368811,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114001079",
+          "salesCagrPct": 20.95,
+          "operatingCagrPct": 14.66
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "263690",
+        "name": "디알젬",
+        "industry": "의료용 기기 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20191111000091",
+        "baselineSalesGrowthPct": 4.568004725748043,
+        "baselineOperatingMarginPct": 6.388632316855644,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114002203",
+          "salesCagrPct": 26.99,
+          "operatingCagrPct": 75.28
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "278280",
+        "name": "천보",
+        "industry": "기초 화학물질 제조업",
+        "currentTrack": "verified",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly",
+          "operatingMarginOnly",
+          "compositeFinancialGate"
+        ],
+        "baselineReceipt": "20191106000065",
+        "baselineSalesGrowthPct": 21.545866887101482,
+        "baselineOperatingMarginPct": 19.927155927847746,
+        "year3": {
+          "hit": true,
+          "receipt": "20221111000010",
+          "salesCagrPct": 34.03,
+          "operatingCagrPct": 30.89
+        }
+      },
+      {
+        "cohort": 2019,
+        "code": "290670",
+        "name": "대보마그네틱",
+        "industry": "기타 전기장비 제조업",
+        "currentTrack": "verified",
+        "matched": false,
+        "notMatchedReason": "noEligibleSizePeerOutsideComposite",
+        "selectedBy": [],
+        "baselineReceipt": "20191114000938",
+        "baselineSalesGrowthPct": 38.06363600141637,
+        "baselineOperatingMarginPct": 21.975406987155118,
+        "year3": {
+          "hit": true,
+          "receipt": "20221114000866",
+          "salesCagrPct": 57.98,
+          "operatingCagrPct": 53.36
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "000660",
+        "name": "SK하이닉스",
+        "industry": "반도체 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001474",
+        "baselineSalesGrowthPct": 27.939066088420027,
+        "baselineOperatingMarginPct": 26.7488555226622,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001712",
+          "salesCagrPct": 14.88,
+          "operatingCagrPct": 23.38
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "002290",
+        "name": "삼일기업공사",
+        "industry": "건물 건설업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000527",
+        "baselineSalesGrowthPct": -0.1714083818181894,
+        "baselineOperatingMarginPct": 4.749883950509265,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000823",
+          "salesCagrPct": 14.23,
+          "operatingCagrPct": 10.11
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "003230",
+        "name": "삼양식품",
+        "industry": "기타 식품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002391",
+        "baselineSalesGrowthPct": -9.708644035702564,
+        "baselineOperatingMarginPct": 9.748241394359189,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001621",
+          "salesCagrPct": 40.62,
+          "operatingCagrPct": 80.35
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "003350",
+        "name": "한국화장품제조",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000846",
+        "baselineSalesGrowthPct": 8.881929129334244,
+        "baselineOperatingMarginPct": 0.18113119751705278,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002452",
+          "salesCagrPct": 35.58,
+          "operatingCagrPct": 519.08
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "003960",
+        "name": "사조대림",
+        "industry": "수산물 가공 및 저장 처리업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000428",
+        "baselineSalesGrowthPct": 4.330366179471137,
+        "baselineOperatingMarginPct": 6.439453715508635,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001530",
+          "salesCagrPct": 10.4,
+          "operatingCagrPct": 12.2
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "004650",
+        "name": "창해에탄올",
+        "industry": "알코올음료 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001351",
+        "baselineSalesGrowthPct": -18.39587395710033,
+        "baselineOperatingMarginPct": 15.407518432929933,
+        "year3": {
+          "hit": true,
+          "receipt": "20241111000287",
+          "salesCagrPct": 14.5,
+          "operatingCagrPct": 13.67
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "004840",
+        "name": "DRB동일",
+        "industry": "고무제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002382",
+        "baselineSalesGrowthPct": 14.52749709859884,
+        "baselineOperatingMarginPct": 0.3086323867277959,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002225",
+          "salesCagrPct": 11.59,
+          "operatingCagrPct": 163.09
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "006660",
+        "name": "삼성공조",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001428",
+        "baselineSalesGrowthPct": 24.52395504129647,
+        "baselineOperatingMarginPct": 0.7769608458853777,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002296",
+          "salesCagrPct": 14.48,
+          "operatingCagrPct": 112.8
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "007340",
+        "name": "DN오토모티브",
+        "industry": "일차전지 및 이차전지 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001238",
+        "baselineSalesGrowthPct": 17.32124592935681,
+        "baselineOperatingMarginPct": 8.503738955848087,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000613",
+          "salesCagrPct": 53.39,
+          "operatingCagrPct": 89.34
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "007530",
+        "name": "와이엠",
+        "industry": "기타 금속 가공제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002361",
+        "baselineSalesGrowthPct": 16.212558199867896,
+        "baselineOperatingMarginPct": 1.7196109395054129,
+        "year3": {
+          "hit": true,
+          "receipt": "20241108000212",
+          "salesCagrPct": 12.1,
+          "operatingCagrPct": 49.07
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "009200",
+        "name": "무림페이퍼",
+        "industry": "펄프, 종이 및 판지 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001135",
+        "baselineSalesGrowthPct": 6.15019160961058,
+        "baselineOperatingMarginPct": 3.0752431391768407,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002570",
+          "salesCagrPct": 11.37,
+          "operatingCagrPct": 57.7
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "009320",
+        "name": "아진전자부품",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002029",
+        "baselineSalesGrowthPct": 34.56056796878884,
+        "baselineOperatingMarginPct": 2.5892220320235966,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000433",
+          "salesCagrPct": 11.45,
+          "operatingCagrPct": 19.32
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "009680",
+        "name": "모토닉",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000629",
+        "baselineSalesGrowthPct": 12.872777308456712,
+        "baselineOperatingMarginPct": 6.834997746498889,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000863",
+          "salesCagrPct": 14.27,
+          "operatingCagrPct": 14.24
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "010100",
+        "name": "한국무브넥스",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000120",
+        "baselineSalesGrowthPct": 17.025978239947264,
+        "baselineOperatingMarginPct": 2.3875238405313848,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000481",
+          "salesCagrPct": 17.25,
+          "operatingCagrPct": 32.47
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "010690",
+        "name": "화신",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001884",
+        "baselineSalesGrowthPct": 24.307906698967084,
+        "baselineOperatingMarginPct": 2.374348563972426,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001871",
+          "salesCagrPct": 11.38,
+          "operatingCagrPct": 33.58
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "014580",
+        "name": "태경비케이",
+        "industry": "시멘트, 석회, 플라스터 및 그 제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001365",
+        "baselineSalesGrowthPct": 14.492013937037552,
+        "baselineOperatingMarginPct": 10.983667246519264,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001618",
+          "salesCagrPct": 19.13,
+          "operatingCagrPct": 28.54
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "014940",
+        "name": "오리엔탈정공",
+        "industry": "일반 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000482",
+        "baselineSalesGrowthPct": -32.59313157020757,
+        "baselineOperatingMarginPct": 7.9628837850341085,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000023",
+          "salesCagrPct": 19.94,
+          "operatingCagrPct": 44.11
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "017000",
+        "name": "신원종합개발",
+        "industry": "건물 건설업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001889",
+        "baselineSalesGrowthPct": -2.0232401071373314,
+        "baselineOperatingMarginPct": 0.9629051533327062,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000330",
+          "salesCagrPct": 29.5,
+          "operatingCagrPct": 92.3
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "018290",
+        "name": "브이티",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000592",
+        "baselineSalesGrowthPct": 72.80769648734143,
+        "baselineOperatingMarginPct": 11.712153061839986,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002071",
+          "salesCagrPct": 30.65,
+          "operatingCagrPct": 69.62
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "025880",
+        "name": "케이씨피드",
+        "industry": "동물용 사료 및 조제식품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000958",
+        "baselineSalesGrowthPct": 12.026451902365022,
+        "baselineOperatingMarginPct": 6.603193494030108,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002969",
+          "salesCagrPct": 11.37,
+          "operatingCagrPct": 29.16
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "036670",
+        "name": "삼양케이씨아이",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001776",
+        "baselineSalesGrowthPct": 1.2387269289992353,
+        "baselineOperatingMarginPct": 14.762235765171894,
+        "year3": {
+          "hit": true,
+          "receipt": "20241113000408",
+          "salesCagrPct": 13.56,
+          "operatingCagrPct": 13.33
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "038460",
+        "name": "바이오스마트",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001400",
+        "baselineSalesGrowthPct": 14.853491212177136,
+        "baselineOperatingMarginPct": 4.917655010795354,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002640",
+          "salesCagrPct": 36.98,
+          "operatingCagrPct": 22.87
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "038620",
+        "name": "위즈코프",
+        "industry": "연료 소매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001445",
+        "baselineSalesGrowthPct": 24.558365923729443,
+        "baselineOperatingMarginPct": 2.9666828471711195,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000203",
+          "salesCagrPct": 43.05,
+          "operatingCagrPct": 51.59
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "039830",
+        "name": "오로라",
+        "industry": "전문디자인업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002454",
+        "baselineSalesGrowthPct": 25.547970924243963,
+        "baselineOperatingMarginPct": 9.419306620608634,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002156",
+          "salesCagrPct": 16.88,
+          "operatingCagrPct": 27.5
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "043260",
+        "name": "성호전자",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001662",
+        "baselineSalesGrowthPct": 27.60373207312291,
+        "baselineOperatingMarginPct": 1.1266781006998248,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001000",
+          "salesCagrPct": 22.73,
+          "operatingCagrPct": 167.61
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "047810",
+        "name": "한국항공우주",
+        "industry": "항공기,우주선 및 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001710",
+        "baselineSalesGrowthPct": -14.442557172235492,
+        "baselineOperatingMarginPct": 4.033832338437253,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002482",
+          "salesCagrPct": 12.88,
+          "operatingCagrPct": 40.75
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "052420",
+        "name": "오성첨단소재",
+        "industry": "플라스틱제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000928",
+        "baselineSalesGrowthPct": 11.263792420259806,
+        "baselineOperatingMarginPct": 5.302024662564058,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001368",
+          "salesCagrPct": 16.91,
+          "operatingCagrPct": 64.65
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "053300",
+        "name": "한국정보인증",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002130",
+        "baselineSalesGrowthPct": 12.834713757706313,
+        "baselineOperatingMarginPct": 23.25315792290618,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002391",
+          "salesCagrPct": 31.9,
+          "operatingCagrPct": 15.53
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "053690",
+        "name": "한미글로벌",
+        "industry": "건축기술, 엔지니어링 및 관련 기술 서비스업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000398",
+        "baselineSalesGrowthPct": 9.134317842388821,
+        "baselineOperatingMarginPct": 8.62944872567589,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002008",
+          "salesCagrPct": 16.95,
+          "operatingCagrPct": 13.88
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "054950",
+        "name": "제이브이엠",
+        "industry": "일반 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000628",
+        "baselineSalesGrowthPct": -4.043262720880022,
+        "baselineOperatingMarginPct": 10.408324203654566,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001289",
+          "salesCagrPct": 12.25,
+          "operatingCagrPct": 36.45
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "059090",
+        "name": "미코",
+        "industry": "반도체 제조업",
+        "currentTrack": "salesImproving",
+        "matched": false,
+        "notMatchedReason": "noEligibleSizePeerOutsideComposite",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000784",
+        "baselineSalesGrowthPct": 27.867452913492663,
+        "baselineOperatingMarginPct": 20.586433070718762,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002020",
+          "salesCagrPct": 14.25,
+          "operatingCagrPct": 15.19
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "064350",
+        "name": "현대로템",
+        "industry": "그외 기타 운송장비 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001583",
+        "baselineSalesGrowthPct": 2.6829479685073587,
+        "baselineOperatingMarginPct": 2.385464255131197,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001739",
+          "salesCagrPct": 12.27,
+          "operatingCagrPct": 81.29
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "065440",
+        "name": "이루온",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000722",
+        "baselineSalesGrowthPct": 24.36836704217066,
+        "baselineOperatingMarginPct": 1.1451460722925582,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000815",
+          "salesCagrPct": 10.8,
+          "operatingCagrPct": 131.75
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "071320",
+        "name": "지역난방공사",
+        "industry": "증기, 냉·온수 및 공기조절 공급업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000844",
+        "baselineSalesGrowthPct": 9.306104053920443,
+        "baselineOperatingMarginPct": 4.021222487055442,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000882",
+          "salesCagrPct": 15.22,
+          "operatingCagrPct": 48.39
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "072470",
+        "name": "우리산업홀딩스",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001143",
+        "baselineSalesGrowthPct": 18.86682745725933,
+        "baselineOperatingMarginPct": 1.7212237492226061,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001428",
+          "salesCagrPct": 17.48,
+          "operatingCagrPct": 23.33
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "073010",
+        "name": "케이에스피",
+        "industry": "일반 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [],
+        "baselineReceipt": "20211112000583",
+        "baselineSalesGrowthPct": 8.408838298583055,
+        "baselineOperatingMarginPct": 5.006562871506582,
+        "year3": {
+          "hit": true,
+          "receipt": "20241112000341",
+          "salesCagrPct": 25.82,
+          "operatingCagrPct": 95.09
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "080010",
+        "name": "이상네트웍스",
+        "industry": "상품 중개업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000943",
+        "baselineSalesGrowthPct": 39.34281067365018,
+        "baselineOperatingMarginPct": 14.004501223654373,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000450",
+          "salesCagrPct": 17.2,
+          "operatingCagrPct": 32.62
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "083930",
+        "name": "아바코",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002246",
+        "baselineSalesGrowthPct": -32.75316910565152,
+        "baselineOperatingMarginPct": 1.905644657978475,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002726",
+          "salesCagrPct": 25.45,
+          "operatingCagrPct": 91.75
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "086980",
+        "name": "쇼박스",
+        "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001359",
+        "baselineSalesGrowthPct": -25.19941443524839,
+        "baselineOperatingMarginPct": 5.290680518629656,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002213",
+          "salesCagrPct": 42.07,
+          "operatingCagrPct": 151.4
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "090460",
+        "name": "비에이치",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000071",
+        "baselineSalesGrowthPct": 29.663581009256472,
+        "baselineOperatingMarginPct": 4.3561725636959014,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000751",
+          "salesCagrPct": 25.89,
+          "operatingCagrPct": 49.46
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "100090",
+        "name": "SK오션플랜트",
+        "industry": "1차 철강 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002157",
+        "baselineSalesGrowthPct": 8.39350407434248,
+        "baselineOperatingMarginPct": 5.910913137401972,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000492",
+          "salesCagrPct": 12.47,
+          "operatingCagrPct": 23.53
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "105840",
+        "name": "우진",
+        "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000614",
+        "baselineSalesGrowthPct": 28.066859598972073,
+        "baselineOperatingMarginPct": 5.485701208875831,
+        "year3": {
+          "hit": true,
+          "receipt": "20241113000162",
+          "salesCagrPct": 12.53,
+          "operatingCagrPct": 51.84
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "111110",
+        "name": "호전실업",
+        "industry": "봉제의복 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211111000273",
+        "baselineSalesGrowthPct": 10.533198769432188,
+        "baselineOperatingMarginPct": 6.030517442926272,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000718",
+          "salesCagrPct": 14.01,
+          "operatingCagrPct": 15.17
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "119850",
+        "name": "지엔씨에너지",
+        "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000724",
+        "baselineSalesGrowthPct": -7.716206735731205,
+        "baselineOperatingMarginPct": 3.909480159144238,
+        "year3": {
+          "hit": true,
+          "receipt": "20241112000119",
+          "salesCagrPct": 19.31,
+          "operatingCagrPct": 74.75
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "124500",
+        "name": "아이티센글로벌",
+        "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+        "currentTrack": "salesWatch",
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115002291",
+        "baselineSalesGrowthPct": 48.478900428160735,
+        "baselineOperatingMarginPct": 0.2584251546722405,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114003011",
+          "salesCagrPct": 14.74,
+          "operatingCagrPct": 72.8
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "128820",
+        "name": "대성산업",
+        "industry": "연료 소매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000893",
+        "baselineSalesGrowthPct": 25.499223362385976,
+        "baselineOperatingMarginPct": 1.1559205405395587,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001759",
+          "salesCagrPct": 14.43,
+          "operatingCagrPct": 33.94
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "134380",
+        "name": "미원화학",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000094",
+        "baselineSalesGrowthPct": 17.49222199373249,
+        "baselineOperatingMarginPct": 6.959842451170517,
+        "year3": {
+          "hit": true,
+          "receipt": "20241108000066",
+          "salesCagrPct": 10.36,
+          "operatingCagrPct": 34.85
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "137400",
+        "name": "피엔티",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211110000093",
+        "baselineSalesGrowthPct": 0.32844689290424645,
+        "baselineOperatingMarginPct": 16.6104643497155,
+        "year3": {
+          "hit": true,
+          "receipt": "20241111000108",
+          "salesCagrPct": 37.85,
+          "operatingCagrPct": 32.46
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "140860",
+        "name": "파크시스템스",
+        "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112001193",
+        "baselineSalesGrowthPct": 3.7433922396268313,
+        "baselineOperatingMarginPct": 10.484259192260442,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002644",
+          "salesCagrPct": 31.49,
+          "operatingCagrPct": 62.11
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "142210",
+        "name": "유니트론텍",
+        "industry": "자동차 부품 및 내장품 판매업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001656",
+        "baselineSalesGrowthPct": 30.415250969703038,
+        "baselineOperatingMarginPct": 2.760687744368885,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002454",
+          "salesCagrPct": 25.13,
+          "operatingCagrPct": 44.35
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "145720",
+        "name": "덴티움",
+        "industry": "의료용 기기 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000948",
+        "baselineSalesGrowthPct": 27.93291805564128,
+        "baselineOperatingMarginPct": 21.579293542104484,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001922",
+          "salesCagrPct": 13.55,
+          "operatingCagrPct": 18.72
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "158430",
+        "name": "아톤",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000218",
+        "baselineSalesGrowthPct": 54.26635353939416,
+        "baselineOperatingMarginPct": 20.510368692276348,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000325",
+          "salesCagrPct": 12.36,
+          "operatingCagrPct": 19.16
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "161890",
+        "name": "한국콜마",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001620",
+        "baselineSalesGrowthPct": 21.67139621836977,
+        "baselineOperatingMarginPct": 4.927865922292714,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001418",
+          "salesCagrPct": 16.28,
+          "operatingCagrPct": 39.59
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "173130",
+        "name": "오파스넷",
+        "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000085",
+        "baselineSalesGrowthPct": -7.305941000801067,
+        "baselineOperatingMarginPct": 4.045803316360938,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000095",
+          "salesCagrPct": 17.92,
+          "operatingCagrPct": 13.04
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "183190",
+        "name": "아세아시멘트",
+        "industry": "시멘트, 석회, 플라스터 및 그 제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000868",
+        "baselineSalesGrowthPct": 7.3921189995188135,
+        "baselineOperatingMarginPct": 14.360206550464286,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001972",
+          "salesCagrPct": 10.32,
+          "operatingCagrPct": 10.58
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "192820",
+        "name": "코스맥스",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001389",
+        "baselineSalesGrowthPct": 13.794521267579226,
+        "baselineOperatingMarginPct": 7.876481803603741,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001836",
+          "salesCagrPct": 11.18,
+          "operatingCagrPct": 13.73
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "203650",
+        "name": "드림시큐리티",
+        "industry": "소프트웨어 개발 및 공급업",
+        "currentTrack": "salesWatch",
+        "matched": true,
+        "notMatchedReason": null,
+        "selectedBy": [
+          "salesGrowthOnly"
+        ],
+        "baselineReceipt": "20211115000672",
+        "baselineSalesGrowthPct": 22.7596453832614,
+        "baselineOperatingMarginPct": 5.732561923679591,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002725",
+          "salesCagrPct": 10.33,
+          "operatingCagrPct": 23.7
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "212560",
+        "name": "네오오토",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112001142",
+        "baselineSalesGrowthPct": 25.265860295387547,
+        "baselineOperatingMarginPct": 3.79794865906271,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000947",
+          "salesCagrPct": 16.06,
+          "operatingCagrPct": 41.19
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "223250",
+        "name": "드림씨아이에스",
+        "industry": "자연과학 및 공학 연구개발업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001600",
+        "baselineSalesGrowthPct": -1.429799235447683,
+        "baselineOperatingMarginPct": 7.853029899374607,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000052",
+          "salesCagrPct": 35.61,
+          "operatingCagrPct": 19.24
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "226340",
+        "name": "본느",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001481",
+        "baselineSalesGrowthPct": 51.16068556543052,
+        "baselineOperatingMarginPct": 1.1293949964720214,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001694",
+          "salesCagrPct": 10.07,
+          "operatingCagrPct": 117.37
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "237880",
+        "name": "클리오",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000437",
+        "baselineSalesGrowthPct": 3.1780324001374787,
+        "baselineOperatingMarginPct": 5.3586389649472155,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000767",
+          "salesCagrPct": 16.36,
+          "operatingCagrPct": 38.15
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "264660",
+        "name": "씨앤지하이테크",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115001638",
+        "baselineSalesGrowthPct": -35.95420660102723,
+        "baselineOperatingMarginPct": 3.8394663777854374,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001424",
+          "salesCagrPct": 29.29,
+          "operatingCagrPct": 44.77
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "278470",
+        "name": "에이피알",
+        "industry": "기타 화학제품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211117000105",
+        "baselineSalesGrowthPct": 10.90915390462895,
+        "baselineOperatingMarginPct": 4.751740814821779,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114002863",
+          "salesCagrPct": 38.84,
+          "operatingCagrPct": 113.79
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "290120",
+        "name": "DH오토리드",
+        "industry": "자동차 신품 부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000935",
+        "baselineSalesGrowthPct": 3.688217240834959,
+        "baselineOperatingMarginPct": 5.125659640869307,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114001219",
+          "salesCagrPct": 16.24,
+          "operatingCagrPct": 26.25
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "298040",
+        "name": "효성중공업",
+        "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000889",
+        "baselineSalesGrowthPct": -5.981994534083196,
+        "baselineOperatingMarginPct": 4.022990599029106,
+        "year3": {
+          "hit": true,
+          "receipt": "20241113000602",
+          "salesCagrPct": 18.03,
+          "operatingCagrPct": 41.48
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "302430",
+        "name": "이노메트리",
+        "industry": "특수 목적용 기계 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211115000088",
+        "baselineSalesGrowthPct": 94.34436210951009,
+        "baselineOperatingMarginPct": 7.284559124906526,
+        "year3": {
+          "hit": true,
+          "receipt": "20241114000079",
+          "salesCagrPct": 11.56,
+          "operatingCagrPct": 12.35
+        }
+      },
+      {
+        "cohort": 2021,
+        "code": "332570",
+        "name": "PS일렉트로닉스",
+        "industry": "전자부품 제조업",
+        "currentTrack": null,
+        "matched": false,
+        "notMatchedReason": "noCompositePass",
+        "selectedBy": [],
+        "baselineReceipt": "20211112000736",
+        "baselineSalesGrowthPct": 46.1668923973933,
+        "baselineOperatingMarginPct": 0.4412833480716626,
+        "year3": {
+          "hit": true,
+          "receipt": "20241113000049",
+          "salesCagrPct": 32.22,
+          "operatingCagrPct": 306.46
+        }
+      }
+    ]
+  },
+  "sizeSensitivity": [
+    {
+      "maxRevenueRatio": 1.5,
+      "matchedCandidates": 64,
+      "matchedKnownWinners": 17,
+      "matchedUnknownOutcomes": 1,
+      "knownWinnersOutsideComparison": {
+        "noCompositePass": 215,
+        "noEligibleSizePeerOutsideComposite": 6
+      },
+      "matchedWinnerOverlap": {
+        "none": 8,
+        "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 4,
+        "salesGrowthOnly": 3,
+        "operatingMarginOnly+compositeFinancialGate": 2
+      },
+      "methods": {
+        "salesGrowthOnly": {
+          "selected": 22,
+          "hits": 7,
+          "knownFailures": 14,
+          "unknown": 1,
+          "precisionObservedPct": 33.33,
+          "precisionBoundsPct": [
+            31.82,
+            36.36
+          ],
+          "missedKnownInMatchedPool": 10,
+          "recallMatchedPct": 41.18,
+          "missedKnownInAnalysedCohorts": 231
+        },
+        "operatingMarginOnly": {
+          "selected": 22,
+          "hits": 6,
+          "knownFailures": 15,
+          "unknown": 1,
+          "precisionObservedPct": 28.57,
+          "precisionBoundsPct": [
+            27.27,
+            31.82
+          ],
+          "missedKnownInMatchedPool": 11,
+          "recallMatchedPct": 35.29,
+          "missedKnownInAnalysedCohorts": 232
+        },
+        "compositeFinancialGate": {
+          "selected": 22,
+          "hits": 6,
+          "knownFailures": 15,
+          "unknown": 1,
+          "precisionObservedPct": 28.57,
+          "precisionBoundsPct": [
+            27.27,
+            31.82
+          ],
+          "missedKnownInMatchedPool": 11,
+          "recallMatchedPct": 35.29,
+          "missedKnownInAnalysedCohorts": 232
+        }
+      },
+      "cohorts": [
+        {
+          "year": 2016,
+          "analysed": 374,
+          "matchedCandidates": 33,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 10,
+              "hits": 2,
+              "knownFailures": 7,
+              "unknown": 1,
+              "precisionObservedPct": 22.22,
+              "precisionBoundsPct": [
+                20.0,
+                30.0
+              ],
+              "missedKnownInMatchedPool": 3,
+              "recallMatchedPct": 40.0,
+              "missedKnownInAnalysedCohorts": 50
+            },
+            "operatingMarginOnly": {
+              "selected": 10,
+              "hits": 2,
+              "knownFailures": 7,
+              "unknown": 1,
+              "precisionObservedPct": 22.22,
+              "precisionBoundsPct": [
+                20.0,
+                30.0
+              ],
+              "missedKnownInMatchedPool": 3,
+              "recallMatchedPct": 40.0,
+              "missedKnownInAnalysedCohorts": 50
+            },
+            "compositeFinancialGate": {
+              "selected": 10,
+              "hits": 2,
+              "knownFailures": 7,
+              "unknown": 1,
+              "precisionObservedPct": 22.22,
+              "precisionBoundsPct": [
+                20.0,
+                30.0
+              ],
+              "missedKnownInMatchedPool": 3,
+              "recallMatchedPct": 40.0,
+              "missedKnownInAnalysedCohorts": 50
+            }
+          }
+        },
+        {
+          "year": 2019,
+          "analysed": 371,
+          "matchedCandidates": 17,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 6,
+              "hits": 4,
+              "knownFailures": 2,
+              "unknown": 0,
+              "precisionObservedPct": 66.67,
+              "precisionBoundsPct": [
+                66.67,
+                66.67
+              ],
+              "missedKnownInMatchedPool": 6,
+              "recallMatchedPct": 40.0,
+              "missedKnownInAnalysedCohorts": 115
+            },
+            "operatingMarginOnly": {
+              "selected": 6,
+              "hits": 3,
+              "knownFailures": 3,
+              "unknown": 0,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                50.0,
+                50.0
+              ],
+              "missedKnownInMatchedPool": 7,
+              "recallMatchedPct": 30.0,
+              "missedKnownInAnalysedCohorts": 116
+            },
+            "compositeFinancialGate": {
+              "selected": 6,
+              "hits": 3,
+              "knownFailures": 3,
+              "unknown": 0,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                50.0,
+                50.0
+              ],
+              "missedKnownInMatchedPool": 7,
+              "recallMatchedPct": 30.0,
+              "missedKnownInAnalysedCohorts": 116
+            }
+          }
+        },
+        {
+          "year": 2021,
+          "analysed": 375,
+          "matchedCandidates": 14,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 6,
+              "hits": 1,
+              "knownFailures": 5,
+              "unknown": 0,
+              "precisionObservedPct": 16.67,
+              "precisionBoundsPct": [
+                16.67,
+                16.67
+              ],
+              "missedKnownInMatchedPool": 1,
+              "recallMatchedPct": 50.0,
+              "missedKnownInAnalysedCohorts": 66
+            },
+            "operatingMarginOnly": {
+              "selected": 6,
+              "hits": 1,
+              "knownFailures": 5,
+              "unknown": 0,
+              "precisionObservedPct": 16.67,
+              "precisionBoundsPct": [
+                16.67,
+                16.67
+              ],
+              "missedKnownInMatchedPool": 1,
+              "recallMatchedPct": 50.0,
+              "missedKnownInAnalysedCohorts": 66
+            },
+            "compositeFinancialGate": {
+              "selected": 6,
+              "hits": 1,
+              "knownFailures": 5,
+              "unknown": 0,
+              "precisionObservedPct": 16.67,
+              "precisionBoundsPct": [
+                16.67,
+                16.67
+              ],
+              "missedKnownInMatchedPool": 1,
+              "recallMatchedPct": 50.0,
+              "missedKnownInAnalysedCohorts": 66
+            }
+          }
+        }
+      ]
+    },
+    {
+      "maxRevenueRatio": 3.0,
+      "matchedCandidates": 110,
+      "matchedKnownWinners": 22,
+      "matchedUnknownOutcomes": 2,
+      "knownWinnersOutsideComparison": {
+        "noCompositePass": 211,
+        "noEligibleSizePeerOutsideComposite": 5
+      },
+      "matchedWinnerOverlap": {
+        "none": 10,
+        "salesGrowthOnly": 5,
+        "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 5,
+        "operatingMarginOnly+compositeFinancialGate": 2
+      },
+      "methods": {
+        "salesGrowthOnly": {
+          "selected": 35,
+          "hits": 10,
+          "knownFailures": 24,
+          "unknown": 1,
+          "precisionObservedPct": 29.41,
+          "precisionBoundsPct": [
+            28.57,
+            31.43
+          ],
+          "missedKnownInMatchedPool": 12,
+          "recallMatchedPct": 45.45,
+          "missedKnownInAnalysedCohorts": 228
+        },
+        "operatingMarginOnly": {
+          "selected": 35,
+          "hits": 7,
+          "knownFailures": 26,
+          "unknown": 2,
+          "precisionObservedPct": 21.21,
+          "precisionBoundsPct": [
+            20.0,
+            25.71
+          ],
+          "missedKnownInMatchedPool": 15,
+          "recallMatchedPct": 31.82,
+          "missedKnownInAnalysedCohorts": 231
+        },
+        "compositeFinancialGate": {
+          "selected": 35,
+          "hits": 7,
+          "knownFailures": 27,
+          "unknown": 1,
+          "precisionObservedPct": 20.59,
+          "precisionBoundsPct": [
+            20.0,
+            22.86
+          ],
+          "missedKnownInMatchedPool": 15,
+          "recallMatchedPct": 31.82,
+          "missedKnownInAnalysedCohorts": 231
+        }
+      },
+      "cohorts": [
+        {
+          "year": 2016,
+          "analysed": 374,
+          "matchedCandidates": 47,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 13,
+              "hits": 4,
+              "knownFailures": 8,
+              "unknown": 1,
+              "precisionObservedPct": 33.33,
+              "precisionBoundsPct": [
+                30.77,
+                38.46
+              ],
+              "missedKnownInMatchedPool": 3,
+              "recallMatchedPct": 57.14,
+              "missedKnownInAnalysedCohorts": 48
+            },
+            "operatingMarginOnly": {
+              "selected": 13,
+              "hits": 2,
+              "knownFailures": 10,
+              "unknown": 1,
+              "precisionObservedPct": 16.67,
+              "precisionBoundsPct": [
+                15.38,
+                23.08
+              ],
+              "missedKnownInMatchedPool": 5,
+              "recallMatchedPct": 28.57,
+              "missedKnownInAnalysedCohorts": 50
+            },
+            "compositeFinancialGate": {
+              "selected": 13,
+              "hits": 2,
+              "knownFailures": 10,
+              "unknown": 1,
+              "precisionObservedPct": 16.67,
+              "precisionBoundsPct": [
+                15.38,
+                23.08
+              ],
+              "missedKnownInMatchedPool": 5,
+              "recallMatchedPct": 28.57,
+              "missedKnownInAnalysedCohorts": 50
+            }
+          }
+        },
+        {
+          "year": 2019,
+          "analysed": 371,
+          "matchedCandidates": 34,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 10,
+              "hits": 5,
+              "knownFailures": 5,
+              "unknown": 0,
+              "precisionObservedPct": 50.0,
+              "precisionBoundsPct": [
+                50.0,
+                50.0
+              ],
+              "missedKnownInMatchedPool": 7,
+              "recallMatchedPct": 41.67,
+              "missedKnownInAnalysedCohorts": 114
+            },
+            "operatingMarginOnly": {
+              "selected": 10,
+              "hits": 4,
+              "knownFailures": 6,
+              "unknown": 0,
+              "precisionObservedPct": 40.0,
+              "precisionBoundsPct": [
+                40.0,
+                40.0
+              ],
+              "missedKnownInMatchedPool": 8,
+              "recallMatchedPct": 33.33,
+              "missedKnownInAnalysedCohorts": 115
+            },
+            "compositeFinancialGate": {
+              "selected": 10,
+              "hits": 4,
+              "knownFailures": 6,
+              "unknown": 0,
+              "precisionObservedPct": 40.0,
+              "precisionBoundsPct": [
+                40.0,
+                40.0
+              ],
+              "missedKnownInMatchedPool": 8,
+              "recallMatchedPct": 33.33,
+              "missedKnownInAnalysedCohorts": 115
+            }
+          }
+        },
+        {
+          "year": 2021,
+          "analysed": 375,
+          "matchedCandidates": 29,
+          "methods": {
+            "salesGrowthOnly": {
+              "selected": 12,
+              "hits": 1,
+              "knownFailures": 11,
+              "unknown": 0,
+              "precisionObservedPct": 8.33,
+              "precisionBoundsPct": [
+                8.33,
+                8.33
+              ],
+              "missedKnownInMatchedPool": 2,
+              "recallMatchedPct": 33.33,
+              "missedKnownInAnalysedCohorts": 66
+            },
+            "operatingMarginOnly": {
+              "selected": 12,
+              "hits": 1,
+              "knownFailures": 10,
+              "unknown": 1,
+              "precisionObservedPct": 9.09,
+              "precisionBoundsPct": [
+                8.33,
+                16.67
+              ],
+              "missedKnownInMatchedPool": 2,
+              "recallMatchedPct": 33.33,
+              "missedKnownInAnalysedCohorts": 66
+            },
+            "compositeFinancialGate": {
+              "selected": 12,
+              "hits": 1,
+              "knownFailures": 11,
+              "unknown": 0,
+              "precisionObservedPct": 8.33,
+              "precisionBoundsPct": [
+                8.33,
+                8.33
+              ],
+              "missedKnownInMatchedPool": 2,
+              "recallMatchedPct": 33.33,
+              "missedKnownInAnalysedCohorts": 66
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "issuerSensitivity": {
+    "maxRevenueRatio": 2.0,
+    "matchedCandidates": 73,
+    "matchedKnownWinners": 17,
+    "matchedUnknownOutcomes": 2,
+    "knownWinnersOutsideComparison": {
+      "noCompositePass": 152,
+      "noEligibleSizePeerOutsideComposite": 4
+    },
+    "matchedWinnerOverlap": {
+      "none": 8,
+      "salesGrowthOnly": 3,
+      "salesGrowthOnly+operatingMarginOnly+compositeFinancialGate": 5,
+      "operatingMarginOnly+compositeFinancialGate": 1
+    },
+    "methods": {
+      "salesGrowthOnly": {
+        "selected": 25,
+        "hits": 8,
+        "knownFailures": 16,
+        "unknown": 1,
+        "precisionObservedPct": 33.33,
+        "precisionBoundsPct": [
+          32.0,
+          36.0
+        ],
+        "missedKnownInMatchedPool": 9,
+        "recallMatchedPct": 47.06,
+        "missedKnownInAnalysedCohorts": 165
+      },
+      "operatingMarginOnly": {
+        "selected": 25,
+        "hits": 6,
+        "knownFailures": 18,
+        "unknown": 1,
+        "precisionObservedPct": 25.0,
+        "precisionBoundsPct": [
+          24.0,
+          28.0
+        ],
+        "missedKnownInMatchedPool": 11,
+        "recallMatchedPct": 35.29,
+        "missedKnownInAnalysedCohorts": 167
+      },
+      "compositeFinancialGate": {
+        "selected": 25,
+        "hits": 6,
+        "knownFailures": 18,
+        "unknown": 1,
+        "precisionObservedPct": 25.0,
+        "precisionBoundsPct": [
+          24.0,
+          28.0
+        ],
+        "missedKnownInMatchedPool": 11,
+        "recallMatchedPct": 35.29,
+        "missedKnownInAnalysedCohorts": 167
+      }
+    },
+    "cohorts": [
+      {
+        "year": 2016,
+        "analysed": 374,
+        "matchedCandidates": 36,
+        "methods": {
+          "salesGrowthOnly": {
+            "selected": 10,
+            "hits": 4,
+            "knownFailures": 5,
+            "unknown": 1,
+            "precisionObservedPct": 44.44,
+            "precisionBoundsPct": [
+              40.0,
+              50.0
+            ],
+            "missedKnownInMatchedPool": 3,
+            "recallMatchedPct": 57.14,
+            "missedKnownInAnalysedCohorts": 48
+          },
+          "operatingMarginOnly": {
+            "selected": 10,
+            "hits": 2,
+            "knownFailures": 7,
+            "unknown": 1,
+            "precisionObservedPct": 22.22,
+            "precisionBoundsPct": [
+              20.0,
+              30.0
+            ],
+            "missedKnownInMatchedPool": 5,
+            "recallMatchedPct": 28.57,
+            "missedKnownInAnalysedCohorts": 50
+          },
+          "compositeFinancialGate": {
+            "selected": 10,
+            "hits": 2,
+            "knownFailures": 7,
+            "unknown": 1,
+            "precisionObservedPct": 22.22,
+            "precisionBoundsPct": [
+              20.0,
+              30.0
+            ],
+            "missedKnownInMatchedPool": 5,
+            "recallMatchedPct": 28.57,
+            "missedKnownInAnalysedCohorts": 50
+          }
+        }
+      },
+      {
+        "year": 2019,
+        "analysed": 267,
+        "matchedCandidates": 22,
+        "methods": {
+          "salesGrowthOnly": {
+            "selected": 8,
+            "hits": 4,
+            "knownFailures": 4,
+            "unknown": 0,
+            "precisionObservedPct": 50.0,
+            "precisionBoundsPct": [
+              50.0,
+              50.0
+            ],
+            "missedKnownInMatchedPool": 5,
+            "recallMatchedPct": 44.44,
+            "missedKnownInAnalysedCohorts": 77
+          },
+          "operatingMarginOnly": {
+            "selected": 8,
+            "hits": 4,
+            "knownFailures": 4,
+            "unknown": 0,
+            "precisionObservedPct": 50.0,
+            "precisionBoundsPct": [
+              50.0,
+              50.0
+            ],
+            "missedKnownInMatchedPool": 5,
+            "recallMatchedPct": 44.44,
+            "missedKnownInAnalysedCohorts": 77
+          },
+          "compositeFinancialGate": {
+            "selected": 8,
+            "hits": 4,
+            "knownFailures": 4,
+            "unknown": 0,
+            "precisionObservedPct": 50.0,
+            "precisionBoundsPct": [
+              50.0,
+              50.0
+            ],
+            "missedKnownInMatchedPool": 5,
+            "recallMatchedPct": 44.44,
+            "missedKnownInAnalysedCohorts": 77
+          }
+        }
+      },
+      {
+        "year": 2021,
+        "analysed": 222,
+        "matchedCandidates": 15,
+        "methods": {
+          "salesGrowthOnly": {
+            "selected": 7,
+            "hits": 0,
+            "knownFailures": 7,
+            "unknown": 0,
+            "precisionObservedPct": 0.0,
+            "precisionBoundsPct": [
+              0.0,
+              0.0
+            ],
+            "missedKnownInMatchedPool": 1,
+            "recallMatchedPct": 0.0,
+            "missedKnownInAnalysedCohorts": 40
+          },
+          "operatingMarginOnly": {
+            "selected": 7,
+            "hits": 0,
+            "knownFailures": 7,
+            "unknown": 0,
+            "precisionObservedPct": 0.0,
+            "precisionBoundsPct": [
+              0.0,
+              0.0
+            ],
+            "missedKnownInMatchedPool": 1,
+            "recallMatchedPct": 0.0,
+            "missedKnownInAnalysedCohorts": 40
+          },
+          "compositeFinancialGate": {
+            "selected": 7,
+            "hits": 0,
+            "knownFailures": 7,
+            "unknown": 0,
+            "precisionObservedPct": 0.0,
+            "precisionBoundsPct": [
+              0.0,
+              0.0
+            ],
+            "missedKnownInMatchedPool": 1,
+            "recallMatchedPct": 0.0,
+            "missedKnownInAnalysedCohorts": 40
+          }
+        }
+      }
+    ]
+  }
+}
