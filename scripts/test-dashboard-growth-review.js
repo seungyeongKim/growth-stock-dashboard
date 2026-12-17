@@ -2,7 +2,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines } = require("./dashboard-growth-review.js");
+const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
+  firstEntryLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
@@ -143,4 +144,15 @@ test("filing continuation distinguishes verified progress, wait, and failures", 
   assert.match(lines[4], /불일치: 1건/);
   assert.deepEqual(report({ ...audit, asOf: "2026-01-01" }), []);
   assert.deepEqual(report({ ...audit, executionEnabled: true }), []);
+});
+
+test("first-entry evidence shows an observed opening, never a fill or performance", () => {
+  const feed = load();
+  const observed = { schema: 1, asOf: feed.asOf, executionEnabled: false, performanceMeasured: false, cases: [
+    { name: "Sample", signalDate: "2026-12-16", closeWon: 2500, reviewBasis: { reviewCeilingWon: 2400 },
+      status: "openAtOrBelowCeiling", openingPriceWon: 2350, openingIsNotAFill: true, etfOpen: { openWon: 40000 } }] };
+  const rows = (j) => firstEntryLines({ ...feed, firstEntryEvidence: j });
+  assert.match(rows(observed)[0], /시가 상한 이내 2,350원.*ETF 시가 40,000원/);
+  assert.deepEqual(rows({ ...observed, performanceMeasured: true }), []);
+  assert.deepEqual(rows({ ...observed, executionEnabled: true }), []);
 });

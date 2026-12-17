@@ -18,6 +18,7 @@ import growth_note_progress as note_progress
 import growth_evidence_ledger as evidence_ledger
 import growth_cb_rollforward as cb_rollforward
 import growth_scan_followup as scan_followup
+import growth_first_entry as first_entry
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -416,6 +417,17 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         "lastAttempted": queue["lastAttempted"] | dict.fromkeys(selected, session_date)}
     out["discovery"]["candidateTracking"] = tracking.update(previous, previous_handoff, queue, docket,
                                                          out["companies"], session_date)
+    try:
+        roster = {c: row for group in listings.values() for c, row in group.items()}
+        journal = first_entry.update(previous, out["companies"], roster, verified, when, datetime.now(scan.KST))
+    except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
+        journal = (previous or {}).get("firstEntryEvidence")
+        print(json.dumps({"stage": "firstEntryEvidenceUnavailable", "session": session_date}), flush=True)
+    else:
+        print(json.dumps({"stage": "firstEntryEvidence", "session": session_date, "executionEnabled": False,
+                          "newObservations": journal["newObservations"], "retainedCases": len(journal["cases"])}), flush=True)
+    if journal is not None:
+        out["firstEntryEvidence"] = journal
     if follow_scan:
         completed = datetime.now(scan.KST)
         if not scan_followup.before_next_open(completed, target.date()):

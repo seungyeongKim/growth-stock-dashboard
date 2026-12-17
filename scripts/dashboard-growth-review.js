@@ -344,6 +344,15 @@
       audit.append(list);
       target.append(audit);
     }
+    const entryLines = firstEntryLines(current);
+    if (entryLines.length) {
+      const audit = el("details", null, "detail-group");
+      audit.append(el("summary", "첫 매수 가격 관측 · 체결 아님"));
+      const list = el("ul", null, "detail-group-body");
+      for (const line of entryLines) list.append(el("li", line));
+      audit.append(list);
+      target.append(audit);
+    }
     const entries = Object.entries(current.companies);
     const supplemental = supplementalEntries(current);
     const filter = document.getElementById("growthReviewFilter").value;
@@ -398,6 +407,23 @@
       if (positive(report.states[state])) lines.push(`${label}: ${report.states[state]}건`);
     }
     return lines;
+  }
+
+  function firstEntryLines(feed) {
+    const journal = feed?.firstEntryEvidence;
+    if (!journal || journal.schema !== 1 || journal.executionEnabled !== false || journal.performanceMeasured !== false ||
+        journal.asOf !== feed.asOf || !Array.isArray(journal.cases)) return [];
+    const states = {
+      waitingForRegularOpen: "다음 정규장 시가 대기", nextRegularOpenUnverified: "정규장 시가 미확인",
+      sessionGapNotVerified: "다음 거래일 확인 필요", shareBasisChanged: "상장주식수 변동으로 비교 보류",
+      openAboveCeiling: "시가 상한 초과", openAtOrBelowCeiling: "시가 상한 이내",
+    };
+    return journal.cases.filter((r) => r && typeof r.name === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.signalDate) &&
+      positive(r.closeWon) && positive(r.reviewBasis?.reviewCeilingWon) && Object.hasOwn(states, r.status)).slice(0, 5).map((r) => {
+      const opening = positive(r.openingPriceWon) && r.openingIsNotAFill === true ? ` ${price(r.openingPriceWon)}` : "";
+      const etf = opening && positive(r.etfOpen?.openWon) ? ` · 지수 ETF 시가 ${price(r.etfOpen.openWon)}` : "";
+      return `${r.signalDate} · ${r.name.slice(0, 50)} · 종가 ${price(r.closeWon)} / 상한 ${price(r.reviewBasis.reviewCeilingWon)} · ${states[r.status]}${opening}${etf}`;
+    });
   }
 
   function timeLabel() {
@@ -473,7 +499,7 @@
   }
 
   if (typeof module === "object" && module.exports) module.exports = {
-    validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
+    validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

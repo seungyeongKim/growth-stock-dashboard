@@ -54,7 +54,7 @@ def daum_bar(data, code, day):
     return ohlcv([rows[0].get(k) for k in fields]), int(shares)
 
 
-def yahoo_bar(data, code, board, observed, *, historical=False):
+def yahoo_bar(data, code, board, observed, *, historical=False, instrument="EQUITY"):
     suffix, exchange = MARKETS[board]
     chart = data["chart"]
     if chart["error"] is not None or len(chart["result"]) != 1:
@@ -62,7 +62,7 @@ def yahoo_bar(data, code, board, observed, *, historical=False):
     result = chart["result"][0]
     m = result["meta"]
     if (m["symbol"],m["currency"],m["instrumentType"],m["exchangeName"],m["exchangeTimezoneName"],m["dataGranularity"]) != (
-        code+suffix,"KRW","EQUITY",exchange,"Asia/Seoul","1d"):
+        code+suffix,"KRW",instrument,exchange,"Asia/Seoul","1d"):
         raise QuoteGap("yahooRegularSeriesIdentityMismatch")
     day = observed.date()
     if not historical:
