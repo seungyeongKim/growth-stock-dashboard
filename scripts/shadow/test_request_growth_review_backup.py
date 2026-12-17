@@ -1,5 +1,7 @@
 import importlib
+from datetime import datetime, timedelta
 import unittest
+from unittest.mock import Mock
 
 
 backup = importlib.import_module("request-growth-review-backup")
@@ -8,20 +10,57 @@ backup = importlib.import_module("request-growth-review-backup")
 class BackupDecision(unittest.TestCase):
     day = "2026-12-15"
     older = {"asOf": "2026-12-14", "mode": "dailyCollection", "executionEnabled": False, "schema": 1}
+    now = datetime.fromisoformat("2026-12-15T21:35:00+09:00")
+
+    def dated(self, conclusion="failure", updated="2026-12-15T21:32:00+09:00"):
+        return {"event": "workflow_dispatch", "displayTitle": f"Daily growth valuation review for {self.day}",
+                "status": "completed", "conclusion": conclusion, "updatedAt": updated}
 
     def test_no_duplicate_when_current_is_published_or_any_job_running(self):
-        self.assertEqual(backup.decide(self.older | {"asOf": self.day}, [], self.day), "alreadyPublished")
-        self.assertEqual(backup.decide(self.older, [{"status": "queued", "event": "schedule"}], self.day),
+        self.assertEqual(backup.decide(self.older | {"asOf": self.day}, [], self.day, self.now), "alreadyPublished")
+        self.assertEqual(backup.decide(self.older, [{"status": "queued", "event": "schedule"}], self.day, self.now),
                          "workflowActive")
 
-    def test_dated_dispatch_is_attempted_only_once(self):
-        dated = {"event": "workflow_dispatch", "displayTitle": f"Daily growth valuation review for {self.day}",
-                 "status": "completed"}
-        self.assertEqual(backup.decide(self.older, [dated], self.day), "datedRunAlreadyRequested")
-        self.assertEqual(backup.decide(self.older, [dated | {"event": "schedule"}], self.day), "dispatch")
+    def test_failed_or_nonpublishing_dated_dispatch_can_retry_once(self):
+        dated = self.dated()
+        self.assertEqual(backup.decide(self.older, [dated], self.day, self.now), "retry")
+        self.assertEqual(backup.decide(self.older, [dated, self.dated("success")], self.day, self.now), "attemptLimitReached")
+        self.assertEqual(backup.decide(self.older, [self.dated("success", self.now.isoformat())], self.day, self.now),
+                         "workflowSettling")
+        self.assertEqual(backup.decide(self.older, [dated | {"event": "schedule"}], self.day, self.now), "dispatch")
+
+    def run_monitor(self, read, dispatch, **options):
+        clock = [self.now]
+        events = []
+
+        def pause(seconds):
+            clock[0] += timedelta(seconds=seconds)
+
+        exit_code = backup.monitor(clock=lambda: clock[0], read=read, dispatch=dispatch, pause=pause,
+                                   emit=events.append, **options)
+        return exit_code, [e["status"] for e in events]
+
+    def test_monitor_waits_for_visibility_then_retries_only_until_fresh_feed(self):
+        active = self.dated() | {"status": "in_progress", "conclusion": None}
+        read = Mock(side_effect=[(self.older, []), (self.older, []), (self.older, [active]),
+                                 (self.older, [self.dated()]), (self.older | {"asOf": self.day}, [self.dated("success")])])
+        dispatch = Mock(return_value="run")
+        self.assertEqual(self.run_monitor(read, dispatch), (0, ["dispatched", "awaitingDispatchVisibility", "workflowActive",
+                                                               "retried", "publicationVerified"]))
+        self.assertEqual(dispatch.call_count, 2)
+
+    def test_monitor_does_not_repeat_an_unconfirmed_dispatch_and_dry_run_never_writes(self):
+        read = Mock(return_value=(self.older, []))
+        dispatch = Mock(side_effect=OSError("network"))
+        self.assertEqual(self.run_monitor(read, dispatch), (1, ["dispatchUnconfirmed", "awaitingDispatchVisibility",
+                                                               "publicationNotVerifiedBeforeDeadline"]))
+        dispatch.assert_called_once()
+        dispatch.reset_mock()
+        self.assertEqual(self.run_monitor(read, dispatch, dry_run=True), (0, ["wouldDispatch"]))
+        dispatch.assert_not_called()
 
     def test_replay_is_not_a_published_daily_collection(self):
         feed = self.older | {"asOf": self.day, "mode": "archivedVerification"}
-        self.assertEqual(backup.decide(feed, [], self.day), "dispatch")
+        self.assertEqual(backup.decide(feed, [], self.day, self.now), "dispatch")
         with self.assertRaises(ValueError):
-            backup.decide(feed | {"executionEnabled": True}, [], self.day)
+            backup.decide(feed | {"executionEnabled": True}, [], self.day, self.now)

@@ -58,7 +58,7 @@ jobs:
           node --test scripts/test-dashboard-growth-review.js
           node scripts/check-dashboard.js index.html
       - name: Verify OpenDART access
-        if: github.event_name != 'workflow_run'
+        if: github.event_name == 'workflow_dispatch'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 -Bu scripts/scan_market_growth.py --probe

@@ -48,11 +48,7 @@ def explicit_session_cutoff(start, day):
                                                 second=0, microsecond=0)
 
 
-def session_cutoff(start, scheduled_at=None):
-    if scheduled_at is None:
-        if start.weekday() >= 5 or start.time() < time(16):
-            raise ValueError("A completed weekday KRX session is required; no data was changed.")
-        return None
+def scheduled_slot(start, scheduled_at):
     if scheduled_at.utcoffset() is None or scheduled_at > start:
         raise ValueError("Invalid GitHub run creation time; no data was changed.")
     slot = scheduled_at.astimezone(scan.KST).replace(hour=SCHEDULE_KST.hour, minute=SCHEDULE_KST.minute,
@@ -61,6 +57,15 @@ def session_cutoff(start, scheduled_at=None):
         slot -= timedelta(days=1)
     while slot.weekday() >= 5:
         slot -= timedelta(days=1)
+    return slot
+
+
+def session_cutoff(start, scheduled_at=None):
+    if scheduled_at is None:
+        if start.weekday() >= 5 or start.time() < time(16):
+            raise ValueError("A completed weekday KRX session is required; no data was changed.")
+        return None
+    slot = scheduled_slot(start, scheduled_at)
     next_open = (slot + timedelta(days=1)).replace(hour=9, minute=0)
     while next_open.weekday() >= 5:
         next_open += timedelta(days=1)
@@ -109,6 +114,11 @@ def replay(path, when, registry, policy):
 def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None,
             previous_handoff=None, follow_scan=False, entry_history=None):
     start = datetime.now(scan.KST)
+    if (scheduled_at is not None and not follow_scan and previous and previous.get("schema") == 1 and
+            previous.get("executionEnabled") is False and previous.get("mode") == "dailyCollection"):
+        intended = scheduled_slot(start, scheduled_at).date().isoformat()
+        if previous["asOf"] >= intended:
+            raise SessionAlreadyPublished(intended)
     if follow_scan:
         cutoff, scanned = scan_followup.basis(previous, market_scan, start, policy["entryTracks"], paper.local)
     else:

@@ -104,4 +104,6 @@ python scripts/shadow/run-growth-paper.py --capture C:/path/capture.json --filin
 
 ## GitHub 예약 실행
 
+일일 매수 검토는 평일 20:43 KST GitHub 예약과 21:35 KST Windows 백업을 사용한다. 지연된 예약이 가리키는 세션이 이미 게시됐으면 재수집하지 않는다. 미게시 과거 세션이 다음 장 개장 시각을 넘겼으면 정규 예약의 날짜 제한을 그대로 적용한다. Windows 백업은 GitHub 요청만으로 성공 처리하지 않고 `main`의 비실행 일일 게시본 기준일을 최대 40분 확인한다. 게시되지 않은 날짜의 백업 요청은 원래 요청을 포함해 최대 두 번만 허용하고, 실행 중이거나 직전 요청이 아직 확인되지 않으면 중복 요청하지 않는다. 21:35 시작 시각을 유지하고 Windows 실행 시간 제한은 50분으로 둔다. PC가 꺼져 있거나 GitHub API 자체가 중단되면 독립적인 보장을 제공하지 않는다.
+
 새 워크플로는 평일 **20:23 KST**에 시장 자료를 읽고 모의 장부·시장 스냅샷·해당 날짜의 OpenDART 응답을 Actions 아티팩트에 남긴다. 기존 대시보드 파일은 수정하지 않으며 저장소 쓰기 권한과 증권사 인증 정보가 없다. 기본 브랜치에 배포하고 저장소의 `DART_API_KEY`를 사용한다. 첫 장부는 장 종료 후 `workflow_dispatch`에서 `initialize`를 명시해 시작한다. 이후 예약 작업은 가장 최근 성공 작업의 장부를 복원하지 못하면 초기화하지 않고 실패한다. 장부·스냅샷의 아티팩트 보존 기한은 최대 90일로 설정됐으므로 중단 전에 백업한다. 예약 실행의 세부 동작은 [GitHub Actions 공식 문서](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)를 따른다.

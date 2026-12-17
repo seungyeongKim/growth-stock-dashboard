@@ -238,6 +238,17 @@ class PublishReview(unittest.TestCase):
             clock.now.return_value = datetime.fromisoformat("2026-12-14T20:45:00+09:00")
             publisher.collect({}, POLICY, previous={"asOf": "2026-12-15"}, scheduled_at=registered)
 
+    def test_late_schedule_skips_only_when_the_daily_session_was_already_published(self):
+        registered = datetime.fromisoformat("2026-12-16T05:13:12+00:00")
+        prior = {"schema": 1, "asOf": "2026-12-15", "mode": "dailyCollection", "executionEnabled": False}
+        with patch.object(publisher, "datetime") as clock:
+            clock.now.return_value = registered.astimezone(publisher.scan.KST)
+            with self.assertRaisesRegex(publisher.SessionAlreadyPublished, "2026-12-15"):
+                publisher.collect({}, POLICY, previous=prior, scheduled_at=registered)
+            for older in ({}, prior | {"asOf": "2026-12-14"}, prior | {"mode": "archivedVerification"}):
+                with self.assertRaisesRegex(ValueError, "bounded catch-up window"):
+                    publisher.collect({}, POLICY, previous=older, scheduled_at=registered)
+
     def test_bad_prices_and_execution_are_not_publishable(self):
         quoted = {"status": "calculated", "executionEligible": False, "reasonCodes": [],
                   "nextChecks": [], "reviewCeilingWon": 10, "rawReviewCeilingWon": 5,
