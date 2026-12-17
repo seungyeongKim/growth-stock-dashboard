@@ -352,6 +352,9 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
     out["cbEvidenceCoverage"] = cb_coverage
     out["filingNoteCheckpoint"] = note_progress.seal(note_ledger, session_date)
+    continuity = note_progress.continuity(previous, note_updates, out["filingNoteCheckpoint"], set(originals_requested), session_date)
+    out["filingNoteContinuity"] = continuity
+    print(json.dumps({"stage": "filingNoteContinuity", "supplement": follow_scan, **continuity}), flush=True)
     for code, items in note_updates.items():
         out["companies"][code]["filingNoteProgress"] = items
     for code, evidence in evidence_updates.items():

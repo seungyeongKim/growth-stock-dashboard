@@ -65,12 +65,12 @@ def append(previous, supplement, scanned, completed, verified, note_state, hold_
             set(previous["companies"]) & set(supplement["companies"])):
         raise ValueError("Supplement would replace an existing valuation; no data was changed.")
     rows = supplement["companies"]
-    diagnostic = {"cbEvidenceCoverage": supplement["cbEvidenceCoverage"]} if "cbEvidenceCoverage" in supplement else {}
+    diagnostics = {k: supplement[k] for k in ("cbEvidenceCoverage", "filingNoteContinuity") if k in supplement}
     return previous | {
         "filingNoteCheckpoint": note_state,
         "holdRechecks": previous.get("holdRechecks", {}) | {"queue": hold_queue},
         "scanFollowup": {"asOf": previous["asOf"], "scanAt": scanned.isoformat(timespec="seconds"),
                          "collectedAt": completed.isoformat(timespec="seconds"), "executionEnabled": False,
                          "verifiedCloses": verified, "companies": rows, "counts": supplement["counts"],
-                         "discovery": supplement["discovery"]} | diagnostic,
+                         "discovery": supplement["discovery"]} | diagnostics,
     }

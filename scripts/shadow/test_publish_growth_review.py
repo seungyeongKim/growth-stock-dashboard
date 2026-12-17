@@ -95,6 +95,8 @@ class PublishReview(unittest.TestCase):
             self.assertGreater(first_position, 0)
             self.assertEqual(continuation["indexedBefore"], first_position)
             self.assertTrue(continuation["priorCheckpointReused"])
+            self.assertGreater(next_page["filingNoteContinuity"]["states"]["resumed"], 0)
+            self.assertNotIn("continuityMismatch", next_page["filingNoteContinuity"]["states"])
             self.assertNotIn("reviewCeilingWon", next_page["companies"][fresh])
             late_code = "123459"
             listing["KOSDAQ"][late_code] = {"code": late_code, "market": "KOSDAQ", "name": "Late"}

@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries } = require("./dashboard-growth-review.js");
+const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
@@ -128,4 +128,19 @@ test("CB baseline labels distinguish a download failure, an unreadable table, an
   assert.match(line("otherIssuerBalanceOnly").text, /타 발행사/);
   assert.equal(line("balanceTableUnreconciled").receipt, "20261113000612");
   assert.equal(line("bogus"), undefined);
+});
+
+test("filing continuation distinguishes verified progress, wait, and failures", () => {
+  const baseline = load();
+  const audit = { asOf: baseline.asOf, executionEnabled: false, indexedItemsThisRun: 595, remainingItems: 939,
+    states: { resumed: 1, notSelectedThisRun: 4, originalUnavailable: 2, continuityMismatch: 1 } };
+  const report = (obj) => noteContinuityLines({ ...baseline, filingNoteContinuity: obj });
+  const lines = report(audit);
+  assert.match(lines[0], /595개.*939개/);
+  assert.match(lines[1], /재개: 1건/);
+  assert.match(lines[2], /대상 아님: 4건/);
+  assert.match(lines[3], /확보 실패: 2건/);
+  assert.match(lines[4], /불일치: 1건/);
+  assert.deepEqual(report({ ...audit, asOf: "2026-01-01" }), []);
+  assert.deepEqual(report({ ...audit, executionEnabled: true }), []);
 });

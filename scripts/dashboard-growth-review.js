@@ -335,6 +335,15 @@
     if (!target) return;
     target.replaceChildren();
     if (!current) return;
+    const noteLines = noteContinuityLines(current);
+    if (noteLines.length) {
+      const audit = el("details", null, "detail-group");
+      audit.append(el("summary", noteLines[0]));
+      const list = el("ul", null, "detail-group-body");
+      for (const line of noteLines.slice(1)) list.append(el("li", line));
+      audit.append(list);
+      target.append(audit);
+    }
     const entries = Object.entries(current.companies);
     const supplemental = supplementalEntries(current);
     const filter = document.getElementById("growthReviewFilter").value;
@@ -365,6 +374,30 @@
     if (!visible.length && !extra.length) target.append(el("p", "해당 상태의 종목이 없습니다."));
     const calculated = entries.filter(([, r]) => r.status === "calculated").length;
     document.getElementById("growthReviewCounts").textContent = `${entries.length}종목 · 가격 ${calculated} · 보류 ${entries.length - calculated}`;
+  }
+
+  function noteContinuityLines(feed) {
+    const report = feed?.filingNoteContinuity;
+    const labels = {
+      resumed: "같은 원문에서 이전 위치부터 재개",
+      notSelectedThisRun: "이번 회차 재검토 대상 아님",
+      receiptNotInCurrentCapture: "이번 수집에서 같은 접수번호 미대조",
+      originalUnavailable: "해당 원문 확보 실패",
+      documentOrScopeChanged: "원문 또는 회계 범위 변경",
+      indexChanged: "읽을 항목 목록 변경",
+      checkpointNotRetained: "체크포인트 보존 범위 밖",
+      alreadyIndexedThisSession: "같은 거래일에 이미 처리",
+      continuityMismatch: "체크포인트 불일치",
+    };
+    const count = (v) => Number.isSafeInteger(v) && v >= 0;
+    if (!report || report.executionEnabled !== false || report.asOf !== feed.asOf ||
+        !count(report.remainingItems) || !count(report.indexedItemsThisRun) ||
+        !report.states || typeof report.states !== "object" || Array.isArray(report.states)) return [];
+    const lines = [`공시 이어읽기 · 이번에 ${won.format(report.indexedItemsThisRun)}개 · 남은 ${won.format(report.remainingItems)}개`];
+    for (const [state, label] of Object.entries(labels)) {
+      if (positive(report.states[state])) lines.push(`${label}: ${report.states[state]}건`);
+    }
+    return lines;
   }
 
   function timeLabel() {
@@ -439,6 +472,8 @@
     renderCompany();
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries };
+  if (typeof module === "object" && module.exports) module.exports = {
+    validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
+  };
   else window.growthReview = { init, renderCompany };
 })();

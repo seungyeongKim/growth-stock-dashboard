@@ -1,5 +1,6 @@
 """Resume bounded filing-note extraction; checkpoints are never approvals."""
 
+from collections import Counter
 from datetime import date
 import json
 import re
@@ -100,3 +101,59 @@ def seal(issuers, day):
               if 0 <= (today - date.fromisoformat(row["lastSeenOn"])).days <= KEEP_DAYS}
     order = sorted(recent, key=lambda code: (-date.fromisoformat(recent[code]["lastSeenOn"]).toordinal(), code))
     return {"schema": SCHEMA, "executionEnabled": False, "issuers": {code: recent[code] for code in order[:ISSUER_LIMIT]}}
+
+
+def unfinished(issuers):
+    for code, issuer in sorted(issuers.items()):
+        if not isinstance(issuer, dict) or not isinstance(issuer.get("documents"), dict):
+            continue
+        for receipt, document in sorted(issuer.get("documents", {}).items()):
+            if not RECEIPT.fullmatch(receipt) or not isinstance(document, dict):
+                continue
+            offset, total = document.get("offset"), document.get("total")
+            if type(offset) is int and type(total) is int and 0 <= offset < total:
+                yield code, receipt, document
+
+
+def continuation_state(old, report, saved, *, attempted, day):
+    if report is None:
+        return "receiptNotInCurrentCapture" if attempted else "notSelectedThisRun"
+    if report.get("status") == "sourceUnavailable":
+        return "originalUnavailable"
+    if any(old.get(k) != report.get(k) for k in ("documentSha256", "scope")):
+        return "documentOrScopeChanged"
+    if old.get("indexSha256") != report.get("indexSha256") or (saved and old.get("indexVersion") != saved.get("indexVersion")):
+        return "indexChanged"
+    if not saved:
+        return "checkpointNotRetained"
+    count = report.get("indexedNow")
+    if (report.get("priorCheckpointReused") is not True or report.get("indexedBefore") != old["offset"] or
+            type(count) is not int or not 0 <= count <= min(PAGE_SIZE, old["total"] - old["offset"]) or
+            any(saved.get(k) != old.get(k) for k in ("documentSha256", "scope", "indexSha256", "total")) or
+            saved.get("offset") != old["offset"] + count or
+            report.get("remainingUnindexed") != old["total"] - old["offset"] - count):
+        return "continuityMismatch"
+    if count > 0 and saved.get("lastIndexedOn") == day:
+        return "resumed"
+    if count == 0 and report.get("sameSessionReuse") is True and old.get("lastIndexedOn") == day:
+        return "alreadyIndexedThisSession"
+    return "continuityMismatch"
+
+
+def continuity(previous, updates, checkpoint, attempted, day):
+    """Report what happened to previously unfinished notes without rescheduling or reading any filing."""
+    states, examples = Counter(), []
+    candidate_issuers = checkpoint["issuers"]
+    for code, receipt, old in unfinished(load(previous)):
+        report = updates.get(code, {}).get(receipt)
+        saved = candidate_issuers.get(code, {}).get("documents", {}).get(receipt)
+        state = continuation_state(old, report, saved, attempted=code in attempted, day=day)
+        states[state] += 1
+        if state not in {"resumed", "notSelectedThisRun", "alreadyIndexedThisSession"} and len(examples) < 8:
+            examples.append({"code": code, "receipt": receipt, "state": state, "previousOffset": old["offset"]})
+    open_documents = [doc for _, _, doc in unfinished(candidate_issuers)]
+    return {"asOf": day, "executionEnabled": False, "previouslyOpenDocuments": states.total(),
+            "states": dict(states), "examples": examples,
+            "indexedItemsThisRun": sum(doc["indexedNow"] for docs in updates.values() for doc in docs.values()),
+            "remainingDocuments": len(open_documents),
+            "remainingItems": sum(doc["total"] - doc["offset"] for doc in open_documents)}

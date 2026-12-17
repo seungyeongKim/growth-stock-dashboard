@@ -65,3 +65,33 @@ class FilingNoteProgress(unittest.TestCase):
         self.assertEqual(progress.load({"executionEnabled": True, "filingNoteCheckpoint": saved}), {})
         self.assertEqual(progress.seal({"000001": state}, "2026-12-31")["issuers"], {"000001": state})
         self.assertEqual(progress.seal({"000001": state}, "2027-02-01")["issuers"], {})
+
+    def test_continuity_distinguishes_resumed_waiting_archive_failure_and_reset(self):
+        first, _ = progress.advance(indexed(), None, DAY_ONE)
+        second, resumed = progress.advance(indexed(), first, DAY_TWO)
+        changed, reset = progress.advance(indexed(changed="<P>정정 내용 추가</P>"), first, DAY_TWO)
+        _, damaged = progress.advance(indexed(), first | {"prefixSha256": "invalid"}, DAY_TWO)
+        codes = [f"00000{i}" for i in range(1, 7)]
+        old = {code: {"lastSeenOn": DAY_ONE, "documents": {RECEIPT: first}} for code in codes}
+        previous = {"executionEnabled": False, "filingNoteCheckpoint": progress.seal(old, DAY_ONE)}
+        next_ = old | {
+            code: {"lastSeenOn": DAY_TWO, "documents": {RECEIPT: doc}}
+            for code, doc in ((codes[0], second), (codes[3], changed))}
+        updates = {codes[0]: {RECEIPT: resumed}, codes[2]: {RECEIPT: {"status": "sourceUnavailable", "indexedNow": 0}},
+                   codes[3]: {RECEIPT: reset}, codes[4]: {RECEIPT: damaged}}
+        report = progress.continuity(previous, updates, progress.seal(next_, DAY_TWO), set(codes) - {codes[1]}, DAY_TWO)
+        self.assertEqual(report["states"], {"resumed": 1, "notSelectedThisRun": 1, "originalUnavailable": 1,
+                                           "documentOrScopeChanged": 1, "continuityMismatch": 1,
+                                           "receiptNotInCurrentCapture": 1})
+        self.assertEqual(report["previouslyOpenDocuments"], 6)
+        self.assertEqual(report["remainingDocuments"], 6)
+        self.assertEqual(report["remainingItems"], 246)
+        self.assertFalse(report["executionEnabled"])
+
+    def test_same_session_does_not_count_as_resumed_and_index_version_change_is_not_an_error(self):
+        first, _ = progress.advance(indexed(), None, DAY_ONE)
+        saved, reported = progress.advance(indexed(), first, DAY_ONE)
+        self.assertEqual(progress.continuation_state(first, reported, saved, attempted=True, day=DAY_ONE),
+                         "alreadyIndexedThisSession")
+        self.assertEqual(progress.continuation_state(first, reported, saved | {"indexVersion": "new"},
+                                                     attempted=True, day=DAY_ONE), "indexChanged")
