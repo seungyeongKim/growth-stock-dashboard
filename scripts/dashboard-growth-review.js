@@ -193,19 +193,40 @@
   }
 
   function cbEvidenceLines(record) {
-    const cb = record.filingEvidenceLedger?.topics?.dilution?.cbRollforward;
+    const dilution = record.filingEvidenceLedger?.topics?.dilution;
+    const cb = dilution?.cbRollforward;
+    const base = dilution?.cbBaseline;
+    const baselineStates = {
+      originalNotRequested: "이번 회차에 정기보고서 원문 미요청",
+      reportBasisUnverified: "발행사와 기준 보고서 대조 필요",
+      originalCollectionFailed: "원문 수집 실패: 보고서 접수번호와 수집 상태 재확인",
+      originalVerificationFailed: "원문 검증 실패: 접수번호 및 문서 무결성 재확인",
+      balanceTableUnreconciled: "잔액 근거는 있으나 회차·발행사·단위·금액 대조 미완료",
+      otherIssuerBalanceOnly: "확인된 잔액은 타 발행사 것: 이 회사의 잔액은 미확인",
+      issueTermsOnly: "발행 당시 조건만 확인: 기준일 잔액은 미확인",
+      noBalanceEvidenceObserved: "읽은 자료에서 잔액표 미확인: CB 없음으로 판단하지 않음",
+      reviewableParentBalance: "이 회사의 기준일 잔액 확인: 후속 공시 결과는 미확인",
+    };
     const states = {
       coverageUnavailable: "공시 목록 미확인: 조회 범위와 분기보고서 접수번호 재확인",
       noRelevantNoticeInWindow: "조회 기간에 관련 후속 공시 없음: 현재 잔액은 미확인",
       unresolvedNotices: "후속 공시 대조 보류: 전환·정정·발행 조건 또는 원문 확인 필요",
       reportedBuybackReconciled: "취득 공시 기재 금액 대조 완료: 등록 말소·현재 잔액은 미확인",
     };
-    if (!cb || cb.usedForValuation !== false || !Object.hasOwn(states, cb.state) || !Array.isArray(cb.bonds)) return [];
+    const lines = [];
+    const hasTimeline = cb && cb.usedForValuation === false && Object.hasOwn(states, cb.state) && Array.isArray(cb.bonds);
+    const receiptLike = (v) => typeof v === "string" && /^\d{14}$/.test(v);
+    if (base?.usedForValuation === false && Object.hasOwn(baselineStates, base.state)) {
+      const text = base.state === "reviewableParentBalance" && hasTimeline ?
+        (positive(base.unmatchedTables) ? "전환사채 · 일부 잔액표 추가 대조 필요" : null) :
+        `전환사채 · ${baselineStates[base.state]}`;
+      if (text) lines.push({ text, receipt: receiptLike(base.receipt) ? base.receipt : null });
+    }
+    if (!hasTimeline) return lines;
     const dateLike = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
     const amount = (v) => Number.isSafeInteger(v) && v >= 0;
-    const receiptLike = (v) => typeof v === "string" && /^\d{14}$/.test(v);
     const windowEnd = dateLike(cb.coverageThrough) ? ` (${cb.coverageThrough} 접수분까지)` : "";
-    const lines = [{ text: `전환사채 · ${states[cb.state]}${windowEnd} · 검토 가격 미반영` }];
+    lines.push({ text: `전환사채 · ${states[cb.state]}${windowEnd} · 검토 가격 미반영` });
     for (const bond of cb.bonds.slice(0, 8)) {
       if (!bond || !positive(bond.series) || !dateLike(bond.periodEnd) || !amount(bond.quarterEndFaceWon) ||
           !positive(bond.quarterEndConversionPriceWon)) continue;
@@ -361,6 +382,10 @@
     }
     const supplemental = supplementalEntries(current);
     if (supplemental) parts.push(`동일 거래일 스캔 추가 검토 ${supplemental.length}종목`);
+    const cb = current.cbEvidenceCoverage;
+    if (cb?.usedForValuation === false && Number.isSafeInteger(cb.eligibleCount) && cb.eligibleCount >= 0) {
+      parts.push(`CB 후속 대조 대상 ${cb.eligibleCount}종목`);
+    }
     const rechecks = current.holdRechecks;
     if (rechecks && Number.isSafeInteger(rechecks.reviewedToday) && Number.isSafeInteger(rechecks.dueDeferred)) {
       parts.push(`보류 재검토 ${rechecks.reviewedToday}종목 · 차례 대기 ${rechecks.dueDeferred}종목`);

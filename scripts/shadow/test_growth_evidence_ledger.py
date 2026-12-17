@@ -56,10 +56,12 @@ class EvidenceLedgerTests(unittest.TestCase):
         rows = record["topics"]["dilution"]["reportedIssueTerms"]
         self.assertEqual([r["issuerRelation"] for r in rows], ["parent", "otherIssuer"])
         self.assertEqual([r["reviewState"] for r in rows], ["outstandingTermsUnverified", "excludeOtherIssuer"])
+        self.assertEqual(record["topics"]["dilution"]["cbBaseline"]["state"], "issueTermsOnly")
         self.assertTrue(all(not r["includedInParentShareBasis"] and not r["outstandingAndMinimumPriceVerified"] for r in rows))
         broken = archive | {"archiveSha256": "missing"}
         unchecked = ledger.build(DAY, review, facts, issuer_name="신규후보", raw={"originalDocuments": {RECEIPT: broken}})
         self.assertEqual(unchecked["topics"]["dilution"]["state"], "notVerified")
+        self.assertEqual(unchecked["topics"]["dilution"]["cbBaseline"]["state"], "originalVerificationFailed")
 
     def test_frozen_six_retains_tse_issuer_roles_and_avoids_double_count_vm(self):
         audited = json.loads(FROZEN.read_bytes())["companies"]
@@ -102,6 +104,43 @@ class EvidenceLedgerTests(unittest.TestCase):
         self.assertEqual(ledger.funding_terms(rows, "타이거일렉", "2026-06-30"), [])
         self.assertEqual(ledger.funding_terms(rows + [("row", ["다른회사", *rows[-1][1][1:]], 8)],
                                              "타이거일렉", "2026-09-30"), [])
+        _, valid = ledger.classify_balance(rows, "2026-09-30", "타이거일렉")
+        self.assertEqual((valid["state"], valid["parentBalanceCount"], valid["unmatchedTables"]),
+                         ("reviewableParentBalance", 1, 0))
+        _, other = ledger.classify_balance(rows, "2026-09-30", "티에스이")
+        self.assertEqual((other["state"], other["otherIssuerBalanceCount"]), ("otherIssuerBalanceOnly", 1))
+        _, mismatch = ledger.classify_balance(rows, "2026-06-30", "타이거일렉")
+        self.assertEqual((mismatch["state"], mismatch["unmatchedTables"]), ("balanceTableUnreconciled", 1))
+        weak = rows + [("row", rows[3][1][:-1], 5)]
+        _, partial = ledger.classify_balance(weak, "2026-09-30", "타이거일렉")
+        self.assertEqual((partial["state"], partial["parentBalanceCount"], partial["unmatchedTables"]),
+                         ("reviewableParentBalance", 1, 1))
+
+    def test_missing_document_is_not_a_missing_or_unreadable_balance_table(self):
+        facts = {"scope": "OFS", "periodEnd": "2026-09-30", "recentReceipt": RECEIPT}
+        for raw, evidence, expected in (
+            (None, facts, "originalNotRequested"),
+            ({"issue": "openDartRequestFailed"}, {}, "originalCollectionFailed"),
+            ({"originalDocuments": {}}, facts, "originalCollectionFailed"),
+            ({"originalDocuments": {}}, facts | {"recentReceipt": "20261216000001"}, "reportBasisUnverified"),
+        ):
+            with self.subTest(expected=expected):
+                terms, diag = ledger.original_review(raw, evidence, DAY, "발행사")
+                self.assertEqual(terms, [])
+                self.assertEqual(diag["state"], expected)
+                self.assertFalse(diag["usedForValuation"])
+
+    def test_verified_original_without_a_readable_cb_table_never_reports_no_cb(self):
+        facts = {"scope": "OFS", "periodEnd": "2026-09-30", "recentReceipt": RECEIPT}
+        for body, expected in (("<P>미상환 전환사채 발행현황</P>", "balanceTableUnreconciled"),
+                               ("<P>당사의 자금 조달</P>", "noBalanceEvidenceObserved")):
+            with self.subTest(body=body):
+                terms, diag = ledger.original_review({"originalDocuments": {RECEIPT: original(RECEIPT, body)}},
+                                                      facts, DAY, "발행사")
+                self.assertEqual(terms, [])
+                self.assertEqual(diag["state"], expected)
+                self.assertEqual(diag["receipt"], RECEIPT)
+                self.assertRegex(diag["documentSha256"], r"^[a-f0-9]{64}$")
 
     def test_amount_mismatch_stays_in_the_next_check_but_does_not_clear_the_hold(self):
         facts = {"scope": "CFS", "periodEnd": "2026-09-30"}

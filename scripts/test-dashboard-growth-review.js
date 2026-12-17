@@ -118,3 +118,14 @@ test("late same-session candidates render separately and cannot replace a primar
     assert.equal(validate(feed), true);
   }
 });
+
+test("CB baseline labels distinguish a download failure, an unreadable table, and no observed balance", () => {
+  const line = (state) => cbEvidenceLines({ filingEvidenceLedger: { topics: { dilution: {
+    cbBaseline: { state, usedForValuation: false, receipt: "20261113000612" } } } } })[0];
+  assert.match(line("originalCollectionFailed").text, /수집 실패/);
+  assert.match(line("balanceTableUnreconciled").text, /대조 미완료/);
+  assert.match(line("noBalanceEvidenceObserved").text, /CB 없음으로 판단하지 않음/);
+  assert.match(line("otherIssuerBalanceOnly").text, /타 발행사/);
+  assert.equal(line("balanceTableUnreconciled").receipt, "20261113000612");
+  assert.equal(line("bogus"), undefined);
+});

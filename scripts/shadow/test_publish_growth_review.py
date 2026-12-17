@@ -57,7 +57,8 @@ class PublishReview(unittest.TestCase):
             cb_term = {"issuerRelation": "parent", "series": 2, "issueDate": "2024.02.28",
                        "periodEnd": facts["periodEnd"], "receipt": receipt, "documentSha256": "0" * 64,
                        "reportedOutstandingFaceWon": 200, "reportedConversionPriceWon": 10}
-            with (patch.object(publisher.evidence_ledger, "original_terms", return_value=[cb_term]),
+            with (patch.object(publisher.evidence_ledger, "original_review", return_value=(
+                      [cb_term], {"state": "reviewableParentBalance", "usedForValuation": False})),
                   patch.object(publisher.scan, "fetch", side_effect=OSError("source unavailable"))):
                 cb_unavailable = publisher.collect({"valuationReviews": docket, "discoveryReviews": {fresh: bound}},
                                                    POLICY, market_scan=new_scan)
@@ -134,6 +135,9 @@ class PublishReview(unittest.TestCase):
                              dict.fromkeys((fresh, late_code), OBSERVED.date().isoformat()))
         self.assertFalse(result["executionEnabled"])
         self.assertEqual(result["counts"], {"held": 2, "calculated": 1})
+        self.assertEqual(result["cbEvidenceCoverage"]["eligibleCount"], 0)
+        self.assertEqual(sum(result["cbEvidenceCoverage"]["baselineStates"].values()), len(result["companies"]))
+        self.assertEqual(result["cbEvidenceCoverage"]["states"], {})
         self.assertEqual(pinned_call.args[1], [CODE])
         self.assertFalse(pinned_call.kwargs["source_documents"])
         self.assertEqual(fresh_call.args[1], [fresh])
@@ -165,6 +169,7 @@ class PublishReview(unittest.TestCase):
         self.assertEqual(cb_unavailable["companies"][fresh]["reviewCeilingWon"], approved["companies"][fresh]["reviewCeilingWon"])
         cb_status = cb_unavailable["companies"][fresh]["filingEvidenceLedger"]["topics"]["dilution"]["cbRollforward"]
         self.assertEqual(cb_status["state"], "coverageUnavailable")
+        self.assertEqual(cb_unavailable["cbEvidenceCoverage"]["states"]["coverageUnavailable"], 2)
         self.assertFalse(cb_status["usedForValuation"])
         self.assertFalse(cb_unavailable["executionEnabled"])
         self.assertNotIn("filingEvidenceLedger", without_evidence["companies"][fresh])

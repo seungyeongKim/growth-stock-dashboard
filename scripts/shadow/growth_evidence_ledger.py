@@ -23,6 +23,9 @@ TABLE_FIELDS = {
     "발행회사": "issuer", "발행가액": "face", "전환가격(원/주)": "strike",
     "전환가액(원/주)": "strike", "전환시발행할주식의종류및주식수": "shares",
 }
+BALANCE_HEADERS = {"회차", "미상환사채", "전환가액", "전환가능주식수"}
+BALANCE_HINT = re.compile(r"미상환(?:된|인)?전환사채|전환사채.{0,10}미상환")
+INVALID_ARCHIVE = {"documentArchiveSizeInvalid", "documentArchiveUnreadable", "receiptDocumentUnavailableOrAmbiguous"}
 
 
 def legal_name(name):
@@ -73,10 +76,8 @@ def issue_terms(blocks, parent_name):
     return result
 
 
-def funding_terms(blocks, parent_name, period_end):
+def funding_review(blocks, parent_name, period_end):
     """Bind the standard debt table to its nearby dated unit row and explicit issuer listing."""
-    if not isinstance(period_end, str):
-        return []
     year, month, day = (int(x) for x in date.fromisoformat(period_end).isoformat().split("-"))
     marker = re.compile(rf"기준일[:：]{year}년0?{month}월0?{day}일.*단위[:：]원[,，]주")
     tables = {}
@@ -90,22 +91,33 @@ def funding_terms(blocks, parent_name, period_end):
         for _, row in rows:
             if len(row) == 10 and re.fullmatch(r"\d{4}\.\d\d\.\d\d", row[3]) and row[2] == "사모":
                 names.setdefault((row[3], row[7]), set()).add(legal_name(row[0]))
-    result, seen = [], set()
+    result, seen, candidate_tables, unmatched_tables = [], set(), 0, 0
     for table, rows in tables.items():
         headers = {notes.compact(c) for _, r in rows for c in r}
-        if not {"회차", "미상환사채", "전환가액", "전환가능주식수"} <= headers:
+        if not ({"미상환사채", "전환가액"} <= headers or
+                {"회차", "전환가능주식수"} <= headers or any(BALANCE_HINT.search(c) for c in headers)):
             continue
-        if not any(marker.search(notes.compact(" ".join(r))) for _, r in tables.get(table - 1, [])):
+        candidate_tables += 1
+        if (not BALANCE_HEADERS <= headers or
+                not any(marker.search(notes.compact(" ".join(r))) for _, r in tables.get(table - 1, []))):
+            unmatched_tables += 1
             continue
+        matched, rejected = False, False
         for location, row in rows:
-            if len(row) != 12 or not row[1].isdigit() or row[5] != "보통주" or "전환사채" not in notes.compact(row[0]):
+            if not row or "전환사채" not in notes.compact(row[0]):
+                continue
+            if len(row) != 12 or not re.fullmatch(r"[0-9]+", row[1]) or row[5] != "보통주":
+                rejected = True
                 continue
             issuers = names.get((row[2], row[3]), set())
             if len(issuers) != 1 or not (issuer := next(iter(issuers))):
+                rejected = True
                 continue
             strike, balance, shares = (printed_integer(row[i], "") for i in (8, 9, 10))
             if not positive(strike) or balance is None or shares is None or balance // strike != shares:
+                rejected = True
                 continue
+            matched = True
             key = issuer, row[1], row[2], row[3]
             if key in seen:
                 continue
@@ -117,32 +129,84 @@ def funding_terms(blocks, parent_name, period_end):
                            "reportedConvertibleShares": shares, "sourceBlock": location, "table": table,
                            "issuerRelation": relation, "reviewState": share_activity_context(issuer=relation, retained_before=bool(balance)),
                            "includedInParentShareBasis": False, "subsequentBalanceAndMinimumPriceVerified": False})
-    return result
+        if not matched or rejected:
+            unmatched_tables += 1
+    return result, {"candidateTables": candidate_tables, "unmatchedTables": unmatched_tables,
+                    "balanceTextHint": any(BALANCE_HINT.search(notes.compact(c)) for kind, cells, _ in blocks
+                                           if kind != "row" for c in cells)}
 
 
-def original_terms(raw, facts, session, issuer_name):
+def funding_terms(blocks, parent_name, period_end):
+    return funding_review(blocks, parent_name, period_end)[0] if isinstance(period_end, str) else []
+
+
+def classify_balance(blocks, period, issuer_name):
+    issue = issue_terms(blocks, issuer_name)
+    balances, observed = funding_review(blocks, issuer_name, period)
+    count = sum(b["issuerRelation"] == "parent" for b in balances)
+    other = sum(b["issuerRelation"] == "otherIssuer" for b in balances)
+    if count:
+        state = "reviewableParentBalance"
+    elif observed["unmatchedTables"] or (observed["balanceTextHint"] and not balances) or any(
+            b["issuerRelation"] == "issuerUnbound" for b in balances):
+        state = "balanceTableUnreconciled"
+    elif other:
+        state = "otherIssuerBalanceOnly"
+    elif issue:
+        state = "issueTermsOnly"
+    else:
+        state = "noBalanceEvidenceObserved"
+    return balances + issue, {"state": state, "parentBalanceCount": count, "otherIssuerBalanceCount": other} | observed
+
+
+def original_review(raw, facts, session, issuer_name):
+    """Expose collection, recognition and issuer-binding gaps without certifying absence of CBs."""
+    raw = raw or {}
     receipt = (facts or {}).get("recentReceipt")
-    if not isinstance(receipt, str) or not RECEIPT.fullmatch(receipt) or receipt[:8] >= session.replace("-", ""):
-        return []
-    item = ((raw or {}).get("originalDocuments") or {}).get(receipt) or {}
+    period = (facts or {}).get("periodEnd")
+    context = {"usedForValuation": False}
+    if isinstance(receipt, str) and RECEIPT.fullmatch(receipt) and receipt[:8] < session.replace("-", ""):
+        context.update(receipt=receipt, source=notes.PUBLIC + receipt)
+    if raw.get("issue") == "openDartRequestFailed":
+        return [], context | {"state": "originalCollectionFailed"}
+    if "originalDocuments" not in raw and not raw.get("issue"):
+        return [], context | {"state": "originalNotRequested"}
     try:
+        valid_period = isinstance(period, str) and date.fromisoformat(period).isoformat() == period
+    except ValueError:
+        valid_period = False
+    if not valid_period or "receipt" not in context:
+        return [], context | {"state": "reportBasisUnverified"}
+    docs = raw.get("originalDocuments")
+    item = docs.get(receipt) if isinstance(docs, dict) else None
+    if item is None:
+        return [], context | {"state": "originalCollectionFailed"}
+    try:
+        if not isinstance(item, dict) or item.get("issue") in INVALID_ARCHIVE:
+            raise ValueError("invalid archive metadata")
+        if item.get("issue"):
+            return [], context | {"state": "originalCollectionFailed"}
         if item.get("receipt") != receipt:
-            return []
+            raise ValueError("receipt mismatch")
         encoded = item["zipBase64"]
         if not isinstance(encoded, str) or len(encoded) > 4 * ((notes.MAX_ZIP + 2) // 3):
-            return []
+            raise ValueError("invalid archive size")
         zipped = base64.b64decode(encoded, validate=True)
         if notes.sha(zipped) != item.get("archiveSha256"):
-            return []
+            raise ValueError("archive digest mismatch")
         body = notes.unwrap(zipped, receipt)
         parser = notes.Blocks()
         parser.feed(notes.text_bytes(body))
+        parser.close()
         parser.flush()
-        terms = issue_terms(parser.blocks, issuer_name) + funding_terms(parser.blocks, issuer_name, facts.get("periodEnd"))
+        if not parser.blocks:
+            raise ValueError("no original report blocks")
     except (KeyError, ValueError, TypeError, OSError):
-        return []
-    return [r | {"receipt": receipt, "documentSha256": notes.sha(body), "source": notes.PUBLIC + receipt}
-            for r in terms]
+        return [], context | {"state": "originalVerificationFailed"}
+    digest = notes.sha(body)
+    terms, diagnostic = classify_balance(parser.blocks, period, issuer_name)
+    return [r | {"receipt": receipt, "documentSha256": digest, "source": notes.PUBLIC + receipt}
+            for r in terms], context | {"documentSha256": digest} | diagnostic
 
 
 def topic_rows(progress, facts, session):
@@ -191,7 +255,7 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
     if not same_basis:
         gaps = {}
     found = topic_rows(progress, facts, session)
-    terms = original_terms(raw, facts, session, issuer_name)
+    terms, cb_baseline = original_review(raw, facts, session, issuer_name)
     cash_details = gaps.get("cashRowsNeedingReview", [])
     prior_details = gaps.get("priorComparisonsNeedingReview", [])
     deep = {k: {} for k in TOPICS}
@@ -201,8 +265,10 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
             deep[category]["noteGroups"] = gaps.get("earnings", {}).get("noteGroups", [])
         else:
             deep[category]["shareBasis"] = gaps.get("shareBasis")
+            deep[category]["cbBaseline"] = cb_baseline
             if terms:
-                deep[category]["reportedIssueTerms"] = terms[:8]
+                deep[category]["reportedIssueTerms"] = sorted(terms, key=lambda r: not (
+                    r["issuerRelation"] == "parent" and "reportedOutstandingFaceWon" in r))[:8]
     deep["cash"]["differences"] = [r for r in cash_details if r.get("state") == "amountMismatch"][:6]
     deep["cash"]["priorDifferences"] = [r for r in prior_details if r.get("state") == "amountMismatch"][:6]
     deep["cash"]["unverifiedRows"] = sum(r.get("state") != "amountMismatch" for r in cash_details + prior_details)

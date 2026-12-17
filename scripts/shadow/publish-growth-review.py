@@ -224,7 +224,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             return {"status": "filingDataShapeNotReconciled"}
 
     results, names, closes, checked, recheck_results = {}, {}, {}, set(), {}
-    note_ledger, note_updates, evidence_updates = note_progress.load(previous), {}, {}
+    note_ledger, note_updates, evidence_updates, cb_errors = note_progress.load(previous), {}, {}, set()
 
     def advance_notes(code, raw, facts):
         checkpoint, status = note_progress.update(raw, facts, note_ledger.get(code), session_date)
@@ -239,6 +239,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                                            audit=audit, progress=note_updates.get(code), raw=raw)
         except (AttributeError, IndexError, KeyError, TypeError, ValueError):
             # An optional evidence summary must not replace or prevent a valid dated review.
+            cb_errors.add(code)
             print(json.dumps({"stage": "filingEvidenceLedgerUnavailable", "code": code}), flush=True)
 
     def follow_cb(code):
@@ -252,7 +253,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             if followup:
                 dilution["cbRollforward"] = followup
                 return followup["state"]
-        return "notAvailable"
+        return "rollforwardUnavailable"
 
     thesis_records = thesis_records or {}
     for c, d in (() if follow_scan else docket.items()):
@@ -339,13 +340,17 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     print(json.dumps({"stage": "verifiedSessionEvidence", "session": session_date,
                       "withCloseAndFilings": len(checked & verified.keys())}), flush=True)
     stamp = when.isoformat(timespec="seconds")
-    cb_codes = [code for code, evidence in evidence_updates.items()
-                if any(row.get("issuerRelation") == "parent" and "reportedOutstandingFaceWon" in row
-                       for row in evidence["topics"]["dilution"].get("reportedIssueTerms", []))]
-    if cb_codes:
-        states = Counter(scan.parallel(follow_cb, cb_codes, workers=cb_rollforward.PARALLEL_WORKERS))
-        print(json.dumps({"stage": "cbRollforward", "session": session_date, "states": dict(states)}), flush=True)
+    cb_baselines = {code: evidence["topics"]["dilution"]["cbBaseline"]["state"]
+                    for code, evidence in evidence_updates.items()}
+    cb_codes = [code for code, state in cb_baselines.items() if state == "reviewableParentBalance"]
+    states = (Counter(scan.parallel(follow_cb, cb_codes, workers=cb_rollforward.PARALLEL_WORKERS)) if cb_codes else Counter())
+    baseline_states = Counter(cb_baselines.get(c, "baselineDiagnosticUnavailable" if c in cb_errors else "notReviewedThisRun")
+                              for c in results)
+    cb_coverage = {"eligibleCount": len(cb_codes), "baselineStates": dict(baseline_states), "states": dict(states),
+                   "usedForValuation": False}
+    print(json.dumps({"stage": "cbRollforward", "session": session_date, **cb_coverage}), flush=True)
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
+    out["cbEvidenceCoverage"] = cb_coverage
     out["filingNoteCheckpoint"] = note_progress.seal(note_ledger, session_date)
     for code, items in note_updates.items():
         out["companies"][code]["filingNoteProgress"] = items
