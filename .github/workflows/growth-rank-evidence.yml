@@ -1,0 +1,53 @@
+name: Growth rank evidence observation
+
+on:
+  workflow_run:
+    workflows: [Market growth discovery]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: "Optional observation date (YYYY-MM-DD); read-only"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growth-rank-evidence
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch) ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.display_title == 'Market growth discovery')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test paired evidence observation
+        run: python3 -B -m unittest discover -s scripts/shadow -p test_observe_growth_rank_evidence.py
+      - name: Observe the same filing evidence on both sides
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          OBSERVATION_DATE: ${{ inputs.as_of }}
+          SCAN_SINCE: ${{ github.event.workflow_run.run_started_at }}
+        run: |
+          args=(--output "$RUNNER_TEMP/growth-rank-evidence.json")
+          if [[ -n "$OBSERVATION_DATE" ]]; then args+=(--as-of "$OBSERVATION_DATE"); fi
+          if [[ -n "$SCAN_SINCE" ]]; then args+=(--scan-since "$SCAN_SINCE"); fi
+          python3 -Bu scripts/shadow/observe_growth_rank_evidence.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-rank-evidence
+          path: ${{ runner.temp }}/growth-rank-evidence.json
+          if-no-files-found: error
+          retention-days: 90
