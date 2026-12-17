@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { validate, filingEvidenceLines, cbEvidenceLines } = require("./dashboard-growth-review.js");
+const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
@@ -103,4 +103,18 @@ test("CB evidence separates a zero reported balance, cash paid, and conversion p
     { receipt: "20261130900851", title: "전환청구권행사" }, { receipt: "javascript:", title: "invalid" }] });
   assert.deepEqual(unresolved.map((row) => row.receipt), [undefined, "20261111000395", "20261130900851"]);
   assert.equal(unresolved.some((row) => row.text.includes("잔액 0원")), false);
+});
+
+test("late same-session candidates render separately and cannot replace a primary review", () => {
+  const base = load();
+  const row = Object.values(base.companies).find((v) => v.status === "held");
+  const extra = { asOf: base.asOf, executionEnabled: false, scanAt: "2026-12-17T05:16:09+09:00",
+    collectedAt: "2026-12-17T05:30:00+09:00", companies: { ZZ9087: row } };
+  assert.deepEqual(supplementalEntries({ ...base, scanFollowup: extra }), [["ZZ9087", row]]);
+  for (const invalid of [{ ...extra, asOf: "2026-01-01" }, { ...extra, executionEnabled: true },
+    { ...extra, companies: { [Object.keys(base.companies)[0]]: row } }]) {
+    const feed = { ...base, scanFollowup: invalid };
+    assert.equal(supplementalEntries(feed), null);
+    assert.equal(validate(feed), true);
+  }
 });

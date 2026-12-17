@@ -4,6 +4,8 @@ from collections import Counter
 from datetime import date
 import re
 
+from growth_scan_followup import last_discovery
+
 
 CODE = re.compile(r"[0-9A-Z]{6}")
 KEEP_INACTIVE_DAYS = 180
@@ -71,11 +73,11 @@ def bootstrap(handoff, previous):
 
 def update(previous, seed, queue, docket, reviews, session):
     previous = previous or {}
-    tracking = previous.get("discovery", {}).get("candidateTracking", {})
+    tracking = last_discovery(previous).get("candidateTracking", {})
     last = tracking.get("records") if tracking.get("schema") == 2 else None
     active = queue["status"] == "ready"
     choices = queue["available"] if active else {}
-    observed = queue["screenedAt"][:10] if active else None
+    observed = (queue.get("scanSession") or queue["screenedAt"][:10]) if active else None
     records = {code: row.copy() for code, row in (last if isinstance(last, dict) else bootstrap(seed, previous)).items()
                if code not in docket and CODE.fullmatch(code)}
     for code, source in choices.items():

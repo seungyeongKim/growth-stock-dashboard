@@ -1,9 +1,13 @@
 name: Daily growth valuation review
-run-name: ${{ inputs.session_date != '' && format('Daily growth valuation review for {0}', inputs.session_date) || 'Daily growth valuation review' }}
+run-name: ${{ github.event_name == 'workflow_run' && 'Growth valuation follow-up for new market scan' || (inputs.session_date != '' && format('Daily growth valuation review for {0}', inputs.session_date) || 'Daily growth valuation review') }}
 
 on:
   schedule:
     - cron: "43 11 * * 1-5"
+  workflow_run:
+    workflows: [Market growth discovery]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -24,12 +28,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || inputs.mode == 'collect' || inputs.mode == 'replay') && 'growth-dashboard-main' || format('growth-review-diagnostic-{0}', github.ref_name) }}
+  group: ${{ github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.mode == 'collect' || inputs.mode == 'replay') && 'growth-dashboard-main' || format('growth-review-diagnostic-{0}', github.ref_name) }}
   cancel-in-progress: false
 
 jobs:
   review:
-    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'schedule' || inputs.mode == 'collect' || inputs.mode == 'replay')
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'schedule' || inputs.mode == 'collect' || inputs.mode == 'replay' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
     permissions:
       contents: write
       actions: read
@@ -37,6 +46,8 @@ jobs:
     timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.sha }}
       - name: Test valuation and dashboard contracts
         run: |
           python3 -B -m unittest discover -s scripts/shadow -p 'test_*.py'
@@ -44,6 +55,7 @@ jobs:
           node --test scripts/test-dashboard-growth-review.js
           node scripts/check-dashboard.js index.html
       - name: Verify OpenDART access
+        if: github.event_name != 'workflow_run'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 -Bu scripts/scan_market_growth.py --probe
@@ -57,14 +69,18 @@ jobs:
           python3 -Bu scripts/shadow/publish-growth-review.py --replay "$dir/state.json" --as-of 2026-12-10T21:30:00+09:00 --output "$dir/review.json"
           node -e 'const r=require(process.argv[1]); const p=r.companies["005690"]; if(r.executionEnabled!==false||r.counts.calculated!==1||r.counts.held!==11||p.reviewCeilingWon!==2400)process.exit(1)' "$dir/review.json"
       - name: Collect current session and publish review data
-        if: github.event_name == 'schedule' || inputs.mode == 'collect'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.mode == 'collect'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           SESSION_DATE: ${{ inputs.session_date }}
         run: |
           args=(--collect)
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+          commit_message="Update daily growth valuation review"
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+            args=(--follow-market-scan)
+            commit_message="Append same-session market scan follow-up"
+          elif [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
             created_at="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
             args+=(--scheduled-created-at "$created_at")
           elif [[ -n "$SESSION_DATE" ]]; then
@@ -73,7 +89,7 @@ jobs:
           python3 -Bu scripts/shadow/publish-growth-review.py "${args[@]}"
           git add -- data/daily-valuation-review.json
           if git diff --cached --quiet; then exit 0; fi
-          if [[ -f research/growth-selection-latest.json ]]; then
+          if [[ "$GITHUB_EVENT_NAME" != "workflow_run" && -f research/growth-selection-latest.json ]]; then
             report="$RUNNER_TEMP/growth-selection-handoff.json"
             if review_date="$(python3 -c 'import json; print(json.load(open("data/daily-valuation-review.json"))["asOf"])')" \
               && python3 -Bu scripts/growth_selection_audit.py \
@@ -86,7 +102,7 @@ jobs:
               echo "::warning::Selection handoff could not be saved; the daily valuation data will still be published."
             fi
           fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update daily growth valuation review"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "$commit_message"
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Retain the replay verification
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'replay'

@@ -89,7 +89,11 @@
           !Number.isFinite(Date.parse(feed.collectedAt)) || Date.parse(feed.collectedAt) < Date.parse(feed.observedAt))) ||
         !feed.companies || typeof feed.companies !== "object") return false;
     const rows = Object.entries(feed.companies);
-    return rows.length > 0 && rows.length <= 20 && rows.every(([code, r]) =>
+    return rows.length > 0 && rows.length <= 20 && rows.every(validRow);
+  }
+
+  function validRow([code, r]) {
+    return (
       /^[A-Z0-9]{6}$/.test(code) && r && typeof r.name === "string" && r.name.trim() &&
       strings(r.reasonCodes) && strings(r.nextChecks) && Array.isArray(r.sources) &&
       validDiscovery(r.discovery) && validThesis(r) && validHold(r) && validRecheck(r) &&
@@ -99,6 +103,16 @@
         r.status === "calculated" && positive(r.closeWon) && positive(r.reviewCeilingWon) &&
         positive(r.rawReviewCeilingWon) && positive(r.improvementScenarioWon) &&
         r.reviewCeilingWon <= r.rawReviewCeilingWon && r.rawReviewCeilingWon <= r.improvementScenarioWon));
+  }
+
+  function supplementalEntries(feed) {
+    const late = feed?.scanFollowup;
+    if (!late || late.executionEnabled !== false || late.asOf !== feed.asOf ||
+        !Number.isFinite(Date.parse(late.scanAt)) || !Number.isFinite(Date.parse(late.collectedAt)) ||
+        Date.parse(late.collectedAt) < Date.parse(late.scanAt) || !late.companies ||
+        typeof late.companies !== "object" || Array.isArray(late.companies)) return null;
+    const rows = Object.entries(late.companies);
+    return rows.length <= 8 && rows.every((row) => !Object.hasOwn(feed.companies, row[0]) && validRow(row)) ? rows : null;
   }
 
   function reason(record) {
@@ -301,11 +315,12 @@
     target.replaceChildren();
     if (!current) return;
     const entries = Object.entries(current.companies);
+    const supplemental = supplementalEntries(current);
     const filter = document.getElementById("growthReviewFilter").value;
-    const visible = entries.filter(([, r]) => filter === "all" || r.status === filter);
-    visible.sort((a, b) => Number(b[1].status === "calculated") - Number(a[1].status === "calculated") ||
-      a[1].name.localeCompare(b[1].name, "ko"));
-    for (const [code, r] of visible) {
+    const matching = (rows) => rows.filter(([, r]) => filter === "all" || r.status === filter).sort((a, b) =>
+      Number(b[1].status === "calculated") - Number(a[1].status === "calculated") || a[1].name.localeCompare(b[1].name, "ko"));
+    const visible = matching(entries);
+    function appendRow([code, r]) {
       const row = el("details", null, "review-row");
       row.dataset.code = code;
       const summary = el("summary");
@@ -320,7 +335,13 @@
       row.append(summary, body);
       target.append(row);
     }
-    if (!visible.length) target.append(el("p", "해당 상태의 종목이 없습니다."));
+    visible.forEach(appendRow);
+    const extra = supplemental ? matching(supplemental) : [];
+    if (supplemental && (extra.length || filter === "all")) {
+      target.append(el("h3", `같은 거래일 새 후보 · ${supplemental.length}종목`));
+      extra.forEach(appendRow);
+    }
+    if (!visible.length && !extra.length) target.append(el("p", "해당 상태의 종목이 없습니다."));
     const calculated = entries.filter(([, r]) => r.status === "calculated").length;
     document.getElementById("growthReviewCounts").textContent = `${entries.length}종목 · 가격 ${calculated} · 보류 ${entries.length - calculated}`;
   }
@@ -338,6 +359,8 @@
     } else if (current.discovery) {
       parts.push("최신 시장 선별 자료 미확인 · 기존 추적 종목만");
     }
+    const supplemental = supplementalEntries(current);
+    if (supplemental) parts.push(`동일 거래일 스캔 추가 검토 ${supplemental.length}종목`);
     const rechecks = current.holdRechecks;
     if (rechecks && Number.isSafeInteger(rechecks.reviewedToday) && Number.isSafeInteger(rechecks.dueDeferred)) {
       parts.push(`보류 재검토 ${rechecks.reviewedToday}종목 · 차례 대기 ${rechecks.dueDeferred}종목`);
@@ -353,7 +376,7 @@
     if (!target) return;
     target.replaceChildren();
     const panel = el("details", null, "detail-group review-company");
-    const r = current?.companies[target.dataset.code];
+    const r = current?.companies[target.dataset.code] || supplementalEntries(current)?.find(([code]) => code === target.dataset.code)?.[1];
     const summary = r?.status === "calculated" ? `매수 검토 가격 · ${price(r.reviewCeilingWon)} 이하` : "매수 검토 가격";
     panel.append(el("summary", summary));
     const body = el("div", null, "detail-group-body");
@@ -391,6 +414,6 @@
     renderCompany();
   }
 
-  if (typeof module === "object" && module.exports) module.exports = { validate, filingEvidenceLines, cbEvidenceLines };
+  if (typeof module === "object" && module.exports) module.exports = { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries };
   else window.growthReview = { init, renderCompany };
 })();

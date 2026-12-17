@@ -95,6 +95,43 @@ class PublishReview(unittest.TestCase):
             self.assertEqual(continuation["indexedBefore"], first_position)
             self.assertTrue(continuation["priorCheckpointReused"])
             self.assertNotIn("reviewCeilingWon", next_page["companies"][fresh])
+            late_code = "123459"
+            listing["KOSDAQ"][late_code] = {"code": late_code, "market": "KOSDAQ", "name": "Late"}
+            fresh_scan = scan_fixture([(int(fresh), True), (int(late_code), True)])
+            published = OBSERVED + timedelta(hours=9)
+            fresh_scan["updatedAt"] = published.isoformat()
+            for track in fresh_scan["tracks"].values():
+                for item in track["items"]:
+                    item["priceTime"] = OBSERVED.replace(hour=15, minute=30).isoformat()
+            collector.reset_mock(return_value=True)
+            collector.return_value = {late_code: many_notes}
+            clock.now.return_value = published + timedelta(minutes=5)
+            with (patch.object(publisher.scan, "dart_codes", return_value={late_code: "01234567"}),
+                  patch.object(publisher.market, "inspect_historical", return_value=mark) as historical,
+                  patch.object(publisher.market, "inspect", side_effect=AssertionError("current quote not allowed")),
+                  patch.object(publisher.rechecks, "notices", side_effect=AssertionError("keep same-day rechecks unchanged"))):
+                supplemental = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=fresh_scan,
+                                                 previous=first_page, follow_scan=True)
+                with self.assertRaisesRegex(publisher.scan_followup.Skip, "followupAlreadyPublished"):
+                    publisher.collect({"valuationReviews": docket}, POLICY, market_scan=fresh_scan,
+                                      previous=supplemental, follow_scan=True)
+            collector.assert_called_once()
+            self.assertEqual(collector.call_args.args[1], [late_code])
+            self.assertEqual(collector.call_args.args[3], OBSERVED)
+            historical.assert_called_once()
+            self.assertEqual(historical.call_args.args[0]["code"], late_code)
+            self.assertEqual(historical.call_args.args[1], OBSERVED)
+            for field in ("companies", "counts", "discovery", "observedAt", "asOf", "executionEnabled"):
+                self.assertEqual(supplemental[field], first_page[field])
+            extra = supplemental["scanFollowup"]
+            self.assertEqual(list(extra["companies"]), [late_code])
+            self.assertEqual(extra["companies"][late_code]["status"], "held")
+            self.assertEqual(extra["discovery"]["scanSession"], OBSERVED.date().isoformat())
+            self.assertEqual(extra["verifiedCloses"], 1)
+            self.assertIn(fresh, supplemental["filingNoteCheckpoint"]["issuers"])
+            self.assertIn(late_code, supplemental["filingNoteCheckpoint"]["issuers"])
+            self.assertEqual(publisher.scan_followup.last_discovery(supplemental)["lastAttempted"],
+                             dict.fromkeys((fresh, late_code), OBSERVED.date().isoformat()))
         self.assertFalse(result["executionEnabled"])
         self.assertEqual(result["counts"], {"held": 2, "calculated": 1})
         self.assertEqual(pinned_call.args[1], [CODE])

@@ -17,6 +17,7 @@ import growth_candidate_tracking as tracking
 import growth_note_progress as note_progress
 import growth_evidence_ledger as evidence_ledger
 import growth_cb_rollforward as cb_rollforward
+import growth_scan_followup as scan_followup
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -104,21 +105,43 @@ def replay(path, when, registry, policy):
 
 
 def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None,
-            previous_handoff=None):
+            previous_handoff=None, follow_scan=False):
     start = datetime.now(scan.KST)
-    cutoff = explicit_session_cutoff(start, session_day) if session_day else session_cutoff(start, scheduled_at)
+    if follow_scan:
+        cutoff, scanned = scan_followup.basis(previous, market_scan, start, policy["entryTracks"], paper.local)
+    else:
+        cutoff = explicit_session_cutoff(start, session_day) if session_day else session_cutoff(start, scheduled_at)
     target = cutoff or start
     delayed = target.date() != start.date()
     session_date = target.date().isoformat()
     if previous and previous["asOf"] > session_date:
         raise ValueError("Refusing to collect for an older session than the published valuation.")
-    if cutoff and previous and previous["asOf"] == session_date and previous.get("mode") == "dailyCollection":
+    if not follow_scan and previous and previous["asOf"] == session_date and previous.get("mode") == "dailyCollection":
         raise SessionAlreadyPublished(session_date)
     docket = registry["valuationReviews"]
     if not 1 <= len(docket) <= 20 or not all(paper.CODE.fullmatch(code) for code in docket):
         raise ValueError("review coverage must contain 1-20 listed codes")
-    queue = discovery.plan(market_scan, (previous or {}).get("discovery", {}).get("lastAttempted"),
-                           docket, target, policy, paper)
+    matched_scan = scanned if follow_scan else None
+    if not follow_scan and scan_followup.before_next_open(start, target.date()):
+        matched_scan = scan_followup.same_session(market_scan, target.date(), start, policy["entryTracks"], paper.local)
+    queue = discovery.plan(market_scan, scan_followup.last_discovery(previous).get("lastAttempted"),
+                           docket, start if matched_scan else target, policy, paper)
+    if matched_scan and queue["status"] == "ready":
+        queue["scanSession"] = session_date
+    choices = queue["available"]
+    slots = min(discovery.DAILY_LIMIT, max(0, discovery.MAX_FEED_ROWS - len(docket)))
+    if follow_scan:
+        if queue["status"] != "ready":
+            raise scan_followup.Skip("lateScanShapeNotSupported")
+        unreviewed = {c: row for c, row in choices.items() if c not in previous["companies"]}
+        selected = {c: unreviewed[c] for c in list(unreviewed)[:slots]}
+        if not selected:
+            out = compact(session_date, target.isoformat(timespec="seconds"), "dailyCollection", {}, {}, {})
+            out["discovery"] = {k: queue[k] for k in ("status", "screenedAt", "eligible", "scanSession", "lastAttempted")} | {
+                "reviewedToday": 0, "deferred": len(unreviewed),
+                "candidateTracking": tracking.update(previous, previous_handoff, queue, docket, {}, session_date)}
+            return scan_followup.append(previous, out, scanned, start, 0, previous.get("filingNoteCheckpoint"),
+                                        previous.get("holdRechecks", {}).get("queue", {}))
     key = os.getenv("DART_API_KEY") or os.getenv("OPENDART_API_KEY")
     if not key:
         raise ValueError("OpenDART credential is unavailable")
@@ -130,20 +153,19 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         mapping = scan.dart_codes(key)
     except RuntimeError:
         mapping = scan.filing_codes(key, annual_year, interim, target.date())
-    choices = queue["available"]
     pending = rechecks.load(previous, docket, choices, target.date(), paper)
-    signals = rechecks.notices(pending, mapping, target.date(), filings, scan, key) if pending else {}
-    slots = min(discovery.DAILY_LIMIT, max(0, discovery.MAX_FEED_ROWS - len(docket)))
-    due, waiting_due = rechecks.select(pending, signals, target.date(), slots)
-    selected = {c: pending[c]["choice"] for c in due if c not in docket}
-    fresh = [c for c in choices if c not in pending]
-    selected.update({c: choices[c] for c in fresh[:slots - len(selected)]})
-    codes = set(docket) | set(selected)
+    signals = rechecks.notices(pending, mapping, target.date(), filings, scan, key) if pending and not follow_scan else {}
+    due, waiting_due = ({}, 0) if follow_scan else rechecks.select(pending, signals, target.date(), slots)
+    if not follow_scan:
+        selected = {c: pending[c]["choice"] for c in due if c not in docket}
+        fresh = [c for c in choices if c not in pending]
+        selected.update({c: choices[c] for c in fresh[:slots - len(selected)]})
+    codes = set(selected) if follow_scan else set(docket) | set(selected)
     rows = {code: row for group in listings.values() for code, row in group.items() if code in codes}
     if not rows:
         raise ValueError("No review issuer in the official current roster")
     map_time = cutoff or datetime.now(scan.KST)
-    if delayed:
+    if delayed or follow_scan:
         def get_mark(code):
             return code, market.inspect_historical(rows[code], map_time)
         valid = market.valid_historical
@@ -178,7 +200,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         row["dartCorpCode"] = mapping.get(c)
         row.update(paper.shadow.metrics(annual.get(c, {}), recent.get(c, {}), interim, when.date())[0])
     ready = [c for c in sorted(docket.keys() & rows.keys()) if docket[c]["status"] == "reviewed" and rows[c]["metrics"]]
-    raw = filings.collect_raw(rows, ready, period, when, scan, key, source_documents=False)
+    raw = filings.collect_raw(rows, ready, period, when, scan, key, source_documents=False) if not follow_scan else {}
     candidates = [c for c in selected if c in rows and rows[c]["metrics"] and not rows[c].get("excluded") and
                   rows[c]["financialStatus"] == "financialPass" and rows[c].get("track") in policy["entryTracks"]]
     pinned_due = [c for c in due if c in docket and (rows.get(c) or {}).get("metrics")]
@@ -233,7 +255,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         return "notAvailable"
 
     thesis_records = thesis_records or {}
-    for c, d in docket.items():
+    for c, d in (() if follow_scan else docket.items()):
         row = rows.get(c, {})
         names[c] = row.get("name") or d["name"]
         quote = verified.get(c, {})
@@ -303,7 +325,10 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if attempt:
             recheck_results[c] = attempt
     collected = datetime.now(scan.KST)
-    if session_day:
+    if follow_scan:
+        if not scan_followup.before_next_open(collected, target.date()):
+            raise scan_followup.Skip("outsideFollowupWindow")
+    elif session_day:
         explicit_session_cutoff(collected, session_day)
     elif cutoff:
         session_cutoff(collected, scheduled_at)
@@ -372,8 +397,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if draft["originalDiagnostics"]:
             print(json.dumps({"stage": "originalFilingDiagnostics", "code": c,
                               "receipts": draft["originalDiagnostics"]}), flush=True)
-    out["discovery"] = {k: queue[k] for k in ("status", "screenedAt", "eligible")} | {
-        "deferred": len(choices.keys() - selected.keys()),
+    out["discovery"] = {k: queue[k] for k in ("status", "screenedAt", "eligible", "scanSession") if k in queue} | {
+        "deferred": len((unreviewed if follow_scan else choices).keys() - selected.keys()),
         "reviewedToday": len(drafts),
         "pipeline": {"queued": len(drafts), "filingsRequested": len(candidates),
                      "statementsReconciled": sum(d["statementStatus"] == "reconciled" for d in drafts.values()),
@@ -383,6 +408,12 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         "lastAttempted": queue["lastAttempted"] | dict.fromkeys(selected, session_date)}
     out["discovery"]["candidateTracking"] = tracking.update(previous, previous_handoff, queue, docket,
                                                          out["companies"], session_date)
+    if follow_scan:
+        completed = datetime.now(scan.KST)
+        if not scan_followup.before_next_open(completed, target.date()):
+            raise scan_followup.Skip("outsideFollowupWindow")
+        return scan_followup.append(previous, out, scanned, completed, len(verified), out["filingNoteCheckpoint"],
+                                    out["holdRechecks"]["queue"])
     return out
 
 
@@ -390,6 +421,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     commands = p.add_mutually_exclusive_group(required=True)
     commands.add_argument("--collect", action="store_true")
+    commands.add_argument("--follow-market-scan", action="store_true")
     commands.add_argument("--replay", type=Path)
     p.add_argument("--as-of", help="Same-day KST archive review timestamp.")
     p.add_argument("--scheduled-created-at", type=datetime.fromisoformat,
@@ -407,26 +439,35 @@ def main():
     registry = paper.read(paper.ROOT / "growth-paper-evidence.json")
     paper.policy_check(policy)
     try:
-        current_scan = paper.read(MARKET_SCAN) if args.collect else None
+        current_scan = paper.read(MARKET_SCAN) if args.collect or args.follow_market_scan else None
     except (OSError, ValueError):
         current_scan = None
     try:
-        previous_handoff = paper.read(HANDOFF) if args.collect else None
+        previous_handoff = paper.read(HANDOFF) if args.collect or args.follow_market_scan else None
     except (OSError, ValueError):
         previous_handoff = None
     previous = paper.read(args.output) if args.output.is_file() else None
     try:
         result = (collect(registry, policy, market_scan=current_scan, previous=previous,
                           scheduled_at=args.scheduled_created_at, session_day=args.session_date,
-                          thesis_records=paper.read(THESIS_RECORDS), previous_handoff=previous_handoff) if args.collect else
+                          thesis_records=paper.read(THESIS_RECORDS), previous_handoff=previous_handoff,
+                          follow_scan=args.follow_market_scan) if args.collect or args.follow_market_scan else
                   replay(args.replay, paper.local(args.as_of), registry, policy))
     except SessionAlreadyPublished as exc:
         print(json.dumps({"status": "alreadyPublished", "asOf": str(exc), "executionEnabled": False}), flush=True)
+        return
+    except scan_followup.Skip as exc:
+        print(json.dumps({"stage": "scanFollowup", "status": str(exc), "executionEnabled": False}), flush=True)
         return
     if previous:
         if previous["asOf"] > result["asOf"] or paper.local(previous["observedAt"]) > paper.local(result["observedAt"]):
             p.error("Refusing to replace a newer published valuation")
     paper.write(args.output, result)
+    if args.follow_market_scan:
+        followup = result["scanFollowup"]
+        print(json.dumps({"stage": "scanFollowup", "status": "published", "asOf": followup["asOf"],
+                          "scanAt": followup["scanAt"], "companies": list(followup["companies"]),
+                          "verifiedCloses": followup["verifiedCloses"], "executionEnabled": False}), flush=True)
     print(json.dumps({k: result[k] for k in ("asOf", "observedAt", "collectedAt", "mode", "counts", "executionEnabled")
                       if k in result}), flush=True)
 
