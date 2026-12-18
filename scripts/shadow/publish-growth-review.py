@@ -395,7 +395,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                   observed_receipts=(facts or {}).get("sourceReceipts", []), note_continuation=continuation)
         if attempt:
             recheck_results[c] = attempt
-    watch_results, watch_audits = {}, {}
+    watch_results, watch_audits, watch_evidence = {}, {}, {}
     for c in watch_deep + [c for c in pinned_due if c in watched and c not in explicit_hold]:
         row, quote = rows.get(c, {}), verified.get(c, {})
         facts = reconcile(c, new_raw)
@@ -428,6 +428,12 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if c in results:
             results[c] = result
             describe_evidence(c, capture, facts, audit)
+        else:
+            try:
+                watch_evidence[c] = evidence_ledger.build(session_date, result, facts, issuer_name=row.get("name"),
+                                                           audit=audit, progress=note_updates.get(c), raw=capture)
+            except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+                print(json.dumps({"stage": "watchFilingInterpretationUnavailable", "code": c}), flush=True)
     # Existing priced issuers remain on the watch ledger even when they no longer occupy a discovery slot.
     newly_registered = set()
     for c, result in results.items():
@@ -449,6 +455,11 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                 cash_evidence = {k: cash_audit[k] for k in ("cashTrend", "cashTaxPresentation") if k in cash_audit}
                 if cash_evidence:
                     record["latestCashAnalysis"] = {"asOf": session_date} | cash_evidence
+                topics = (evidence_updates.get(c) or watch_evidence.get(c) or {}).get("topics") or {}
+                interpreted = {k: topics[k]["interpretation"] for k in ("earnings", "dilution")
+                               if (topics.get(k) or {}).get("interpretation")}
+                if interpreted:
+                    record["latestEarningsCapitalAnalysis"] = {"asOf": session_date} | interpreted
             value_watch.finish(record, result, valuation_facts.get(c), valuation_proofs.get(c), session_date,
                                full_review=c in originals_requested, full_hashes=full_hashes.get(c))
         if (c in results and (c not in newly_registered or c in originals_requested) and results[c]["status"] == "calculated" and

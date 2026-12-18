@@ -5,6 +5,7 @@ from datetime import date
 import re
 
 import growth_filing_notes as notes
+import growth_earnings_capital_interpretation as interpretation
 from growth_derivative_bridge import interim_bridge
 
 
@@ -167,7 +168,7 @@ def classify_balance(blocks, period, issuer_name):
     return balances + issue, {"state": state, "parentBalanceCount": count, "otherIssuerBalanceCount": other} | observed
 
 
-def original_review(raw, facts, session, issuer_name):
+def original_review(raw, facts, session, issuer_name, *, listed=None, pretax=None):
     """Expose collection, recognition and issuer-binding gaps without certifying absence of CBs."""
     raw = raw or {}
     receipt = (facts or {}).get("recentReceipt")
@@ -215,10 +216,22 @@ def original_review(raw, facts, session, issuer_name):
     terms, diagnostic = classify_balance(parser.blocks, period, issuer_name)
     derivative = interim_bridge(parser.blocks, facts.get("scope")) if facts.get("hasInterim") is True else None
     if derivative is not None:
+        if positive(pretax):
+            derivative.update(reportedPretaxWon=pretax, derivativeNetPctOfReportedPretax=round(100 * derivative["derivativeNetWon"] / pretax, 2))
         diagnostic["derivativeBridge"] = derivative | {"receipt": receipt, "documentSha256": digest,
                                                        "source": notes.PUBLIC + receipt, "periodEnd": period}
-    return [r | {"receipt": receipt, "documentSha256": digest, "source": notes.PUBLIC + receipt}
-            for r in terms], context | {"documentSha256": digest} | diagnostic
+    bound_terms = [r | {"receipt": receipt, "documentSha256": digest, "source": notes.PUBLIC + receipt} for r in terms]
+    interpreted = interpretation.interpret_original(parser.blocks, facts, issuer_name, listed, pretax)
+    if instruments := interpretation.instrument_exposure(bound_terms):
+        capital = interpreted.setdefault("dilution", {})
+        capital["instruments"] = instruments
+        if capital.get("periodStatement") and any(t["issuerRelation"] == "parent" and t["reportedConvertibleShares"] > 0 for t in instruments):
+            capital["periodStatement"]["potentialInstrumentAlsoReported"] = True
+    if interpreted:
+        diagnostic["interpretation"] = {k: v | {"receipt": receipt, "source": notes.PUBLIC + receipt,
+                                         "documentSha256": digest, "periodEnd": period, "scope": facts.get("scope"), "usedForValuation": False}
+                                        for k, v in interpreted.items()}
+    return bound_terms, context | {"documentSha256": digest} | diagnostic
 
 
 def topic_rows(progress, facts, session):
@@ -267,13 +280,20 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
     if not same_basis:
         gaps = {}
     found = topic_rows(progress, facts, session)
-    terms, cb_baseline = original_review(raw, facts, session, issuer_name)
+    recent = documents.get("recent") or {}
+    pretax = ((recent.get("cashRows") or {}).get("pretaxWon") or {}).get("won") if (
+        (recent.get("cashMatch") or {}).get("pretaxWon") is True and recent.get("receipt") == facts.get("recentReceipt")) else None
+    listed = (gaps.get("shareBasis") or {}).get("verifiedListed")
+    terms, cb_baseline = original_review(raw, facts, session, issuer_name, listed=listed, pretax=pretax)
     derivative = cb_baseline.pop("derivativeBridge", None)
+    interpreted = cb_baseline.pop("interpretation", {})
     cash_details = gaps.get("cashRowsNeedingReview", [])
     prior_details = gaps.get("priorComparisonsNeedingReview", [])
     deep = {k: {} for k in TOPICS}
     for category in ("earnings", "dilution"):
         deep[category]["noteReferences"] = list(found[category].values())[:8]
+        if category in interpreted:
+            deep[category]["interpretation"] = interpreted[category]
         if category == "earnings":
             deep[category]["noteGroups"] = gaps.get("earnings", {}).get("noteGroups", [])
             if derivative:
@@ -292,9 +312,9 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
             if isinstance(audit.get(key), dict):
                 deep["cash"][key] = audit[key]
     observed = {
-        "earnings": bool(found["earnings"] or deep["earnings"]["noteGroups"] or derivative),
+        "earnings": bool(found["earnings"] or deep["earnings"]["noteGroups"] or derivative or interpreted.get("earnings")),
         "cash": any(row.get("cashRows") for row in documents.values()),
-        "dilution": bool(found["dilution"] or terms or (facts.get("reportedShares") or {}).get("allIssuedSharesFloor")),
+        "dilution": bool(found["dilution"] or terms or interpreted.get("dilution") or (facts.get("reportedShares") or {}).get("allIssuedSharesFloor")),
     }
     used = result["status"] == "calculated"
     if used and not all(positive(result.get(field)) for field in ("reviewCeilingWon", "valuationBaseWon", "dilutedShares")):

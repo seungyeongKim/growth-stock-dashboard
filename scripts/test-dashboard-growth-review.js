@@ -4,10 +4,30 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("reported earnings and completed capital changes cannot imply normal earnings or current dilution", () => {
+  const receipt = "20261113000301";
+  const e = { receipt, basis: "reportedInterimPretaxComponents", usedForValuation: false, allEarningsAdjustmentsVerified: false,
+    groups: { tangibleDisposal: { entries: { gain: {reportedEffectWon: 6451000}, loss: {reportedEffectWon: -8801000} },
+      reportedNetPretaxWon: -2350000, afterTaxOwnerAdjustmentWon: null, grossGainStressCandidateWon: 6451000 } } };
+  const bridge = { state: "completedChangesIncludedInReportedShares", openingCommonShares: 24411695, convertedCommonShares: 1554770,
+    exercisedOptionShares: 589600, closingCommonShares: 26556065, additionalSharesForCompletedChanges: 0,
+    otherDilutionUnverified: true, verifiedListedShares: 26586065, listedMinusPeriodCommon: 30000, usedForValuation: false };
+  const d = { receipt, usedForValuation: false, shareBridge: bridge, instruments: [ { receipt, issuer: "Other", basis: "originalIssueTerms",
+    reportedConvertibleShares: 509519, parentShareTreatment: "excludeOtherIssuer", usedForValuation: false, currentMaximumDilutionVerified: false } ] };
+  const row = (earnings, dilution) => ({filingEvidenceLedger: {topics: {earnings: {interpretation: earnings}, dilution: {interpretation: dilution}}}});
+  const lines = earningsCapitalEvidenceLines(row(e, d));
+  assert.match(lines[0].text, /세전 순액 -2,350,000원.*보수적 차감 검토.*미반영.*세후 정상 이익 미확정/);
+  assert.match(lines[1].text, /이미 포함.*중복 가산 금지/);
+  assert.match(lines[2].text, /차이 30,000주.*현재 희석 별도 확인/);
+  assert.match(lines[3].text, /모회사 주식 분모에서 제외/);
+  assert.equal(earningsCapitalEvidenceLines(row({...e, usedForValuation: true}, {...d, usedForValuation: true})).length, 0);
+  assert.equal(earningsCapitalEvidenceLines(row(null, {...d, instruments: [], shareBridge: {...bridge, additionalSharesForCompletedChanges: 1}})).length, 0);
+});
 
 test("cash interpretation shows investment burden without approving valuation", () => {
   const prior = { receipt: "20251116000001", cfoWon: 1000, investmentAndFinancingLeaseWon: 900, cashAfterInvestmentAndFinancingLeaseWon: 100 };

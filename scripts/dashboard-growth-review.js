@@ -307,7 +307,10 @@
     if (parts.some((n) => !Number.isSafeInteger(n) || n < 0)) return null;
     const [vg, vl, tg, tl] = parts;
     if (!Number.isSafeInteger(item.derivativeNetWon) || vg - vl + tg - tl !== item.derivativeNetWon) return null;
-    return { text: `누적 세전 파생상품 · 평가 순액 ${won.format(vg - vl)}원 · 거래 순액 ${won.format(tg - tl)}원 · 합계 ${won.format(item.derivativeNetWon)}원 · 세후 귀속 조정 미확인`,
+    const relative = positive(item.reportedPretaxWon) && Number.isFinite(item.derivativeNetPctOfReportedPretax) &&
+      Math.abs(item.derivativeNetPctOfReportedPretax - 100 * item.derivativeNetWon / item.reportedPretaxWon) <= .0051 ?
+      ` · 세전이익 대비 ${item.derivativeNetPctOfReportedPretax}%` : "";
+    return { text: `누적 세전 파생상품 · 평가 순액 ${won.format(vg - vl)}원 · 거래 순액 ${won.format(tg - tl)}원 · 합계 ${won.format(item.derivativeNetWon)}원${relative} · 세후 귀속 조정 미확인`,
       receipt: item.receipt };
   }
 
@@ -346,6 +349,72 @@
     return lines;
   }
 
+  function earningsCapitalEvidenceLines(record) {
+    const topics = record.filingEvidenceLedger?.topics;
+    const e = topics?.earnings?.interpretation || record.latestEarningsCapitalAnalysis?.earnings;
+    const d = topics?.dilution?.interpretation || record.latestEarningsCapitalAnalysis?.dilution;
+    const receiptLike = r => typeof r === "string" && /^\d{14}$/.test(r);
+    const signed = n => Number.isSafeInteger(n);
+    const count = n => signed(n) && n >= 0;
+    const valid = v => v?.usedForValuation === false && receiptLike(v.receipt);
+    const lines = [];
+    const groups = { tangibleDisposal: "유형자산 처분", intangibleDisposal: "무형자산 처분", investmentPropertyDisposal: "투자부동산 처분", derivativeValuation: "파생상품 평가" };
+    if (valid(e) && e.basis === "reportedInterimPretaxComponents" && e.allEarningsAdjustmentsVerified === false) {
+      for (const [key, label] of Object.entries(groups)) {
+        const item = e.groups?.[key];
+        if (!item || item.afterTaxOwnerAdjustmentWon !== null) continue;
+        const gain = item.entries?.gain?.reportedEffectWon, loss = item.entries?.loss?.reportedEffectWon;
+        const parts = [];
+        if (count(gain)) parts.push(`이익 ${won.format(gain)}원`);
+        if (signed(loss) && loss <= 0) parts.push(`손실 ${won.format(-loss)}원`);
+        if (!parts.length) continue;
+        if (count(gain) && signed(loss) && loss <= 0 && item.reportedNetPretaxWon === gain + loss) parts.push(`세전 순액 ${won.format(gain + loss)}원`);
+        else parts.push("반대 항목 미확정");
+        if (count(gain) && positive(e.reportedPretaxWon) && Number.isFinite(item.grossGainPctOfReportedPretax) &&
+            Math.abs(item.grossGainPctOfReportedPretax - 100 * gain / e.reportedPretaxWon) <= .0051) {
+          parts.push(`총이익/세전이익 ${item.grossGainPctOfReportedPretax}%`);
+        }
+        if (key !== "derivativeValuation" && positive(gain) && item.grossGainStressCandidateWon === gain) {
+          parts.push(`보수적 차감 검토 ${won.format(gain)}원 (미반영)`);
+        }
+        lines.push({ text: `${label} 누적 · ${parts.join(" · ")} · ${key === "derivativeValuation" ? "대응 계약 확인" : "손실 가산하지 않음"} · 세후 정상 이익 미확정`, receipt: e.receipt });
+      }
+      if (Array.isArray(e.unclassifiedDurationOrSign) && e.unclassifiedDurationOrSign.length) {
+        lines.push({ text: `손익 후보 ${e.unclassifiedDurationOrSign.length}건 · 기간·부호 또는 중복 대조 미완료`, receipt: e.receipt });
+      }
+    }
+    if (valid(d)) {
+      const bridge = d.shareBridge;
+      if (bridge?.state === "completedChangesIncludedInReportedShares" && bridge.usedForValuation === false &&
+          [bridge.openingCommonShares, bridge.convertedCommonShares, bridge.exercisedOptionShares, bridge.closingCommonShares].every(count) &&
+          bridge.openingCommonShares + bridge.convertedCommonShares + bridge.exercisedOptionShares === bridge.closingCommonShares &&
+          bridge.additionalSharesForCompletedChanges === 0 && bridge.otherDilutionUnverified === true) {
+        lines.push({ text: `기말 주식 수 대조 ${won.format(bridge.openingCommonShares)}주 → ${won.format(bridge.closingCommonShares)}주 · 전환 ${won.format(bridge.convertedCommonShares)}주 · 옵션 행사 ${won.format(bridge.exercisedOptionShares)}주 이미 포함 · 중복 가산 금지`, receipt: d.receipt });
+        if (positive(bridge.verifiedListedShares) && bridge.listedMinusPeriodCommon === bridge.verifiedListedShares - bridge.closingCommonShares) {
+          lines.push({ text: `대조 상장주식 수 ${won.format(bridge.verifiedListedShares)}주 · 기말과 차이 ${won.format(bridge.listedMinusPeriodCommon)}주 · 현재 희석 별도 확인`, receipt: d.receipt });
+        }
+      }
+      const options = d.options;
+      if (options?.state === "reportedPeriodEndOptions" && options.usedForValuation === false &&
+          count(options.parentOptions) && count(options.otherIssuerOptions) && options.settlementAndCurrentBalanceVerified === false) {
+        lines.push({ text: `기말 옵션 · 모회사 ${won.format(options.parentOptions)}주 · 타 발행사 ${won.format(options.otherIssuerOptions)}주 (모회사 분모 제외) · 결제 조건 및 현재 잔량 미확인`, receipt: d.receipt });
+      }
+      if (d.periodStatement?.state === "issuerReportsNoDilutiveSecuritiesForPeriod" && d.periodStatement.currentDilutionVerified === false) {
+        lines.push({ text: d.periodStatement.potentialInstrumentAlsoReported === true ?
+          "보고기간 주당이익 주석의 희석증권 미보유 문구와 잠재주식 표기 동시 확인 · 현재 희석 별도 검토" :
+          "보고기간 희석증권 미보유 문구 확인 · 현재 희석 없음으로 확정하지 않음", receipt: d.receipt });
+      }
+      for (const item of (Array.isArray(d.instruments) ? d.instruments : []).slice(0, 8)) {
+        if (item.usedForValuation !== false || item.currentMaximumDilutionVerified !== false || !receiptLike(item.receipt) ||
+            !count(item.reportedConvertibleShares) || typeof item.issuer !== "string" ||
+            !["periodEndBalanceTerms", "originalIssueTerms"].includes(item.basis) ||
+            !["excludeOtherIssuer", "currentTermsUnverified"].includes(item.parentShareTreatment)) continue;
+        lines.push({ text: `${item.issuer} · ${item.basis === "periodEndBalanceTerms" ? "기말" : "발행 당시"} 전환 가능 ${won.format(item.reportedConvertibleShares)}주 · ${item.parentShareTreatment === "excludeOtherIssuer" ? "모회사 주식 분모에서 제외" : "현재 최저가·잔량 미확인"}`, receipt: item.receipt });
+      }
+    }
+    return lines;
+  }
+
   function renderEvidence(detail, record) {
     const lines = filingEvidenceLines(record);
     const work = filingNoteWorkLines(record);
@@ -354,7 +423,7 @@
     group.append(el("summary", "공시 대조 기록"));
     const list = el("ul");
     for (const line of lines) list.append(el("li", `${line.label}: ${line.state}${line.followUp ? ` · ${line.followUp}` : ""}`));
-    for (const line of [...work, ...cashEvidenceLines(record), derivativeEvidenceLine(record), ...cbEvidenceLines(record)].filter(Boolean)) {
+    for (const line of [...work, ...cashEvidenceLines(record), ...earningsCapitalEvidenceLines(record), derivativeEvidenceLine(record), ...cbEvidenceLines(record)].filter(Boolean)) {
       const item = el("li", line.text);
       if (line.receipt) {
         const link = el("a", " [공시 원문]");
@@ -584,6 +653,18 @@
       const lines = cashEvidenceLines(row);
       if (lines.length) {
         target.append(el("p", `현금흐름 분석일 ${row.latestCashAnalysis.asOf}`));
+        for (const line of lines) {
+          const p = el("p", line.text);
+          const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${line.receipt}`, "공시 원문");
+          if (link) p.append(document.createTextNode(" · "), link);
+          target.append(p);
+        }
+      }
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(row.latestEarningsCapitalAnalysis?.asOf || "")) {
+      const lines = earningsCapitalEvidenceLines(row);
+      if (lines.length) {
+        target.append(el("p", `손익·희석 분석일 ${row.latestEarningsCapitalAnalysis.asOf}`));
         for (const line of lines) {
           const p = el("p", line.text);
           const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${line.receipt}`, "공시 원문");
@@ -860,7 +941,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();
