@@ -61,12 +61,14 @@ class PublishReview(unittest.TestCase):
             self.assertEqual(result["discovery"]["manifestCoverage"]["automaticallyResolvedCount"], 90)
             self.assertFalse(second["executionEnabled"])
             self.assertEqual(second["valuationWatch"]["records"][fresh]["state"], "recalculated")
+            self.assertEqual(second["valuationWatch"]["records"][fresh]["latestCashAnalysis"]["cashTrend"]["basis"], "matchedReportedInterimCash")
             clock.now.return_value = OBSERVED + timedelta(days=2)
             third = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=scan_fixture([]), previous=second)
             self.assertNotIn(fresh, third["companies"])
             tracked = third["valuationWatch"]["records"][fresh]
             self.assertEqual(tracked["state"], "unchangedBasis")
             self.assertEqual(tracked["currentReviewCeilingWon"], result["reviewCeilingWon"])
+            self.assertEqual(tracked["latestCashAnalysis"]["asOf"], second["asOf"])
             clock.now.return_value = OBSERVED + timedelta(days=3)
             filed = clock.now.return_value.date()-timedelta(days=1)
             receipt = filed.strftime("%Y%m%d")+"000099"

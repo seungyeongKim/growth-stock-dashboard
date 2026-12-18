@@ -27,6 +27,10 @@ PROOFS = {
     "dilution": re.compile(r"(?:당기말|당분기말|보고기간말)현재(?:당사|회사의?|연결회사(?:가|의)?)?(?:미행사)?(?:잠재적보통주|잠재보통주)(?:가|는|은)(?:없습니다|없음)"),
 }
 CASH_KEYS = {"cfoWon", "tangibleSpendWon", "intangibleSpendWon", *prices.CASH_FIELDS}
+CASH_OUTFLOWS = ("tangibleSpendWon", "intangibleSpendWon", "leaseSpendWon")
+PAID_ONLY = {"법인세납부", "법인세의납부", "법인세납부액"}
+SIGNED_TAX = {"법인세환급(납부)", "법인세의환급(납부)", "법인세납부(환급)", "법인세의납부(환급)"}
+SHA = re.compile(r"[a-f0-9]{64}")
 
 
 def clean(text):
@@ -86,6 +90,89 @@ def source_rows(blocks, scope, interim, filing):
                 amount = -amount
             found.setdefault(key, []).append({"won": amount, "block": index, "printed": cells[:7], "unitWon": unit})
     return {k: entries[0] for k, entries in found.items() if len(entries) == 1}
+
+
+def document_reference(doc):
+    receipt, digest = doc.get("receipt"), doc.get("documentSha256")
+    if (isinstance(receipt, str) and prices.RECEIPT.fullmatch(receipt) and isinstance(digest, str) and SHA.fullmatch(digest)
+            and doc.get("source") == notes.PUBLIC + receipt):
+        return {"receipt": receipt, "documentSha256": digest, "source": doc["source"]}
+    return None
+
+
+def reconcile_tax_presentation(docs, prior_value, direct_prior_value, numeral):
+    """Accept a positive payment-label row only with a matching signed comparative and two API facts."""
+    prior, recent = (docs.get(p) or {} for p in ("prior", "recent"))
+    if (type(prior_value) is not int or prior_value <= 0 or type(direct_prior_value) is not int or
+            direct_prior_value != prior_value or not document_reference(prior) or not document_reference(recent) or
+            prior["receipt"] == recent["receipt"] or prior["receipt"] >= recent["receipt"] or
+            (recent.get("cashMatch") or {}).get("cashTaxPaidWon") is not True or
+            (prior.get("cashMatch") or {}).get("cashTaxPaidWon") is not False):
+        return None
+    old, new = (doc.get("cashRows", {}).get("cashTaxPaidWon") or {} for doc in (prior, recent))
+    a, b = old.get("printed", []), new.get("printed", [])
+    if (not isinstance(a, list) or not isinstance(b, list) or len(a) != 3 or len(b) != 3 or
+            not all(isinstance(v, str) for v in (*a, *b)) or clean(a[0]) not in PAID_ONLY or clean(b[0]) not in SIGNED_TAX or
+            old.get("unitWon") not in UNIT_SCALE.values() or new.get("unitWon") not in UNIT_SCALE.values() or
+            not all(type(r.get("block")) is int and r["block"] > 0 for r in (old, new))):
+        return None
+    direct_printed, current_printed, comparative_printed = (numeral(v) for v in (a[1], b[1], b[2]))
+    if (any(type(v) is not int for v in (direct_printed, current_printed, comparative_printed)) or
+            direct_printed * old["unitWon"] != prior_value or old.get("won") != -prior_value or
+            -comparative_printed * new["unitWon"] != prior_value or
+            -current_printed * new["unitWon"] != new.get("won")):
+        return None
+    return {"state": "comparativePresentationReconciled", "field": "cashTaxPaidWon", "period": "prior",
+            "paymentWon": prior_value, "previousInterpretationWon": old["won"],
+            "directReport": document_reference(prior) | {"block": old["block"], "printed": a, "unitWon": old["unitWon"]},
+            "comparativeReport": document_reference(recent) | {"block": new["block"], "printed": b, "unitWon": new["unitWon"]}}
+
+
+def cash_trend(audit):
+    """Describe comparable reported cash; do not turn an observation into normalised cash or valuation approval."""
+    gaps, docs = audit.get("comparisonGaps") or {}, audit.get("receiptBasis") or {}
+    prior_gaps = gaps.get("priorComparisonsNeedingReview")
+    fields = {"cfoWon", *CASH_OUTFLOWS}
+    if (gaps.get("scope") not in {"CFS", "OFS"} or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", gaps.get("periodEnd") or "") or
+            gaps.get("clearanceImplied") is not False or not isinstance(prior_gaps, list) or
+            any(not isinstance(g, dict) or g.get("field") in fields for g in prior_gaps)):
+        return None
+    periods = {}
+    for period in ("prior", "recent"):
+        doc = docs.get(period) or {}
+        ref = document_reference(doc)
+        if not ref:
+            return None
+        rows = {k: doc.get("cashRows", {}).get(k) or {} for k in fields}
+        if any((doc.get("cashMatch") or {}).get(k) is not True or type(v.get("won")) is not int or
+               abs(v["won"]) >= 2**53 or type(v.get("block")) is not int or v["block"] < 1 for k, v in rows.items()):
+            return None
+        amounts = {k: rows[k]["won"] for k in sorted(fields)}
+        if any(amounts[k] < 0 for k in CASH_OUTFLOWS):
+            return None
+        investment = sum(amounts[k] for k in CASH_OUTFLOWS)
+        residual = amounts["cfoWon"] - investment
+        if max(abs(investment), abs(residual)) >= 2**53:
+            return None
+        periods[period] = ref | amounts | {"investmentAndFinancingLeaseWon": investment,
+            "cashAfterInvestmentAndFinancingLeaseWon": residual, "sourceBlocks": {k: rows[k]["block"] for k in sorted(fields)}}
+    old, now = periods["prior"], periods["recent"]
+    if old["receipt"] >= now["receipt"]:
+        return None
+    a, b = old["cashAfterInvestmentAndFinancingLeaseWon"], now["cashAfterInvestmentAndFinancingLeaseWon"]
+    if a >= 0 > b:
+        state = "turnedNegative"
+    elif a < 0 <= b:
+        state = "returnedNonNegative"
+    elif b < 0:
+        state = "deficitNarrowed" if b > a else "deficitWidened" if b < a else "deficitUnchanged"
+    else:
+        state = "surplusImproved" if b > a else "surplusDeclined" if b < a else "surplusUnchanged"
+    changes = {k: now[k] - old[k] for k in ("cfoWon", "investmentAndFinancingLeaseWon", "cashAfterInvestmentAndFinancingLeaseWon")}
+    if any(abs(v) >= 2**53 for v in changes.values()):
+        return None
+    return {"schema": 1, "basis": "matchedReportedInterimCash", "scope": gaps["scope"], "periodEnd": gaps["periodEnd"],
+            "usedForValuation": False, "state": state, "periods": periods, "changesWon": changes}
 
 
 def affirmative_notes(blocks, scope):
@@ -217,6 +304,13 @@ def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
         except (ValueError, TypeError, KeyError, OSError):
             audit["receiptBasis"][label] = {"receipt": receipt, "issue": "originalMissingOrUnreadable"}
     docs = audit["receiptBasis"]
+    prior_tax = (facts.get("prior") or {}).get("cashTaxPaidWon")
+    direct_tax = (facts.get("directPrior") or {}).get("cashTaxPaidWon")
+    if tax_proof := reconcile_tax_presentation(docs, prior_tax, direct_tax, filing.numeral):
+        # Preserve the printed sign and original hashes, rather than silently taking abs().
+        docs["prior"]["cashRows"]["cashTaxPaidWon"]["won"] = tax_proof["paymentWon"]
+        docs["prior"]["cashMatch"]["cashTaxPaidWon"] = True
+        audit["cashTaxPresentation"] = tax_proof
     has_sources = all(d.get("statementNotesLocated") for d in docs.values())
     has_originals = has_sources and all(d["resolutionProgress"]["indexComplete"] for d in docs.values())
     # Truncated qualitative notes do not invalidate independently reconciled statement amounts.
@@ -246,6 +340,8 @@ def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
     audit["checks"] = dict(originals=has_originals, cash=cash_ok, earnings=earnings_ok, scope=scope_ok,
                            dilution=dilution_ok, events=events_ok)
     audit["comparisonGaps"] = comparison_gaps(facts, docs, quote, audit["checks"])
+    if observed_cash := cash_trend(audit):
+        audit["cashTrend"] = observed_cash
     reasons.extend(CHECK_CODES[topic] for topic, passed in audit["checks"].items() if not passed)
     if reasons:
         return None, audit | {"reasonCodes": reasons, "nextChecks": [CHECKS[c] for c in reasons]}

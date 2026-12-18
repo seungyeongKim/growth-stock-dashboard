@@ -395,7 +395,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                   observed_receipts=(facts or {}).get("sourceReceipts", []), note_continuation=continuation)
         if attempt:
             recheck_results[c] = attempt
-    watch_results = {}
+    watch_results, watch_audits = {}, {}
     for c in watch_deep + [c for c in pinned_due if c in watched and c not in explicit_hold]:
         row, quote = rows.get(c, {}), verified.get(c, {})
         facts = reconcile(c, new_raw)
@@ -423,6 +423,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         valuation_facts[c], valuation_proofs[c] = facts, proof
         full_hashes[c] = draft["documentHashes"]
         watch_results[c] = result
+        if audit:
+            watch_audits[c] = audit
         if c in results:
             results[c] = result
             describe_evidence(c, capture, facts, audit)
@@ -442,6 +444,11 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     for c, record in watched.items():
         result = watch_results.get(c) or results.get(c)
         if record.get("lastMonitoredOn") == session_date and result is not None:
+            if c in originals_requested:
+                cash_audit = watch_audits.get(c) or automatic.get(c) or {}
+                cash_evidence = {k: cash_audit[k] for k in ("cashTrend", "cashTaxPresentation") if k in cash_audit}
+                if cash_evidence:
+                    record["latestCashAnalysis"] = {"asOf": session_date} | cash_evidence
             value_watch.finish(record, result, valuation_facts.get(c), valuation_proofs.get(c), session_date,
                                full_review=c in originals_requested, full_hashes=full_hashes.get(c))
         if (c in results and (c not in newly_registered or c in originals_requested) and results[c]["status"] == "calculated" and

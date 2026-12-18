@@ -287,6 +287,10 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
     deep["cash"]["differences"] = [r for r in cash_details if r.get("state") == "amountMismatch"][:6]
     deep["cash"]["priorDifferences"] = [r for r in prior_details if r.get("state") == "amountMismatch"][:6]
     deep["cash"]["unverifiedRows"] = sum(r.get("state") != "amountMismatch" for r in cash_details + prior_details)
+    if same_basis:
+        for key in ("cashTrend", "cashTaxPresentation"):
+            if isinstance(audit.get(key), dict):
+                deep["cash"][key] = audit[key]
     observed = {
         "earnings": bool(found["earnings"] or deep["earnings"]["noteGroups"] or derivative),
         "cash": any(row.get("cashRows") for row in documents.values()),

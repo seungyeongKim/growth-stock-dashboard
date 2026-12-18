@@ -311,6 +311,41 @@
       receipt: item.receipt };
   }
 
+  function cashEvidenceLines(record) {
+    const cash = record.filingEvidenceLedger?.topics?.cash || record.latestCashAnalysis;
+    if (!cash) return [];
+    const trend = cash.cashTrend, tax = cash.cashTaxPresentation;
+    const lines = [];
+    const receiptLike = r => typeof r === "string" && /^\d{14}$/.test(r);
+    const amount = n => `${won.format(n)}원`;
+    const states = { turnedNegative: "투자·리스 차감 후 적자 전환", returnedNonNegative: "투자·리스 차감 후 음수 해소",
+      deficitNarrowed: "현금 부족폭 축소", deficitWidened: "현금 부족폭 확대", deficitUnchanged: "현금 부족폭 유지",
+      surplusImproved: "차감 후 현금 개선", surplusDeclined: "차감 후 현금 감소", surplusUnchanged: "차감 후 현금 유지" };
+    if (trend?.schema === 1 && trend.basis === "matchedReportedInterimCash" && trend.usedForValuation === false &&
+        Object.hasOwn(states, trend.state) && /^\d{4}-\d{2}-\d{2}$/.test(trend.periodEnd)) {
+      const a = trend.periods?.prior, b = trend.periods?.recent;
+      const valid = p => receiptLike(p?.receipt) && [p.cfoWon, p.investmentAndFinancingLeaseWon,
+        p.cashAfterInvestmentAndFinancingLeaseWon].every(Number.isSafeInteger) && p.investmentAndFinancingLeaseWon >= 0 &&
+        p.cfoWon - p.investmentAndFinancingLeaseWon === p.cashAfterInvestmentAndFinancingLeaseWon;
+      const direction = (old, now) => old >= 0 && now < 0 ? "turnedNegative" : old < 0 && now >= 0 ? "returnedNonNegative" :
+        now < 0 ? (now > old ? "deficitNarrowed" : now < old ? "deficitWidened" : "deficitUnchanged") :
+        now > old ? "surplusImproved" : now < old ? "surplusDeclined" : "surplusUnchanged";
+      if (valid(a) && valid(b) && a.receipt < b.receipt &&
+          trend.state === direction(a.cashAfterInvestmentAndFinancingLeaseWon, b.cashAfterInvestmentAndFinancingLeaseWon) && ["cfoWon", "investmentAndFinancingLeaseWon",
+          "cashAfterInvestmentAndFinancingLeaseWon"].every(k => b[k] - a[k] === trend.changesWon?.[k])) {
+        lines.push({ text: `${trend.periodEnd} 누적 ${states[trend.state]} · 영업현금 ${amount(b.cfoWon)} · 투자·리스 ${amount(b.investmentAndFinancingLeaseWon)} · 차감 후 ${amount(b.cashAfterInvestmentAndFinancingLeaseWon)} (전년 ${amount(a.cashAfterInvestmentAndFinancingLeaseWon)}) · 정규화 이익·가격 판단 별도`, receipt: b.receipt });
+        lines.push({ text: "전년 동기 비교 원문", receipt: a.receipt });
+      }
+    }
+    if (tax?.state === "comparativePresentationReconciled" && tax.field === "cashTaxPaidWon" &&
+        positive(tax.paymentWon) && tax.previousInterpretationWon === -tax.paymentWon &&
+        receiptLike(tax.directReport?.receipt) && receiptLike(tax.comparativeReport?.receipt)) {
+      lines.push({ text: `전년 법인세 납부 ${amount(tax.paymentWon)} · 비교 보고서와 대조하여 표기 부호 해소`, receipt: tax.directReport.receipt });
+      lines.push({ text: "법인세 비교표 원문", receipt: tax.comparativeReport.receipt });
+    }
+    return lines;
+  }
+
   function renderEvidence(detail, record) {
     const lines = filingEvidenceLines(record);
     const work = filingNoteWorkLines(record);
@@ -319,7 +354,7 @@
     group.append(el("summary", "공시 대조 기록"));
     const list = el("ul");
     for (const line of lines) list.append(el("li", `${line.label}: ${line.state}${line.followUp ? ` · ${line.followUp}` : ""}`));
-    for (const line of [...work, derivativeEvidenceLine(record), ...cbEvidenceLines(record)].filter(Boolean)) {
+    for (const line of [...work, ...cashEvidenceLines(record), derivativeEvidenceLine(record), ...cbEvidenceLines(record)].filter(Boolean)) {
       const item = el("li", line.text);
       if (line.receipt) {
         const link = el("a", " [공시 원문]");
@@ -544,6 +579,18 @@
     }
     if (row.latestThesis?.evidenceStatus === "observed" && typeof row.latestThesis.businessEvidence === "string") {
       target.append(el("p", `마지막 정밀 검토의 성장 근거: ${row.latestThesis.businessEvidence}`));
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(row.latestCashAnalysis?.asOf || "")) {
+      const lines = cashEvidenceLines(row);
+      if (lines.length) {
+        target.append(el("p", `현금흐름 분석일 ${row.latestCashAnalysis.asOf}`));
+        for (const line of lines) {
+          const p = el("p", line.text);
+          const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${line.receipt}`, "공시 원문");
+          if (link) p.append(document.createTextNode(" · "), link);
+          target.append(p);
+        }
+      }
     }
   }
 
@@ -813,7 +860,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();

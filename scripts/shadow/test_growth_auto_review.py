@@ -93,6 +93,40 @@ class AutoReviewTest(unittest.TestCase):
         self.assertEqual(recent["cashRows"]["cashTaxPaidWon"]["won"], -14_940_550)
         self.assertTrue(recent["cashMatch"]["cashTaxPaidWon"])
 
+    def test_payment_caption_requires_signed_comparative_and_matching_api_amounts(self):
+        def archives(comparative):
+            raw = official_fixture(self.facts)
+            prior, recent = self.facts["priorPeriodReceipt"], self.facts["recentReceipt"]
+            for receipt, replacement in ((prior, "<TD>법인세의납부</TD><TD>100000</TD><TD>111</TD>"),
+                                         (recent, f"<TD>법인세환급(납부)</TD><TD>-100000</TD><TD>{comparative}</TD>")):
+                body = auto.notes.unwrap(auto.notes.base64.b64decode(raw["originalDocuments"][receipt]["zipBase64"]), receipt)
+                text = auto.notes.text_bytes(body).replace("<TD>법인세납부</TD><TD>-100000</TD><TD>111</TD>", replacement)
+                raw["originalDocuments"][receipt] = original(receipt, text)
+            return raw
+
+        proof, audited = self.build(archives("(100,000)"))
+        self.assertIsNotNone(proof)
+        self.assertTrue(audited["checks"]["cash"])
+        self.assertEqual(audited["cashTaxPresentation"]["paymentWon"], 100_000)
+        self.assertEqual(audited["cashTaxPresentation"]["previousInterpretationWon"], -100_000)
+        self.assertTrue(audited["receiptBasis"]["prior"]["cashMatch"]["cashTaxPaidWon"])
+        for ambiguous in ("100000", "(99,999)", "-"):
+            proof, held = self.build(archives(ambiguous))
+            self.assertIsNone(proof)
+            self.assertNotIn("cashTaxPresentation", held)
+        self.facts["directPrior"]["cashTaxPaidWon"] = 99_999
+        self.assertNotIn("cashTaxPresentation", self.build(archives("(100,000)"))[1])
+
+    def test_cash_trend_remains_available_with_other_holds_but_not_missing_comparable_cash(self):
+        proof, audit = self.build(official_fixture(self.facts, proof=False))
+        self.assertIsNone(proof)
+        trend = audit["cashTrend"]
+        self.assertFalse(trend["usedForValuation"])
+        self.assertEqual(trend["periods"]["recent"]["cashAfterInvestmentAndFinancingLeaseWon"],
+                         self.facts["recent"]["cfoWon"] - sum(self.facts["recent"][k] for k in auto.CASH_OUTFLOWS))
+        self.facts["directPrior"]["cfoWon"] += 1
+        self.assertNotIn("cashTrend", self.build()[1])
+
     def test_generic_lease_caption_is_accepted_only_with_financing_context(self):
         record = [("text", ["연결 현금흐름표"], ""),
                   ("text", ["(단위: 원)"], ""),

@@ -4,10 +4,25 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("cash interpretation shows investment burden without approving valuation", () => {
+  const prior = { receipt: "20251116000001", cfoWon: 1000, investmentAndFinancingLeaseWon: 900, cashAfterInvestmentAndFinancingLeaseWon: 100 };
+  const recent = { receipt: "20261116000001", cfoWon: 1200, investmentAndFinancingLeaseWon: 1500, cashAfterInvestmentAndFinancingLeaseWon: -300 };
+  const trend = { schema: 1, basis: "matchedReportedInterimCash", usedForValuation: false, periodEnd: "2026-09-30",
+    state: "turnedNegative", periods: { prior, recent }, changesWon: {cfoWon: 200, investmentAndFinancingLeaseWon: 600, cashAfterInvestmentAndFinancingLeaseWon: -400} };
+  const tax = { state: "comparativePresentationReconciled", field: "cashTaxPaidWon", paymentWon: 1000,
+    previousInterpretationWon: -1000, directReport: {receipt: prior.receipt}, comparativeReport: {receipt: recent.receipt} };
+  const row = (cash) => ({ filingEvidenceLedger: { topics: { cash } } });
+  const lines = cashEvidenceLines(row({cashTrend: trend, cashTaxPresentation: tax}));
+  assert.match(lines[0].text, /적자 전환.*차감 후 -300원.*가격 판단 별도/);
+  assert.match(lines[2].text, /법인세 납부 1,000원.*부호 해소/);
+  assert.equal(cashEvidenceLines(row({cashTrend: {...trend, usedForValuation: true}})).length, 0);
+  assert.equal(cashEvidenceLines(row({cashTrend: {...trend, changesWon: {...trend.changesWon, cfoWon: 201}}})).length, 0);
+});
 
 test("priced watch is independent of rank and never labels stale prices current", () => {
   const session = "2026-12-17", code = "123456";
