@@ -4,6 +4,8 @@ from decimal import Decimal, ROUND_CEILING
 import re
 from urllib.parse import parse_qs, urlsplit
 
+import growth_momentum
+
 
 RECEIPT = re.compile(r"\d{14}")
 PERIODIC = re.compile(r"사업보고서|반기보고서|분기보고서")
@@ -103,4 +105,6 @@ def build(result, facts, record, when, engine):
                                     "operatingMarginChangePp": float(round(margin, 1))}
     if market := observed_branch(result):
         thesis["priceRequirement"] = market
+    if not newer_report and (momentum := growth_momentum.reported_momentum(facts, when)):
+        thesis["quarterMomentum"] = momentum
     return thesis

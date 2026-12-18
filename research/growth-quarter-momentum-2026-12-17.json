@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "mode": "archivedQuarterMomentumOnly",
+  "executionEnabled": false,
+  "changesSelectionRules": false,
+  "changesValuation": false,
+  "reviewAsOf": "2026-12-17",
+  "snapshotAsOf": "2026-12-01",
+  "scanAsOf": "2026-12-17",
+  "matchingQuarterCount": 5,
+  "dailyReviewMatches": 2,
+  "companies": {
+    "196170": {
+      "name": "\uc54c\ud14c\uc624\uc820",
+      "inDailyReview": false,
+      "observation": {
+        "schema": 1,
+        "basis": "archivedQuarterAndScanCumulativeRates",
+        "usedForValuation": false,
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "recentReceipt": "20261116001577",
+        "priorReceipt": "20251114000465",
+        "snapshotAsOf": "2026-12-01",
+        "scanAsOf": "2026-12-17",
+        "latestQuarter": {
+          "current": {
+            "salesWon": 119791545284,
+            "operatingWon": 78895311587
+          },
+          "prior": {
+            "salesWon": 49012996870,
+            "operatingWon": 26670839372
+          },
+          "salesGrowthPct": 144.41,
+          "operatingProfitGrowthPct": 195.81,
+          "operatingMarginPct": 65.86,
+          "operatingMarginChangePp": 11.44,
+          "operatingState": "profitIncreased"
+        },
+        "reportedYtdRates": {
+          "salesGrowthPct": 71.97,
+          "operatingProfitGrowthPct": 74.62
+        },
+        "quarterVsYtdSalesGrowth": "higher",
+        "quarterVsYtdOperatingGrowth": "higher"
+      }
+    },
+    "214450": {
+      "name": "\ud30c\ub9c8\ub9ac\uc11c\uce58",
+      "inDailyReview": true,
+      "observation": {
+        "schema": 1,
+        "basis": "archivedQuarterAndScanCumulativeRates",
+        "usedForValuation": false,
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "recentReceipt": "20261113001686",
+        "priorReceipt": "20251114000932",
+        "snapshotAsOf": "2026-12-01",
+        "scanAsOf": "2026-12-17",
+        "latestQuarter": {
+          "current": {
+            "salesWon": 171542095037,
+            "operatingWon": 62627294301
+          },
+          "prior": {
+            "salesWon": 135426410999,
+            "operatingWon": 61870558180
+          },
+          "salesGrowthPct": 26.67,
+          "operatingProfitGrowthPct": 1.22,
+          "operatingMarginPct": 36.51,
+          "operatingMarginChangePp": -9.18,
+          "operatingState": "profitIncreased"
+        },
+        "reportedYtdRates": {
+          "salesGrowthPct": 26.32,
+          "operatingProfitGrowthPct": 14.71
+        },
+        "quarterVsYtdSalesGrowth": "higher",
+        "quarterVsYtdOperatingGrowth": "lower"
+      }
+    },
+    "257720": {
+      "name": "\uc2e4\ub9ac\ucf58\ud22c",
+      "inDailyReview": false,
+      "observation": {
+        "schema": 1,
+        "basis": "archivedQuarterAndScanCumulativeRates",
+        "usedForValuation": false,
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "recentReceipt": "20261113000882",
+        "priorReceipt": "20251113000448",
+        "snapshotAsOf": "2026-12-01",
+        "scanAsOf": "2026-12-17",
+        "latestQuarter": {
+          "current": {
+            "salesWon": 424362712228,
+            "operatingWon": 69617046443
+          },
+          "prior": {
+            "salesWon": 299375144222,
+            "operatingWon": 63073092892
+          },
+          "salesGrowthPct": 41.75,
+          "operatingProfitGrowthPct": 10.38,
+          "operatingMarginPct": 16.41,
+          "operatingMarginChangePp": -4.66,
+          "operatingState": "profitIncreased"
+        },
+        "reportedYtdRates": {
+          "salesGrowthPct": 44.82,
+          "operatingProfitGrowthPct": 33.22
+        },
+        "quarterVsYtdSalesGrowth": "lower",
+        "quarterVsYtdOperatingGrowth": "lower"
+      }
+    },
+    "000660": {
+      "name": "SK\ud558\uc774\ub2c9\uc2a4",
+      "inDailyReview": true,
+      "observation": {
+        "schema": 1,
+        "basis": "archivedQuarterAndScanCumulativeRates",
+        "usedForValuation": false,
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "recentReceipt": "20261116001715",
+        "priorReceipt": "20251114001805",
+        "snapshotAsOf": "2026-12-01",
+        "scanAsOf": "2026-12-17",
+        "latestQuarter": {
+          "current": {
+            "salesWon": 104615483000000,
+            "operatingWon": 83333818000000
+          },
+          "prior": {
+            "salesWon": 24448929000000,
+            "operatingWon": 11383390000000
+          },
+          "salesGrowthPct": 327.89,
+          "operatingProfitGrowthPct": 632.07,
+          "operatingMarginPct": 79.66,
+          "operatingMarginChangePp": 33.1,
+          "operatingState": "profitIncreased"
+        },
+        "reportedYtdRates": {
+          "salesGrowthPct": 267.71,
+          "operatingProfitGrowthPct": 547.32
+        },
+        "quarterVsYtdSalesGrowth": "higher",
+        "quarterVsYtdOperatingGrowth": "higher"
+      }
+    },
+    "064760": {
+      "name": "\ud2f0\uc528\ucf00\uc774",
+      "inDailyReview": false,
+      "observation": {
+        "schema": 1,
+        "basis": "archivedQuarterAndScanCumulativeRates",
+        "usedForValuation": false,
+        "scope": "OFS",
+        "periodEnd": "2026-09-30",
+        "recentReceipt": "20261112000558",
+        "priorReceipt": "20251114000648",
+        "snapshotAsOf": "2026-12-01",
+        "scanAsOf": "2026-12-17",
+        "latestQuarter": {
+          "current": {
+            "salesWon": 110101748819,
+            "operatingWon": 30218527811
+          },
+          "prior": {
+            "salesWon": 79240971207,
+            "operatingWon": 22377331980
+          },
+          "salesGrowthPct": 38.95,
+          "operatingProfitGrowthPct": 35.04,
+          "operatingMarginPct": 27.45,
+          "operatingMarginChangePp": -0.79,
+          "operatingState": "profitIncreased"
+        },
+        "reportedYtdRates": {
+          "salesGrowthPct": 30.44,
+          "operatingProfitGrowthPct": 31.02
+        },
+        "quarterVsYtdSalesGrowth": "higher",
+        "quarterVsYtdOperatingGrowth": "higher"
+      }
+    }
+  }
+}

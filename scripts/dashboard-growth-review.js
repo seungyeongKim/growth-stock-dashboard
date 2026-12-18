@@ -134,6 +134,27 @@
     } catch { return null; }
   }
 
+  function momentumEvidenceLine(t) {
+    const q = t?.latestQuarter, earlier = t?.earlierYearToDateExcludingQuarter;
+    const states = { higher: "상승", lower: "둔화", equalAtDisplayPrecision: "유사", notComparable: "비교 불가" };
+    if (t?.schema !== 1 || t.basis !== "reconciledReportedQuarterAndCumulativeApi" || t.usedForValuation !== false ||
+        !/^\d{14}$/.test(t.recentReceipt) || !/^\d{14}$/.test(t.priorReceipt) || t.priorReceipt >= t.recentReceipt ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(t.periodEnd) || ![q?.salesGrowthPct, earlier?.salesGrowthPct,
+          q?.operatingMarginChangePp, earlier?.operatingMarginChangePp].every(Number.isFinite)) return null;
+    const direction = (a, b) => a === null || b === null ? "notComparable" : a > b ? "higher" : a < b ? "lower" : "equalAtDisplayPrecision";
+    const op = [q.operatingProfitGrowthPct, earlier.operatingProfitGrowthPct];
+    if (!op.every(v => v === null || Number.isFinite(v)) ||
+        t.salesGrowthDirection !== direction(q.salesGrowthPct, earlier.salesGrowthPct) ||
+        t.operatingGrowthDirection !== direction(...op) ||
+        t.marginChangeDirection !== direction(q.operatingMarginChangePp, earlier.operatingMarginChangePp)) return null;
+    const f = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2, signDisplay: "exceptZero" });
+    const profitStates = { turnedProfitable: "흑자 전환", lostProfitability: "적자 또는 손익분기 전환", nonPositiveImproved: "손실 축소",
+      nonPositiveWorsened: "손실 확대", nonPositiveUnchanged: "비양수 이익 유지" };
+    const opText = (period, v) => v === null ? (profitStates[period.operatingState] || "비교 불가") : f.format(v)+"%";
+    return { text: `최신 분기 매출 증가율 ${f.format(q.salesGrowthPct)}% (앞선 누적 ${f.format(earlier.salesGrowthPct)}%, ${states[t.salesGrowthDirection]}) · 영업이익 증가율 ${opText(q, op[0])} (앞선 누적 ${opText(earlier, op[1])}) · 영업이익률 전년 대비 ${f.format(q.operatingMarginChangePp)}%p (앞선 누적 ${f.format(earlier.operatingMarginChangePp)}%p)`,
+      receipt: t.recentReceipt };
+  }
+
   function renderThesis(detail, t) {
     if (!t) return;
     detail.append(el("p", "성장 가설 검토", "review-strong"));
@@ -152,6 +173,13 @@
     if (t.reportedTrend) {
       const f = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 1, signDisplay: "exceptZero" });
       detail.append(el("p", `전년 동기 대비 매출 ${f.format(t.reportedTrend.salesGrowthPct)}% · 영업이익률 ${f.format(t.reportedTrend.operatingMarginChangePp)}%p`));
+    }
+    const line = momentumEvidenceLine(t.quarterMomentum);
+    if (line) {
+      const p = el("p", line.text);
+      const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${line.receipt}`, "공시 원문");
+      if (link) p.append(document.createTextNode(" · "), link);
+      detail.append(p);
     }
     const p = t.priceRequirement;
     if (p) {
@@ -649,6 +677,15 @@
     if (row.latestThesis?.evidenceStatus === "observed" && typeof row.latestThesis.businessEvidence === "string") {
       target.append(el("p", `마지막 정밀 검토의 성장 근거: ${row.latestThesis.businessEvidence}`));
     }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(row.latestQuarterMomentum?.asOf || "")) {
+      const momentum = momentumEvidenceLine(row.latestQuarterMomentum);
+      if (momentum) {
+        const p = el("p", `${row.latestQuarterMomentum.asOf} 분기 대조 · ${momentum.text}`);
+        const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${momentum.receipt}`, "공시 원문");
+        if (link) p.append(document.createTextNode(" · "), link);
+        target.append(p);
+      }
+    }
     if (/^\d{4}-\d{2}-\d{2}$/.test(row.latestCashAnalysis?.asOf || "")) {
       const lines = cashEvidenceLines(row);
       if (lines.length) {
@@ -941,7 +978,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();

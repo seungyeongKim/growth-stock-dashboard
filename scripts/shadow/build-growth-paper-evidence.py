@@ -122,6 +122,22 @@ def difference(head, *outflows):
     return None if head is None or any(v is None for v in outflows) else head - sum(outflows)
 
 
+def same_quarter(recent_rows, prior_rows, recent, prior, direct_prior, form, scope, period_end, receipt, prior_receipt):
+    """The full statement API already supplies both three-month and cumulative columns."""
+    if form not in {"11012", "11014"} or not direct_prior:
+        return None
+    keys = ("salesWon", "operatingWon")
+    current = {k: get_amount(recent_rows, k, "thstrm_amount") for k in keys}
+    comparative = {k: get_amount(recent_rows, k, "frmtrm_q_amount") for k in keys}
+    direct = {k: get_amount(prior_rows, k, "thstrm_amount") for k in keys}
+    if (not all(type(row.get(k)) is int and abs(row[k]) < 2**53 for row in (current, comparative, direct, recent, prior, direct_prior) for k in keys) or
+            any(comparative[k] != direct[k] or prior[k] != direct_prior[k] for k in keys) or
+            not 0 < current["salesWon"] < recent["salesWon"] or not 0 < comparative["salesWon"] < prior["salesWon"]):
+        return None
+    return {"basis": "sameQuarterDirectAndComparativeApi", "form": form, "scope": scope, "periodEnd": period_end,
+            "recentReceipt": receipt, "priorReceipt": prior_receipt, "current": current, "prior": comparative}
+
+
 def share_floor(payload, corp, receipt, period_end):
     rows = api_rows(payload, "shareCount")
     if not rows or any(r.get("corp_code") != corp or r.get("rcept_no") != receipt
@@ -183,6 +199,7 @@ def reconcile(row, bundle, period, observed):
         raise Gap("publishedIncomeDoesNotReconcile")
     receipts = {annual_receipt, recent_receipt}
     direct_prior, prior_issue, prior_receipt = None, None, None
+    quarter = None
     if interim:
         try:
             prior_rows = api_rows(bundle["prior"], "priorInterim")
@@ -191,6 +208,8 @@ def reconcile(row, bundle, period, observed):
                 raise Gap("priorInterimReceiptCutoff")
             direct_prior, _ = statement(bundle["prior"], corp, year-1, form, scope, prior_receipt)
             receipts.add(prior_receipt)
+            quarter = same_quarter(api_rows(bundle["recent"], "statement"), prior_rows, recent, prior, direct_prior,
+                                   form, scope, period_end, recent_receipt, prior_receipt)
         except Gap as ex:
             prior_issue = str(ex)
     differences = [k for k in annual if direct_prior is None or direct_prior[k] is None or prior[k] != direct_prior[k]] if interim else []
@@ -209,7 +228,8 @@ def reconcile(row, bundle, period, observed):
             "periodEnd": period_end, "annual": annual, "recent": recent, "prior": prior, "directPrior": direct_prior,
             "priorPeriodReceipt": prior_receipt if direct_prior is not None else None,
             "priorInterimIssue": prior_issue, "priorInterimConflicts": differences, "ttm": ttm, "hasInterim": bool(interim),
-            "sourceReceipts": sorted(receipts), "sources": sorted(PUBLIC_DOC+receipt for receipt in receipts)} | diagnostics
+            "sourceReceipts": sorted(receipts), "sources": sorted(PUBLIC_DOC+receipt for receipt in receipts)} | diagnostics | (
+            {"quarterComparison": quarter} if quarter else {})
 
 
 def promote(facts, review, observed, policy, engine):

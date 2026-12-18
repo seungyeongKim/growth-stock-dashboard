@@ -1,0 +1,1163 @@
+{
+  "schema": 1,
+  "mode": "matchedGrowthQualityPreferenceResearch",
+  "executionEnabled": false,
+  "changesSelectionRules": false,
+  "outcome": "both revenue and operating profit grow at least 10 percent CAGR over 3 years",
+  "design": "one candidate per same cohort, market, archived industry, accounting scope and revenue-size cell; preference only, no abstention",
+  "preferences": {
+    "profitConversionPreferred": "positive sales and operating profit growth; profit growth at least sales growth; no margin deterioration",
+    "consistentProfitConversionPreferred": "profit conversion plus positive growth in both earlier annual periods"
+  },
+  "limitations": [
+    "Previously studied cohorts, not independent out-of-sample validation",
+    "Archived industry labels, not independently dated to every historical cutoff",
+    "Positive starting operating profit sample; no return or price evidence",
+    "Unknown outcomes remain unknown"
+  ],
+  "inputs": [
+    {
+      "year": 2016,
+      "sha256": "109028ed93eb263f839b352030a339ab0f853473f00f309835efa8a7f9f05edb",
+      "file": "cohort-2016.json",
+      "accepted": 374,
+      "rejected": {}
+    },
+    {
+      "year": 2019,
+      "sha256": "e7b14ca0e7321e2cb7fa5627c94c3135231b62d97e3db99d81f315229d52db2a",
+      "file": "cohort-2019.json",
+      "accepted": 371,
+      "rejected": {}
+    },
+    {
+      "year": 2021,
+      "sha256": "35a6b7961eb7f15524085d9ea123411136da7cb7146169bb091c5cf01a4776dd",
+      "file": "cohort-2021.json",
+      "accepted": 375,
+      "rejected": {}
+    }
+  ],
+  "primary": {
+    "maxRevenueRatio": 2.0,
+    "matchedSlots": 202,
+    "matchedCandidates": 547,
+    "outsideComparison": {
+      "noSameGroupSizePeer": 573
+    },
+    "knownGrowthOutsideComparison": 116,
+    "methods": {
+      "salesGrowthOnly": {
+        "picked": 202,
+        "hits": 43,
+        "knownFailures": 149,
+        "unknown": 10,
+        "observedHitPct": 22.4,
+        "hitBoundsPct": [
+          21.29,
+          26.24
+        ],
+        "pairedAgainstSales": {
+          "sameIssuer": 202
+        }
+      },
+      "operatingMarginOnly": {
+        "picked": 202,
+        "hits": 38,
+        "knownFailures": 151,
+        "unknown": 13,
+        "observedHitPct": 20.11,
+        "hitBoundsPct": [
+          18.81,
+          25.25
+        ],
+        "pairedAgainstSales": {
+          "sameIssuer": 101,
+          "differentIssuerSameOutcome": 65,
+          "differentIssuerWorsened": 15,
+          "differentIssuerImproved": 12,
+          "differentIssuerUnknownPair": 9
+        }
+      },
+      "profitConversionPreferred": {
+        "picked": 202,
+        "hits": 35,
+        "knownFailures": 156,
+        "unknown": 11,
+        "observedHitPct": 18.32,
+        "hitBoundsPct": [
+          17.33,
+          22.77
+        ],
+        "pairedAgainstSales": {
+          "sameIssuer": 164,
+          "differentIssuerImproved": 4,
+          "differentIssuerWorsened": 10,
+          "differentIssuerSameOutcome": 21,
+          "differentIssuerUnknownPair": 3
+        }
+      },
+      "consistentProfitConversionPreferred": {
+        "picked": 202,
+        "hits": 42,
+        "knownFailures": 150,
+        "unknown": 10,
+        "observedHitPct": 21.88,
+        "hitBoundsPct": [
+          20.79,
+          25.74
+        ],
+        "pairedAgainstSales": {
+          "sameIssuer": 175,
+          "differentIssuerSameOutcome": 20,
+          "differentIssuerImproved": 3,
+          "differentIssuerWorsened": 4
+        }
+      }
+    },
+    "cohorts": {
+      "2016": {
+        "salesGrowthOnly": {
+          "picked": 58,
+          "hits": 8,
+          "knownFailures": 46,
+          "unknown": 4,
+          "observedHitPct": 14.81,
+          "hitBoundsPct": [
+            13.79,
+            20.69
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 58
+          }
+        },
+        "operatingMarginOnly": {
+          "picked": 58,
+          "hits": 4,
+          "knownFailures": 50,
+          "unknown": 4,
+          "observedHitPct": 7.41,
+          "hitBoundsPct": [
+            6.9,
+            13.79
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 30,
+            "differentIssuerSameOutcome": 22,
+            "differentIssuerWorsened": 5,
+            "differentIssuerImproved": 1
+          }
+        },
+        "profitConversionPreferred": {
+          "picked": 58,
+          "hits": 6,
+          "knownFailures": 48,
+          "unknown": 4,
+          "observedHitPct": 11.11,
+          "hitBoundsPct": [
+            10.34,
+            17.24
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 46,
+            "differentIssuerImproved": 3,
+            "differentIssuerWorsened": 5,
+            "differentIssuerSameOutcome": 4
+          }
+        },
+        "consistentProfitConversionPreferred": {
+          "picked": 58,
+          "hits": 5,
+          "knownFailures": 49,
+          "unknown": 4,
+          "observedHitPct": 9.26,
+          "hitBoundsPct": [
+            8.62,
+            15.52
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 47,
+            "differentIssuerSameOutcome": 6,
+            "differentIssuerImproved": 1,
+            "differentIssuerWorsened": 4
+          }
+        }
+      },
+      "2019": {
+        "salesGrowthOnly": {
+          "picked": 66,
+          "hits": 25,
+          "knownFailures": 38,
+          "unknown": 3,
+          "observedHitPct": 39.68,
+          "hitBoundsPct": [
+            37.88,
+            42.42
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 66
+          }
+        },
+        "operatingMarginOnly": {
+          "picked": 66,
+          "hits": 23,
+          "knownFailures": 38,
+          "unknown": 5,
+          "observedHitPct": 37.7,
+          "hitBoundsPct": [
+            34.85,
+            42.42
+          ],
+          "pairedAgainstSales": {
+            "differentIssuerSameOutcome": 16,
+            "sameIssuer": 33,
+            "differentIssuerImproved": 6,
+            "differentIssuerUnknownPair": 6,
+            "differentIssuerWorsened": 5
+          }
+        },
+        "profitConversionPreferred": {
+          "picked": 66,
+          "hits": 22,
+          "knownFailures": 40,
+          "unknown": 4,
+          "observedHitPct": 35.48,
+          "hitBoundsPct": [
+            33.33,
+            39.39
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 56,
+            "differentIssuerSameOutcome": 4,
+            "differentIssuerUnknownPair": 3,
+            "differentIssuerWorsened": 2,
+            "differentIssuerImproved": 1
+          }
+        },
+        "consistentProfitConversionPreferred": {
+          "picked": 66,
+          "hits": 25,
+          "knownFailures": 38,
+          "unknown": 3,
+          "observedHitPct": 39.68,
+          "hitBoundsPct": [
+            37.88,
+            42.42
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 61,
+            "differentIssuerSameOutcome": 5
+          }
+        }
+      },
+      "2021": {
+        "salesGrowthOnly": {
+          "picked": 78,
+          "hits": 10,
+          "knownFailures": 65,
+          "unknown": 3,
+          "observedHitPct": 13.33,
+          "hitBoundsPct": [
+            12.82,
+            16.67
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 78
+          }
+        },
+        "operatingMarginOnly": {
+          "picked": 78,
+          "hits": 11,
+          "knownFailures": 63,
+          "unknown": 4,
+          "observedHitPct": 14.86,
+          "hitBoundsPct": [
+            14.1,
+            19.23
+          ],
+          "pairedAgainstSales": {
+            "differentIssuerSameOutcome": 27,
+            "sameIssuer": 38,
+            "differentIssuerUnknownPair": 3,
+            "differentIssuerWorsened": 5,
+            "differentIssuerImproved": 5
+          }
+        },
+        "profitConversionPreferred": {
+          "picked": 78,
+          "hits": 7,
+          "knownFailures": 68,
+          "unknown": 3,
+          "observedHitPct": 9.33,
+          "hitBoundsPct": [
+            8.97,
+            12.82
+          ],
+          "pairedAgainstSales": {
+            "differentIssuerSameOutcome": 13,
+            "sameIssuer": 62,
+            "differentIssuerWorsened": 3
+          }
+        },
+        "consistentProfitConversionPreferred": {
+          "picked": 78,
+          "hits": 12,
+          "knownFailures": 63,
+          "unknown": 3,
+          "observedHitPct": 16.0,
+          "hitBoundsPct": [
+            15.38,
+            19.23
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 67,
+            "differentIssuerSameOutcome": 9,
+            "differentIssuerImproved": 2
+          }
+        }
+      }
+    }
+  },
+  "sizeSensitivity": [
+    {
+      "maxRevenueRatio": 1.5,
+      "matchedSlots": 176,
+      "matchedCandidates": 428,
+      "outsideComparison": {
+        "noSameGroupSizePeer": 692
+      },
+      "knownGrowthOutsideComparison": 136,
+      "methods": {
+        "salesGrowthOnly": {
+          "picked": 176,
+          "hits": 41,
+          "knownFailures": 127,
+          "unknown": 8,
+          "observedHitPct": 24.4,
+          "hitBoundsPct": [
+            23.3,
+            27.84
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 176
+          }
+        },
+        "operatingMarginOnly": {
+          "picked": 176,
+          "hits": 38,
+          "knownFailures": 127,
+          "unknown": 11,
+          "observedHitPct": 23.03,
+          "hitBoundsPct": [
+            21.59,
+            27.84
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 90,
+            "differentIssuerSameOutcome": 54,
+            "differentIssuerImproved": 12,
+            "differentIssuerWorsened": 13,
+            "differentIssuerUnknownPair": 7
+          }
+        },
+        "profitConversionPreferred": {
+          "picked": 176,
+          "hits": 38,
+          "knownFailures": 130,
+          "unknown": 8,
+          "observedHitPct": 22.62,
+          "hitBoundsPct": [
+            21.59,
+            26.14
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 148,
+            "differentIssuerImproved": 4,
+            "differentIssuerWorsened": 6,
+            "differentIssuerSameOutcome": 16,
+            "differentIssuerUnknownPair": 2
+          }
+        },
+        "consistentProfitConversionPreferred": {
+          "picked": 176,
+          "hits": 42,
+          "knownFailures": 126,
+          "unknown": 8,
+          "observedHitPct": 25.0,
+          "hitBoundsPct": [
+            23.86,
+            28.41
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 157,
+            "differentIssuerWorsened": 3,
+            "differentIssuerImproved": 4,
+            "differentIssuerSameOutcome": 12
+          }
+        }
+      },
+      "cohorts": {
+        "2016": {
+          "salesGrowthOnly": {
+            "picked": 57,
+            "hits": 7,
+            "knownFailures": 46,
+            "unknown": 4,
+            "observedHitPct": 13.21,
+            "hitBoundsPct": [
+              12.28,
+              19.3
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 57
+            }
+          },
+          "operatingMarginOnly": {
+            "picked": 57,
+            "hits": 6,
+            "knownFailures": 47,
+            "unknown": 4,
+            "observedHitPct": 11.32,
+            "hitBoundsPct": [
+              10.53,
+              17.54
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 30,
+              "differentIssuerSameOutcome": 20,
+              "differentIssuerImproved": 3,
+              "differentIssuerWorsened": 4
+            }
+          },
+          "profitConversionPreferred": {
+            "picked": 57,
+            "hits": 9,
+            "knownFailures": 44,
+            "unknown": 4,
+            "observedHitPct": 16.98,
+            "hitBoundsPct": [
+              15.79,
+              22.81
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 48,
+              "differentIssuerImproved": 3,
+              "differentIssuerWorsened": 1,
+              "differentIssuerSameOutcome": 5
+            }
+          },
+          "consistentProfitConversionPreferred": {
+            "picked": 57,
+            "hits": 6,
+            "knownFailures": 47,
+            "unknown": 4,
+            "observedHitPct": 11.32,
+            "hitBoundsPct": [
+              10.53,
+              17.54
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 49,
+              "differentIssuerWorsened": 2,
+              "differentIssuerImproved": 1,
+              "differentIssuerSameOutcome": 5
+            }
+          }
+        },
+        "2019": {
+          "salesGrowthOnly": {
+            "picked": 54,
+            "hits": 23,
+            "knownFailures": 28,
+            "unknown": 3,
+            "observedHitPct": 45.1,
+            "hitBoundsPct": [
+              42.59,
+              48.15
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 54
+            }
+          },
+          "operatingMarginOnly": {
+            "picked": 54,
+            "hits": 20,
+            "knownFailures": 30,
+            "unknown": 4,
+            "observedHitPct": 40.0,
+            "hitBoundsPct": [
+              37.04,
+              44.44
+            ],
+            "pairedAgainstSales": {
+              "differentIssuerSameOutcome": 14,
+              "sameIssuer": 26,
+              "differentIssuerImproved": 4,
+              "differentIssuerWorsened": 5,
+              "differentIssuerUnknownPair": 5
+            }
+          },
+          "profitConversionPreferred": {
+            "picked": 54,
+            "hits": 21,
+            "knownFailures": 30,
+            "unknown": 3,
+            "observedHitPct": 41.18,
+            "hitBoundsPct": [
+              38.89,
+              44.44
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 47,
+              "differentIssuerSameOutcome": 4,
+              "differentIssuerUnknownPair": 2,
+              "differentIssuerWorsened": 1
+            }
+          },
+          "consistentProfitConversionPreferred": {
+            "picked": 54,
+            "hits": 22,
+            "knownFailures": 29,
+            "unknown": 3,
+            "observedHitPct": 43.14,
+            "hitBoundsPct": [
+              40.74,
+              46.3
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 50,
+              "differentIssuerSameOutcome": 3,
+              "differentIssuerWorsened": 1
+            }
+          }
+        },
+        "2021": {
+          "salesGrowthOnly": {
+            "picked": 65,
+            "hits": 11,
+            "knownFailures": 53,
+            "unknown": 1,
+            "observedHitPct": 17.19,
+            "hitBoundsPct": [
+              16.92,
+              18.46
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 65
+            }
+          },
+          "operatingMarginOnly": {
+            "picked": 65,
+            "hits": 12,
+            "knownFailures": 50,
+            "unknown": 3,
+            "observedHitPct": 19.35,
+            "hitBoundsPct": [
+              18.46,
+              23.08
+            ],
+            "pairedAgainstSales": {
+              "differentIssuerSameOutcome": 20,
+              "sameIssuer": 34,
+              "differentIssuerWorsened": 4,
+              "differentIssuerUnknownPair": 2,
+              "differentIssuerImproved": 5
+            }
+          },
+          "profitConversionPreferred": {
+            "picked": 65,
+            "hits": 8,
+            "knownFailures": 56,
+            "unknown": 1,
+            "observedHitPct": 12.5,
+            "hitBoundsPct": [
+              12.31,
+              13.85
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 53,
+              "differentIssuerSameOutcome": 7,
+              "differentIssuerWorsened": 4,
+              "differentIssuerImproved": 1
+            }
+          },
+          "consistentProfitConversionPreferred": {
+            "picked": 65,
+            "hits": 14,
+            "knownFailures": 50,
+            "unknown": 1,
+            "observedHitPct": 21.88,
+            "hitBoundsPct": [
+              21.54,
+              23.08
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 58,
+              "differentIssuerImproved": 3,
+              "differentIssuerSameOutcome": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "maxRevenueRatio": 3.0,
+      "matchedSlots": 222,
+      "matchedCandidates": 644,
+      "outsideComparison": {
+        "noSameGroupSizePeer": 476
+      },
+      "knownGrowthOutsideComparison": 91,
+      "methods": {
+        "salesGrowthOnly": {
+          "picked": 222,
+          "hits": 46,
+          "knownFailures": 168,
+          "unknown": 8,
+          "observedHitPct": 21.5,
+          "hitBoundsPct": [
+            20.72,
+            24.32
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 222
+          }
+        },
+        "operatingMarginOnly": {
+          "picked": 222,
+          "hits": 48,
+          "knownFailures": 160,
+          "unknown": 14,
+          "observedHitPct": 23.08,
+          "hitBoundsPct": [
+            21.62,
+            27.93
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 107,
+            "differentIssuerSameOutcome": 72,
+            "differentIssuerImproved": 17,
+            "differentIssuerUnknownPair": 14,
+            "differentIssuerWorsened": 12
+          }
+        },
+        "profitConversionPreferred": {
+          "picked": 222,
+          "hits": 44,
+          "knownFailures": 171,
+          "unknown": 7,
+          "observedHitPct": 20.47,
+          "hitBoundsPct": [
+            19.82,
+            22.97
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 181,
+            "differentIssuerSameOutcome": 30,
+            "differentIssuerImproved": 4,
+            "differentIssuerWorsened": 6,
+            "differentIssuerUnknownPair": 1
+          }
+        },
+        "consistentProfitConversionPreferred": {
+          "picked": 222,
+          "hits": 45,
+          "knownFailures": 169,
+          "unknown": 8,
+          "observedHitPct": 21.03,
+          "hitBoundsPct": [
+            20.27,
+            23.87
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 194,
+            "differentIssuerImproved": 3,
+            "differentIssuerWorsened": 4,
+            "differentIssuerSameOutcome": 21
+          }
+        }
+      },
+      "cohorts": {
+        "2016": {
+          "salesGrowthOnly": {
+            "picked": 71,
+            "hits": 9,
+            "knownFailures": 60,
+            "unknown": 2,
+            "observedHitPct": 13.04,
+            "hitBoundsPct": [
+              12.68,
+              15.49
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 71
+            }
+          },
+          "operatingMarginOnly": {
+            "picked": 71,
+            "hits": 7,
+            "knownFailures": 59,
+            "unknown": 5,
+            "observedHitPct": 10.61,
+            "hitBoundsPct": [
+              9.86,
+              16.9
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 34,
+              "differentIssuerSameOutcome": 26,
+              "differentIssuerImproved": 3,
+              "differentIssuerUnknownPair": 5,
+              "differentIssuerWorsened": 3
+            }
+          },
+          "profitConversionPreferred": {
+            "picked": 71,
+            "hits": 8,
+            "knownFailures": 61,
+            "unknown": 2,
+            "observedHitPct": 11.59,
+            "hitBoundsPct": [
+              11.27,
+              14.08
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 60,
+              "differentIssuerSameOutcome": 6,
+              "differentIssuerImproved": 2,
+              "differentIssuerWorsened": 3
+            }
+          },
+          "consistentProfitConversionPreferred": {
+            "picked": 71,
+            "hits": 7,
+            "knownFailures": 62,
+            "unknown": 2,
+            "observedHitPct": 10.14,
+            "hitBoundsPct": [
+              9.86,
+              12.68
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 60,
+              "differentIssuerImproved": 1,
+              "differentIssuerWorsened": 3,
+              "differentIssuerSameOutcome": 7
+            }
+          }
+        },
+        "2019": {
+          "salesGrowthOnly": {
+            "picked": 68,
+            "hits": 25,
+            "knownFailures": 40,
+            "unknown": 3,
+            "observedHitPct": 38.46,
+            "hitBoundsPct": [
+              36.76,
+              41.18
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 68
+            }
+          },
+          "operatingMarginOnly": {
+            "picked": 68,
+            "hits": 23,
+            "knownFailures": 41,
+            "unknown": 4,
+            "observedHitPct": 35.94,
+            "hitBoundsPct": [
+              33.82,
+              39.71
+            ],
+            "pairedAgainstSales": {
+              "differentIssuerSameOutcome": 14,
+              "sameIssuer": 35,
+              "differentIssuerImproved": 7,
+              "differentIssuerWorsened": 7,
+              "differentIssuerUnknownPair": 5
+            }
+          },
+          "profitConversionPreferred": {
+            "picked": 68,
+            "hits": 24,
+            "knownFailures": 42,
+            "unknown": 2,
+            "observedHitPct": 36.36,
+            "hitBoundsPct": [
+              35.29,
+              38.24
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 57,
+              "differentIssuerSameOutcome": 7,
+              "differentIssuerUnknownPair": 1,
+              "differentIssuerWorsened": 2,
+              "differentIssuerImproved": 1
+            }
+          },
+          "consistentProfitConversionPreferred": {
+            "picked": 68,
+            "hits": 24,
+            "knownFailures": 41,
+            "unknown": 3,
+            "observedHitPct": 36.92,
+            "hitBoundsPct": [
+              35.29,
+              39.71
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 62,
+              "differentIssuerSameOutcome": 5,
+              "differentIssuerWorsened": 1
+            }
+          }
+        },
+        "2021": {
+          "salesGrowthOnly": {
+            "picked": 83,
+            "hits": 12,
+            "knownFailures": 68,
+            "unknown": 3,
+            "observedHitPct": 15.0,
+            "hitBoundsPct": [
+              14.46,
+              18.07
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 83
+            }
+          },
+          "operatingMarginOnly": {
+            "picked": 83,
+            "hits": 18,
+            "knownFailures": 60,
+            "unknown": 5,
+            "observedHitPct": 23.08,
+            "hitBoundsPct": [
+              21.69,
+              27.71
+            ],
+            "pairedAgainstSales": {
+              "differentIssuerSameOutcome": 32,
+              "sameIssuer": 38,
+              "differentIssuerUnknownPair": 4,
+              "differentIssuerImproved": 7,
+              "differentIssuerWorsened": 2
+            }
+          },
+          "profitConversionPreferred": {
+            "picked": 83,
+            "hits": 12,
+            "knownFailures": 68,
+            "unknown": 3,
+            "observedHitPct": 15.0,
+            "hitBoundsPct": [
+              14.46,
+              18.07
+            ],
+            "pairedAgainstSales": {
+              "differentIssuerSameOutcome": 17,
+              "sameIssuer": 64,
+              "differentIssuerWorsened": 1,
+              "differentIssuerImproved": 1
+            }
+          },
+          "consistentProfitConversionPreferred": {
+            "picked": 83,
+            "hits": 14,
+            "knownFailures": 66,
+            "unknown": 3,
+            "observedHitPct": 17.5,
+            "hitBoundsPct": [
+              16.87,
+              20.48
+            ],
+            "pairedAgainstSales": {
+              "sameIssuer": 72,
+              "differentIssuerSameOutcome": 9,
+              "differentIssuerImproved": 2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "firstIssuerSensitivity": {
+    "maxRevenueRatio": 2.0,
+    "matchedSlots": 145,
+    "matchedCandidates": 380,
+    "outsideComparison": {
+      "noSameGroupSizePeer": 483
+    },
+    "knownGrowthOutsideComparison": 92,
+    "methods": {
+      "salesGrowthOnly": {
+        "picked": 145,
+        "hits": 29,
+        "knownFailures": 108,
+        "unknown": 8,
+        "observedHitPct": 21.17,
+        "hitBoundsPct": [
+          20.0,
+          25.52
+        ],
+        "pairedAgainstSales": {
+          "sameIssuer": 145
+        }
+      },
+      "operatingMarginOnly": {
+        "picked": 145,
+        "hits": 27,
+        "knownFailures": 109,
+        "unknown": 9,
+        "observedHitPct": 19.85,
+        "hitBoundsPct": [
+          18.62,
+          24.83
+        ],
+        "pairedAgainstSales": {
+          "sameIssuer": 76,
+          "differentIssuerSameOutcome": 44,
+          "differentIssuerWorsened": 10,
+          "differentIssuerImproved": 8,
+          "differentIssuerUnknownPair": 7
+        }
+      },
+      "profitConversionPreferred": {
+        "picked": 145,
+        "hits": 24,
+        "knownFailures": 113,
+        "unknown": 8,
+        "observedHitPct": 17.52,
+        "hitBoundsPct": [
+          16.55,
+          22.07
+        ],
+        "pairedAgainstSales": {
+          "sameIssuer": 121,
+          "differentIssuerImproved": 3,
+          "differentIssuerWorsened": 8,
+          "differentIssuerSameOutcome": 13
+        }
+      },
+      "consistentProfitConversionPreferred": {
+        "picked": 145,
+        "hits": 26,
+        "knownFailures": 111,
+        "unknown": 8,
+        "observedHitPct": 18.98,
+        "hitBoundsPct": [
+          17.93,
+          23.45
+        ],
+        "pairedAgainstSales": {
+          "sameIssuer": 126,
+          "differentIssuerSameOutcome": 14,
+          "differentIssuerImproved": 1,
+          "differentIssuerWorsened": 4
+        }
+      }
+    },
+    "cohorts": {
+      "2016": {
+        "salesGrowthOnly": {
+          "picked": 58,
+          "hits": 8,
+          "knownFailures": 46,
+          "unknown": 4,
+          "observedHitPct": 14.81,
+          "hitBoundsPct": [
+            13.79,
+            20.69
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 58
+          }
+        },
+        "operatingMarginOnly": {
+          "picked": 58,
+          "hits": 4,
+          "knownFailures": 50,
+          "unknown": 4,
+          "observedHitPct": 7.41,
+          "hitBoundsPct": [
+            6.9,
+            13.79
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 30,
+            "differentIssuerSameOutcome": 22,
+            "differentIssuerWorsened": 5,
+            "differentIssuerImproved": 1
+          }
+        },
+        "profitConversionPreferred": {
+          "picked": 58,
+          "hits": 6,
+          "knownFailures": 48,
+          "unknown": 4,
+          "observedHitPct": 11.11,
+          "hitBoundsPct": [
+            10.34,
+            17.24
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 46,
+            "differentIssuerImproved": 3,
+            "differentIssuerWorsened": 5,
+            "differentIssuerSameOutcome": 4
+          }
+        },
+        "consistentProfitConversionPreferred": {
+          "picked": 58,
+          "hits": 5,
+          "knownFailures": 49,
+          "unknown": 4,
+          "observedHitPct": 9.26,
+          "hitBoundsPct": [
+            8.62,
+            15.52
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 47,
+            "differentIssuerSameOutcome": 6,
+            "differentIssuerImproved": 1,
+            "differentIssuerWorsened": 4
+          }
+        }
+      },
+      "2019": {
+        "salesGrowthOnly": {
+          "picked": 46,
+          "hits": 16,
+          "knownFailures": 27,
+          "unknown": 3,
+          "observedHitPct": 37.21,
+          "hitBoundsPct": [
+            34.78,
+            41.3
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 46
+          }
+        },
+        "operatingMarginOnly": {
+          "picked": 46,
+          "hits": 17,
+          "knownFailures": 26,
+          "unknown": 3,
+          "observedHitPct": 39.53,
+          "hitBoundsPct": [
+            36.96,
+            43.48
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 24,
+            "differentIssuerSameOutcome": 12,
+            "differentIssuerUnknownPair": 4,
+            "differentIssuerWorsened": 2,
+            "differentIssuerImproved": 4
+          }
+        },
+        "profitConversionPreferred": {
+          "picked": 46,
+          "hits": 15,
+          "knownFailures": 28,
+          "unknown": 3,
+          "observedHitPct": 34.88,
+          "hitBoundsPct": [
+            32.61,
+            39.13
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 42,
+            "differentIssuerSameOutcome": 3,
+            "differentIssuerWorsened": 1
+          }
+        },
+        "consistentProfitConversionPreferred": {
+          "picked": 46,
+          "hits": 16,
+          "knownFailures": 27,
+          "unknown": 3,
+          "observedHitPct": 37.21,
+          "hitBoundsPct": [
+            34.78,
+            41.3
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 44,
+            "differentIssuerSameOutcome": 2
+          }
+        }
+      },
+      "2021": {
+        "salesGrowthOnly": {
+          "picked": 41,
+          "hits": 5,
+          "knownFailures": 35,
+          "unknown": 1,
+          "observedHitPct": 12.5,
+          "hitBoundsPct": [
+            12.2,
+            14.63
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 41
+          }
+        },
+        "operatingMarginOnly": {
+          "picked": 41,
+          "hits": 6,
+          "knownFailures": 33,
+          "unknown": 2,
+          "observedHitPct": 15.38,
+          "hitBoundsPct": [
+            14.63,
+            19.51
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 22,
+            "differentIssuerUnknownPair": 3,
+            "differentIssuerSameOutcome": 10,
+            "differentIssuerWorsened": 3,
+            "differentIssuerImproved": 3
+          }
+        },
+        "profitConversionPreferred": {
+          "picked": 41,
+          "hits": 3,
+          "knownFailures": 37,
+          "unknown": 1,
+          "observedHitPct": 7.5,
+          "hitBoundsPct": [
+            7.32,
+            9.76
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 33,
+            "differentIssuerSameOutcome": 6,
+            "differentIssuerWorsened": 2
+          }
+        },
+        "consistentProfitConversionPreferred": {
+          "picked": 41,
+          "hits": 5,
+          "knownFailures": 35,
+          "unknown": 1,
+          "observedHitPct": 12.5,
+          "hitBoundsPct": [
+            12.2,
+            14.63
+          ],
+          "pairedAgainstSales": {
+            "sameIssuer": 35,
+            "differentIssuerSameOutcome": 6
+          }
+        }
+      }
+    }
+  }
+}

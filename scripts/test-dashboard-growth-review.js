@@ -4,10 +4,21 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("quarter momentum shows reported slowing without projecting value", () => {
+  const report = { schema: 1, basis: "reconciledReportedQuarterAndCumulativeApi", usedForValuation: false,
+    recentReceipt: "20261113000001", priorReceipt: "20251113000001", periodEnd: "2026-09-30",
+    latestQuarter: {salesGrowthPct: 25, operatingProfitGrowthPct: -12.5, operatingMarginChangePp: -6},
+    earlierYearToDateExcludingQuarter: {salesGrowthPct: 37.5, operatingProfitGrowthPct: 57.14, operatingMarginChangePp: 2.5},
+    salesGrowthDirection: "lower", operatingGrowthDirection: "lower", marginChangeDirection: "lower" };
+  assert.match(momentumEvidenceLine(report).text, /매출 증가율 \+25%.*앞선 누적 \+37.5%, 둔화.*영업이익 증가율 -12.5%/);
+  assert.equal(momentumEvidenceLine({...report, usedForValuation: true}), null);
+  assert.equal(momentumEvidenceLine({...report, salesGrowthDirection: "higher"}), null);
+});
 
 test("reported earnings and completed capital changes cannot imply normal earnings or current dilution", () => {
   const receipt = "20261113000301";
