@@ -8,6 +8,7 @@ import re
 import growth_first_entry as entry
 import growth_filing_notes as notes
 import growth_review_prices as prices
+import growth_value_scenarios as value_scenarios
 
 
 SCHEMA = 1
@@ -184,6 +185,7 @@ def monitor(record, row, quote, notice, session, tracks):
 
 
 def set_current(record):
+    record.pop("currentValuationScenarios", None)
     historical = record.get("lastApproved") or {}
     limit = historical.get("reviewCeilingWon")
     if not entry.positive(limit) or not entry.positive(record.get("currentCloseWon")):
@@ -192,10 +194,13 @@ def set_current(record):
     if entry.positive(historical.get("improvementScenarioWon")):
         record["currentImprovementScenarioWon"] = historical["improvementScenarioWon"]
     record["pricePosition"] = "withinCeiling" if record["currentCloseWon"] <= limit else "aboveCeiling"
+    if scenarios := value_scenarios.build(historical | {"status": "calculated", "executionEligible": False,
+                               "closeWon": record["currentCloseWon"], "scenarioBranches": historical.get("priceScenarioBranches")}):
+        record["currentValuationScenarios"] = scenarios
 
 
 def clear_current(record):
-    for key in ("currentReviewCeilingWon", "pricePosition", "currentImprovementScenarioWon"):
+    for key in ("currentReviewCeilingWon", "pricePosition", "currentImprovementScenarioWon", "currentValuationScenarios"):
         record.pop(key, None)
 
 
@@ -308,7 +313,8 @@ def finish(record, result, facts, review, session, *, full_review=False, full_ha
     if not full_review:
         # A quote-only refresh may compare against an approved basis, not replace it.
         old = record.get("lastApproved") or {}
-        if any(old.get(k) != result.get(k) for k in PRICE_FIELDS if k != "sources"):
+        if (any(old.get(k) != result.get(k) for k in PRICE_FIELDS if k != "sources") or
+                (old.get("priceScenarioBranches") is not None and old["priceScenarioBranches"] != value_scenarios.verified_branches(result))):
             record["detailedReviewRequired"] = True
             record["state"] = "detailedReviewHeld"
             record["reasons"] = ["currentBasisMismatch"]
@@ -325,6 +331,8 @@ def finish(record, result, facts, review, session, *, full_review=False, full_ha
         "asOf": session, "financialBasis": record["currentFinancials"], "issuedShares": record["currentShareCount"],
         "receiptBasis": {k: (facts or {}).get(k) for k in prices.BINDING if k.endswith("Receipt")},
         "documentHashes": full_hashes}
+    if branches := value_scenarios.verified_branches(result):
+        record["lastApproved"]["priceScenarioBranches"] = branches
     if full_review:
         record["lastFullReviewOn"] = session
     record["state"] = "recalculated"
@@ -350,7 +358,7 @@ def publish(records, session):
     for row in records.values():
         if row.get("lastMonitoredOn") != session:
             row["state"] = "notMonitoredThisSession"
-            for key in ("currentReviewCeilingWon", "currentImprovementScenarioWon", "pricePosition", "currentCloseWon",
+            for key in ("currentReviewCeilingWon", "currentImprovementScenarioWon", "currentValuationScenarios", "pricePosition", "currentCloseWon",
                         "currentShareCount", "currentFinancials", "financialStatus", "currentTrack"):
                 row.pop(key, None)
     return {"schema": SCHEMA, "asOf": session, "executionEnabled": False,

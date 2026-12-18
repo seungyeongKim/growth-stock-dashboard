@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "mode": "archivedConditionalValueOnly",
+  "asOf": "2026-12-17",
+  "executionEnabled": false,
+  "changesValuation": false,
+  "reconstructedCount": 1,
+  "unavailablePricedCodes": [],
+  "companies": {
+    "005690": {
+      "name": "\ud30c\ubbf8\uc140",
+      "archivedStatusUnchanged": "calculated",
+      "basisAsOf": "2026-12-17",
+      "caseId": "bf816c469b0a77ec3a83f2595490a3863b8e2e16367ba2cb19a4901cf0d29d16",
+      "registryReviewedAt": "2026-12-10T21:30:00+09:00",
+      "scenarioReport": {
+        "schema": 1,
+        "basis": "reviewedConditionalValueOnly",
+        "executionEnabled": false,
+        "changesValuation": false,
+        "closeWon": 9430,
+        "valuationBaseWon": 17314125458,
+        "reviewCeilingWon": 2400,
+        "reviewedUpperPresentValueWon": 3527,
+        "years": 3,
+        "returnBps": 1200,
+        "reviewedGrowthRangeBps": [
+          0,
+          500
+        ],
+        "modelGrowthLimitBps": 3000,
+        "futureGrowthForecastVerified": false,
+        "terminalGrossBeforeImmediateCashStress": true,
+        "cashStressInPresentValue": true,
+        "pricePosition": "aboveReviewedUpperPresentValue",
+        "scenarios": [
+          {
+            "growthBps": 0,
+            "exitMultiple": 12,
+            "terminalBaseEarningsWon": 17314125458,
+            "terminalGrossPerShareMinWon": 3442,
+            "terminalGrossPerShareMaxWon": 3442,
+            "presentReviewValueMinWon": 2438,
+            "presentReviewValueMaxWon": 2438
+          },
+          {
+            "growthBps": 0,
+            "exitMultiple": 15,
+            "terminalBaseEarningsWon": 17314125458,
+            "terminalGrossPerShareMinWon": 4303,
+            "terminalGrossPerShareMaxWon": 4303,
+            "presentReviewValueMinWon": 3047,
+            "presentReviewValueMaxWon": 3047
+          },
+          {
+            "growthBps": 500,
+            "exitMultiple": 12,
+            "terminalBaseEarningsWon": 20043264483,
+            "terminalGrossPerShareMinWon": 3985,
+            "terminalGrossPerShareMaxWon": 3985,
+            "presentReviewValueMinWon": 2822,
+            "presentReviewValueMaxWon": 2822
+          },
+          {
+            "growthBps": 500,
+            "exitMultiple": 15,
+            "terminalBaseEarningsWon": 20043264483,
+            "terminalGrossPerShareMinWon": 4981,
+            "terminalGrossPerShareMaxWon": 4981,
+            "presentReviewValueMinWon": 3527,
+            "presentReviewValueMaxWon": 3527
+          }
+        ],
+        "requiredGrowthAtClose": [
+          {
+            "terminalEpsWon": 1110,
+            "terminalBaseEarningsWon": 66967201558,
+            "annualGrowthBps": 5698,
+            "years": 3,
+            "multiple": 12,
+            "returnBps": 1200,
+            "growthVsReviewedRange": "aboveReviewedGrowth",
+            "aboveModelGrowthLimit": true
+          },
+          {
+            "terminalEpsWon": 888,
+            "terminalBaseEarningsWon": 53573761247,
+            "annualGrowthBps": 4572,
+            "years": 3,
+            "multiple": 15,
+            "returnBps": 1200,
+            "growthVsReviewedRange": "aboveReviewedGrowth",
+            "aboveModelGrowthLimit": true
+          }
+        ]
+      }
+    }
+  }
+}

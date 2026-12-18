@@ -80,7 +80,7 @@ def compare(rows, ratio=Fraction(2)):
             "cohorts": {str(y): summarize([(g, p) for g, p in slots if g[0] == y], outcomes) for y in sorted({r["cohort"] for r in rows})}}
 
 
-def research(paths, reference=REFERENCE):
+def load_previous_cohorts(paths, reference=REFERENCE):
     previous = json.loads(reference.read_bytes())
     expected = {v["cohort"]: v["sha256"] for v in previous["inputs"]}
     rows, sources = [], []
@@ -95,6 +95,11 @@ def research(paths, reference=REFERENCE):
         sources.append({"year": raw["year"], "sha256": digest, "file": path.name, "accepted": len(accepted), "rejected": rejected})
     if {v["year"] for v in sources} != set(expected):
         raise ValueError("All previous cohorts must be included")
+    return rows, sources
+
+
+def research(paths, reference=REFERENCE):
+    rows, sources = load_previous_cohorts(paths, reference)
     return {"schema": 1, "mode": "matchedGrowthQualityPreferenceResearch", "executionEnabled": False,
             "changesSelectionRules": False, "outcome": "both revenue and operating profit grow at least 10 percent CAGR over 3 years",
             "design": "one candidate per same cohort, market, archived industry, accounting scope and revenue-size cell; preference only, no abstention",

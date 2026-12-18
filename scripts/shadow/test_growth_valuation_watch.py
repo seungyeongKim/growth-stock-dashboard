@@ -47,6 +47,7 @@ class ValuationWatch(unittest.TestCase):
 
     def test_unchanged_basis_has_daily_price_comparison_even_outside_shortlist(self):
         prior = self.fresh()
+        previous_required = prior["currentValuationScenarios"]["requiredGrowthAtClose"][0]["annualGrowthBps"]
         archived = {"valuationWatch": watch.publish({CODE: prior}, TODAY), "companies": {}}
         records = watch.load(archived)
         self.assertEqual(watch.light_codes(records, set()), {CODE})
@@ -55,6 +56,8 @@ class ValuationWatch(unittest.TestCase):
         self.assertEqual(current["pricePosition"], "withinCeiling")
         self.assertEqual(watch.observation_rows(records)[CODE]["closeWon"], self.result["reviewCeilingWon"])
         self.assertEqual(current["lastFullReviewOn"], TODAY)
+        self.assertNotEqual(current["currentValuationScenarios"]["requiredGrowthAtClose"][0]["annualGrowthBps"], previous_required)
+        self.assertEqual(current["currentValuationScenarios"]["scenarios"], prior["currentValuationScenarios"]["scenarios"])
 
     def test_growth_change_and_missing_notices_remove_current_upper_bound_but_keep_history(self):
         old = self.fresh()
@@ -62,6 +65,7 @@ class ValuationWatch(unittest.TestCase):
         self.follow(old, row=invalid)
         self.assertIn("growthScreenChanged", old["reasons"])
         self.assertNotIn("currentReviewCeilingWon", old)
+        self.assertNotIn("currentValuationScenarios", old)
         self.assertEqual(old["lastApproved"]["reviewCeilingWon"], self.result["reviewCeilingWon"])
         self.assertFalse(watch.observation_rows({CODE: old}))
         old = self.fresh()

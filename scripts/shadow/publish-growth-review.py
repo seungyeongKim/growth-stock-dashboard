@@ -22,6 +22,7 @@ import growth_first_entry as first_entry
 import growth_first_entry_ledger as entry_ledger
 import growth_entry_timing as entry_timing
 import growth_valuation_watch as value_watch
+import growth_value_scenarios as value_scenarios
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -96,6 +97,8 @@ def compact(as_of, observed, mode, names, results, closes):
             row.update(reviewCeilingWon=entry, rawReviewCeilingWon=raw, improvementScenarioWon=high,
                        valuationBaseWon=r["valuationBaseWon"], dilutedShares=r["dilutedShares"],
                        assumptions=r["assumptions"])
+            if scenarios := value_scenarios.build(r):
+                row["valuationScenarios"] = scenarios
         if "thesisReview" in r:
             row["thesisReview"] = r["thesisReview"]
         if r.get("holdDiagnostics") is not None:

@@ -142,10 +142,13 @@ def capital_scenarios(facts, review, findings):
     return result
 
 
+MIN_GROWTH_BPS, MAX_GROWTH_BPS, MAX_MULTIPLE = -2000, 3000, 40
+
+
 def bounds(review, net, branches, policy):
-    if not 0 < review["lowPER"] <= review["highPER"] <= 40:
+    if not 0 < review["lowPER"] <= review["highPER"] <= MAX_MULTIPLE:
         raise InputGap("valuationMultipleOutOfRange")
-    if not -2000 <= review["lowGrowthBps"] <= review["highGrowthBps"] <= 3000:
+    if not MIN_GROWTH_BPS <= review["lowGrowthBps"] <= review["highGrowthBps"] <= MAX_GROWTH_BPS:
         raise InputGap("valuationGrowthOutOfRange")
     years, denom = policy["valueYears"], Decimal(10_000)
     hurdle = 1 + Decimal(policy["valueReturnBps"]) / denom

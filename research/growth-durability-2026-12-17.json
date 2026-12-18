@@ -1,0 +1,5465 @@
+{
+  "schema": 1,
+  "mode": "historicalReportedGrowthDurabilityReference",
+  "asOf": "2026-12-17",
+  "executionEnabled": false,
+  "changesValuation": false,
+  "changesSelectionRules": false,
+  "metric": "Both reported revenue and operating profit annualized growth; not normalized owner earnings or cash",
+  "selectionBasis": "Original comparable positive-starting-profit cohorts and current discovery routes reconstructed as previously validated",
+  "limitations": [
+    "Same previously studied cohorts; no independent out-of-sample validation",
+    "10-year endpoint exists only for the 2016 cohort",
+    "Unknown endpoints are not counted as failures or successes",
+    "No normalized earnings, cash, split-adjusted prices or comparable terminal valuation multiples in this study"
+  ],
+  "inputs": [
+    {
+      "year": 2016,
+      "sha256": "109028ed93eb263f839b352030a339ab0f853473f00f309835efa8a7f9f05edb",
+      "file": "cohort-2016.json",
+      "accepted": 374,
+      "rejected": {}
+    },
+    {
+      "year": 2019,
+      "sha256": "e7b14ca0e7321e2cb7fa5627c94c3135231b62d97e3db99d81f315229d52db2a",
+      "file": "cohort-2019.json",
+      "accepted": 371,
+      "rejected": {}
+    },
+    {
+      "year": 2021,
+      "sha256": "35a6b7961eb7f15524085d9ea123411136da7cb7146169bb091c5cf01a4776dd",
+      "file": "cohort-2021.json",
+      "accepted": 375,
+      "rejected": {}
+    }
+  ],
+  "primary": {
+    "allPositiveStartingProfit": {
+      "cohortObservations": 1120,
+      "horizons": {
+        "3": {
+          "eligible": 1120,
+          "known": 1070,
+          "unknown": 50,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 487,
+              "observedPct": 45.51,
+              "boundsPct": [
+                43.48,
+                47.95
+              ]
+            },
+            "5": {
+              "hits": 373,
+              "observedPct": 34.86,
+              "boundsPct": [
+                33.3,
+                37.77
+              ]
+            },
+            "10": {
+              "hits": 238,
+              "observedPct": 22.24,
+              "boundsPct": [
+                21.25,
+                25.71
+              ]
+            },
+            "20": {
+              "hits": 89,
+              "observedPct": 8.32,
+              "boundsPct": [
+                7.95,
+                12.41
+              ]
+            },
+            "30": {
+              "hits": 39,
+              "observedPct": 3.64,
+              "boundsPct": [
+                3.48,
+                7.95
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 1120,
+          "known": 1056,
+          "unknown": 64,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 491,
+              "observedPct": 46.5,
+              "boundsPct": [
+                43.84,
+                49.55
+              ]
+            },
+            "5": {
+              "hits": 355,
+              "observedPct": 33.62,
+              "boundsPct": [
+                31.7,
+                37.41
+              ]
+            },
+            "10": {
+              "hits": 193,
+              "observedPct": 18.28,
+              "boundsPct": [
+                17.23,
+                22.95
+              ]
+            },
+            "20": {
+              "hits": 60,
+              "observedPct": 5.68,
+              "boundsPct": [
+                5.36,
+                11.07
+              ]
+            },
+            "30": {
+              "hits": 22,
+              "observedPct": 2.08,
+              "boundsPct": [
+                1.96,
+                7.68
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 374,
+          "known": 353,
+          "unknown": 21,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 177,
+              "observedPct": 50.14,
+              "boundsPct": [
+                47.33,
+                52.94
+              ]
+            },
+            "5": {
+              "hits": 104,
+              "observedPct": 29.46,
+              "boundsPct": [
+                27.81,
+                33.42
+              ]
+            },
+            "10": {
+              "hits": 49,
+              "observedPct": 13.88,
+              "boundsPct": [
+                13.1,
+                18.72
+              ]
+            },
+            "20": {
+              "hits": 16,
+              "observedPct": 4.53,
+              "boundsPct": [
+                4.28,
+                9.89
+              ]
+            },
+            "30": {
+              "hits": 2,
+              "observedPct": 0.57,
+              "boundsPct": [
+                0.53,
+                6.15
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 1120,
+          "initialThreeYearUnknown": 50,
+          "initialThreeYearGrowthWinners": 238,
+          "laterKnown": 237,
+          "laterUnknown": 1,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 88,
+              "observedPct": 37.13,
+              "boundsPct": [
+                36.97,
+                37.39
+              ]
+            },
+            "5": {
+              "hits": 65,
+              "observedPct": 27.43,
+              "boundsPct": [
+                27.31,
+                27.73
+              ]
+            },
+            "10": {
+              "hits": 48,
+              "observedPct": 20.25,
+              "boundsPct": [
+                20.17,
+                20.59
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 374,
+          "initialThreeYearUnknown": 14,
+          "initialThreeYearGrowthWinners": 52,
+          "laterKnown": 52,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 30,
+              "observedPct": 57.69,
+              "boundsPct": [
+                57.69,
+                57.69
+              ]
+            },
+            "5": {
+              "hits": 22,
+              "observedPct": 42.31,
+              "boundsPct": [
+                42.31,
+                42.31
+              ]
+            },
+            "10": {
+              "hits": 10,
+              "observedPct": 19.23,
+              "boundsPct": [
+                19.23,
+                19.23
+              ]
+            }
+          }
+        }
+      }
+    },
+    "activeScreen": {
+      "cohortObservations": 64,
+      "horizons": {
+        "3": {
+          "eligible": 64,
+          "known": 62,
+          "unknown": 2,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 23,
+              "observedPct": 37.1,
+              "boundsPct": [
+                35.94,
+                39.06
+              ]
+            },
+            "5": {
+              "hits": 21,
+              "observedPct": 33.87,
+              "boundsPct": [
+                32.81,
+                35.94
+              ]
+            },
+            "10": {
+              "hits": 12,
+              "observedPct": 19.35,
+              "boundsPct": [
+                18.75,
+                21.88
+              ]
+            },
+            "20": {
+              "hits": 7,
+              "observedPct": 11.29,
+              "boundsPct": [
+                10.94,
+                14.06
+              ]
+            },
+            "30": {
+              "hits": 3,
+              "observedPct": 4.84,
+              "boundsPct": [
+                4.69,
+                7.81
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 64,
+          "known": 59,
+          "unknown": 5,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 23,
+              "observedPct": 38.98,
+              "boundsPct": [
+                35.94,
+                43.75
+              ]
+            },
+            "5": {
+              "hits": 17,
+              "observedPct": 28.81,
+              "boundsPct": [
+                26.56,
+                34.38
+              ]
+            },
+            "10": {
+              "hits": 10,
+              "observedPct": 16.95,
+              "boundsPct": [
+                15.62,
+                23.44
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "observedPct": 5.08,
+              "boundsPct": [
+                4.69,
+                12.5
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                7.81
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 19,
+          "known": 17,
+          "unknown": 2,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 8,
+              "observedPct": 47.06,
+              "boundsPct": [
+                42.11,
+                52.63
+              ]
+            },
+            "5": {
+              "hits": 5,
+              "observedPct": 29.41,
+              "boundsPct": [
+                26.32,
+                36.84
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "observedPct": 17.65,
+              "boundsPct": [
+                15.79,
+                26.32
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                10.53
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                10.53
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 64,
+          "initialThreeYearUnknown": 2,
+          "initialThreeYearGrowthWinners": 12,
+          "laterKnown": 12,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 4,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            },
+            "5": {
+              "hits": 3,
+              "observedPct": 25.0,
+              "boundsPct": [
+                25.0,
+                25.0
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "observedPct": 25.0,
+              "boundsPct": [
+                25.0,
+                25.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 19,
+          "initialThreeYearUnknown": 1,
+          "initialThreeYearGrowthWinners": 3,
+          "laterKnown": 3,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 1,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            },
+            "5": {
+              "hits": 1,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "profitLed": {
+      "cohortObservations": 7,
+      "horizons": {
+        "3": {
+          "eligible": 7,
+          "known": 7,
+          "unknown": 0,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 1,
+              "observedPct": 14.29,
+              "boundsPct": [
+                14.29,
+                14.29
+              ]
+            },
+            "5": {
+              "hits": 1,
+              "observedPct": 14.29,
+              "boundsPct": [
+                14.29,
+                14.29
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 7,
+          "known": 7,
+          "unknown": 0,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 3,
+              "observedPct": 42.86,
+              "boundsPct": [
+                42.86,
+                42.86
+              ]
+            },
+            "5": {
+              "hits": 1,
+              "observedPct": 14.29,
+              "boundsPct": [
+                14.29,
+                14.29
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 3,
+          "known": 3,
+          "unknown": 0,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 1,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 7,
+          "initialThreeYearUnknown": 0,
+          "initialThreeYearGrowthWinners": 0,
+          "laterKnown": 0,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 3,
+          "initialThreeYearUnknown": 0,
+          "initialThreeYearGrowthWinners": 0,
+          "laterKnown": 0,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      }
+    },
+    "salesImproving": {
+      "cohortObservations": 26,
+      "horizons": {
+        "3": {
+          "eligible": 26,
+          "known": 25,
+          "unknown": 1,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 7,
+              "observedPct": 28.0,
+              "boundsPct": [
+                26.92,
+                30.77
+              ]
+            },
+            "5": {
+              "hits": 6,
+              "observedPct": 24.0,
+              "boundsPct": [
+                23.08,
+                26.92
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "observedPct": 12.0,
+              "boundsPct": [
+                11.54,
+                15.38
+              ]
+            },
+            "20": {
+              "hits": 1,
+              "observedPct": 4.0,
+              "boundsPct": [
+                3.85,
+                7.69
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                3.85
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 26,
+          "known": 23,
+          "unknown": 3,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 4,
+              "observedPct": 17.39,
+              "boundsPct": [
+                15.38,
+                26.92
+              ]
+            },
+            "5": {
+              "hits": 4,
+              "observedPct": 17.39,
+              "boundsPct": [
+                15.38,
+                26.92
+              ]
+            },
+            "10": {
+              "hits": 2,
+              "observedPct": 8.7,
+              "boundsPct": [
+                7.69,
+                19.23
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                11.54
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                11.54
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 9,
+          "known": 8,
+          "unknown": 1,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 3,
+              "observedPct": 37.5,
+              "boundsPct": [
+                33.33,
+                44.44
+              ]
+            },
+            "5": {
+              "hits": 3,
+              "observedPct": 37.5,
+              "boundsPct": [
+                33.33,
+                44.44
+              ]
+            },
+            "10": {
+              "hits": 1,
+              "observedPct": 12.5,
+              "boundsPct": [
+                11.11,
+                22.22
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                11.11
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                11.11
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 26,
+          "initialThreeYearUnknown": 1,
+          "initialThreeYearGrowthWinners": 3,
+          "laterKnown": 3,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 9,
+          "initialThreeYearUnknown": 0,
+          "initialThreeYearGrowthWinners": 2,
+          "laterKnown": 2,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 1,
+              "observedPct": 50.0,
+              "boundsPct": [
+                50.0,
+                50.0
+              ]
+            },
+            "5": {
+              "hits": 1,
+              "observedPct": 50.0,
+              "boundsPct": [
+                50.0,
+                50.0
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "verified": {
+      "cohortObservations": 31,
+      "horizons": {
+        "3": {
+          "eligible": 31,
+          "known": 30,
+          "unknown": 1,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 15,
+              "observedPct": 50.0,
+              "boundsPct": [
+                48.39,
+                51.61
+              ]
+            },
+            "5": {
+              "hits": 14,
+              "observedPct": 46.67,
+              "boundsPct": [
+                45.16,
+                48.39
+              ]
+            },
+            "10": {
+              "hits": 9,
+              "observedPct": 30.0,
+              "boundsPct": [
+                29.03,
+                32.26
+              ]
+            },
+            "20": {
+              "hits": 6,
+              "observedPct": 20.0,
+              "boundsPct": [
+                19.35,
+                22.58
+              ]
+            },
+            "30": {
+              "hits": 3,
+              "observedPct": 10.0,
+              "boundsPct": [
+                9.68,
+                12.9
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 31,
+          "known": 29,
+          "unknown": 2,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 16,
+              "observedPct": 55.17,
+              "boundsPct": [
+                51.61,
+                58.06
+              ]
+            },
+            "5": {
+              "hits": 12,
+              "observedPct": 41.38,
+              "boundsPct": [
+                38.71,
+                45.16
+              ]
+            },
+            "10": {
+              "hits": 8,
+              "observedPct": 27.59,
+              "boundsPct": [
+                25.81,
+                32.26
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "observedPct": 10.34,
+              "boundsPct": [
+                9.68,
+                16.13
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                6.45
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 7,
+          "known": 6,
+          "unknown": 1,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 4,
+              "observedPct": 66.67,
+              "boundsPct": [
+                57.14,
+                71.43
+              ]
+            },
+            "5": {
+              "hits": 2,
+              "observedPct": 33.33,
+              "boundsPct": [
+                28.57,
+                42.86
+              ]
+            },
+            "10": {
+              "hits": 2,
+              "observedPct": 33.33,
+              "boundsPct": [
+                28.57,
+                42.86
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                14.29
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                14.29
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 31,
+          "initialThreeYearUnknown": 1,
+          "initialThreeYearGrowthWinners": 9,
+          "laterKnown": 9,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 4,
+              "observedPct": 44.44,
+              "boundsPct": [
+                44.44,
+                44.44
+              ]
+            },
+            "5": {
+              "hits": 3,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 7,
+          "initialThreeYearUnknown": 1,
+          "initialThreeYearGrowthWinners": 1,
+          "laterKnown": 1,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "firstIssuerSensitivity": {
+    "allPositiveStartingProfit": {
+      "cohortObservations": 863,
+      "horizons": {
+        "3": {
+          "eligible": 863,
+          "known": 825,
+          "unknown": 38,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 356,
+              "observedPct": 43.15,
+              "boundsPct": [
+                41.25,
+                45.65
+              ]
+            },
+            "5": {
+              "hits": 274,
+              "observedPct": 33.21,
+              "boundsPct": [
+                31.75,
+                36.15
+              ]
+            },
+            "10": {
+              "hits": 173,
+              "observedPct": 20.97,
+              "boundsPct": [
+                20.05,
+                24.45
+              ]
+            },
+            "20": {
+              "hits": 68,
+              "observedPct": 8.24,
+              "boundsPct": [
+                7.88,
+                12.28
+              ]
+            },
+            "30": {
+              "hits": 31,
+              "observedPct": 3.76,
+              "boundsPct": [
+                3.59,
+                8.0
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 863,
+          "known": 811,
+          "unknown": 52,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 364,
+              "observedPct": 44.88,
+              "boundsPct": [
+                42.18,
+                48.2
+              ]
+            },
+            "5": {
+              "hits": 262,
+              "observedPct": 32.31,
+              "boundsPct": [
+                30.36,
+                36.38
+              ]
+            },
+            "10": {
+              "hits": 138,
+              "observedPct": 17.02,
+              "boundsPct": [
+                15.99,
+                22.02
+              ]
+            },
+            "20": {
+              "hits": 46,
+              "observedPct": 5.67,
+              "boundsPct": [
+                5.33,
+                11.36
+              ]
+            },
+            "30": {
+              "hits": 18,
+              "observedPct": 2.22,
+              "boundsPct": [
+                2.09,
+                8.11
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 374,
+          "known": 353,
+          "unknown": 21,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 177,
+              "observedPct": 50.14,
+              "boundsPct": [
+                47.33,
+                52.94
+              ]
+            },
+            "5": {
+              "hits": 104,
+              "observedPct": 29.46,
+              "boundsPct": [
+                27.81,
+                33.42
+              ]
+            },
+            "10": {
+              "hits": 49,
+              "observedPct": 13.88,
+              "boundsPct": [
+                13.1,
+                18.72
+              ]
+            },
+            "20": {
+              "hits": 16,
+              "observedPct": 4.53,
+              "boundsPct": [
+                4.28,
+                9.89
+              ]
+            },
+            "30": {
+              "hits": 2,
+              "observedPct": 0.57,
+              "boundsPct": [
+                0.53,
+                6.15
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 863,
+          "initialThreeYearUnknown": 38,
+          "initialThreeYearGrowthWinners": 173,
+          "laterKnown": 172,
+          "laterUnknown": 1,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 63,
+              "observedPct": 36.63,
+              "boundsPct": [
+                36.42,
+                36.99
+              ]
+            },
+            "5": {
+              "hits": 48,
+              "observedPct": 27.91,
+              "boundsPct": [
+                27.75,
+                28.32
+              ]
+            },
+            "10": {
+              "hits": 36,
+              "observedPct": 20.93,
+              "boundsPct": [
+                20.81,
+                21.39
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 374,
+          "initialThreeYearUnknown": 14,
+          "initialThreeYearGrowthWinners": 52,
+          "laterKnown": 52,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 30,
+              "observedPct": 57.69,
+              "boundsPct": [
+                57.69,
+                57.69
+              ]
+            },
+            "5": {
+              "hits": 22,
+              "observedPct": 42.31,
+              "boundsPct": [
+                42.31,
+                42.31
+              ]
+            },
+            "10": {
+              "hits": 10,
+              "observedPct": 19.23,
+              "boundsPct": [
+                19.23,
+                19.23
+              ]
+            }
+          }
+        }
+      }
+    },
+    "activeScreen": {
+      "cohortObservations": 52,
+      "horizons": {
+        "3": {
+          "eligible": 52,
+          "known": 50,
+          "unknown": 2,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 19,
+              "observedPct": 38.0,
+              "boundsPct": [
+                36.54,
+                40.38
+              ]
+            },
+            "5": {
+              "hits": 17,
+              "observedPct": 34.0,
+              "boundsPct": [
+                32.69,
+                36.54
+              ]
+            },
+            "10": {
+              "hits": 10,
+              "observedPct": 20.0,
+              "boundsPct": [
+                19.23,
+                23.08
+              ]
+            },
+            "20": {
+              "hits": 7,
+              "observedPct": 14.0,
+              "boundsPct": [
+                13.46,
+                17.31
+              ]
+            },
+            "30": {
+              "hits": 3,
+              "observedPct": 6.0,
+              "boundsPct": [
+                5.77,
+                9.62
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 52,
+          "known": 47,
+          "unknown": 5,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 18,
+              "observedPct": 38.3,
+              "boundsPct": [
+                34.62,
+                44.23
+              ]
+            },
+            "5": {
+              "hits": 13,
+              "observedPct": 27.66,
+              "boundsPct": [
+                25.0,
+                34.62
+              ]
+            },
+            "10": {
+              "hits": 7,
+              "observedPct": 14.89,
+              "boundsPct": [
+                13.46,
+                23.08
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "observedPct": 6.38,
+              "boundsPct": [
+                5.77,
+                15.38
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                9.62
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 19,
+          "known": 17,
+          "unknown": 2,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 8,
+              "observedPct": 47.06,
+              "boundsPct": [
+                42.11,
+                52.63
+              ]
+            },
+            "5": {
+              "hits": 5,
+              "observedPct": 29.41,
+              "boundsPct": [
+                26.32,
+                36.84
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "observedPct": 17.65,
+              "boundsPct": [
+                15.79,
+                26.32
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                10.53
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                10.53
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 52,
+          "initialThreeYearUnknown": 2,
+          "initialThreeYearGrowthWinners": 10,
+          "laterKnown": 10,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 4,
+              "observedPct": 40.0,
+              "boundsPct": [
+                40.0,
+                40.0
+              ]
+            },
+            "5": {
+              "hits": 3,
+              "observedPct": 30.0,
+              "boundsPct": [
+                30.0,
+                30.0
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "observedPct": 30.0,
+              "boundsPct": [
+                30.0,
+                30.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 19,
+          "initialThreeYearUnknown": 1,
+          "initialThreeYearGrowthWinners": 3,
+          "laterKnown": 3,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 1,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            },
+            "5": {
+              "hits": 1,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "profitLed": {
+      "cohortObservations": 7,
+      "horizons": {
+        "3": {
+          "eligible": 7,
+          "known": 7,
+          "unknown": 0,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 1,
+              "observedPct": 14.29,
+              "boundsPct": [
+                14.29,
+                14.29
+              ]
+            },
+            "5": {
+              "hits": 1,
+              "observedPct": 14.29,
+              "boundsPct": [
+                14.29,
+                14.29
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 7,
+          "known": 7,
+          "unknown": 0,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 3,
+              "observedPct": 42.86,
+              "boundsPct": [
+                42.86,
+                42.86
+              ]
+            },
+            "5": {
+              "hits": 1,
+              "observedPct": 14.29,
+              "boundsPct": [
+                14.29,
+                14.29
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 3,
+          "known": 3,
+          "unknown": 0,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 1,
+              "observedPct": 33.33,
+              "boundsPct": [
+                33.33,
+                33.33
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 7,
+          "initialThreeYearUnknown": 0,
+          "initialThreeYearGrowthWinners": 0,
+          "laterKnown": 0,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 3,
+          "initialThreeYearUnknown": 0,
+          "initialThreeYearGrowthWinners": 0,
+          "laterKnown": 0,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      }
+    },
+    "salesImproving": {
+      "cohortObservations": 21,
+      "horizons": {
+        "3": {
+          "eligible": 21,
+          "known": 20,
+          "unknown": 1,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 5,
+              "observedPct": 25.0,
+              "boundsPct": [
+                23.81,
+                28.57
+              ]
+            },
+            "5": {
+              "hits": 4,
+              "observedPct": 20.0,
+              "boundsPct": [
+                19.05,
+                23.81
+              ]
+            },
+            "10": {
+              "hits": 2,
+              "observedPct": 10.0,
+              "boundsPct": [
+                9.52,
+                14.29
+              ]
+            },
+            "20": {
+              "hits": 1,
+              "observedPct": 5.0,
+              "boundsPct": [
+                4.76,
+                9.52
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                4.76
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 21,
+          "known": 18,
+          "unknown": 3,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 3,
+              "observedPct": 16.67,
+              "boundsPct": [
+                14.29,
+                28.57
+              ]
+            },
+            "5": {
+              "hits": 3,
+              "observedPct": 16.67,
+              "boundsPct": [
+                14.29,
+                28.57
+              ]
+            },
+            "10": {
+              "hits": 1,
+              "observedPct": 5.56,
+              "boundsPct": [
+                4.76,
+                19.05
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                14.29
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                14.29
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 9,
+          "known": 8,
+          "unknown": 1,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 3,
+              "observedPct": 37.5,
+              "boundsPct": [
+                33.33,
+                44.44
+              ]
+            },
+            "5": {
+              "hits": 3,
+              "observedPct": 37.5,
+              "boundsPct": [
+                33.33,
+                44.44
+              ]
+            },
+            "10": {
+              "hits": 1,
+              "observedPct": 12.5,
+              "boundsPct": [
+                11.11,
+                22.22
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                11.11
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                11.11
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 21,
+          "initialThreeYearUnknown": 1,
+          "initialThreeYearGrowthWinners": 2,
+          "laterKnown": 2,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 9,
+          "initialThreeYearUnknown": 0,
+          "initialThreeYearGrowthWinners": 2,
+          "laterKnown": 2,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 1,
+              "observedPct": 50.0,
+              "boundsPct": [
+                50.0,
+                50.0
+              ]
+            },
+            "5": {
+              "hits": 1,
+              "observedPct": 50.0,
+              "boundsPct": [
+                50.0,
+                50.0
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "verified": {
+      "cohortObservations": 24,
+      "horizons": {
+        "3": {
+          "eligible": 24,
+          "known": 23,
+          "unknown": 1,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 13,
+              "observedPct": 56.52,
+              "boundsPct": [
+                54.17,
+                58.33
+              ]
+            },
+            "5": {
+              "hits": 12,
+              "observedPct": 52.17,
+              "boundsPct": [
+                50.0,
+                54.17
+              ]
+            },
+            "10": {
+              "hits": 8,
+              "observedPct": 34.78,
+              "boundsPct": [
+                33.33,
+                37.5
+              ]
+            },
+            "20": {
+              "hits": 6,
+              "observedPct": 26.09,
+              "boundsPct": [
+                25.0,
+                29.17
+              ]
+            },
+            "30": {
+              "hits": 3,
+              "observedPct": 13.04,
+              "boundsPct": [
+                12.5,
+                16.67
+              ]
+            }
+          }
+        },
+        "5": {
+          "eligible": 24,
+          "known": 22,
+          "unknown": 2,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 12,
+              "observedPct": 54.55,
+              "boundsPct": [
+                50.0,
+                58.33
+              ]
+            },
+            "5": {
+              "hits": 9,
+              "observedPct": 40.91,
+              "boundsPct": [
+                37.5,
+                45.83
+              ]
+            },
+            "10": {
+              "hits": 6,
+              "observedPct": 27.27,
+              "boundsPct": [
+                25.0,
+                33.33
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "observedPct": 13.64,
+              "boundsPct": [
+                12.5,
+                20.83
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                8.33
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligible": 7,
+          "known": 6,
+          "unknown": 1,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 4,
+              "observedPct": 66.67,
+              "boundsPct": [
+                57.14,
+                71.43
+              ]
+            },
+            "5": {
+              "hits": 2,
+              "observedPct": 33.33,
+              "boundsPct": [
+                28.57,
+                42.86
+              ]
+            },
+            "10": {
+              "hits": 2,
+              "observedPct": 33.33,
+              "boundsPct": [
+                28.57,
+                42.86
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                14.29
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                14.29
+              ]
+            }
+          }
+        }
+      },
+      "continuedAfterThreeYearSuccess": {
+        "5": {
+          "eligibleInitialCohort": 24,
+          "initialThreeYearUnknown": 1,
+          "initialThreeYearGrowthWinners": 8,
+          "laterKnown": 8,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 4,
+              "observedPct": 50.0,
+              "boundsPct": [
+                50.0,
+                50.0
+              ]
+            },
+            "5": {
+              "hits": 3,
+              "observedPct": 37.5,
+              "boundsPct": [
+                37.5,
+                37.5
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "observedPct": 37.5,
+              "boundsPct": [
+                37.5,
+                37.5
+              ]
+            }
+          }
+        },
+        "10": {
+          "eligibleInitialCohort": 7,
+          "initialThreeYearUnknown": 1,
+          "initialThreeYearGrowthWinners": 1,
+          "laterKnown": 1,
+          "laterUnknown": 0,
+          "growthDuringRemainingYears": {
+            "0": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": 0.0,
+              "boundsPct": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "cohorts": {
+    "2016": {
+      "allPositiveStartingProfit": {
+        "cohortObservations": 374,
+        "horizons": {
+          "3": {
+            "eligible": 374,
+            "known": 360,
+            "unknown": 14,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 134,
+                "observedPct": 37.22,
+                "boundsPct": [
+                  35.83,
+                  39.57
+                ]
+              },
+              "5": {
+                "hits": 100,
+                "observedPct": 27.78,
+                "boundsPct": [
+                  26.74,
+                  30.48
+                ]
+              },
+              "10": {
+                "hits": 52,
+                "observedPct": 14.44,
+                "boundsPct": [
+                  13.9,
+                  17.65
+                ]
+              },
+              "20": {
+                "hits": 21,
+                "observedPct": 5.83,
+                "boundsPct": [
+                  5.61,
+                  9.36
+                ]
+              },
+              "30": {
+                "hits": 10,
+                "observedPct": 2.78,
+                "boundsPct": [
+                  2.67,
+                  6.42
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 374,
+            "known": 352,
+            "unknown": 22,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 168,
+                "observedPct": 47.73,
+                "boundsPct": [
+                  44.92,
+                  50.8
+                ]
+              },
+              "5": {
+                "hits": 120,
+                "observedPct": 34.09,
+                "boundsPct": [
+                  32.09,
+                  37.97
+                ]
+              },
+              "10": {
+                "hits": 61,
+                "observedPct": 17.33,
+                "boundsPct": [
+                  16.31,
+                  22.19
+                ]
+              },
+              "20": {
+                "hits": 23,
+                "observedPct": 6.53,
+                "boundsPct": [
+                  6.15,
+                  12.03
+                ]
+              },
+              "30": {
+                "hits": 9,
+                "observedPct": 2.56,
+                "boundsPct": [
+                  2.41,
+                  8.29
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 374,
+            "known": 353,
+            "unknown": 21,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 177,
+                "observedPct": 50.14,
+                "boundsPct": [
+                  47.33,
+                  52.94
+                ]
+              },
+              "5": {
+                "hits": 104,
+                "observedPct": 29.46,
+                "boundsPct": [
+                  27.81,
+                  33.42
+                ]
+              },
+              "10": {
+                "hits": 49,
+                "observedPct": 13.88,
+                "boundsPct": [
+                  13.1,
+                  18.72
+                ]
+              },
+              "20": {
+                "hits": 16,
+                "observedPct": 4.53,
+                "boundsPct": [
+                  4.28,
+                  9.89
+                ]
+              },
+              "30": {
+                "hits": 2,
+                "observedPct": 0.57,
+                "boundsPct": [
+                  0.53,
+                  6.15
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 374,
+            "initialThreeYearUnknown": 14,
+            "initialThreeYearGrowthWinners": 52,
+            "laterKnown": 52,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 26,
+                "observedPct": 50.0,
+                "boundsPct": [
+                  50.0,
+                  50.0
+                ]
+              },
+              "5": {
+                "hits": 19,
+                "observedPct": 36.54,
+                "boundsPct": [
+                  36.54,
+                  36.54
+                ]
+              },
+              "10": {
+                "hits": 12,
+                "observedPct": 23.08,
+                "boundsPct": [
+                  23.08,
+                  23.08
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 374,
+            "initialThreeYearUnknown": 14,
+            "initialThreeYearGrowthWinners": 52,
+            "laterKnown": 52,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 30,
+                "observedPct": 57.69,
+                "boundsPct": [
+                  57.69,
+                  57.69
+                ]
+              },
+              "5": {
+                "hits": 22,
+                "observedPct": 42.31,
+                "boundsPct": [
+                  42.31,
+                  42.31
+                ]
+              },
+              "10": {
+                "hits": 10,
+                "observedPct": 19.23,
+                "boundsPct": [
+                  19.23,
+                  19.23
+                ]
+              }
+            }
+          }
+        }
+      },
+      "activeScreen": {
+        "cohortObservations": 19,
+        "horizons": {
+          "3": {
+            "eligible": 19,
+            "known": 18,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 8,
+                "observedPct": 44.44,
+                "boundsPct": [
+                  42.11,
+                  47.37
+                ]
+              },
+              "5": {
+                "hits": 7,
+                "observedPct": 38.89,
+                "boundsPct": [
+                  36.84,
+                  42.11
+                ]
+              },
+              "10": {
+                "hits": 3,
+                "observedPct": 16.67,
+                "boundsPct": [
+                  15.79,
+                  21.05
+                ]
+              },
+              "20": {
+                "hits": 1,
+                "observedPct": 5.56,
+                "boundsPct": [
+                  5.26,
+                  10.53
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  5.26
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 19,
+            "known": 17,
+            "unknown": 2,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 8,
+                "observedPct": 47.06,
+                "boundsPct": [
+                  42.11,
+                  52.63
+                ]
+              },
+              "5": {
+                "hits": 7,
+                "observedPct": 41.18,
+                "boundsPct": [
+                  36.84,
+                  47.37
+                ]
+              },
+              "10": {
+                "hits": 2,
+                "observedPct": 11.76,
+                "boundsPct": [
+                  10.53,
+                  21.05
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  10.53
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  10.53
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 19,
+            "known": 17,
+            "unknown": 2,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 8,
+                "observedPct": 47.06,
+                "boundsPct": [
+                  42.11,
+                  52.63
+                ]
+              },
+              "5": {
+                "hits": 5,
+                "observedPct": 29.41,
+                "boundsPct": [
+                  26.32,
+                  36.84
+                ]
+              },
+              "10": {
+                "hits": 3,
+                "observedPct": 17.65,
+                "boundsPct": [
+                  15.79,
+                  26.32
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  10.53
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  10.53
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 19,
+            "initialThreeYearUnknown": 1,
+            "initialThreeYearGrowthWinners": 3,
+            "laterKnown": 3,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 19,
+            "initialThreeYearUnknown": 1,
+            "initialThreeYearGrowthWinners": 3,
+            "laterKnown": 3,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 1,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "5": {
+                "hits": 1,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "profitLed": {
+        "cohortObservations": 3,
+        "horizons": {
+          "3": {
+            "eligible": 3,
+            "known": 3,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 1,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "5": {
+                "hits": 1,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 3,
+            "known": 3,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 1,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "5": {
+                "hits": 1,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 3,
+            "known": 3,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 1,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 3,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 3,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "salesImproving": {
+        "cohortObservations": 9,
+        "horizons": {
+          "3": {
+            "eligible": 9,
+            "known": 9,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 3,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "5": {
+                "hits": 2,
+                "observedPct": 22.22,
+                "boundsPct": [
+                  22.22,
+                  22.22
+                ]
+              },
+              "10": {
+                "hits": 2,
+                "observedPct": 22.22,
+                "boundsPct": [
+                  22.22,
+                  22.22
+                ]
+              },
+              "20": {
+                "hits": 1,
+                "observedPct": 11.11,
+                "boundsPct": [
+                  11.11,
+                  11.11
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 9,
+            "known": 8,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 3,
+                "observedPct": 37.5,
+                "boundsPct": [
+                  33.33,
+                  44.44
+                ]
+              },
+              "5": {
+                "hits": 3,
+                "observedPct": 37.5,
+                "boundsPct": [
+                  33.33,
+                  44.44
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 12.5,
+                "boundsPct": [
+                  11.11,
+                  22.22
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  11.11
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  11.11
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 9,
+            "known": 8,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 3,
+                "observedPct": 37.5,
+                "boundsPct": [
+                  33.33,
+                  44.44
+                ]
+              },
+              "5": {
+                "hits": 3,
+                "observedPct": 37.5,
+                "boundsPct": [
+                  33.33,
+                  44.44
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 12.5,
+                "boundsPct": [
+                  11.11,
+                  22.22
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  11.11
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  11.11
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 9,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 2,
+            "laterKnown": 2,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 9,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 2,
+            "laterKnown": 2,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 1,
+                "observedPct": 50.0,
+                "boundsPct": [
+                  50.0,
+                  50.0
+                ]
+              },
+              "5": {
+                "hits": 1,
+                "observedPct": 50.0,
+                "boundsPct": [
+                  50.0,
+                  50.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "verified": {
+        "cohortObservations": 7,
+        "horizons": {
+          "3": {
+            "eligible": 7,
+            "known": 6,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 4,
+                "observedPct": 66.67,
+                "boundsPct": [
+                  57.14,
+                  71.43
+                ]
+              },
+              "5": {
+                "hits": 4,
+                "observedPct": 66.67,
+                "boundsPct": [
+                  57.14,
+                  71.43
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 16.67,
+                "boundsPct": [
+                  14.29,
+                  28.57
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  14.29
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  14.29
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 7,
+            "known": 6,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 4,
+                "observedPct": 66.67,
+                "boundsPct": [
+                  57.14,
+                  71.43
+                ]
+              },
+              "5": {
+                "hits": 3,
+                "observedPct": 50.0,
+                "boundsPct": [
+                  42.86,
+                  57.14
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 16.67,
+                "boundsPct": [
+                  14.29,
+                  28.57
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  14.29
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  14.29
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 7,
+            "known": 6,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 4,
+                "observedPct": 66.67,
+                "boundsPct": [
+                  57.14,
+                  71.43
+                ]
+              },
+              "5": {
+                "hits": 2,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  28.57,
+                  42.86
+                ]
+              },
+              "10": {
+                "hits": 2,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  28.57,
+                  42.86
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  14.29
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  14.29
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 7,
+            "initialThreeYearUnknown": 1,
+            "initialThreeYearGrowthWinners": 1,
+            "laterKnown": 1,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 7,
+            "initialThreeYearUnknown": 1,
+            "initialThreeYearGrowthWinners": 1,
+            "laterKnown": 1,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "2019": {
+      "allPositiveStartingProfit": {
+        "cohortObservations": 371,
+        "horizons": {
+          "3": {
+            "eligible": 371,
+            "known": 354,
+            "unknown": 17,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 216,
+                "observedPct": 61.02,
+                "boundsPct": [
+                  58.22,
+                  62.8
+                ]
+              },
+              "5": {
+                "hits": 171,
+                "observedPct": 48.31,
+                "boundsPct": [
+                  46.09,
+                  50.67
+                ]
+              },
+              "10": {
+                "hits": 119,
+                "observedPct": 33.62,
+                "boundsPct": [
+                  32.08,
+                  36.66
+                ]
+              },
+              "20": {
+                "hits": 50,
+                "observedPct": 14.12,
+                "boundsPct": [
+                  13.48,
+                  18.06
+                ]
+              },
+              "30": {
+                "hits": 19,
+                "observedPct": 5.37,
+                "boundsPct": [
+                  5.12,
+                  9.7
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 371,
+            "known": 347,
+            "unknown": 24,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 172,
+                "observedPct": 49.57,
+                "boundsPct": [
+                  46.36,
+                  52.83
+                ]
+              },
+              "5": {
+                "hits": 123,
+                "observedPct": 35.45,
+                "boundsPct": [
+                  33.15,
+                  39.62
+                ]
+              },
+              "10": {
+                "hits": 62,
+                "observedPct": 17.87,
+                "boundsPct": [
+                  16.71,
+                  23.18
+                ]
+              },
+              "20": {
+                "hits": 17,
+                "observedPct": 4.9,
+                "boundsPct": [
+                  4.58,
+                  11.05
+                ]
+              },
+              "30": {
+                "hits": 5,
+                "observedPct": 1.44,
+                "boundsPct": [
+                  1.35,
+                  7.82
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 371,
+            "initialThreeYearUnknown": 17,
+            "initialThreeYearGrowthWinners": 119,
+            "laterKnown": 118,
+            "laterUnknown": 1,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 28,
+                "observedPct": 23.73,
+                "boundsPct": [
+                  23.53,
+                  24.37
+                ]
+              },
+              "5": {
+                "hits": 19,
+                "observedPct": 16.1,
+                "boundsPct": [
+                  15.97,
+                  16.81
+                ]
+              },
+              "10": {
+                "hits": 14,
+                "observedPct": 11.86,
+                "boundsPct": [
+                  11.76,
+                  12.61
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "activeScreen": {
+        "cohortObservations": 19,
+        "horizons": {
+          "3": {
+            "eligible": 19,
+            "known": 18,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 12,
+                "observedPct": 66.67,
+                "boundsPct": [
+                  63.16,
+                  68.42
+                ]
+              },
+              "5": {
+                "hits": 11,
+                "observedPct": 61.11,
+                "boundsPct": [
+                  57.89,
+                  63.16
+                ]
+              },
+              "10": {
+                "hits": 8,
+                "observedPct": 44.44,
+                "boundsPct": [
+                  42.11,
+                  47.37
+                ]
+              },
+              "20": {
+                "hits": 6,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  31.58,
+                  36.84
+                ]
+              },
+              "30": {
+                "hits": 3,
+                "observedPct": 16.67,
+                "boundsPct": [
+                  15.79,
+                  21.05
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 19,
+            "known": 16,
+            "unknown": 3,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 9,
+                "observedPct": 56.25,
+                "boundsPct": [
+                  47.37,
+                  63.16
+                ]
+              },
+              "5": {
+                "hits": 8,
+                "observedPct": 50.0,
+                "boundsPct": [
+                  42.11,
+                  57.89
+                ]
+              },
+              "10": {
+                "hits": 7,
+                "observedPct": 43.75,
+                "boundsPct": [
+                  36.84,
+                  52.63
+                ]
+              },
+              "20": {
+                "hits": 3,
+                "observedPct": 18.75,
+                "boundsPct": [
+                  15.79,
+                  31.58
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  15.79
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 19,
+            "initialThreeYearUnknown": 1,
+            "initialThreeYearGrowthWinners": 8,
+            "laterKnown": 8,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 4,
+                "observedPct": 50.0,
+                "boundsPct": [
+                  50.0,
+                  50.0
+                ]
+              },
+              "5": {
+                "hits": 3,
+                "observedPct": 37.5,
+                "boundsPct": [
+                  37.5,
+                  37.5
+                ]
+              },
+              "10": {
+                "hits": 3,
+                "observedPct": 37.5,
+                "boundsPct": [
+                  37.5,
+                  37.5
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "profitLed": {
+        "cohortObservations": 1,
+        "horizons": {
+          "3": {
+            "eligible": 1,
+            "known": 1,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 1,
+            "known": 1,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 1,
+                "observedPct": 100.0,
+                "boundsPct": [
+                  100.0,
+                  100.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 1,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "salesImproving": {
+        "cohortObservations": 6,
+        "horizons": {
+          "3": {
+            "eligible": 6,
+            "known": 5,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 2,
+                "observedPct": 40.0,
+                "boundsPct": [
+                  33.33,
+                  50.0
+                ]
+              },
+              "5": {
+                "hits": 2,
+                "observedPct": 40.0,
+                "boundsPct": [
+                  33.33,
+                  50.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  16.67
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  16.67
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  16.67
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 6,
+            "known": 4,
+            "unknown": 2,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 1,
+                "observedPct": 25.0,
+                "boundsPct": [
+                  16.67,
+                  50.0
+                ]
+              },
+              "5": {
+                "hits": 1,
+                "observedPct": 25.0,
+                "boundsPct": [
+                  16.67,
+                  50.0
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 25.0,
+                "boundsPct": [
+                  16.67,
+                  50.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  33.33
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  33.33
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 6,
+            "initialThreeYearUnknown": 1,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "verified": {
+        "cohortObservations": 12,
+        "horizons": {
+          "3": {
+            "eligible": 12,
+            "known": 12,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 10,
+                "observedPct": 83.33,
+                "boundsPct": [
+                  83.33,
+                  83.33
+                ]
+              },
+              "5": {
+                "hits": 9,
+                "observedPct": 75.0,
+                "boundsPct": [
+                  75.0,
+                  75.0
+                ]
+              },
+              "10": {
+                "hits": 8,
+                "observedPct": 66.67,
+                "boundsPct": [
+                  66.67,
+                  66.67
+                ]
+              },
+              "20": {
+                "hits": 6,
+                "observedPct": 50.0,
+                "boundsPct": [
+                  50.0,
+                  50.0
+                ]
+              },
+              "30": {
+                "hits": 3,
+                "observedPct": 25.0,
+                "boundsPct": [
+                  25.0,
+                  25.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 12,
+            "known": 11,
+            "unknown": 1,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 7,
+                "observedPct": 63.64,
+                "boundsPct": [
+                  58.33,
+                  66.67
+                ]
+              },
+              "5": {
+                "hits": 7,
+                "observedPct": 63.64,
+                "boundsPct": [
+                  58.33,
+                  66.67
+                ]
+              },
+              "10": {
+                "hits": 6,
+                "observedPct": 54.55,
+                "boundsPct": [
+                  50.0,
+                  58.33
+                ]
+              },
+              "20": {
+                "hits": 3,
+                "observedPct": 27.27,
+                "boundsPct": [
+                  25.0,
+                  33.33
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  8.33
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 12,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 8,
+            "laterKnown": 8,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 4,
+                "observedPct": 50.0,
+                "boundsPct": [
+                  50.0,
+                  50.0
+                ]
+              },
+              "5": {
+                "hits": 3,
+                "observedPct": 37.5,
+                "boundsPct": [
+                  37.5,
+                  37.5
+                ]
+              },
+              "10": {
+                "hits": 3,
+                "observedPct": 37.5,
+                "boundsPct": [
+                  37.5,
+                  37.5
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "2021": {
+      "allPositiveStartingProfit": {
+        "cohortObservations": 375,
+        "horizons": {
+          "3": {
+            "eligible": 375,
+            "known": 356,
+            "unknown": 19,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 137,
+                "observedPct": 38.48,
+                "boundsPct": [
+                  36.53,
+                  41.6
+                ]
+              },
+              "5": {
+                "hits": 102,
+                "observedPct": 28.65,
+                "boundsPct": [
+                  27.2,
+                  32.27
+                ]
+              },
+              "10": {
+                "hits": 67,
+                "observedPct": 18.82,
+                "boundsPct": [
+                  17.87,
+                  22.93
+                ]
+              },
+              "20": {
+                "hits": 18,
+                "observedPct": 5.06,
+                "boundsPct": [
+                  4.8,
+                  9.87
+                ]
+              },
+              "30": {
+                "hits": 10,
+                "observedPct": 2.81,
+                "boundsPct": [
+                  2.67,
+                  7.73
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 375,
+            "known": 357,
+            "unknown": 18,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 151,
+                "observedPct": 42.3,
+                "boundsPct": [
+                  40.27,
+                  45.07
+                ]
+              },
+              "5": {
+                "hits": 112,
+                "observedPct": 31.37,
+                "boundsPct": [
+                  29.87,
+                  34.67
+                ]
+              },
+              "10": {
+                "hits": 70,
+                "observedPct": 19.61,
+                "boundsPct": [
+                  18.67,
+                  23.47
+                ]
+              },
+              "20": {
+                "hits": 20,
+                "observedPct": 5.6,
+                "boundsPct": [
+                  5.33,
+                  10.13
+                ]
+              },
+              "30": {
+                "hits": 8,
+                "observedPct": 2.24,
+                "boundsPct": [
+                  2.13,
+                  6.93
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 375,
+            "initialThreeYearUnknown": 19,
+            "initialThreeYearGrowthWinners": 67,
+            "laterKnown": 67,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 34,
+                "observedPct": 50.75,
+                "boundsPct": [
+                  50.75,
+                  50.75
+                ]
+              },
+              "5": {
+                "hits": 27,
+                "observedPct": 40.3,
+                "boundsPct": [
+                  40.3,
+                  40.3
+                ]
+              },
+              "10": {
+                "hits": 22,
+                "observedPct": 32.84,
+                "boundsPct": [
+                  32.84,
+                  32.84
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "activeScreen": {
+        "cohortObservations": 26,
+        "horizons": {
+          "3": {
+            "eligible": 26,
+            "known": 26,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 3,
+                "observedPct": 11.54,
+                "boundsPct": [
+                  11.54,
+                  11.54
+                ]
+              },
+              "5": {
+                "hits": 3,
+                "observedPct": 11.54,
+                "boundsPct": [
+                  11.54,
+                  11.54
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 3.85,
+                "boundsPct": [
+                  3.85,
+                  3.85
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 26,
+            "known": 26,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 6,
+                "observedPct": 23.08,
+                "boundsPct": [
+                  23.08,
+                  23.08
+                ]
+              },
+              "5": {
+                "hits": 2,
+                "observedPct": 7.69,
+                "boundsPct": [
+                  7.69,
+                  7.69
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 3.85,
+                "boundsPct": [
+                  3.85,
+                  3.85
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 26,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 1,
+            "laterKnown": 1,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "profitLed": {
+        "cohortObservations": 3,
+        "horizons": {
+          "3": {
+            "eligible": 3,
+            "known": 3,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 3,
+            "known": 3,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 1,
+                "observedPct": 33.33,
+                "boundsPct": [
+                  33.33,
+                  33.33
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 3,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "salesImproving": {
+        "cohortObservations": 11,
+        "horizons": {
+          "3": {
+            "eligible": 11,
+            "known": 11,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 2,
+                "observedPct": 18.18,
+                "boundsPct": [
+                  18.18,
+                  18.18
+                ]
+              },
+              "5": {
+                "hits": 2,
+                "observedPct": 18.18,
+                "boundsPct": [
+                  18.18,
+                  18.18
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 9.09,
+                "boundsPct": [
+                  9.09,
+                  9.09
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 11,
+            "known": 11,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 11,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 1,
+            "laterKnown": 1,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      },
+      "verified": {
+        "cohortObservations": 12,
+        "horizons": {
+          "3": {
+            "eligible": 12,
+            "known": 12,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 1,
+                "observedPct": 8.33,
+                "boundsPct": [
+                  8.33,
+                  8.33
+                ]
+              },
+              "5": {
+                "hits": 1,
+                "observedPct": 8.33,
+                "boundsPct": [
+                  8.33,
+                  8.33
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "5": {
+            "eligible": 12,
+            "known": 12,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 5,
+                "observedPct": 41.67,
+                "boundsPct": [
+                  41.67,
+                  41.67
+                ]
+              },
+              "5": {
+                "hits": 2,
+                "observedPct": 16.67,
+                "boundsPct": [
+                  16.67,
+                  16.67
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "observedPct": 8.33,
+                "boundsPct": [
+                  8.33,
+                  8.33
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": 0.0,
+                "boundsPct": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligible": 0,
+            "known": 0,
+            "unknown": 0,
+            "jointAnnualGrowthThresholdsPct": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "20": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "30": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        },
+        "continuedAfterThreeYearSuccess": {
+          "5": {
+            "eligibleInitialCohort": 12,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "10": {
+            "eligibleInitialCohort": 0,
+            "initialThreeYearUnknown": 0,
+            "initialThreeYearGrowthWinners": 0,
+            "laterKnown": 0,
+            "laterUnknown": 0,
+            "growthDuringRemainingYears": {
+              "0": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "5": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              },
+              "10": {
+                "hits": 0,
+                "observedPct": null,
+                "boundsPct": [
+                  null,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricedIssuerPeerCoverage": {
+    "sameArchivedIndustryMarketScopeRevenueWithinFactorTwo": {
+      "005690": {
+        "name": "\ud30c\ubbf8\uc140",
+        "receipt": "20261112000058",
+        "scope": "OFS",
+        "industryLabel": "\uc804\uc790\ubd80\ud488 \uc81c\uc870\uc5c5",
+        "market": "KOSPI",
+        "currentYtdSalesWon": 112638505767,
+        "matchedHistoricalObservations": 0,
+        "reportedGrowthReference": {
+          "eligible": 0,
+          "known": 0,
+          "unknown": 0,
+          "jointAnnualGrowthThresholdsPct": {
+            "0": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "5": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "10": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "20": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            },
+            "30": {
+              "hits": 0,
+              "observedPct": null,
+              "boundsPct": [
+                null,
+                null
+              ]
+            }
+          }
+        },
+        "supportsSpecificTerminalMultiple": false
+      }
+    },
+    "scanAt": "2026-12-17T05:16:09+09:00",
+    "scanAuditSha256": "46acb41a59b7d889e26cba7197810fb06b60de7be9cec0af17ed3d5c162f1e25",
+    "labelsNotIndependentlyHistorical": true
+  }
+}

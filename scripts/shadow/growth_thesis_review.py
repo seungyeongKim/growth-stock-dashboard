@@ -1,10 +1,11 @@
 """Explain a growth hypothesis and reverse the existing valuation scenario without changing it."""
 
-from decimal import Decimal, ROUND_CEILING
+from decimal import Decimal
 import re
 from urllib.parse import parse_qs, urlsplit
 
 import growth_momentum
+import growth_value_scenarios as value_scenarios
 
 
 RECEIPT = re.compile(r"\d{14}")
@@ -18,31 +19,11 @@ def observed_branch(result):
         params = result["assumptions"]
         values = [params[k] for k in ("lowPER", "valueYears", "valueReturnBps", "assumedFeeBpsPerSide")]
         close, base, raw = (result[k] for k in ("closeWon", "valuationBaseWon", "rawReviewCeilingWon"))
-        if not all(type(v) is int for v in (*values, close, base, raw)):
-            return None
         per, years, return_bps, fee_bps = values
-        if not (1 <= per <= 40 and 1 <= years <= 10 and 0 <= return_bps <= 10_000
-                and 0 <= fee_bps < 10_000 and min(close, base, raw) > 0):
+        if type(raw) is not int or raw <= 0:
             return None
-        scale = Decimal(10_000)
-        hurdle, fee = 1 + Decimal(return_bps)/scale, Decimal(fee_bps)/scale
-        computed = []
-        # Solve the existing value equation for terminal earnings at today's close.
-        for branch in result["scenarioBranches"]:
-            shares, cash = branch["shares"], branch["grossCashStressWon"]
-            if not all(type(v) is int for v in (shares, cash)) or shares <= 0 or cash < 0:
-                return None
-            required = (Decimal(close) * shares * (1+fee)/(1-fee) + cash) * hurdle**years / per
-            computed.append((required, shares))
-        total, shares = max(computed)
-        eps = total / shares
-        growth = ((total / base)**(Decimal(1)/years) - 1) * scale
-        required_growth = int(growth.to_integral_value(rounding=ROUND_CEILING))
-        required_eps = int(eps.to_integral_value(rounding=ROUND_CEILING))
-        if not (0 < required_eps <= 2**53-1 and abs(required_growth) <= 2**53-1):
-            return None
-        return {"terminalEpsWon": required_eps, "annualGrowthBps": required_growth, "years": years,
-                "multiple": per, "returnBps": return_bps}
+        required = value_scenarios.required_at_multiple(close, base, per, years, return_bps, fee_bps, result["scenarioBranches"])
+        return {k: required[k] for k in ("terminalEpsWon", "annualGrowthBps", "years", "multiple", "returnBps")} if required else None
     except (KeyError, ValueError, TypeError, ArithmeticError):
         return None
 

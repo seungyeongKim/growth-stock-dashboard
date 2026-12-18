@@ -155,7 +155,64 @@
       receipt: t.recentReceipt };
   }
 
-  function renderThesis(detail, t) {
+  function scenarioEvidenceLines(report) {
+    if (!report || report.schema !== 1 || report.basis !== "reviewedConditionalValueOnly" || report.executionEnabled !== false ||
+        report.changesValuation !== false || report.futureGrowthForecastVerified !== false ||
+        report.terminalGrossBeforeImmediateCashStress !== true || report.cashStressInPresentValue !== true ||
+        ![report.closeWon, report.valuationBaseWon, report.reviewCeilingWon, report.reviewedUpperPresentValueWon, report.years].every(positive) ||
+        !Number.isSafeInteger(report.returnBps) || report.returnBps < 0 || !Number.isSafeInteger(report.modelGrowthLimitBps) ||
+        !Array.isArray(report.reviewedGrowthRangeBps) || report.reviewedGrowthRangeBps.length !== 2 ||
+        !report.reviewedGrowthRangeBps.every(Number.isSafeInteger) || !Array.isArray(report.scenarios) ||
+        !report.scenarios.length || report.scenarios.length > 4 || !Array.isArray(report.requiredGrowthAtClose) ||
+        !report.requiredGrowthAtClose.length || report.requiredGrowthAtClose.length > 2 ||
+        [...report.scenarios, ...report.requiredGrowthAtClose].some(v => !v || typeof v !== "object")) return [];
+    const [low, high] = report.reviewedGrowthRangeBps;
+    if (low > high || report.reviewCeilingWon > report.reviewedUpperPresentValueWon) return [];
+    const expected = report.closeWon <= report.reviewCeilingWon ? "withinReviewCeiling" :
+      report.closeWon > report.reviewedUpperPresentValueWon ? "aboveReviewedUpperPresentValue" : "betweenReviewedPresentValues";
+    if (expected !== report.pricePosition) return [];
+    const amount = n => `${won.format(n)}원`;
+    const interval = (a, b) => a === b ? amount(a) : `${amount(a)}~${amount(b)}`;
+    const eok = n => `${(n / 1e8).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}억원`;
+    const valueOk = n => Number.isSafeInteger(n) && n >= 0;
+    const line = s => [s.terminalGrossPerShareMinWon, s.terminalGrossPerShareMaxWon, s.presentReviewValueMinWon, s.presentReviewValueMaxWon].every(valueOk) &&
+      s.terminalGrossPerShareMinWon <= s.terminalGrossPerShareMaxWon && s.presentReviewValueMinWon <= s.presentReviewValueMaxWon &&
+      positive(s.exitMultiple) && [low, high].includes(s.growthBps) && positive(s.terminalBaseEarningsWon);
+    const exits = new Set(report.scenarios.map(s => s.exitMultiple));
+    const combinations = new Set(report.scenarios.map(s => `${s.growthBps}:${s.exitMultiple}`));
+    if (!report.scenarios.every(line) || ![...exits].every(positive) || exits.size > 2 || high > report.modelGrowthLimitBps ||
+        report.scenarios.length !== new Set([low, high]).size * exits.size || combinations.size !== report.scenarios.length ||
+        report.requiredGrowthAtClose.length !== exits.size || new Set(report.requiredGrowthAtClose.map(r => r.multiple)).size !== exits.size ||
+        Math.max(...report.scenarios.map(s => s.presentReviewValueMaxWon)) !== report.reviewedUpperPresentValueWon ||
+        report.reviewCeilingWon > Math.min(...report.scenarios.map(s => s.presentReviewValueMinWon))) return [];
+    const lines = [`가치 계산 기준이익 ${eok(report.valuationBaseWon)} · 요구 수익률 연 ${report.returnBps/100}% · 검토 성장 가정 연 ${low/100}%~${high/100}%`];
+    for (const s of report.scenarios) {
+      lines.push(`성장 ${s.growthBps/100}% · 종료 ${s.exitMultiple}배: ${report.years}년 뒤 조건부 주당 ${interval(s.terminalGrossPerShareMinWon, s.terminalGrossPerShareMaxWon)} (즉시 상환 스트레스 전), 현재 평가 ${interval(s.presentReviewValueMinWon, s.presentReviewValueMaxWon)}`);
+    }
+    for (const r of report.requiredGrowthAtClose) {
+      const relation = r.annualGrowthBps > high ? "aboveReviewedGrowth" : r.annualGrowthBps <= low ? "atOrBelowLowGrowth" : "withinReviewedGrowth";
+      if (!exits.has(r.multiple) || !positive(r.terminalBaseEarningsWon) || !positive(r.terminalEpsWon) ||
+          !Number.isSafeInteger(r.annualGrowthBps) || r.years !== report.years || r.returnBps !== report.returnBps ||
+          r.growthVsReviewedRange !== relation || r.aboveModelGrowthLimit !== (r.annualGrowthBps > report.modelGrowthLimitBps)) return [];
+      lines.push(`종가 ${amount(report.closeWon)}를 정당화하려면 종료 ${r.multiple}배에서 ${report.years}년 뒤 기준이익 ${eok(r.terminalBaseEarningsWon)}, 연 ${r.annualGrowthBps/100}% 성장 필요${relation === "aboveReviewedGrowth" ? " · 검토 가정 초과" : ""}${r.aboveModelGrowthLimit ? ` · 현 모델 성장 한도(${report.modelGrowthLimitBps/100}%) 초과` : ""}`);
+    }
+    lines.push("현재 평가는 요구 수익률·거래비용·상환 스트레스를 반영한 값이며, 미래 주가나 확정 성장 전망이 아닙니다.");
+    return lines;
+  }
+
+  function renderValueScenarios(detail, report) {
+    const lines = scenarioEvidenceLines(report);
+    if (!lines.length) return false;
+    const group = el("details", null, "detail-group");
+    group.append(el("summary", "미래 가치와 현재 가격의 요구 성장"));
+    const list = el("ul", null, "detail-group-body");
+    for (const line of lines) list.append(el("li", line));
+    group.append(list);
+    detail.append(group);
+    return true;
+  }
+
+  function renderThesis(detail, t, hasScenarios = false) {
     if (!t) return;
     detail.append(el("p", "성장 가설 검토", "review-strong"));
     if (t.evidenceStatus === "observed") {
@@ -182,6 +239,7 @@
       detail.append(p);
     }
     const p = t.priceRequirement;
+    if (hasScenarios) return;
     if (p) {
       detail.append(el("p", `현재 종가가 요구하는 실적: ${p.years}년 뒤 주당 기준이익 ${price(p.terminalEpsWon)} · 연 ${(p.annualGrowthBps/100).toFixed(1)}% 성장`),
         el("p", `종료 이익배수 ${p.multiple}배 · 요구 수익률 연 ${p.returnBps/100}% 가정 (시장 전망치 아님)`));
@@ -491,7 +549,7 @@
       detail.append(el("p", `정규장 종가 ${price(r.closeWon)}`));
     }
     renderEvidence(detail, r);
-    renderThesis(detail, r.thesisReview);
+    renderThesis(detail, r.thesisReview, renderValueScenarios(detail, r.valuationScenarios));
     if (r.recheck) {
       const item = r.recheck;
       detail.append(el("p", `자동 재검토 ${item.checkedOn} · ${recheckTriggers[item.trigger]} · ${recheckOutcomes[item.outcome]}`));
@@ -633,7 +691,7 @@
     return { active, text: `${row.name} · ${label}${close}${value}` };
   }
 
-  function renderWatchDetail(target, row, session, includeSummary = true) {
+  function renderWatchDetail(target, row, session, includeSummary = true, includeScenarios = true) {
     const summary = watchSummary(row, session);
     if (includeSummary) target.append(el("p", summary.text));
     if (/^\d{4}-\d{2}-\d{2}$/.test(row.lastApproved?.asOf || "")) {
@@ -642,6 +700,7 @@
     if (summary.active && positive(row.currentImprovementScenarioWon)) {
       target.append(el("p", `개선 시나리오 ${price(row.currentImprovementScenarioWon)}`));
     }
+    if (summary.active && includeScenarios) renderValueScenarios(target, row.currentValuationScenarios);
     const change = row.lastValueChange;
     if (positive(change?.previousCeilingWon) && positive(change.newCeilingWon) && /^\d{4}-\d{2}-\d{2}$/.test(change.asOf)) {
       target.append(el("p", `${change.asOf} 마지막 상한 변경 ${price(change.previousCeilingWon)} → ${price(change.newCeilingWon)}`));
@@ -940,7 +999,7 @@
     panel.append(el("summary", summary));
     const body = el("div", null, "detail-group-body");
     body.append(el("p", timeLabel(), "review-time"));
-    if (watch) renderWatchDetail(body, watch, current.asOf);
+    if (watch) renderWatchDetail(body, watch, current.asOf, true, !(active && scenarioEvidenceLines(r?.valuationScenarios).length));
     if (r && (!watch || active || r.status !== "calculated")) fill(body, r);
     else if (current && !watch) body.append(el("p", "일일 정밀 검토 목록에 포함되지 않아 가격을 산정하지 않았습니다."));
     panel.append(body);
@@ -978,7 +1037,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();

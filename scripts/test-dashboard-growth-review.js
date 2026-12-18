@@ -4,10 +4,29 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("conditional value shows terminal and present values separately and flags unsupported required growth", () => {
+  const s = (growthBps, exitMultiple, terminal, present) => ({growthBps, exitMultiple, terminalBaseEarningsWon: 200000000,
+    terminalGrossPerShareMinWon: terminal, terminalGrossPerShareMaxWon: terminal, presentReviewValueMinWon: present, presentReviewValueMaxWon: present});
+  const r = (multiple, annualGrowthBps) => ({multiple, annualGrowthBps, terminalBaseEarningsWon: 600000000, terminalEpsWon: 1000,
+    years: 3, returnBps: 1200, growthVsReviewedRange: "aboveReviewedGrowth", aboveModelGrowthLimit: true});
+  const report = {schema: 1, basis: "reviewedConditionalValueOnly", executionEnabled: false, changesValuation: false,
+    futureGrowthForecastVerified: false, terminalGrossBeforeImmediateCashStress: true, cashStressInPresentValue: true,
+    closeWon: 9430, valuationBaseWon: 17314125458, reviewCeilingWon: 2400, reviewedUpperPresentValueWon: 3527,
+    years: 3, returnBps: 1200, modelGrowthLimitBps: 3000, reviewedGrowthRangeBps: [0, 500], pricePosition: "aboveReviewedUpperPresentValue",
+    scenarios: [s(0,12,3442,2438), s(0,15,4303,3047), s(500,12,3985,2822), s(500,15,4981,3527)], requiredGrowthAtClose: [r(12,5698),r(15,4572)]};
+  const lines = scenarioEvidenceLines(report);
+  assert.match(lines[1], /3년 뒤 조건부 주당 3,442원.*현재 평가 2,438원/);
+  assert.match(lines[5], /연 56.98% 성장 필요.*검토 가정 초과.*한도\(30%\) 초과/);
+  assert.match(lines[6], /연 45.72% 성장 필요/);
+  assert.equal(scenarioEvidenceLines({...report, futureGrowthForecastVerified: true}).length, 0);
+  assert.equal(scenarioEvidenceLines({...report, reviewedUpperPresentValueWon: 3528}).length, 0);
+  assert.equal(scenarioEvidenceLines({...report, scenarios: [null]}).length, 0);
+});
 
 test("quarter momentum shows reported slowing without projecting value", () => {
   const report = { schema: 1, basis: "reconciledReportedQuarterAndCumulativeApi", usedForValuation: false,

@@ -57,10 +57,12 @@ class PublishReview(unittest.TestCase):
             second = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan, previous=first)
             result = second["companies"][fresh]
             self.assertEqual(result["status"], "calculated")
+            self.assertEqual(result["valuationScenarios"]["basis"], "reviewedConditionalValueOnly")
             self.assertTrue(result["discovery"]["automaticReview"]["checks"]["originals"])
             self.assertEqual(result["discovery"]["manifestCoverage"]["automaticallyResolvedCount"], 90)
             self.assertFalse(second["executionEnabled"])
             self.assertEqual(second["valuationWatch"]["records"][fresh]["state"], "recalculated")
+            self.assertEqual(second["valuationWatch"]["records"][fresh]["currentValuationScenarios"]["closeWon"], result["closeWon"])
             self.assertEqual(second["valuationWatch"]["records"][fresh]["latestCashAnalysis"]["cashTrend"]["basis"], "matchedReportedInterimCash")
             clock.now.return_value = OBSERVED + timedelta(days=2)
             third = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=scan_fixture([]), previous=second)
