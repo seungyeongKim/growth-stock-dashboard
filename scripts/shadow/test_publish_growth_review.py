@@ -4,8 +4,9 @@ import unittest
 from unittest.mock import patch
 
 from test_growth_review_prices import fixture
-from test_build_growth_paper_evidence import bundle, OBSERVED, CODE, PERIOD, original
-from test_growth_discovery_review import scan as scan_fixture
+from test_growth_auto_review import official_fixture
+from test_build_growth_paper_evidence import OBSERVED, CODE, PERIOD, original
+from test_growth_discovery_review import scan as scan_fixture, bundle
 from test_run_growth_paper import POLICY
 
 
@@ -13,6 +14,50 @@ publisher = importlib.import_module("publish-growth-review")
 
 
 class PublishReview(unittest.TestCase):
+    def test_fresh_candidate_revisits_full_document_and_prices_without_registry_approval(self):
+        _, _, facts, reviewed = fixture()
+        facts["scope"] = "CFS"
+        facts["reportedShares"]["commonIssuedShares"] = 1200
+        for period, proof in reviewed["cashEvidence"].items():
+            facts[period].update({k: proof[k] for k in publisher.review.CASH_FIELDS})
+        facts["directPrior"] = facts["prior"].copy()
+        risk = "<TABLE>" + "".join(
+            f"<TR><TD>유형자산처분이익</TD><TD>0.{i*'0'}원</TD></TR>" for i in range(1, 31)) + "</TABLE>"
+        fresh = "123458"
+        raw = official_fixture(facts, risk=risk)
+        row = {"metrics": {k: facts[k] for k in ("scope", "annualReceipt", "recentReceipt")},
+               "financialStatus": "financialPass", "track": "verified"}
+        roster = {"KOSPI": {CODE: {"code": CODE, "market": "KOSPI", "name": "Pinned"}},
+                  "KOSDAQ": {fresh: {"code": fresh, "market": "KOSDAQ", "name": "New"}}}
+        docket = {CODE: {"name": "Pinned", "status": "hold", "finding": "Existing hold"}}
+        new_scan = scan_fixture([(int(fresh), True)])
+        mark = {"priceWon": 8000, "listedSharesAtClose": 1200}
+        with (patch.object(publisher, "datetime") as clock, patch.dict(publisher.os.environ, {"DART_API_KEY": "test"}),
+              patch.object(publisher.scan, "try_kind", return_value=roster),
+              patch.object(publisher.scan, "market_prices", return_value={}),
+              patch.object(publisher.scan, "period_plan", return_value=(PERIOD["annual"], PERIOD["interim"])),
+              patch.object(publisher.scan, "dart_codes", return_value={CODE: "01234567", fresh: "01234568"}),
+              patch.object(publisher.scan, "fetch_financials", return_value={fresh: {}}),
+              patch.object(publisher.paper.shadow, "metrics", return_value=(row, None)),
+              patch.object(publisher.market, "inspect", return_value=mark),
+              patch.object(publisher.market, "valid", return_value=True),
+              patch.object(publisher.filings, "collect_raw", return_value={fresh: raw}),
+              patch.object(publisher.filings, "reconcile", return_value=facts),
+              patch.object(publisher.rechecks, "notices", return_value={}),
+              patch.object(publisher.paper, "run", side_effect=AssertionError("orders stay disabled"))):
+            clock.now.return_value = OBSERVED
+            first = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan)
+            self.assertEqual(first["companies"][fresh]["status"], "held")
+            self.assertEqual(first["holdRechecks"]["queue"][fresh]["nextCheckOn"],
+                             (OBSERVED.date() + timedelta(days=1)).isoformat())
+            clock.now.return_value = OBSERVED + timedelta(days=1)
+            second = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan, previous=first)
+            result = second["companies"][fresh]
+            self.assertEqual(result["status"], "calculated")
+            self.assertTrue(result["discovery"]["automaticReview"]["checks"]["originals"])
+            self.assertEqual(result["discovery"]["manifestCoverage"]["automaticallyResolvedCount"], 90)
+            self.assertFalse(second["executionEnabled"])
+
     def test_daily_run_isolated_and_rechecks_regular_prices_and_filings(self):
         _, _, facts, reviewed = fixture()
         second = "123457"
@@ -180,7 +225,7 @@ class PublishReview(unittest.TestCase):
         note_evidence = result["companies"][fresh]["filingEvidenceLedger"]
         self.assertEqual(note_evidence["valuationStatus"], "held")
         self.assertFalse(any(t["state"] == "usedByValuation" for t in note_evidence["topics"].values()))
-        self.assertEqual(len(result["companies"][fresh]["discovery"]["originalReceipts"]), 2)
+        self.assertEqual(len(result["companies"][fresh]["discovery"]["originalReceipts"]), 3)
         self.assertNotIn("reviewCeilingWon", result["companies"][fresh])
         self.assertEqual(result["companies"][fresh]["thesisReview"]["evidenceStatus"], "observed")
         self.assertNotIn("priceRequirement", result["companies"][fresh]["thesisReview"])

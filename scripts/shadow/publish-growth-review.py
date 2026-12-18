@@ -240,7 +240,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                   rows[c]["financialStatus"] == "financialPass" and rows[c].get("track") in policy["entryTracks"]]
     pinned_due = [c for c in due if c in docket and (rows.get(c) or {}).get("metrics")]
     originals_requested = pinned_due + candidates
-    new_raw = filings.collect_raw(rows, originals_requested, period, when, scan, key) if originals_requested else {}
+    new_raw = filings.collect_raw(rows, originals_requested, period, when, scan, key,
+                                  event_progress=note_progress.load(previous)) if originals_requested else {}
     print(json.dumps({"stage": "financialReview", "datedMetrics": sum(bool(r["metrics"]) for r in rows.values()),
                       "fullStatementChecks": len(ready) + len(originals_requested), "screenedQueue": queue["status"],
                       "newSelected": list(selected), "originalFilingChecks": len(originals_requested),
@@ -320,7 +321,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if c in pinned_due and results[c]["status"] == "held":
             continuation = advance_notes(c, capture.get(c), facts)
             # Recheck the evidence while retaining the pre-existing qualitative hold.
-            _, audit = auto_review.build(facts, capture.get(c), quote_basis, when, paper, filings)
+            _, audit = auto_review.build(facts, capture.get(c), quote_basis, when, paper, filings, checkpoint=note_ledger.get(c))
             for k in ("reasonCodes", "nextChecks", "sources"):
                 results[c][k] = list(dict.fromkeys([*results[c].get(k, []), *audit.get(k, [])]))
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, capture.get(c), audit)
@@ -338,13 +339,14 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if facts and facts.get("ttm") and isinstance(facts.get("eventFlags"), list):
             checked.add(c)
         active = row if c in candidates else row | {"financialStatus": "discoveryUnconfirmed"}
-        draft = discovery.filing_draft(active, facts, new_raw.get(c), when, filings)
+        continuation = advance_notes(c, new_raw.get(c), facts)
+        draft = discovery.filing_draft(active, facts, new_raw.get(c), when, filings, checkpoint=note_ledger.get(c))
         drafts[c] = draft
         close = {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")}
         if c in classifications:
             results[c] = discovery.result_for(draft, facts, classifications[c], close, when, policy, paper)
         else:
-            proof, audit = auto_review.build(facts, new_raw.get(c), close, when, paper, filings)
+            proof, audit = auto_review.build(facts, new_raw.get(c), close, when, paper, filings, checkpoint=note_ledger.get(c))
             if proof:
                 results[c] = review.evaluate(facts, proof, close, when, policy, paper)
                 audit["valuationStatus"] = results[c]["status"]
@@ -357,7 +359,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             automatic[c] = audit
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, new_raw.get(c), automatic.get(c))
-        continuation = (results[c]["status"] == "held" and advance_notes(c, new_raw.get(c), facts))
+        continuation = results[c]["status"] == "held" and (continuation or bool(draft["deferredOriginalReceipts"]))
         describe_evidence(c, new_raw.get(c), facts, automatic.get(c))
         attempt = rechecks.record(pending, c, choice, results[c], due.get(c), target.date(), attempted=c in new_raw,
                                   reconciled=bool((facts or {}).get("ttm")),
@@ -439,7 +441,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         out["companies"][c]["discovery"] = {k: v for k, v in selected[c].items() if k != "name"} | {
             k: draft[k] for k in ("statementStatus", "originalReceipts", "missingOriginalReceipts", "deferredOriginalReceipts",
                                    "originalDiagnostics", "topics",
-                                   "documentHashes", "actionableFindingIds")}
+                                   "documentHashes", "actionableFindingIds", "manifestCoverage")}
         out["companies"][c]["discovery"]["stage"] = stage
         capture = new_raw.get(c) or {}
         archives = (capture.get("originalDocuments") or {}) | (capture.get("materialEventDocuments") or {})

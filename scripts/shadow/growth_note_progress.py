@@ -10,16 +10,85 @@ import growth_filing_notes as notes
 
 SCHEMA = 1
 INDEX_VERSION = "dart-note-findings-v1"
+RESOLUTION_VERSION = "explicit-review-v1"
 PAGE_SIZE = 24
+MAX_REVIEWED_FINDINGS = 1500
 KEEP_DAYS = 45
 ISSUER_LIMIT = 40
 RESERVE_ISSUER_LIMIT = 4
 RECEIPT = re.compile(r"[0-9]{14}")
 REVIEW_TOPICS = ("earnings", "scope", "dilution")
+AUTO_RESOLUTIONS = {"explicitZeroReportedLine"}
 
 
 def digest(items):
     return notes.sha(json.dumps(items, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+
+
+def decisions(index, offset):
+    return [{"id": row["id"], "category": row["category"], "block": row["block"],
+             "decision": row["automaticResolution"] if row.get("automaticResolution") in AUTO_RESOLUTIONS
+             else "requiresEvidence"} for row in index[:offset]]
+
+
+def review_index(document, checkpoint, day):
+    """Only current originals and revalidated decisions can clear the index gate."""
+    index = document["actionableIndex"]
+    ids = [item["id"] for item in index]
+    saved = checkpoint or {}
+    offset = saved.get("offset")
+    compatible = (all(saved.get(k) == document[k] for k in ("receipt", "scope", "documentSha256")) and
+                  saved.get("indexVersion") == INDEX_VERSION and saved.get("indexSha256") == digest(ids) and
+                  saved.get("resolutionVersion") == RESOLUTION_VERSION and type(offset) is int and
+                  0 <= offset <= len(ids) and saved.get("total") == len(ids) and
+                  saved.get("prefixSha256") == digest(ids[:offset]) and saved.get("lastIndexedOn", "9999-12-31") <= day and
+                  saved.get("decisionSha256") == digest(decisions(index, offset)) and
+                  saved.get("reviewedFindings") == decisions(index, min(offset, MAX_REVIEWED_FINDINGS)))
+    # The uncapped old path already reads all of its findings on each capture.
+    up_to = len(ids) if not document["truncatedActionable"] else offset if compatible else 0
+    recorded = decisions(index, up_to)
+    topics = {}
+    for topic in {item["category"] for item in index}:
+        total = sum(row["category"] == topic for row in index)
+        reviewed = [row for row in recorded if row["category"] == topic]
+        resolved = sum(row["decision"] != "requiresEvidence" for row in reviewed)
+        topics[topic] = {"total": total, "reviewed": len(reviewed), "resolved": resolved,
+                         "unresolved": len(reviewed) - resolved, "unindexed": total - len(reviewed)}
+    return {"indexComplete": up_to == len(ids), "reviewedCount": up_to, "totalCount": len(ids),
+            "checkpointValidated": bool(compatible), "topics": topics, "decisions": recorded,
+            "retainedPreviewLimited": len(ids) > MAX_REVIEWED_FINDINGS}
+
+
+def retained_event(document, receipt, scope, day):
+    """Use only a completed, receipt-bound event manifest already read from a verified archive."""
+    if not isinstance(document, dict):
+        return None
+    rows, total = document.get("reviewedFindings"), document.get("total")
+    if (document.get("receipt") != receipt or document.get("scope") != scope or
+            document.get("indexVersion") != INDEX_VERSION or document.get("resolutionVersion") != RESOLUTION_VERSION or
+            not re.fullmatch(r"[a-f0-9]{64}", document.get("documentSha256") or "") or
+            type(total) is not int or not 0 <= total <= MAX_REVIEWED_FINDINGS or document.get("offset") != total or
+            not isinstance(rows, list) or len(rows) != total or not isinstance(document.get("lastIndexedOn"), str) or
+            document["lastIndexedOn"] > day):
+        return None
+    if any(not isinstance(r, dict) or not re.fullmatch(r"[a-f0-9]{64}", r.get("id") or "") or
+           r.get("category") not in REVIEW_TOPICS or not isinstance(r.get("decision"), str) or
+           r["decision"] not in AUTO_RESOLUTIONS | {"requiresEvidence"} or
+           type(r.get("block")) is not int or r["block"] < 1
+           for r in rows):
+        return None
+    ids = [r["id"] for r in rows]
+    if (len(set(ids)) != total or document.get("prefixSha256") != digest(ids) or document.get("indexSha256") != digest(ids) or
+            document.get("decisionSha256") != digest(rows)):
+        return None
+    return rows
+
+
+def event_requests(receipts, previous, limit=2):
+    docs = (previous or {}).get("documents", {})
+    # New events first, then unfinished documents, then the least recently verified originals.
+    return sorted(set(receipts), key=lambda r: (r in docs, docs.get(r, {}).get("offset") == docs.get(r, {}).get("total"),
+                                               docs.get(r, {}).get("lastReadOn") or docs.get(r, {}).get("lastIndexedOn") or "", r))[:limit]
 
 
 def advance(document, previous, day):
@@ -37,26 +106,36 @@ def advance(document, previous, day):
     end = offset if already_today else min(offset + PAGE_SIZE, len(ids))
     batch = index[offset:end]
     indexed = Counter(row["category"] for row in index[:end])
-    first_indexed = {}
+    resolved = Counter(row["category"] for row in index[:end] if row.get("automaticResolution") in AUTO_RESOLUTIONS)
+    first_indexed, first_unresolved = {}, {}
     for row in index[:end]:
         first_indexed.setdefault(row["category"], row["block"])
+        if row.get("automaticResolution") not in AUTO_RESOLUTIONS:
+            first_unresolved.setdefault(row["category"], row["block"])
     pending, first_pending = Counter(), {}
     for position, row in enumerate(index[end:], end + 1):
         topic = row["category"]
         pending[topic] += 1
         first_pending.setdefault(topic, position)
     topics = {topic: {"indexed": indexed[topic], "remaining": pending[topic],
+                      "resolved": resolved[topic], "interpretationPending": indexed[topic] - resolved[topic],
                       "firstIndexedBlock": first_indexed.get(topic),
+                      "firstUnresolvedBlock": first_unresolved.get(topic),
                       "nextIndexPosition": first_pending.get(topic)} for topic in REVIEW_TOPICS}
+    reviewed = decisions(index, end)
     state = identity | {"offset": end, "prefixSha256": digest(ids[:end]), "total": len(ids),
-                        "lastIndexedOn": day if batch or not reusable else previous["lastIndexedOn"]}
+                        "lastIndexedOn": day if batch or not reusable else previous["lastIndexedOn"],
+                        "lastReadOn": day,
+                        "resolutionVersion": RESOLUTION_VERSION, "decisionSha256": digest(reviewed),
+                        "reviewedFindings": reviewed[:MAX_REVIEWED_FINDINGS]}
     summary = {"status": "awaitingSemanticReview" if end == len(ids) else "extractionPending",
                "source": document["source"], "scope": document["scope"], "documentSha256": identity["documentSha256"],
                "indexSha256": identity["indexSha256"], "totalActionable": len(ids), "indexedBefore": offset,
                "indexedNow": len(batch), "remainingUnindexed": len(ids) - end,
                "statementNotesLocated": document["statementNotesLocated"], "priorCheckpointReused": reusable,
                "resetCheckpoint": bool(previous) and not reusable, "sameSessionReuse": already_today,
-               "page": batch, "topicIndex": topics, "requiresSemanticReview": True, "clearedForValuation": False}
+               "page": batch, "topicIndex": topics, "requiresSemanticReview": any(
+                   row["decision"] == "requiresEvidence" for row in reviewed) or end != len(ids), "clearedForValuation": False}
     return state, summary
 
 
@@ -98,6 +177,11 @@ def update(raw, facts, previous, day):
                                 "clearedForValuation": False}
         else:
             current[receipt], summary[receipt] = advance(doc, old.get(receipt), day)
+    for event in (facts.get("eventFlags") or []):
+        receipt = event.get("receipt")
+        if (isinstance(receipt, str) and RECEIPT.fullmatch(receipt) and receipt[:8] < day.replace("-", "") and
+                receipt not in current and old.get(receipt, {}).get("scope") == scope):
+            current[receipt] = old[receipt]
     return {"lastSeenOn": day, "documents": current}, summary
 
 
@@ -258,16 +342,20 @@ def review_work(progress, audit):
                          "documentSha256": report["documentSha256"], **index})
         first = next((doc for doc in docs if doc["nextIndexPosition"] is not None), None)
         checked = checks.get(topic) is True
+        pending_count = sum(d.get("interpretationPending", d["indexed"]) for d in docs)
         state = ("reconciled" if checked else "indexPending" if first else
-                 "interpretationPending" if docs else "basisUnverified" if topic in checks else "notReviewed")
+                 "interpretationPending" if pending_count else "basisUnverified" if topic in checks or docs else "notReviewed")
         topics[topic] = {"state": state, "indexed": sum(d["indexed"] for d in docs),
-                         "remaining": sum(d["remaining"] for d in docs), "documents": docs}
+                         "remaining": sum(d["remaining"] for d in docs), "documents": docs,
+                         "resolved": sum(d.get("resolved", 0) for d in docs),
+                         "interpretationPending": pending_count}
         if first:
             topics[topic]["nextIndex"] = {"receipt": first["receipt"], "position": first["nextIndexPosition"]}
         elif state == "interpretationPending":
-            doc = next((doc for doc in docs if doc["firstIndexedBlock"] is not None), None)
+            doc = next((doc for doc in docs if doc.get("firstUnresolvedBlock", doc["firstIndexedBlock"]) is not None), None)
             if doc:
-                topics[topic]["nextComparison"] = {"receipt": doc["receipt"], "block": doc["firstIndexedBlock"]}
+                topics[topic]["nextComparison"] = {"receipt": doc["receipt"],
+                                                   "block": doc.get("firstUnresolvedBlock", doc["firstIndexedBlock"])}
     if not (progress or basis):
         return None
     return {"schema": 1, "usedForValuation": False, "topics": topics,

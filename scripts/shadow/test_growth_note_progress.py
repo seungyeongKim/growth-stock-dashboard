@@ -1,6 +1,6 @@
 from copy import deepcopy
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import growth_note_progress as progress
 from test_build_growth_paper_evidence import original
@@ -89,6 +89,29 @@ class FilingNoteProgress(unittest.TestCase):
         self.assertTrue(c["requiresSemanticReview"])
         self.assertFalse(c["clearedForValuation"])
         self.assertEqual(len(inspect_item(archive(), RECEIPT, "OFS")["findings"]), 12)
+
+    def test_complete_current_original_can_exceed_retained_preview_limit(self):
+        doc = indexed()
+        with patch.object(progress, "MAX_REVIEWED_FINDINGS", 5):
+            first, _ = progress.advance(doc, None, DAY_ONE)
+            second, _ = progress.advance(doc, first, DAY_TWO)
+            complete, _ = progress.advance(doc, second, "2026-12-17")
+            report = progress.review_index(doc, complete, "2026-12-17")
+            self.assertTrue(report["indexComplete"])
+            self.assertTrue(report["retainedPreviewLimited"])
+            self.assertEqual(report["topics"]["earnings"]["unresolved"], 69)
+            self.assertEqual(len(complete["reviewedFindings"]), 5)
+            self.assertIsNone(progress.retained_event(complete, RECEIPT, "OFS", "2026-12-17"))
+
+    def test_zero_rule_never_treats_blanks_dashes_mixed_values_or_wrong_scope_as_proof(self):
+        rule = progress.notes.automatic_resolution
+        def check(cells, region="연결재무제표주석"):
+            return rule(cells, "CFS", region, "earnings", "amountForNormalizationReview", "row")
+        self.assertEqual(check(["유형자산처분이익", "0원", "0천원"]), "explicitZeroReportedLine")
+        for value in ("-", "", "1원", "0", "(0원)"):
+            self.assertIsNone(check(["유형자산처분이익", "0원", value]))
+        self.assertIsNone(check(["유형자산처분이익", "0원"], "재무제표주석"))
+        self.assertIsNone(check(["다른 평가이익", "0원"]))
 
     def test_work_keeps_source_indexing_and_interpretation_separate(self):
         doc = indexed()

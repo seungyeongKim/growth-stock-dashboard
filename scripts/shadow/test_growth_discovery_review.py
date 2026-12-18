@@ -3,9 +3,16 @@ import unittest
 
 import growth_discovery_review as discovery
 import growth_note_progress as notes_progress
-from test_build_growth_paper_evidence import CODE, OBSERVED, bundle, engine, original
+from test_build_growth_paper_evidence import CODE, OBSERVED, bundle as base_bundle, engine, original
 from test_growth_review_prices import fixture
 from test_run_growth_paper import POLICY
+
+
+def bundle():
+    raw = base_bundle()
+    receipt = raw["prior"]["list"][0]["rcept_no"]
+    raw["originalDocuments"][receipt] = original(receipt)
+    return raw
 
 
 def scan(*groups):
@@ -45,7 +52,7 @@ class DiscoveryReview(unittest.TestCase):
     def test_collects_originals_and_does_not_promote_keyword_silence(self):
         source, _, facts, cfg = fixture()
         draft = discovery.filing_draft(source["payload"]["rows"][0], facts, bundle(), OBSERVED, engine.filings)
-        self.assertEqual(len(draft["originalReceipts"]), 2)
+        self.assertEqual(len(draft["originalReceipts"]), 3)
         self.assertFalse(draft["reasonCodes"])
         quote = {"closeWon": 8000, "listedShares": 1200}
         hold = discovery.result_for(draft, facts, None, quote, OBSERVED, POLICY, engine)
@@ -107,14 +114,74 @@ class DiscoveryReview(unittest.TestCase):
             f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, 30)))
         next_day = OBSERVED + timedelta(days=1)
         checkpoint, first = notes_progress.update(raw, facts, None, OBSERVED.date().isoformat())
-        _, second = notes_progress.update(raw, facts, checkpoint, next_day.date().isoformat())
+        complete, second = notes_progress.update(raw, facts, checkpoint, next_day.date().isoformat())
         self.assertGreater(first[receipt]["remainingUnindexed"], 0)
         self.assertEqual(second[receipt]["remainingUnindexed"], 0)
-        draft = discovery.filing_draft(item, facts, raw, next_day, engine.filings)
+        draft = discovery.filing_draft(item, facts, raw, next_day, engine.filings, checkpoint=complete)
         approved_ids = cfg | {"reviewedDocumentHashes": draft["documentHashes"],
                               "reviewedActionableFindings": draft["actionableFindingIds"]}
         held = discovery.result_for(draft, facts, approved_ids, {"closeWon": 8000, "listedShares": 1200}, next_day,
                                     POLICY, engine)
         self.assertTrue(second[receipt]["requiresSemanticReview"])
+        self.assertNotIn("discoveryOriginalsIncomplete", draft["reasonCodes"])
+        self.assertEqual(len(draft["findingRequirements"]), 29)
         self.assertEqual(held["status"], "held")
         self.assertNotIn("reviewCeilingWon", held)
+
+    def test_prior_report_is_part_of_discovery_authorization(self):
+        source, _, facts, _ = fixture()
+        raw = bundle()
+        del raw["originalDocuments"][facts["priorPeriodReceipt"]]
+        draft = discovery.filing_draft(source["payload"]["rows"][0], facts, raw, OBSERVED, engine.filings)
+        self.assertIn(facts["priorPeriodReceipt"], draft["missingOriginalReceipts"])
+        self.assertIn("discoveryOriginalsIncomplete", draft["reasonCodes"])
+
+    def test_manual_adjustment_needs_finding_specific_binding_and_current_document(self):
+        source, _, facts, cfg = fixture()
+        raw = bundle()
+        receipt = facts["recentReceipt"]
+        raw["originalDocuments"][receipt] = original(receipt, "<P>일회성 처분이익 500,000원을 인식하였습니다.</P>")
+        draft = discovery.filing_draft(source["payload"]["rows"][0], facts, raw, OBSERVED, engine.filings)
+        fid, = draft["findingRequirements"]
+        requirement = draft["findingRequirements"][fid]
+        bound = cfg | {"reviewedDocumentHashes": draft["documentHashes"],
+                       "reviewedActionableFindings": draft["actionableFindingIds"]}
+        q = {"closeWon": 8000, "listedShares": 1200}
+        def value(registry, evidence=draft):
+            return discovery.result_for(evidence, facts, registry, q, OBSERVED, POLICY, engine)
+        self.assertEqual(value(bound)["status"], "held")
+        resolution = {k: requirement[k] for k in ("receipt", "category", "documentSha256")} | {
+            "treatment": "earningsAdjustment", "effectId": "one-off", "rationale": "Approved disposal adjustment",
+            "evidenceSources": [requirement["source"]]}
+        approved = bound | {"findingResolutions": {fid: resolution}}
+        self.assertEqual(value(approved)["status"], "calculated")
+        self.assertFalse(value(approved)["executionEligible"])
+        damaged = approved | {"findingResolutions": {fid: resolution | {"documentSha256": "invalid"}}}
+        self.assertEqual(value(damaged)["status"], "held")
+        raw["originalDocuments"][receipt] = original(receipt, "<P>일회성 처분이익 600,000원을 인식하였습니다.</P>")
+        corrected = discovery.filing_draft(source["payload"]["rows"][0], facts, raw, OBSERVED, engine.filings)
+        self.assertEqual(value(approved, corrected)["status"], "held")
+
+    def test_event_batch_retains_verified_earlier_receipts_and_detects_correction(self):
+        source, _, facts, _ = fixture()
+        events = ["20261118000001", "20261119000002", "20261120000003"]
+        facts["eventFlags"] = [{"receipt": r, "source": engine.filings.PUBLIC_DOC+r} for r in events]
+        first, second = bundle(), bundle()
+        receipts = notes_progress.event_requests(events, None)
+        first["materialEventDocuments"] = {r: original(r) for r in receipts}
+        checkpoint, _ = notes_progress.update(first, facts, None, OBSERVED.date().isoformat())
+        next_batch = notes_progress.event_requests(events, checkpoint)
+        self.assertIn(events[-1], next_batch)
+        second["materialEventDocuments"] = {r: original(r) for r in next_batch}
+        following = OBSERVED + timedelta(days=1)
+        stored, _ = notes_progress.update(second, facts, checkpoint, following.date().isoformat())
+        draft = discovery.filing_draft(source["payload"]["rows"][0], facts, second, following, engine.filings, checkpoint=stored)
+        self.assertEqual(len(draft["documentHashes"]), 6)
+        self.assertEqual(len(draft["manifestCoverage"]["retainedEvents"]), 1)
+        self.assertNotIn("discoveryOriginalsIncomplete", draft["reasonCodes"])
+        self.assertIn("discoveryUnresolvedEvents", draft["reasonCodes"])
+        correction = "20261201000234"
+        facts["eventFlags"].append({"receipt": correction, "source": engine.filings.PUBLIC_DOC+correction})
+        draft = discovery.filing_draft(source["payload"]["rows"][0], facts, second, following, engine.filings, checkpoint=stored)
+        self.assertIn(correction, draft["deferredOriginalReceipts"])
+        self.assertIn("discoveryOriginalsIncomplete", draft["reasonCodes"])

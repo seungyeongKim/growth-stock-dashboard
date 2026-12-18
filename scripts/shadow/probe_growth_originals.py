@@ -131,7 +131,7 @@ def main():
             if args.resume_pass == 2 and (not page["priorCheckpointReused"] or set(prior["pageIds"]) & ids or
                                           (page["indexedBefore"] < page["totalActionable"] and not page["indexedNow"])):
                 raise ValueError("Second pass did not continue the verified first pass")
-            if not page["requiresSemanticReview"] or page["clearedForValuation"]:
+            if page["clearedForValuation"]:
                 raise ValueError("Extraction must not authorize a valuation")
             states[receipt] = {"state": state, "pageIds": sorted(ids), "archive": raw}
             observed["resumptionProof"] = page

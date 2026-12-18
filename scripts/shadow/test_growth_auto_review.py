@@ -1,7 +1,10 @@
 import unittest
+from copy import deepcopy
+from datetime import timedelta
 
 import growth_auto_review as auto
 import growth_review_prices as prices
+import growth_note_progress as progress
 from test_build_growth_paper_evidence import engine, OBSERVED, original
 from test_growth_review_prices import fixture
 from test_run_growth_paper import POLICY
@@ -113,6 +116,48 @@ class AutoReviewTest(unittest.TestCase):
         self.assertFalse(audit["checks"]["originals"])
         self.assertTrue(audit["checks"]["cash"])
         self.assertNotIn("autoCashReconciliationPending", audit["reasonCodes"])
+
+    def test_completed_objective_findings_can_price_and_changed_original_resets(self):
+        # Distinct explicit zero rows exercise paging beyond the old fixed preview cap.
+        risk = "<TABLE>" + "".join(
+            f"<TR><TD>유형자산처분이익</TD><TD>0.{i*'0'}원</TD></TR>" for i in range(1, 31)) + "</TABLE>"
+        raw = official_fixture(self.facts, risk=risk)
+        first, _ = progress.update(raw, self.facts, None, OBSERVED.date().isoformat())
+        proof, pending = auto.build(self.facts, raw, self.quote, OBSERVED, engine, engine.filings, checkpoint=first)
+        self.assertIsNone(proof)
+        self.assertFalse(pending["checks"]["originals"])
+        self.assertTrue(pending["checks"]["cash"])
+        following = OBSERVED + timedelta(days=1)
+        complete, _ = progress.update(raw, self.facts, first, following.date().isoformat())
+        proof, audited = auto.build(self.facts, raw, self.quote, following, engine, engine.filings, checkpoint=complete)
+        self.assertTrue(all(audited["checks"].values()))
+        self.assertTrue(audited["receiptBasis"]["recent"]["resolutionProgress"]["checkpointValidated"])
+        self.assertEqual(audited["receiptBasis"]["recent"]["resolutionProgress"]["topics"]["earnings"]["resolved"], 30)
+        actual = prices.evaluate(self.facts, proof, self.quote, following, POLICY, engine)
+        self.assertEqual(actual["status"], "calculated")
+        self.assertFalse(actual["executionEligible"])
+        altered = deepcopy(complete)
+        altered["documents"][self.facts["recentReceipt"]]["reviewedFindings"][0]["decision"] = "requiresEvidence"
+        self.assertIsNone(auto.build(self.facts, raw, self.quote, following, engine, engine.filings, checkpoint=altered)[0])
+        changed = official_fixture(self.facts, risk=risk + "<P>일회성 처분이익 123억원을 인식하였습니다.</P>")
+        reset, _ = progress.update(changed, self.facts, complete, following.date().isoformat())
+        proof, audited = auto.build(self.facts, changed, self.quote, following, engine, engine.filings, checkpoint=reset)
+        self.assertIsNone(proof)
+        self.assertFalse(audited["checks"]["originals"])
+        self.assertFalse(audited["checks"]["earnings"])
+
+    def test_all_indexed_nonzero_findings_are_still_held(self):
+        risk = "".join(f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, 31))
+        raw = official_fixture(self.facts, risk=risk)
+        first, _ = progress.update(raw, self.facts, None, OBSERVED.date().isoformat())
+        following = OBSERVED + timedelta(days=1)
+        complete, _ = progress.update(raw, self.facts, first, following.date().isoformat())
+        proof, audit = auto.build(self.facts, raw, self.quote, following, engine, engine.filings, checkpoint=complete)
+        self.assertIsNone(proof)
+        self.assertTrue(audit["checks"]["originals"])
+        self.assertFalse(audit["checks"]["earnings"])
+        self.assertTrue(audit["checks"]["scope"])
+        self.assertEqual(audit["receiptBasis"]["recent"]["resolutionProgress"]["topics"]["earnings"]["unresolved"], 30)
 
     def test_share_mismatch_new_filing_and_missing_prior_prevent_pricing(self):
         _, shares = self.build(quote=self.quote | {"listedShares": 1201})

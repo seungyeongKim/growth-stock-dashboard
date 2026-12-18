@@ -216,7 +216,9 @@
       const comparison = item.nextComparison;
       const review = item.state === "interpretationPending" && receiptLike(comparison?.receipt) && positive(comparison.block);
       const progress = item.indexed || item.remaining ? ` · 추출 ${item.indexed}건 / 남음 ${item.remaining}건` : "";
-      lines.push({ text: `${label}: ${states[item.state]}${progress}${resume ? ` · 이어 읽을 위치 ${next.position}번째` : ""}`,
+      const resolution = count(item.resolved) && count(item.interpretationPending) && item.resolved + item.interpretationPending === item.indexed
+        ? ` · 자동 확인 ${item.resolved}건 / 해석 대기 ${item.interpretationPending}건` : "";
+      lines.push({ text: `${label}: ${states[item.state]}${progress}${resolution}${resume ? ` · 이어 읽을 위치 ${next.position}번째` : ""}`,
         receipt: resume ? next.receipt : review ? comparison.receipt : null });
     }
     for (const item of (Array.isArray(work.sourceGaps) ? work.sourceGaps : []).slice(0, 8)) {
@@ -341,6 +343,11 @@
       detail.append(el("p", `시장 선별 · ${route}${info.newInTop ? " · 신규 진입" : ""}`));
       detail.append(el("p", info.statementStatus === "notCollected" ? "정밀 공시 미수집" :
         `공시 원문 확인 ${info.originalReceipts.length}건 · 추가 확보 ${info.missingOriginalReceipts.length}건`));
+      const m = info.manifestCoverage;
+      if (m && Number.isSafeInteger(m.automaticallyResolvedCount) && m.automaticallyResolvedCount >= 0 &&
+          Number.isSafeInteger(m.interpretationPendingCount) && m.interpretationPendingCount >= 0) {
+        detail.append(el("p", `주석 자동 확인 ${m.automaticallyResolvedCount}건 · 회계 해석 대기 ${m.interpretationPendingCount}건`));
+      }
       if (info.topics.length) detail.append(el("p", `주석 검토 항목: ${info.topics.map((key) => topic[key] || key).join(" · ")}`));
     }
     if (r.status === "calculated") {

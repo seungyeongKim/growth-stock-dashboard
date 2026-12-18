@@ -3,10 +3,11 @@
 import re
 
 import growth_filing_notes as notes
+import growth_note_progress as progress
 import growth_review_prices as prices
 
 
-VERSION = "document-review-v1"
+VERSION = "document-review-v2"
 CHECKS = {
     "autoStatementProofMissing": "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
     "autoCashReconciliationPending": "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 재무활동 리스 지급액 및 세전이익의 원문 행과 금액 확인.",
@@ -104,19 +105,26 @@ def affirmative_notes(blocks, scope):
     return found
 
 
-def parse_xml(raw, receipt, scope, interim, filing):
+def parse_xml(raw, receipt, scope, interim, filing, checkpoint=None, day="0001-01-01"):
     item = raw.get(receipt, {})
-    info = notes.inspect_item(raw, receipt, scope)
+    info = notes.inspect_item(raw, receipt, scope, include_actionable_index=True)
     body = notes.unwrap(notes.base64.b64decode(item["zipBase64"], validate=True), receipt)
     parser = notes.Blocks()
     parser.feed(notes.text_bytes(body))
     parser.flush()
+    work = progress.review_index(info, checkpoint, day)
+    resolved = {r["id"] for r in work["decisions"] if r["decision"] != "requiresEvidence"}
+    observed_ids = {r["id"] for r in work["decisions"]}
+    pending = [r for r in info["actionableIndex"] if r["id"] in observed_ids and r["id"] not in resolved]
+    sample = [dict(r, receipt=receipt, source=info["source"]) for category in progress.REVIEW_TOPICS
+              for r in [p for p in pending if p["category"] == category][:notes.LIMIT]]
     return {"documentSha256": info["documentSha256"], "source": info["source"],
             "cashRows": source_rows(parser.blocks, scope, interim, filing),
             "affirmativeNotes": affirmative_notes(parser.blocks, scope),
             "statementNotesLocated": info["statementNotesLocated"],
-            "unresolved": [{k: f[k] for k in ("id", "category", "receipt", "block", "source")} for f in info["findings"]
-                           if f["requiresResolution"]], "truncated": info["truncatedActionable"]}
+            "unresolved": [{k: f[k] for k in ("id", "category", "receipt", "block", "source")} for f in sample],
+            "resolutionProgress": {k: v for k, v in work.items() if k != "decisions"},
+            "truncated": info["truncatedActionable"]}
 
 
 def comparison_gaps(facts, docs, quote, checks):
@@ -143,10 +151,13 @@ def comparison_gaps(facts, docs, quote, checks):
             cash.append(record)
         for topic in ("earnings", "scope", "dilution"):
             findings = [f["id"] for f in doc["unresolved"] if f["category"] == topic]
-            truncated = topic in doc["truncated"]
+            topic_counts = doc["resolutionProgress"]["topics"].get(topic, {})
+            truncated = bool(topic_counts.get("unindexed"))
             if findings or truncated:
                 notes_to_check.setdefault(topic, []).append({"period": period, "indexedFindingIds": findings,
-                                                              "moreFindingsRemain": truncated} | ref)
+                                                              "moreFindingsRemain": truncated,
+                                                              "unresolvedCount": topic_counts.get("unresolved", 0),
+                                                              "unindexedCount": topic_counts.get("unindexed", 0)} | ref)
 
     prior = []
     for field in sorted(CASH_KEYS):
@@ -176,7 +187,7 @@ def comparison_gaps(facts, docs, quote, checks):
             "shareBasis": share_basis, "clearanceImplied": False}
 
 
-def build(facts, raw, quote, when, engine, filing):
+def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
     audit = {"version": VERSION, "status": "held", "receiptBasis": {}, "checks": {}, "sources": []}
     reasons = []
     if not facts or not all(k in facts for k in prices.BINDING) or facts.get("hasInterim") is not True:
@@ -197,7 +208,8 @@ def build(facts, raw, quote, when, engine, filing):
         source = filing.PUBLIC_DOC + receipt
         audit["sources"].append(source)
         try:
-            evidence = parse_xml(selected, receipt, scope, label != "annual", filing)
+            evidence = parse_xml(selected, receipt, scope, label != "annual", filing,
+                                 (checkpoint or {}).get("documents", {}).get(receipt), when.date().isoformat())
             assumed = facts.get(label) or {}
             evidence["cashMatch"] = {key: type(assumed.get(key)) is int and
                 (evidence["cashRows"].get(key) or {}).get("won") == assumed[key] for key in sorted(CASH_KEYS)}
@@ -205,18 +217,22 @@ def build(facts, raw, quote, when, engine, filing):
         except (ValueError, TypeError, KeyError, OSError):
             audit["receiptBasis"][label] = {"receipt": receipt, "issue": "originalMissingOrUnreadable"}
     docs = audit["receiptBasis"]
-    has_originals = all(d.get("statementNotesLocated") and not d.get("truncated") for d in docs.values())
+    has_sources = all(d.get("statementNotesLocated") for d in docs.values())
+    has_originals = has_sources and all(d["resolutionProgress"]["indexComplete"] for d in docs.values())
     # Truncated qualitative notes do not invalidate independently reconciled statement amounts.
     cash_ok = all(all(d.get("cashMatch", {}).get(key) is True for key in CASH_KEYS) for d in docs.values())
     if facts["hasInterim"]:
         cash_ok = cash_ok and all(type((facts["prior"] or {}).get(k)) is int and facts["prior"][k] == (facts["directPrior"] or {}).get(k)
                                   for k in CASH_KEYS)
+    def resolved_topic(topic):
+        return has_sources and all(not (counts.get("unindexed") or counts.get("unresolved"))
+                                   for doc in docs.values()
+                                   for counts in (doc["resolutionProgress"]["topics"].get(topic, {}),))
+
     def closed(topic, labels):
-        return has_originals and all(topic in docs[p]["affirmativeNotes"] for p in labels) and not any(
-            finding["category"] == topic for doc in docs.values() for finding in doc["unresolved"])
+        return resolved_topic(topic) and all(topic in docs[p]["affirmativeNotes"] for p in labels)
     earnings_ok = closed("earnings", periods)
-    scope_ok = (scope == "OFS" and has_originals and not any(f["category"] == "scope"
-                for doc in docs.values() for f in doc["unresolved"])) or closed("scope", periods)
+    scope_ok = (scope == "OFS" and resolved_topic("scope")) or closed("scope", periods)
     share_facts = facts.get("reportedShares") or {}
     issued = share_facts.get("allIssuedSharesFloor")
     current = "recent" if facts["hasInterim"] else "annual"

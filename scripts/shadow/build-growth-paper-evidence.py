@@ -10,6 +10,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import growth_filing_notes as notes
 import growth_funding_review as funding
+import growth_note_progress as note_progress
 import growth_value_adjustments as value
 
 
@@ -359,7 +360,7 @@ def fetch_original(receipt, through, scan, key, *, fetcher=None):
     return {"receipt": receipt, "issue": attempts[-1]["issue"], "sourceAttempts": attempts}
 
 
-def collect_raw(rows, codes, period, observed, scan, key, *, source_documents=True):
+def collect_raw(rows, codes, period, observed, scan, key, *, source_documents=True, event_progress=None):
     through = observed.strftime("%Y%m%d")
     original_fetcher = fetch_original_native if os.environ.get("GITHUB_ACTIONS") == "true" else None
 
@@ -402,7 +403,9 @@ def collect_raw(rows, codes, period, observed, scan, key, *, source_documents=Tr
                 flagged = event_coverage(pages, corp, through, m["recentReceipt"])
             except Gap:
                 flagged = []
-            event_receipts = [r["receipt"] for r in flagged if r["receipt"][:8] < through][-2:]
+            eligible = [r["receipt"] for r in flagged if r["receipt"][:8] < through]
+            event_receipts = (note_progress.event_requests(eligible, event_progress.get(code))
+                              if event_progress is not None else eligible[-2:])
             return code, result | {"originalDocuments": documents,
                                    "materialEventDocuments": {r: document(r) for r in event_receipts}}
         except (OSError, RuntimeError, ValueError, TypeError, KeyError, TimeoutError):

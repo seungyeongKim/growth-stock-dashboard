@@ -25,6 +25,11 @@ NONE = re.compile(r"(?:없습니다|없음|해당사항없음|미발행|해당�
 DATE = re.compile(r"20\d{2}[./년-]\s*\d{1,2}")
 AMOUNT = re.compile(r"\d{1,3}(?:,\d{3})+|(?:\d+\.*\d*)(?:억원|백만원|천원|원|주\b)")
 PERCENT = re.compile(r"-?\d+(?:\.\d+)?\s*%")
+ZERO_FIELDS = {
+    "earnings": ({"유형자산처분이익", "무형자산처분이익", "투자부동산처분이익",
+                  "파생상품평가이익", "파생상품평가손실"}, {"원", "천원", "백만원", "억원"}),
+    "dilution": ({"미상환전환사채", "미행사주식매수선택권"}, {"원", "천원", "백만원", "억원", "주"}),
+}
 
 
 def clean(text):
@@ -191,6 +196,22 @@ def classify(cells, region, kind):
     return found
 
 
+def automatic_resolution(cells, scope, region, category, nature, kind):
+    """An explicit zero-valued line can be resolved, not the entire topic or instrument universe."""
+    if (kind != "row" or region != ("연결재무제표주석" if scope == "CFS" else "재무제표주석") or
+            len(cells) < 2 or category not in ZERO_FIELDS or
+            nature not in {"amountForNormalizationReview", "capitalTerms"}):
+        return None
+    labels, units = ZERO_FIELDS[category]
+    if compact(cells[0]) not in labels:
+        return None
+    # Do not interpret a dash, blank, unlabeled column, or mixed nonzero values as zero.
+    amounts = [re.fullmatch(r"0(?:\.0+)?(원|천원|백만원|억원|주)", compact(c)) for c in cells[1:]]
+    if not amounts or not all(v and v[1] in units for v in amounts):
+        return None
+    return "explicitZeroReportedLine"
+
+
 def conversion_offer(blocks):
     """Recognize a standard issuance summary, without upgrading it to an outstanding balance."""
     issuance_form = any(re.fullmatch(r"(?:주요사항보고서\()?전환사채권발행결정\)?", compact(cells[0]))
@@ -254,8 +275,12 @@ def inspect(text, receipt, source, scope, *, include_actionable_index=False):
             if required:
                 total_actionable[category] = total_actionable.get(category, 0)+1
                 if include_actionable_index:
-                    actionable_index.append({"id": fid, "category": category, "kind": nature, "section": current,
-                                             "block": index, "amountTokensUnverified": AMOUNT.findall(cell_text)[:8]})
+                    item = {"id": fid, "category": category, "kind": nature, "section": current,
+                            "block": index, "amountTokensUnverified": AMOUNT.findall(cell_text)[:8]}
+                    rule = automatic_resolution(cells, scope, current, category, nature, kind)
+                    if rule:
+                        item["automaticResolution"] = rule
+                    actionable_index.append(item)
             if sum(1 for r in findings if (r["category"], r["requiresResolution"]) == (category, required)) >= LIMIT:
                 continue
             row = {"id": fid, "category": category, "kind": nature, "requiresResolution": required, "receipt": receipt,
