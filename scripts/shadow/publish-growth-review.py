@@ -21,6 +21,7 @@ import growth_scan_followup as scan_followup
 import growth_first_entry as first_entry
 import growth_first_entry_ledger as entry_ledger
 import growth_entry_timing as entry_timing
+import growth_valuation_watch as value_watch
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -142,6 +143,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     if matched_scan and queue["status"] == "ready":
         queue["scanSession"] = session_date
     choices = queue["available"]
+    watched = value_watch.load(previous, entry_history)
     slots = min(discovery.DAILY_LIMIT, max(0, discovery.MAX_FEED_ROWS - len(docket)))
     if follow_scan:
         if queue["status"] != "ready":
@@ -173,7 +175,9 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         selected = {c: pending[c]["choice"] for c in due if c not in docket}
         fresh = [c for c in choices if c not in pending]
         selected.update({c: choices[c] for c in fresh[:slots - len(selected)]})
-    codes = set(selected) if follow_scan else set(docket) | set(selected)
+    standard_codes = set(selected) if follow_scan else set(docket) | set(selected)
+    watch_codes = set(watched) & standard_codes if follow_scan else value_watch.light_codes(watched, standard_codes)
+    codes = standard_codes | watch_codes
     roster = {code: row for group in listings.values() for code, row in group.items()}
     rows = {code: roster[code] for code in sorted(codes & roster.keys())}
     if not rows:
@@ -198,13 +202,21 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     print(json.dumps({"stage": "regularCloses", "session": session_date, "catchUp": delayed,
                       "requested": len(rows), "verified": len(verified),
                       "coverage": dict(Counter(m.get("status") for m in marks.values()))}), flush=True)
-    if not verified:
+    if not (verified.keys() & standard_codes):
         raise ValueError(f"No cross-checked KRX closes for {session_date}; retaining the last published result.")
-    mapped = [mapping[c] for c in sorted(rows) if c in mapping]
+    mapped = [mapping[c] for c in sorted(rows.keys() & standard_codes) if c in mapping]
     if not mapped:
         raise ValueError("No current OpenDART issuer mapping")
     annual = scan.fetch_financials(key, mapped, annual_year, "11011")
     recent = scan.fetch_financials(key, mapped, *interim[:2]) if interim else {}
+    if extra := [mapping[c] for c in sorted(rows.keys() - standard_codes) if c in mapping]:
+        try:
+            watch_annual = scan.fetch_financials(key, extra, annual_year, "11011", bounded=True)
+            watch_recent = scan.fetch_financials(key, extra, *interim[:2], bounded=True) if interim else {}
+            annual |= watch_annual
+            recent |= watch_recent
+        except (OSError, RuntimeError, ValueError, TypeError, KeyError):
+            print(json.dumps({"stage": "valuationWatchFinancialsUnavailable", "session": session_date}), flush=True)
     when = cutoff or datetime.now(scan.KST)
     if target.date() != when.date() or not annual:
         raise ValueError("No comparable OpenDART annual capture for the target session.")
@@ -234,12 +246,23 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     for c, row in rows.items():
         row["dartCorpCode"] = mapping.get(c)
         row.update(paper.shadow.metrics(annual.get(c, {}), recent.get(c, {}), interim, when.date())[0])
+    def check_watch(code):
+        representation = watched[code]
+        notices = value_watch.notice_index(representation, mapping.get(code), session_date, filings, scan, key)
+        return value_watch.monitor(representation, rows.get(code, {}), verified.get(code, {}), notices,
+                                   session_date, policy["entryTracks"])
+
+    if watch_codes:
+        scan.parallel(check_watch, sorted(watch_codes), workers=4)
     ready = [c for c in sorted(docket.keys() & rows.keys()) if docket[c]["status"] == "reviewed" and rows[c]["metrics"]]
     raw = filings.collect_raw(rows, ready, period, when, scan, key, source_documents=False) if not follow_scan else {}
     candidates = [c for c in selected if c in rows and rows[c]["metrics"] and not rows[c].get("excluded") and
                   rows[c]["financialStatus"] == "financialPass" and rows[c].get("track") in policy["entryTracks"]]
     pinned_due = [c for c in due if c in docket and (rows.get(c) or {}).get("metrics")]
-    originals_requested = pinned_due + candidates
+    normal_originals = set(pinned_due) | set(candidates)
+    explicit_hold = {c for c, d in docket.items() if d["status"] == "hold"}
+    watch_deep = [] if follow_scan else value_watch.detailed_codes(watched, watch_codes, normal_originals | explicit_hold)
+    originals_requested = pinned_due + candidates + watch_deep
     new_raw = filings.collect_raw(rows, originals_requested, period, when, scan, key,
                                   event_progress=note_progress.load(previous)) if originals_requested else {}
     print(json.dumps({"stage": "financialReview", "datedMetrics": sum(bool(r["metrics"]) for r in rows.values()),
@@ -259,7 +282,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         except (KeyError, TypeError, ValueError, AttributeError):
             return {"status": "filingDataShapeNotReconciled"}
 
-    results, names, closes, checked, recheck_results = {}, {}, {}, set(), {}
+    results, names, closes, checked, recheck_results, valuation_facts, valuation_proofs = {}, {}, {}, set(), {}, {}, {}
+    full_hashes = {}
     note_ledger, note_updates, note_audits, evidence_updates, cb_errors = note_progress.load(previous), {}, {}, {}, set()
     for code in parked:
         note_ledger[code] = note_ledger[code] | {"lastIdentityCheckedOn": session_date}
@@ -315,6 +339,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if delayed and d.get("status") == "hold":
             d = None
         results[c] = review.evaluate(facts, d, quote_basis, when, policy, paper)
+        valuation_facts[c], valuation_proofs[c] = facts, d
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper)
         audit = None
         continuation = False
@@ -336,17 +361,21 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         row, quote = rows.get(c, {}), verified.get(c, {})
         names[c], closes[c] = row.get("name") or choice["name"], quote.get("priceWon")
         facts = reconcile(c, new_raw)
+        valuation_facts[c] = facts
         if facts and facts.get("ttm") and isinstance(facts.get("eventFlags"), list):
             checked.add(c)
         active = row if c in candidates else row | {"financialStatus": "discoveryUnconfirmed"}
         continuation = advance_notes(c, new_raw.get(c), facts)
         draft = discovery.filing_draft(active, facts, new_raw.get(c), when, filings, checkpoint=note_ledger.get(c))
         drafts[c] = draft
+        full_hashes[c] = draft["documentHashes"]
         close = {"closeWon": closes[c], "listedShares": quote.get("listedSharesAtClose")}
         if c in classifications:
             results[c] = discovery.result_for(draft, facts, classifications[c], close, when, policy, paper)
+            valuation_proofs[c] = classifications[c]
         else:
             proof, audit = auto_review.build(facts, new_raw.get(c), close, when, paper, filings, checkpoint=note_ledger.get(c))
+            valuation_proofs[c] = proof
             if proof:
                 results[c] = review.evaluate(facts, proof, close, when, policy, paper)
                 audit["valuationStatus"] = results[c]["status"]
@@ -366,6 +395,76 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                   observed_receipts=(facts or {}).get("sourceReceipts", []), note_continuation=continuation)
         if attempt:
             recheck_results[c] = attempt
+    watch_results = {}
+    for c in watch_deep + [c for c in pinned_due if c in watched and c not in explicit_hold]:
+        row, quote = rows.get(c, {}), verified.get(c, {})
+        facts = reconcile(c, new_raw)
+        if facts and facts.get("ttm") and isinstance(facts.get("eventFlags"), list):
+            checked.add(c)
+        capture = new_raw.get(c)
+        quote_basis = {"closeWon": quote.get("priceWon"), "listedShares": quote.get("listedSharesAtClose")}
+        if c not in note_updates:
+            advance_notes(c, capture, facts)
+        draft = discovery.filing_draft(row, facts, capture, when, filings, checkpoint=note_ledger.get(c))
+        candidate = classifications.get(c) or docket.get(c)
+        # A refreshed qualitative approval must be bound to the newly captured original manifest.
+        result = discovery.result_for(draft, facts, candidate, quote_basis, when, policy, paper)
+        proof = candidate if result["status"] == "calculated" else None
+        audit = None
+        if result["status"] != "calculated" and (not candidate or candidate.get("status") == "reviewed"):
+            proof, audit = auto_review.build(facts, capture, quote_basis, when, paper, filings, checkpoint=note_ledger.get(c))
+            if proof:
+                result = review.evaluate(facts, proof, quote_basis, when, policy, paper)
+            elif audit:
+                for k in ("reasonCodes", "nextChecks", "sources"):
+                    result[k] = list(dict.fromkeys([*result.get(k, []), *audit.get(k, [])]))
+        result["thesisReview"] = thesis.build(result, facts, thesis_records.get(c), when, paper)
+        result["holdDiagnostics"] = holds.categorize(result, facts, capture, audit)
+        valuation_facts[c], valuation_proofs[c] = facts, proof
+        full_hashes[c] = draft["documentHashes"]
+        watch_results[c] = result
+        if c in results:
+            results[c] = result
+            describe_evidence(c, capture, facts, audit)
+    # Existing priced issuers remain on the watch ledger even when they no longer occupy a discovery slot.
+    newly_registered = set()
+    for c, result in results.items():
+        if c not in watched and result["status"] == "calculated":
+            watched[c] = value_watch.seed(c, names[c], session_date, result)
+            newly_registered.add(c)
+            value_watch.monitor(watched[c], rows.get(c, {}), verified.get(c, {}),
+                                {"through": (target.date()-timedelta(days=1)).isoformat(), "notices": {}},
+                                session_date, policy["entryTracks"])
+    for c in value_watch.business_codes(watched, originals_requested, session_date):
+        native = filings.fetch_original_native if os.environ.get("GITHUB_ACTIONS") == "true" else None
+        value_watch.capture_business_notice(watched[c], session_date,
+            lambda receipt: filings.fetch_original(receipt, when.strftime("%Y%m%d"), scan, key, fetcher=native))
+    for c, record in watched.items():
+        result = watch_results.get(c) or results.get(c)
+        if record.get("lastMonitoredOn") == session_date and result is not None:
+            value_watch.finish(record, result, valuation_facts.get(c), valuation_proofs.get(c), session_date,
+                               full_review=c in originals_requested, full_hashes=full_hashes.get(c))
+        if (c in results and (c not in newly_registered or c in originals_requested) and results[c]["status"] == "calculated" and
+                record.get("state") not in {"unchangedBasis", "recalculated"}):
+            prior_result = results[c]
+            held = review.held(["issuerReviewIncomplete"], evidence=prior_result.get("sources"),
+                               extra=["기존 가격 추적에서 새 재무·공시 또는 검증 누락이 확인되어 현재 검토 상한을 보류."])
+            held["thesisReview"] = thesis.build(held, valuation_facts.get(c), thesis_records.get(c), when, paper)
+            held["holdDiagnostics"] = holds.categorize(held, valuation_facts.get(c), new_raw.get(c), automatic.get(c))
+            results[c] = held
+            if c in automatic:
+                automatic[c]["valuationStatus"] = "held"
+            recheck_results.pop(c, None)
+            if c in evidence_updates:
+                describe_evidence(c, new_raw.get(c) or raw.get(c), valuation_facts.get(c), automatic.get(c))
+        elif c in results and results[c]["status"] == "calculated" and record.get("state") in {"unchangedBasis", "recalculated"}:
+            pending.pop(c, None)
+            if (recheck_results.get(c) or {}).get("outcome") != "calculated":
+                recheck_results.pop(c, None)
+    watch_report = value_watch.publish(watched, session_date)
+    print(json.dumps({"stage": "valuationWatch", "session": session_date, "tracked": len(watched),
+                      "monitored": len(watch_codes | newly_registered), "extraDetailed": len(watch_deep),
+                      "states": watch_report["counts"]}), flush=True)
     collected = datetime.now(scan.KST)
     if follow_scan:
         if not scan_followup.before_next_open(collected, target.date()):
@@ -396,6 +495,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         reserved = note_progress.resume_reserved(previous, rows | reserve_rows, note_updates, note_ledger, session_date,
             lambda receipt: filings.fetch_original(receipt, when.strftime("%Y%m%d"), scan, key, fetcher=native), captures=new_raw)
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
+    out["valuationWatch"] = watch_report
     out["cbEvidenceCoverage"] = cb_coverage
     out["filingNoteCheckpoint"] = note_progress.seal(note_ledger, session_date)
     continuity = note_progress.continuity(previous, note_updates, out["filingNoteCheckpoint"], set(originals_requested), session_date)
@@ -471,7 +571,11 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     out["discovery"]["candidateTracking"] = tracking.update(previous, previous_handoff, queue, docket,
                                                          out["companies"], session_date)
     try:
-        journal = first_entry.update(previous, out["companies"], roster, verified, when, datetime.now(scan.KST),
+        watch_prices = value_watch.observation_rows(watched)
+        journal_rows = {code: row for code, row in out["companies"].items()
+                        if code not in watched or code in watch_prices or row["status"] != "calculated"}
+        journal_rows.update({code: row for code, row in watch_prices.items() if code not in journal_rows})
+        journal = first_entry.update(previous, journal_rows, roster, verified, when, datetime.now(scan.KST),
                                      archived=entry_history)
     except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
         journal = (previous or {}).get("firstEntryEvidence")

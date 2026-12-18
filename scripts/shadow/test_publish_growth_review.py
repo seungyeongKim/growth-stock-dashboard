@@ -27,6 +27,7 @@ class PublishReview(unittest.TestCase):
         raw = official_fixture(facts, risk=risk)
         row = {"metrics": {k: facts[k] for k in ("scope", "annualReceipt", "recentReceipt")},
                "financialStatus": "financialPass", "track": "verified"}
+        row["metrics"].update(sales=facts["recent"]["salesWon"], op=facts["recent"]["operatingWon"])
         roster = {"KOSPI": {CODE: {"code": CODE, "market": "KOSPI", "name": "Pinned"}},
                   "KOSDAQ": {fresh: {"code": fresh, "market": "KOSDAQ", "name": "New"}}}
         docket = {CODE: {"name": "Pinned", "status": "hold", "finding": "Existing hold"}}
@@ -38,6 +39,8 @@ class PublishReview(unittest.TestCase):
               patch.object(publisher.scan, "period_plan", return_value=(PERIOD["annual"], PERIOD["interim"])),
               patch.object(publisher.scan, "dart_codes", return_value={CODE: "01234567", fresh: "01234568"}),
               patch.object(publisher.scan, "fetch_financials", return_value={fresh: {}}),
+              patch.object(publisher.value_watch, "notice_index", side_effect=lambda record, corp, session, *_: {
+                  "through": (date.fromisoformat(session)-timedelta(days=1)).isoformat(), "notices": {}}) as probe,
               patch.object(publisher.paper.shadow, "metrics", return_value=(row, None)),
               patch.object(publisher.market, "inspect", return_value=mark),
               patch.object(publisher.market, "valid", return_value=True),
@@ -57,6 +60,26 @@ class PublishReview(unittest.TestCase):
             self.assertTrue(result["discovery"]["automaticReview"]["checks"]["originals"])
             self.assertEqual(result["discovery"]["manifestCoverage"]["automaticallyResolvedCount"], 90)
             self.assertFalse(second["executionEnabled"])
+            self.assertEqual(second["valuationWatch"]["records"][fresh]["state"], "recalculated")
+            clock.now.return_value = OBSERVED + timedelta(days=2)
+            third = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=scan_fixture([]), previous=second)
+            self.assertNotIn(fresh, third["companies"])
+            tracked = third["valuationWatch"]["records"][fresh]
+            self.assertEqual(tracked["state"], "unchangedBasis")
+            self.assertEqual(tracked["currentReviewCeilingWon"], result["reviewCeilingWon"])
+            clock.now.return_value = OBSERVED + timedelta(days=3)
+            filed = clock.now.return_value.date()-timedelta(days=1)
+            receipt = filed.strftime("%Y%m%d")+"000099"
+            probe.side_effect = lambda record, corp, session, *_: {
+                "through": (date.fromisoformat(session)-timedelta(days=1)).isoformat(),
+                "notices": {receipt: {"receipt": receipt, "title": "단일판매 공급계약", "kind": "business"}} if corp == "01234568" else {}}
+            with patch.object(publisher.filings, "fetch_original", return_value=original(receipt, "<P>New contract.</P>")):
+                fourth = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=scan_fixture([]), previous=third)
+            tracked = fourth["valuationWatch"]["records"][fresh]
+            self.assertEqual(tracked["state"], "detailedReviewHeld")
+            self.assertIn(receipt, tracked["pendingNotices"])
+            self.assertEqual(tracked["pendingNotices"][receipt]["originalStatus"], "capturedForInterpretation")
+            self.assertNotIn("currentReviewCeilingWon", tracked)
 
     def test_daily_run_isolated_and_rechecks_regular_prices_and_filings(self):
         _, _, facts, reviewed = fixture()
@@ -80,6 +103,8 @@ class PublishReview(unittest.TestCase):
               patch.object(publisher.scan, "period_plan", return_value=(PERIOD["annual"], PERIOD["interim"])),
               patch.object(publisher.scan, "dart_codes", return_value={CODE: "01234567", second: "01234568", fresh: "01234567"}),
               patch.object(publisher.scan, "fetch_financials", return_value={CODE: {}}),
+              patch.object(publisher.value_watch, "notice_index", side_effect=lambda record, corp, session, *_: {
+                  "through": (date.fromisoformat(session)-timedelta(days=1)).isoformat(), "notices": {}}),
               patch.object(publisher.paper.shadow, "metrics", return_value=(row, None)),
               patch.object(publisher.market, "inspect", return_value=mark),
               patch.object(publisher.market, "valid", return_value=True),
@@ -153,7 +178,8 @@ class PublishReview(unittest.TestCase):
             with (patch.object(publisher.rechecks, "load", return_value={}),
                   patch.object(publisher.filings, "fetch_original", return_value=many_notes["originalDocuments"][receipt]) as reserve):
                 resumed_only = publisher.collect({"valuationReviews": docket}, POLICY, previous=other_queue)
-                baseline_only = publisher.collect({"valuationReviews": docket}, POLICY)
+                without_notes = other_queue | {"filingNoteCheckpoint": publisher.note_progress.seal({}, first_page["asOf"])}
+                baseline_only = publisher.collect({"valuationReviews": docket}, POLICY, previous=without_notes)
             reserve.assert_called_once()
             summary = resumed_only["filingNoteContinuity"]["reservedContinuation"]
             self.assertEqual((summary["state"], summary["code"], summary["receipt"], summary["indexedBefore"]),

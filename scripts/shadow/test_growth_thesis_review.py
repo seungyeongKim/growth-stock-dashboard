@@ -51,3 +51,15 @@ class GrowthThesisReview(unittest.TestCase):
         self.assertIn("reportedTrend", self.build())
         self.assertNotIn("reportedTrend", self.build(facts=self.facts | {
             "directPrior": self.facts["directPrior"] | {"salesWon": 1}}))
+
+    def test_growth_event_requires_exact_official_receipt_and_assessment(self):
+        receipt = "20261127000001"
+        source = engine.filings.PUBLIC_DOC + receipt
+        event = {"source": source, "assessment": "Review the revised order and its effect on repeat revenue.",
+                 "documentSha256": "a"*64}
+        record = self.record | {"growthEventReviews": {receipt: event}}
+        self.assertEqual(self.build(record=record)["checkedGrowthReceipts"], [receipt])
+        self.assertEqual(self.build(record=record)["checkedGrowthDocumentHashes"], {receipt: "a"*64})
+        for invalid in (event | {"source": self.record["source"]}, event | {"assessment": ""}, event | {"documentSha256": ""},
+                        event | {"source": source.replace("dart.fss.or.kr", "example.org")}):
+            self.assertNotIn("checkedGrowthReceipts", self.build(record=record | {"growthEventReviews": {receipt: invalid}}))

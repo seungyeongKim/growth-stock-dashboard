@@ -405,6 +405,7 @@
     target.replaceChildren();
     renderObservations(target, observations);
     if (!current) return;
+    renderValuationWatch(target, current);
     const noteLines = noteContinuityLines(current);
     if (noteLines.length) {
       const audit = el("details", null, "detail-group");
@@ -435,21 +436,26 @@
     const entries = Object.entries(current.companies);
     const supplemental = supplementalEntries(current);
     const filter = document.getElementById("growthReviewFilter").value;
-    const matching = (rows) => rows.filter(([, r]) => filter === "all" || r.status === filter).sort((a, b) =>
-      Number(b[1].status === "calculated") - Number(a[1].status === "calculated") || a[1].name.localeCompare(b[1].name, "ko"));
+    const watches = new Map(watchedEntries(current));
+    const effective = ([code, r]) => r.status === "calculated" && watches.has(code) &&
+      !watchSummary(watches.get(code), current.asOf).active ? "held" : r.status;
+    const matching = (rows) => rows.filter(row => filter === "all" || effective(row) === filter).sort((a, b) =>
+      Number(effective(b) === "calculated") - Number(effective(a) === "calculated") || a[1].name.localeCompare(b[1].name, "ko"));
     const visible = matching(entries);
     function appendRow([code, r]) {
       const row = el("details", null, "review-row");
       row.dataset.code = code;
       const summary = el("summary");
       const group = el("span", null, "review-summary");
+      const approved = effective([code, r]) === "calculated";
       group.append(el("span", `${r.name} · ${code}`),
-        el("span", r.status === "calculated" ? (r.reasonCodes.includes("regularPriceWithinCeiling") ? "가격 기준 이내" : "가격 대기") : "보류",
-          r.status === "calculated" ? "review-strong" : "review-held"),
-        el("span", r.status === "calculated" ? `상한 ${price(r.reviewCeilingWon)}` : "가격 미산정"));
+        el("span", approved ? (r.reasonCodes.includes("regularPriceWithinCeiling") ? "가격 기준 이내" : "가격 대기") : "보류",
+          approved ? "review-strong" : "review-held"),
+        el("span", approved ? `상한 ${price(r.reviewCeilingWon)}` : "현재 가격 미확정"));
       summary.append(group);
       const body = el("div", null, "review-row-content");
-      fill(body, r);
+      if (watches.has(code) && r.status === "calculated" && !approved) renderWatchDetail(body, watches.get(code), current.asOf);
+      else fill(body, r);
       row.append(summary, body);
       target.append(row);
     }
@@ -460,8 +466,102 @@
       extra.forEach(appendRow);
     }
     if (!visible.length && !extra.length) target.append(el("p", "해당 상태의 종목이 없습니다."));
-    const calculated = entries.filter(([, r]) => r.status === "calculated").length;
+    const calculated = entries.filter(row => effective(row) === "calculated").length;
     document.getElementById("growthReviewCounts").textContent = `${entries.length}종목 · 가격 ${calculated} · 보류 ${entries.length - calculated}`;
+  }
+
+  const watchStates = {
+    initialVerificationRequired: "기존 근거 확인 대기", unchangedBasis: "기존 가치 근거 유지", recalculated: "가치 재계산 완료",
+    recheckRequired: "재검토 필요", detailedReviewHeld: "가격 보류", notMonitoredThisSession: "오늘 확인 차례 대기",
+  };
+  const watchReasons = {
+    quoteUnverified: "당일 정규장 시세 또는 주식수 미확인", financialsUnverified: "비교 재무 미확인",
+    growthScreenChanged: "성장 재무 기준 변경", noticeCoverageIncomplete: "공시 목록 확인 미완료",
+    newMaterialFilings: "새 중요 공시", initialVerificationRequired: "이전 가격의 근거 재검증 필요",
+    financialBasisChanged: "재무 및 보고서 기준 변경", shareBasisChanged: "상장주식수 변동",
+    periodicRefreshDue: "정기 원문 재검토 시점 도래", previousReviewUnresolved: "이전 정밀 검토 미해결",
+    originalProofUnavailable: "정기 공시 원문 확인 미완료", currentBasisMismatch: "현재 재무·주식 수·가격 근거 불일치",
+  };
+
+  function watchedEntries(feed) {
+    const book = feed?.valuationWatch;
+    if (!book || book.schema !== 1 || book.executionEnabled !== false || book.asOf !== feed.asOf || !book.records) return [];
+    return Object.entries(book.records).filter(([code, r]) => /^[A-Z0-9]{6}$/.test(code) && r?.code === code &&
+      typeof r.name === "string" && Object.hasOwn(watchStates, r.state));
+  }
+
+  function watchSummary(row, session) {
+    const active = ["unchangedBasis", "recalculated"].includes(row.state) && row.lastMonitoredOn === session &&
+      positive(row.currentReviewCeilingWon) && positive(row.currentCloseWon);
+    const label = active ? (row.currentCloseWon <= row.currentReviewCeilingWon ? "검토 상한 이내" : "상한 대기") :
+      ["unchangedBasis", "recalculated"].includes(row.state) ? "현재 가격 미확인" : watchStates[row.state];
+    const close = row.lastMonitoredOn === session && positive(row.currentCloseWon) ? ` · 종가 ${price(row.currentCloseWon)}` : " · 당일 시세 미확인";
+    const value = active ? ` · 현재 상한 ${price(row.currentReviewCeilingWon)}` :
+      positive(row.lastApproved?.reviewCeilingWon) ? ` · 과거 상한 ${price(row.lastApproved.reviewCeilingWon)} (현재 효력 미확인)` : "";
+    return { active, text: `${row.name} · ${label}${close}${value}` };
+  }
+
+  function renderWatchDetail(target, row, session, includeSummary = true) {
+    const summary = watchSummary(row, session);
+    if (includeSummary) target.append(el("p", summary.text));
+    if (/^\d{4}-\d{2}-\d{2}$/.test(row.lastApproved?.asOf || "")) {
+      target.append(el("p", `마지막 가격 승인 ${row.lastApproved.asOf}${row.lastFullReviewOn ? ` · 정밀 원문 검토 ${row.lastFullReviewOn}` : ""}`));
+    }
+    if (summary.active && positive(row.currentImprovementScenarioWon)) {
+      target.append(el("p", `개선 시나리오 ${price(row.currentImprovementScenarioWon)}`));
+    }
+    const change = row.lastValueChange;
+    if (positive(change?.previousCeilingWon) && positive(change.newCeilingWon) && /^\d{4}-\d{2}-\d{2}$/.test(change.asOf)) {
+      target.append(el("p", `${change.asOf} 마지막 상한 변경 ${price(change.previousCeilingWon)} → ${price(change.newCeilingWon)}`));
+      const triggers = (Array.isArray(change.triggers) ? change.triggers : []).map(v => watchReasons[v]).filter(Boolean);
+      if (triggers.length) target.append(el("p", `변경 계기: ${triggers.join(" · ")}`));
+    }
+    const metrics = row.currentFinancials;
+    if (metrics && Number.isFinite(metrics.recentGrowth) && Number.isFinite(metrics.operatingMargin) && row.lastMonitoredOn === session) {
+      target.append(el("p", `누적 매출 증가율 ${metrics.recentGrowth.toFixed(1)}% · 영업이익률 ${metrics.operatingMargin.toFixed(1)}%`));
+      if ([metrics.sales, metrics.op, metrics.net].every(Number.isFinite)) {
+        const amount = v => `${(v / 1e8).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}억원`;
+        target.append(el("p", `누적 매출 ${amount(metrics.sales)} · 영업이익 ${amount(metrics.op)} · 순이익 ${amount(metrics.net)}`));
+      }
+    }
+    const reasons = (Array.isArray(row.reasons) ? row.reasons : []).map(v => watchReasons[v]).filter(Boolean);
+    if (reasons.length) target.append(el("p", reasons.join(" · ")));
+    if (!summary.active && isTextArray(row.latestDetailedReasons) && row.latestDetailedReasons.length) {
+      target.append(el("p", reason({ reasonCodes: row.latestDetailedReasons })));
+    }
+    for (const [receipt, notice] of Object.entries(row.pendingNotices || {}).slice(0, 5)) {
+      if (!/^\d{14}$/.test(receipt) || typeof notice?.title !== "string") continue;
+      const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${receipt}`, notice.title);
+      if (link) {
+        const p = el("p"); p.append(link);
+        if (notice.kind === "business") p.append(document.createTextNode(notice.originalStatus === "capturedForInterpretation" ?
+          " · 원문 확보, 영향 해석 대기" : notice.originalStatus === "unavailable" ? " · 원문 수집 실패" : " · 원문 검토 대기"));
+        target.append(p);
+      }
+    }
+    if (!summary.active && isTextArray(row.latestNextChecks)) {
+      for (const next of row.latestNextChecks.slice(0, 3)) target.append(el("p", next));
+    }
+    if (row.latestThesis?.evidenceStatus === "observed" && typeof row.latestThesis.businessEvidence === "string") {
+      target.append(el("p", `마지막 정밀 검토의 성장 근거: ${row.latestThesis.businessEvidence}`));
+    }
+  }
+
+  function renderValuationWatch(target, feed) {
+    const rows = watchedEntries(feed);
+    if (!rows.length) return;
+    const panel = el("details", null, "detail-group");
+    const active = rows.filter(([, row]) => watchSummary(row, feed.asOf).active).length;
+    panel.append(el("summary", `매수 검토 가격 지속 추적 · ${rows.length}종목 · 당일 유효 ${active}종목`));
+    for (const [, row] of rows.sort((a, b) => a[1].name.localeCompare(b[1].name, "ko"))) {
+      const item = el("details", null, "review-row");
+      item.append(el("summary", watchSummary(row, feed.asOf).text));
+      const detail = el("div", null, "detail-group-body");
+      renderWatchDetail(detail, row, feed.asOf, false);
+      item.append(detail);
+      panel.append(item);
+    }
+    target.append(panel);
   }
 
   function noteContinuityLines(feed) {
@@ -668,12 +768,16 @@
     target.replaceChildren();
     const panel = el("details", null, "detail-group review-company");
     const r = current?.companies[target.dataset.code] || supplementalEntries(current)?.find(([code]) => code === target.dataset.code)?.[1];
-    const summary = r?.status === "calculated" ? `매수 검토 가격 · ${price(r.reviewCeilingWon)} 이하` : "매수 검토 가격";
+    const watch = watchedEntries(current).find(([code]) => code === target.dataset.code)?.[1];
+    const active = watch && watchSummary(watch, current.asOf).active;
+    const summary = watch ? (active ? `매수 검토 가격 · ${price(watch.currentReviewCeilingWon)} 이하` : "매수 검토 가격 · 추적 중") :
+      r?.status === "calculated" ? `매수 검토 가격 · ${price(r.reviewCeilingWon)} 이하` : "매수 검토 가격";
     panel.append(el("summary", summary));
     const body = el("div", null, "detail-group-body");
     body.append(el("p", timeLabel(), "review-time"));
-    if (r) fill(body, r);
-    else if (current) body.append(el("p", "일일 정밀 검토 목록에 포함되지 않아 가격을 산정하지 않았습니다."));
+    if (watch) renderWatchDetail(body, watch, current.asOf);
+    if (r && (!watch || active || r.status !== "calculated")) fill(body, r);
+    else if (current && !watch) body.append(el("p", "일일 정밀 검토 목록에 포함되지 않아 가격을 산정하지 않았습니다."));
     panel.append(body);
     target.append(panel);
   }
@@ -709,7 +813,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine,
+    validateObservations, entryTimingLines, derivativeEvidenceLine, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();

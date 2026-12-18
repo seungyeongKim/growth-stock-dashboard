@@ -3,10 +3,28 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
-  firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine } = require("./dashboard-growth-review.js");
+  firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
+  watchedEntries, watchSummary } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("priced watch is independent of rank and never labels stale prices current", () => {
+  const session = "2026-12-17", code = "123456";
+  const record = { code, name: "Sample", state: "unchangedBasis", lastMonitoredOn: session,
+    currentCloseWon: 2200, currentReviewCeilingWon: 2400, lastApproved: { reviewCeilingWon: 2400 } };
+  const book = { schema: 1, executionEnabled: false, asOf: session, records: { [code]: record } };
+  assert.equal(watchedEntries({ asOf: session, companies: {}, valuationWatch: book }).length, 1);
+  assert.equal(watchedEntries({ asOf: session, valuationWatch: { ...book, executionEnabled: true } }).length, 0);
+  assert.match(watchSummary(record, session).text, /검토 상한 이내.*현재 상한/);
+  assert.match(watchSummary({ ...record, currentCloseWon: 2600 }, session).text, /상한 대기/);
+  for (const r of [{ ...record, state: "detailedReviewHeld" }, { ...record, lastMonitoredOn: "2026-12-16" }]) {
+    const summary = watchSummary(r, session);
+    assert.equal(summary.active, false);
+    assert.match(summary.text, /과거 상한.*현재 효력 미확인/);
+    assert.doesNotMatch(summary.text, /현재 상한/);
+  }
+});
 
 test("disclosure bridge shows derivative offsets and scaled CB evidence without approving valuation", () => {
   const receipt = "20261116001006";

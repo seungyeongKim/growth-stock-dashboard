@@ -73,6 +73,21 @@ def build(result, facts, record, when, engine):
         checks = record.get("filingChecks")
         if isinstance(checks, list) and all(isinstance(check, str) and check.strip() for check in checks):
             thesis["filingChecks"] = checks
+        event_proofs = record.get("growthEventReviews")
+        if isinstance(event_proofs, dict):
+            verified = {}
+            for event, proof in event_proofs.items():
+                if (not RECEIPT.fullmatch(event) or event[:8] >= when.strftime("%Y%m%d") or not isinstance(proof, dict) or
+                        not engine.official(proof.get("source")) or not isinstance(proof.get("assessment"), str) or
+                        not proof["assessment"].strip() or not isinstance(proof.get("documentSha256"), str) or
+                        not re.fullmatch(r"[a-f0-9]{64}", proof["documentSha256"])):
+                    continue
+                query = {k.lower(): v for k, v in parse_qs(urlsplit(proof["source"]).query).items()}
+                if query.get("rcpno", query.get("acptno")) == [event]:
+                    verified[event] = proof["documentSha256"]
+            if verified:
+                thesis["checkedGrowthReceipts"] = sorted(verified)
+                thesis["checkedGrowthDocumentHashes"] = verified
     else:
         thesis = {"evidenceStatus": "notCurrent" if record else "unverified"}
     recent, prior, direct = (facts.get(k) or {} for k in ("recent", "prior", "directPrior"))

@@ -92,6 +92,7 @@ def metrics(annual, interim, plan, today):
         recent = current["values"]
         result.update(metrics={"scope": scope, "annualReceipt": annual_report["receipt"], "recentReceipt": current["receipt"],
                                "sales": scan.number(bucket["sales"].get(amount)), "op": scan.number(bucket["operating"].get(amount)),
+                               "net": scan.number(bucket["net"].get(amount)),
                                "recentGrowth": recent[0], "operatingMargin": recent[1]})
     return result, facts
 
