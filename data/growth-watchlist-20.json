@@ -3,16 +3,16 @@
   "reviewRule": "매주 최신 OpenDART 재무·현재 가격·최근 공시를 반영해 20개 관찰군의 심층 검토 순위를 다시 매긴다. 검증된 최신 전망치가 없으면 자동 매수 판단으로 승격하지 않는다.",
   "targets": [
     {
-      "code": "003230",
-      "name": "삼양식품",
-      "industry": "식품/글로벌 라면",
+      "code": "000660",
+      "name": "SK하이닉스",
+      "industry": "AI 메모리/HBM",
       "group": "deep",
       "priority": 1,
       "reviewFocus": [
-        "해외 매출",
-        "밀양2공장",
-        "재고",
-        "OPM 20%"
+        "HBM ASP",
+        "HBM4",
+        "메모리 사이클",
+        "주가 반영도"
       ]
     },
     {
@@ -29,29 +29,29 @@
       ]
     },
     {
-      "code": "000660",
-      "name": "SK하이닉스",
-      "industry": "AI 메모리/HBM",
-      "group": "deep",
-      "priority": 3,
-      "reviewFocus": [
-        "HBM ASP",
-        "HBM4",
-        "메모리 사이클",
-        "주가 반영도"
-      ]
-    },
-    {
       "code": "206640",
       "name": "바디텍메드",
       "industry": "진단기기",
       "group": "deep",
-      "priority": 4,
+      "priority": 3,
       "reviewFocus": [
         "설치 장비",
         "카트리지",
         "지역별 매출",
         "허가"
+      ]
+    },
+    {
+      "code": "003230",
+      "name": "삼양식품",
+      "industry": "식품/글로벌 라면",
+      "group": "deep",
+      "priority": 4,
+      "reviewFocus": [
+        "해외 매출",
+        "밀양2공장",
+        "재고",
+        "OPM 20%"
       ]
     },
     {
@@ -263,5 +263,5 @@
       ]
     }
   ],
-  "selectionUpdatedAt": "2026-12-18T01:54:27"
+  "selectionUpdatedAt": "2026-12-19T01:28:57"
 }

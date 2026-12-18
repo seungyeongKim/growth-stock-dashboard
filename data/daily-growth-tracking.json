@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T01:54:25",
+  "updatedAt": "2026-12-19T01:28:55",
   "sourcePolicy": "공식 공시와 회사 IR을 우선하고, 비공식 시세는 참고값으로만 표시",
   "targets": [
     {
@@ -36,10 +36,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "142,300",
-        "changeRate": "8.13",
+        "price": "141,200",
+        "changeRate": "-0.07",
         "marketCap": null,
-        "volume": "279,926",
+        "volume": "190,172",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -87,10 +87,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "232,000",
-        "changeRate": "-4.72",
+        "price": "230,000",
+        "changeRate": "-0.65",
         "marketCap": null,
-        "volume": "74,312",
+        "volume": "38,873",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -138,16 +138,31 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "1,176,000",
-        "changeRate": "-1.18",
+        "price": "1,142,000",
+        "changeRate": "-1.97",
         "marketCap": null,
-        "volume": "37,607",
+        "volume": "47,120",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
         "enabled": true,
-        "items": [],
-        "note": "최근 14일 신규 DART 공시 없음"
+        "items": [
+          {
+            "date": "20261218",
+            "title": "최대주주등소유주식변동신고서              ",
+            "corpName": "삼양식품",
+            "receiptNo": "20261218800804",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800804"
+          },
+          {
+            "date": "20261218",
+            "title": "임원ㆍ주요주주특정증권등소유상황보고서",
+            "corpName": "삼양식품",
+            "receiptNo": "20261218000363",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000363"
+          }
+        ],
+        "note": "최근 14일 DART 공시 확인"
       },
       "decision": {
         "status": "관찰 유지",
@@ -189,10 +204,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "153,000",
-        "changeRate": "3.94",
+        "price": "155,400",
+        "changeRate": "2.71",
         "marketCap": null,
-        "volume": "485,363",
+        "volume": "867,038",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -240,10 +255,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "30,300",
-        "changeRate": "-0.82",
+        "price": "29,550",
+        "changeRate": "-2.31",
         "marketCap": null,
-        "volume": "449,818",
+        "volume": "448,027",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
