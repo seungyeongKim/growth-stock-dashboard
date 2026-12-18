@@ -24,6 +24,7 @@ import growth_entry_timing as entry_timing
 import growth_valuation_watch as value_watch
 import growth_value_scenarios as value_scenarios
 import growth_assumption_reference as assumption_reference
+import growth_issuer_sector_reference as issuer_sector_reference
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -484,13 +485,24 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             if (recheck_results.get(c) or {}).get("outcome") != "calculated":
                 recheck_results.pop(c, None)
     reference = assumption_reference.load()
+    issuer_reference = issuer_sector_reference.load()
+    def issuer_context(c):
+        row = rows.get(c) or {}
+        metrics = row.get("metrics") or {}
+        return issuer_sector_reference.assess(issuer_reference, c, mapping.get(c), metrics.get("scope"), row.get("market"),
+                                             row.get("industry"), metrics.get("recentReceipt"), session_date)
     for c, result in results.items():
         if own := assumption_reference.own_multiple_reference(reference, c):
             result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["ownMultipleHistory"] = own
+        if context := issuer_context(c):
+            result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["valuationAssumptionSupport"] = context
     for c, record in watched.items():
         record.pop("ownMultipleHistory", None)
+        record.pop("valuationAssumptionSupport", None)
         if own := assumption_reference.own_multiple_reference(reference, c):
             record["ownMultipleHistory"] = own
+        if context := issuer_context(c):
+            record["valuationAssumptionSupport"] = context
     watch_report = value_watch.publish(watched, session_date)
     print(json.dumps({"stage": "valuationWatch", "session": session_date, "tracked": len(watched),
                       "monitored": len(watch_codes | newly_registered), "extraDetailed": len(watch_deep),

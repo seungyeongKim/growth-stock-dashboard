@@ -172,6 +172,67 @@
     return `과거 연간 희석 EPS 기준 관측 PER ${r.trailingPERMin}~${r.trailingPERMax}배 (중앙 ${r.trailingPERMedian}배, 양수 ${r.positiveYears}년·적자 ${r.lossYears}년; ${r.asOf} 자료) · 적정 종료 배수 미검증`;
   }
 
+  function issuerSectorEvidenceLines(r) {
+    if (!r || r.usedForValuation !== false || r.futureGrowthForecastVerified !== false || r.terminalMultipleVerified !== false ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.asOf || "")) return [];
+    const count = (n, max) => Number.isSafeInteger(n) && n >= 0 && n <= max;
+    const lines = [];
+    const h = r.issuerReportedHistory;
+    if (h && Array.isArray(h.observedYears) && h.observedYears.length > 0 &&
+        h.observedYears.every((y,i,a) => Number.isSafeInteger(y) && y >= 2016 && y <= 2026 && (!i || y > a[i-1]))) {
+      const ys = h.observedYears, comps = ys.filter((y,i) => i > 0 && y === ys[i-1]+1).length;
+      if (h.oneYearComparisons === comps && count(h.bothGrewComparisons, comps) && count(h.operatingDeclines, comps) &&
+          count(h.longestConsecutiveBothGrowth, h.bothGrewComparisons) && count(h.nonPositiveOperatingYears, ys.length) &&
+          h.missingCalendarYears === ys.at(-1)-ys[0]+1-ys.length) {
+        lines.push(`과거 동일 법인·회계범위 9개월 실적 ${ys[0]}~${ys.at(-1)}년 (${ys.length}개 연도, 공백 ${h.missingCalendarYears}년): 매출·영업이익 동반 증가 ${h.bothGrewComparisons}/${comps}회, 최장 연속 ${h.longestConsecutiveBothGrowth}회, 영업이익 감소 ${h.operatingDeclines}회, 비양수 이익 ${h.nonPositiveOperatingYears}년`);
+        if ([h.endpointGrowthPct?.salesWon, h.endpointGrowthPct?.operatingWon].every(Number.isFinite)) {
+          lines.push(`첫·마지막 확인연도 기준 연평균 매출 ${h.endpointGrowthPct.salesWon}% · 영업이익 ${h.endpointGrowthPct.operatingWon}% (중간 연도 성장 또는 정상화 이익 전망 아님)`);
+        }
+        const peak = h.peakToLatestOperatingPct;
+        if (peak && ys.includes(peak.peakYear) && peak.peakYear < ys.at(-1) && peak.latestYear === ys.at(-1) &&
+            Number.isFinite(peak.changePct) && peak.changePct < 0) {
+          lines.push(`확인된 과거 영업이익 고점 ${peak.peakYear}년 대비 마지막 관측 ${peak.latestYear}년 ${peak.changePct}% (누락 연도 포함, 현재 실적과 구분)`);
+        }
+      }
+    }
+    const a = r.annualOriginalHistory;
+    if (a && Number.isSafeInteger(a.firstYear) && Number.isSafeInteger(a.lastYear) && a.lastYear > a.firstYear &&
+        a.oneYearComparisons === a.lastYear-a.firstYear && count(a.bothGrewComparisons, a.oneYearComparisons) &&
+        count(a.nonPositiveOperatingYears, a.oneYearComparisons+1) && count(a.negativeAfterTangibleYears, a.oneYearComparisons+1)) {
+      lines.push(`연간 원문 대조 ${a.firstYear}~${a.lastYear}년: 매출·영업이익 동반 증가 ${a.bothGrewComparisons}/${a.oneYearComparisons}회, 비양수 영업이익 ${a.nonPositiveOperatingYears}년, 유형투자 차감 후 현금 음수 ${a.negativeAfterTangibleYears}년`);
+      if (count(a.dilutedEpsIncreasedFromPositive, a.oneYearComparisons) && count(a.nonPositiveDilutedEpsYears, a.oneYearComparisons+1)) {
+        lines.push(`연간 희석 EPS가 양수에서 증가한 횟수 ${a.dilutedEpsIncreasedFromPositive}/${a.oneYearComparisons}회 · 비양수 EPS ${a.nonPositiveDilutedEpsYears}년`);
+      }
+    }
+    const p = r.historicalIndustryPeers;
+    if (p && Number.isSafeInteger(p.entryYear) &&
+        count(p.peerCount, 1000) && count(p.observedPositiveExitCount, p.peerCount)) {
+      const range = p.observedPositiveExitCount > 0 && Number.isFinite(p.exitProxyMin) && Number.isFinite(p.exitProxyMax) && p.exitProxyMin > 0 &&
+        p.exitProxyMax >= p.exitProxyMin ? ` · 관측 배수 대용 ${p.exitProxyMin}~${p.exitProxyMax}배` : "";
+      lines.push(`${p.entryYear}년 당시 업종·시장·회계범위·규모 유사 타사 ${p.peerCount}건 (양수 EPS ${p.observedPositiveExitCount}건)${range} · 현재 업종 동일성 및 적정 배수 미확인`);
+    }
+    const c = r.screenedIndustryPeers, s = c?.observedPerProxy;
+    if (c && typeof c.industry === "string" && /^\d{4}-\d{2}-\d{2}$/.test(c.quoteDate || "") && count(c.peerCount, 1000) &&
+        s && count(s.n, c.peerCount) && s.n === c.positiveNetCount) {
+      const ranged = s.n > 0 && [s.min,s.median,s.max].every(v => Number.isFinite(v) && v > 0) && s.min <= s.median && s.median <= s.max;
+      lines.push(`${c.quoteDate} 선별 후보 중 동일 KIND 업종·시장·회계범위·규모 타사 ${c.peerCount}건${ranged ? ` · 양수 보고 순이익 기준 PER 대용 ${s.min}~${s.max}배 (중앙 ${s.median}배)` : " · 비교 배수 미확보"} · 전체 업종 또는 적정 PER 아님`);
+    }
+    if (!lines.length) lines.push("동일 법인·회계범위의 비교 자료 미확보");
+    lines.push("정상화 이익 성장률과 적정 종료 배수는 아직 미검증 · 가격 산정 가정 미변경");
+    return lines;
+  }
+
+  function renderIssuerSectorEvidence(detail, report) {
+    const lines = issuerSectorEvidenceLines(report);
+    if (!lines.length) return;
+    const group = el("details", null, "detail-group");
+    group.append(el("summary", "기업 이익 지속성과 업종 배수 근거"));
+    const list = el("ul", null, "detail-group-body");
+    for (const line of lines) list.append(el("li", line));
+    group.append(list);
+    detail.append(group);
+  }
+
   function scenarioEvidenceLines(report) {
     if (!report || report.schema !== 1 || report.basis !== "reviewedConditionalValueOnly" || report.executionEnabled !== false ||
         report.changesValuation !== false || report.futureGrowthForecastVerified !== false ||
@@ -266,6 +327,7 @@
     }
     const history = ownMultipleHistoryLine(t.ownMultipleHistory);
     if (history) detail.append(el("p", history));
+    renderIssuerSectorEvidence(detail, t.valuationAssumptionSupport);
     const p = t.priceRequirement;
     if (hasScenarios) return;
     if (p) {
@@ -731,6 +793,7 @@
     if (summary.active && includeScenarios) renderValueScenarios(target, row.currentValuationScenarios);
     const history = includeOwnHistory && ownMultipleHistoryLine(row.ownMultipleHistory);
     if (history) target.append(el("p", history));
+    if (includeOwnHistory) renderIssuerSectorEvidence(target, row.valuationAssumptionSupport);
     const change = row.lastValueChange;
     if (positive(change?.previousCeilingWon) && positive(change.newCeilingWon) && /^\d{4}-\d{2}-\d{2}$/.test(change.asOf)) {
       target.append(el("p", `${change.asOf} 마지막 상한 변경 ${price(change.previousCeilingWon)} → ${price(change.newCeilingWon)}`));
@@ -1030,7 +1093,7 @@
     const body = el("div", null, "detail-group-body");
     body.append(el("p", timeLabel(), "review-time"));
     const showPrimary = r && (!watch || active || r.status !== "calculated");
-    if (watch) renderWatchDetail(body, watch, current.asOf, true, !(active && scenarioEvidenceLines(r?.valuationScenarios).length), !(showPrimary && ownMultipleHistoryLine(r?.thesisReview?.ownMultipleHistory)));
+    if (watch) renderWatchDetail(body, watch, current.asOf, true, !(active && scenarioEvidenceLines(r?.valuationScenarios).length), !showPrimary);
     if (showPrimary) fill(body, r);
     else if (current && !watch) body.append(el("p", "일일 정밀 검토 목록에 포함되지 않아 가격을 산정하지 않았습니다."));
     panel.append(body);
@@ -1068,7 +1131,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();

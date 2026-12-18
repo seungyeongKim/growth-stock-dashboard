@@ -4,10 +4,26 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("issuer durability does not infer missing years or approve industry multiples", () => {
+  const r = {asOf: "2026-12-17", usedForValuation: false, futureGrowthForecastVerified: false, terminalMultipleVerified: false,
+    issuerReportedHistory: {observedYears: [2019,2020,2022,2024], oneYearComparisons: 1, bothGrewComparisons: 1,
+      longestConsecutiveBothGrowth: 1, operatingDeclines: 0, nonPositiveOperatingYears: 0, missingCalendarYears: 2},
+    annualOriginalHistory: {firstYear: 2020, lastYear: 2025, oneYearComparisons: 5, bothGrewComparisons: 2, nonPositiveOperatingYears: 1, negativeAfterTangibleYears: 2},
+    screenedIndustryPeers: {quoteDate: "2026-12-16", industry: "Example", peerCount: 0, positiveNetCount: 0, observedPerProxy: {n: 0}},
+  };
+  const lines = issuerSectorEvidenceLines(r);
+  assert.match(lines[0], /공백 2년.*동반 증가 1\/1회/);
+  assert.ok(lines.some(t => /비양수 영업이익 1년.*현금 음수 2년/.test(t)));
+  assert.ok(lines.some(t => /타사 0건.*비교 배수 미확보/.test(t)));
+  assert.ok(lines.some(t => /적정 종료 배수는 아직 미검증/.test(t)));
+  assert.deepEqual(issuerSectorEvidenceLines({...r, terminalMultipleVerified: true}), []);
+  assert.ok(!issuerSectorEvidenceLines({...r, issuerReportedHistory: {...r.issuerReportedHistory, oneYearComparisons: 3}}).some(t => /공백 2년/.test(t)));
+});
 
 test("conditional value shows terminal and present values separately and flags unsupported required growth", () => {
   const s = (growthBps, exitMultiple, terminal, present) => ({growthBps, exitMultiple, terminalBaseEarningsWon: 200000000,
