@@ -18,7 +18,14 @@ class ConditionalValue(unittest.TestCase):
         report = scenarios.build(result)
         self.assertFalse(report["changesValuation"])
         self.assertFalse(report["futureGrowthForecastVerified"])
+        self.assertFalse(report["terminalMultipleVerified"])
+        self.assertTrue(report["unapprovedDownsideStress"])
+        self.assertTrue(all(not s["usedForValuation"] and s["growthBps"] < result["assumptions"]["lowGrowthBps"]
+                            and s["stressPresentMinWon"] <= result["rawReviewCeilingWon"] for s in report["unapprovedDownsideStress"]))
         self.assertEqual(report["scenarios"][0]["presentReviewValueMinWon"], result["rawReviewCeilingWon"])
+        self.assertEqual(report["scenarios"][0]["historicalReference"]["bothAssumptionsObserved"], 6)
+        self.assertFalse(report["scenarios"][0]["historicalReference"]["usedForValuation"])
+        self.assertTrue(all("historicalReference" in s for s in report["unapprovedDownsideStress"]))
         self.assertEqual(report["scenarios"][-1]["presentReviewValueMaxWon"], result["improvementScenarioWon"])
         old = thesis.observed_branch(result)
         self.assertTrue(all(report["requiredGrowthAtClose"][0][k] == v for k, v in old.items()))
@@ -26,6 +33,7 @@ class ConditionalValue(unittest.TestCase):
         self.assertEqual(higher["pricePosition"], "aboveReviewedUpperPresentValue")
         self.assertTrue(all(r["aboveModelGrowthLimit"] for r in higher["requiredGrowthAtClose"]))
         self.assertEqual(higher["scenarios"], report["scenarios"])
+        self.assertEqual(higher["unapprovedDownsideStress"], report["unapprovedDownsideStress"])
         self.assertIsNone(scenarios.build(result | {"status": "held"}))
         self.assertIsNone(scenarios.build(result | {"rawReviewCeilingWon": result["rawReviewCeilingWon"]+1}))
 

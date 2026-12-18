@@ -1,0 +1,3220 @@
+{
+  "schema": 1,
+  "mode": "archivedEpsAndMultipleAssumptionReference",
+  "asOf": "2026-12-17",
+  "executionEnabled": false,
+  "changesValuation": false,
+  "changesSelectionRules": false,
+  "metric": "Nine-month reported basic EPS; annualized EPS proxy multiplies by 4/3, not TTM or normalized cash",
+  "model": {
+    "years": 3,
+    "requiredReturnPct": 12,
+    "feeBpsPerSide": 25,
+    "growthGridPct": [
+      -20,
+      -10,
+      0,
+      5,
+      10,
+      15,
+      20,
+      30
+    ],
+    "multipleGrid": [
+      8,
+      12,
+      15,
+      20
+    ]
+  },
+  "limitations": [
+    "Frozen active historical candidates, not an independent holdout",
+    "Only previous verified two-vendor endpoint status plus retained hashed primary marks are replayed; no new vendor lookup",
+    "Reported basic EPS proxy differs from normal earnings, diluted EPS and cash flow",
+    "Observed market multiple is not a fair or transferable terminal multiple; do not optimize the production policy on these cases"
+  ],
+  "originalResultSha256": "8a4aa3e854067f2764271c4433ee780c10680ea82742dc910b48c2b6d0ba5f95",
+  "verifiedHashCount": 48,
+  "coverage": {
+    "shareActionBasisUnverified": 9,
+    "stockOrBenchmarkUnverified": 22,
+    "paired": 33
+  },
+  "groups": {
+    "pooled": {
+      "planned": 64,
+      "paired": 33,
+      "unpaired": 31,
+      "exitNonPositiveEps": 3,
+      "realizedPositiveEndpointEpsCagrPct": {
+        "n": 30,
+        "min": -49.561,
+        "median": 0.308,
+        "max": 34.056
+      },
+      "growthRateAchievement": {
+        "-20": {
+          "met": 27,
+          "observedPct": 81.82,
+          "plannedBoundsPct": [
+            42.19,
+            90.62
+          ]
+        },
+        "-10": {
+          "met": 21,
+          "observedPct": 63.64,
+          "plannedBoundsPct": [
+            32.81,
+            81.25
+          ]
+        },
+        "0": {
+          "met": 15,
+          "observedPct": 45.45,
+          "plannedBoundsPct": [
+            23.44,
+            71.88
+          ]
+        },
+        "5": {
+          "met": 14,
+          "observedPct": 42.42,
+          "plannedBoundsPct": [
+            21.88,
+            70.31
+          ]
+        },
+        "10": {
+          "met": 13,
+          "observedPct": 39.39,
+          "plannedBoundsPct": [
+            20.31,
+            68.75
+          ]
+        },
+        "15": {
+          "met": 9,
+          "observedPct": 27.27,
+          "plannedBoundsPct": [
+            14.06,
+            62.5
+          ]
+        },
+        "20": {
+          "met": 7,
+          "observedPct": 21.21,
+          "plannedBoundsPct": [
+            10.94,
+            59.38
+          ]
+        },
+        "30": {
+          "met": 1,
+          "observedPct": 3.03,
+          "plannedBoundsPct": [
+            1.56,
+            50.0
+          ]
+        }
+      },
+      "entryMultipleProxy": {
+        "n": 33,
+        "min": 2.67,
+        "median": 16.096,
+        "max": 207.273
+      },
+      "exitMultipleProxy": {
+        "n": 30,
+        "min": 3.442,
+        "median": 11.208,
+        "max": 89.118
+      },
+      "exitMultipleThresholds": {
+        "8": {
+          "observedAtOrAbove": 22,
+          "positiveEpsCount": 30
+        },
+        "12": {
+          "observedAtOrAbove": 13,
+          "positiveEpsCount": 30
+        },
+        "15": {
+          "observedAtOrAbove": 10,
+          "positiveEpsCount": 30
+        },
+        "20": {
+          "observedAtOrAbove": 4,
+          "positiveEpsCount": 30
+        }
+      },
+      "priceOnlyReturnTargetMet": 4,
+      "scenarioGrid": [
+        {
+          "growthPct": -20,
+          "exitMultiple": 8,
+          "observedJointAchievement": 20,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 12,
+          "observedJointAchievement": 11,
+          "entryGatePicked": 2,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 15,
+          "observedJointAchievement": 9,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 20,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 6,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 8,
+          "observedJointAchievement": 15,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 12,
+          "observedJointAchievement": 9,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 15,
+          "observedJointAchievement": 7,
+          "entryGatePicked": 6,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 20,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 10,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 8,
+          "observedJointAchievement": 11,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 12,
+          "observedJointAchievement": 6,
+          "entryGatePicked": 7,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 15,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 10,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 20,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 16,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 8,
+          "observedJointAchievement": 11,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 12,
+          "observedJointAchievement": 6,
+          "entryGatePicked": 9,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 15,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 16,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 20,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 17,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 8,
+          "observedJointAchievement": 11,
+          "entryGatePicked": 6,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 12,
+          "observedJointAchievement": 6,
+          "entryGatePicked": 11,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 15,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 16,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 20,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 18,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 8,
+          "observedJointAchievement": 9,
+          "entryGatePicked": 7,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 12,
+          "observedJointAchievement": 5,
+          "entryGatePicked": 16,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 15,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 17,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 20,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 19,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 8,
+          "observedJointAchievement": 7,
+          "entryGatePicked": 8,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 12,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 16,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 15,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 17,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 20,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 24,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 3,
+          "pickedAdjustedReturnTargetMet": 3
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 8,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 16,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 12,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 18,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 23,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 3,
+          "pickedAdjustedReturnTargetMet": 3
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 20,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 27,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 4,
+          "pickedAdjustedReturnTargetMet": 4
+        }
+      ]
+    },
+    "2016": {
+      "planned": 19,
+      "paired": 8,
+      "unpaired": 11,
+      "exitNonPositiveEps": 0,
+      "realizedPositiveEndpointEpsCagrPct": {
+        "n": 8,
+        "min": -10.579,
+        "median": 10.862,
+        "max": 21.715
+      },
+      "growthRateAchievement": {
+        "-20": {
+          "met": 8,
+          "observedPct": 100.0,
+          "plannedBoundsPct": [
+            42.11,
+            100.0
+          ]
+        },
+        "-10": {
+          "met": 7,
+          "observedPct": 87.5,
+          "plannedBoundsPct": [
+            36.84,
+            94.74
+          ]
+        },
+        "0": {
+          "met": 6,
+          "observedPct": 75.0,
+          "plannedBoundsPct": [
+            31.58,
+            89.47
+          ]
+        },
+        "5": {
+          "met": 6,
+          "observedPct": 75.0,
+          "plannedBoundsPct": [
+            31.58,
+            89.47
+          ]
+        },
+        "10": {
+          "met": 5,
+          "observedPct": 62.5,
+          "plannedBoundsPct": [
+            26.32,
+            84.21
+          ]
+        },
+        "15": {
+          "met": 2,
+          "observedPct": 25.0,
+          "plannedBoundsPct": [
+            10.53,
+            68.42
+          ]
+        },
+        "20": {
+          "met": 1,
+          "observedPct": 12.5,
+          "plannedBoundsPct": [
+            5.26,
+            63.16
+          ]
+        },
+        "30": {
+          "met": 0,
+          "observedPct": 0.0,
+          "plannedBoundsPct": [
+            0.0,
+            57.89
+          ]
+        }
+      },
+      "entryMultipleProxy": {
+        "n": 8,
+        "min": 4.134,
+        "median": 16.534,
+        "max": 207.273
+      },
+      "exitMultipleProxy": {
+        "n": 8,
+        "min": 4.244,
+        "median": 9.357,
+        "max": 89.118
+      },
+      "exitMultipleThresholds": {
+        "8": {
+          "observedAtOrAbove": 5,
+          "positiveEpsCount": 8
+        },
+        "12": {
+          "observedAtOrAbove": 3,
+          "positiveEpsCount": 8
+        },
+        "15": {
+          "observedAtOrAbove": 2,
+          "positiveEpsCount": 8
+        },
+        "20": {
+          "observedAtOrAbove": 1,
+          "positiveEpsCount": 8
+        }
+      },
+      "priceOnlyReturnTargetMet": 0,
+      "scenarioGrid": [
+        {
+          "growthPct": -20,
+          "exitMultiple": 8,
+          "observedJointAchievement": 5,
+          "entryGatePicked": 0,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 12,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 15,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 20,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 2,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 8,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 0,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 12,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 2,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 20,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 8,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 12,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 2,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 20,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 8,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 12,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 20,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 8,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 2,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 12,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 20,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 8,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 2,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 12,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 20,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 8,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 2,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 12,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 15,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 6,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 8,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 12,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 15,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 6,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 7,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        }
+      ]
+    },
+    "2019": {
+      "planned": 19,
+      "paired": 8,
+      "unpaired": 11,
+      "exitNonPositiveEps": 0,
+      "realizedPositiveEndpointEpsCagrPct": {
+        "n": 8,
+        "min": -6.795,
+        "median": 25.587,
+        "max": 34.056
+      },
+      "growthRateAchievement": {
+        "-20": {
+          "met": 8,
+          "observedPct": 100.0,
+          "plannedBoundsPct": [
+            42.11,
+            100.0
+          ]
+        },
+        "-10": {
+          "met": 8,
+          "observedPct": 100.0,
+          "plannedBoundsPct": [
+            42.11,
+            100.0
+          ]
+        },
+        "0": {
+          "met": 7,
+          "observedPct": 87.5,
+          "plannedBoundsPct": [
+            36.84,
+            94.74
+          ]
+        },
+        "5": {
+          "met": 7,
+          "observedPct": 87.5,
+          "plannedBoundsPct": [
+            36.84,
+            94.74
+          ]
+        },
+        "10": {
+          "met": 7,
+          "observedPct": 87.5,
+          "plannedBoundsPct": [
+            36.84,
+            94.74
+          ]
+        },
+        "15": {
+          "met": 6,
+          "observedPct": 75.0,
+          "plannedBoundsPct": [
+            31.58,
+            89.47
+          ]
+        },
+        "20": {
+          "met": 5,
+          "observedPct": 62.5,
+          "plannedBoundsPct": [
+            26.32,
+            84.21
+          ]
+        },
+        "30": {
+          "met": 1,
+          "observedPct": 12.5,
+          "plannedBoundsPct": [
+            5.26,
+            63.16
+          ]
+        }
+      },
+      "entryMultipleProxy": {
+        "n": 8,
+        "min": 5.213,
+        "median": 15.158,
+        "max": 25.427
+      },
+      "exitMultipleProxy": {
+        "n": 8,
+        "min": 6.013,
+        "median": 11.363,
+        "max": 42.981
+      },
+      "exitMultipleThresholds": {
+        "8": {
+          "observedAtOrAbove": 7,
+          "positiveEpsCount": 8
+        },
+        "12": {
+          "observedAtOrAbove": 4,
+          "positiveEpsCount": 8
+        },
+        "15": {
+          "observedAtOrAbove": 3,
+          "positiveEpsCount": 8
+        },
+        "20": {
+          "observedAtOrAbove": 2,
+          "positiveEpsCount": 8
+        }
+      },
+      "priceOnlyReturnTargetMet": 4,
+      "scenarioGrid": [
+        {
+          "growthPct": -20,
+          "exitMultiple": 8,
+          "observedJointAchievement": 7,
+          "entryGatePicked": 0,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 12,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 0,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 15,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 20,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 8,
+          "observedJointAchievement": 7,
+          "entryGatePicked": 0,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 12,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 15,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 20,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 8,
+          "observedJointAchievement": 6,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 12,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 15,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 20,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 8,
+          "observedJointAchievement": 6,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 12,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 15,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 20,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 8,
+          "observedJointAchievement": 6,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 12,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 15,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 20,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 5,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 8,
+          "observedJointAchievement": 6,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 12,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 15,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 20,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 5,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 8,
+          "observedJointAchievement": 5,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 1,
+          "pickedAdjustedReturnTargetMet": 1
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 12,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 15,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 20,
+          "observedJointAchievement": 2,
+          "entryGatePicked": 7,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 3,
+          "pickedAdjustedReturnTargetMet": 3
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 8,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 12,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 5,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 2,
+          "pickedAdjustedReturnTargetMet": 2
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 7,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 3,
+          "pickedAdjustedReturnTargetMet": 3
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 20,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 8,
+          "pickedAchievingBoth": 1,
+          "pickedPriceOnlyReturnTargetMet": 4,
+          "pickedAdjustedReturnTargetMet": 4
+        }
+      ]
+    },
+    "2021": {
+      "planned": 26,
+      "paired": 17,
+      "unpaired": 9,
+      "exitNonPositiveEps": 3,
+      "realizedPositiveEndpointEpsCagrPct": {
+        "n": 14,
+        "min": -49.561,
+        "median": -12.296,
+        "max": 21.439
+      },
+      "growthRateAchievement": {
+        "-20": {
+          "met": 11,
+          "observedPct": 64.71,
+          "plannedBoundsPct": [
+            42.31,
+            76.92
+          ]
+        },
+        "-10": {
+          "met": 6,
+          "observedPct": 35.29,
+          "plannedBoundsPct": [
+            23.08,
+            57.69
+          ]
+        },
+        "0": {
+          "met": 2,
+          "observedPct": 11.76,
+          "plannedBoundsPct": [
+            7.69,
+            42.31
+          ]
+        },
+        "5": {
+          "met": 1,
+          "observedPct": 5.88,
+          "plannedBoundsPct": [
+            3.85,
+            38.46
+          ]
+        },
+        "10": {
+          "met": 1,
+          "observedPct": 5.88,
+          "plannedBoundsPct": [
+            3.85,
+            38.46
+          ]
+        },
+        "15": {
+          "met": 1,
+          "observedPct": 5.88,
+          "plannedBoundsPct": [
+            3.85,
+            38.46
+          ]
+        },
+        "20": {
+          "met": 1,
+          "observedPct": 5.88,
+          "plannedBoundsPct": [
+            3.85,
+            38.46
+          ]
+        },
+        "30": {
+          "met": 0,
+          "observedPct": 0.0,
+          "plannedBoundsPct": [
+            0.0,
+            34.62
+          ]
+        }
+      },
+      "entryMultipleProxy": {
+        "n": 17,
+        "min": 2.67,
+        "median": 16.096,
+        "max": 84.583
+      },
+      "exitMultipleProxy": {
+        "n": 14,
+        "min": 3.442,
+        "median": 11.715,
+        "max": 86.897
+      },
+      "exitMultipleThresholds": {
+        "8": {
+          "observedAtOrAbove": 10,
+          "positiveEpsCount": 14
+        },
+        "12": {
+          "observedAtOrAbove": 6,
+          "positiveEpsCount": 14
+        },
+        "15": {
+          "observedAtOrAbove": 5,
+          "positiveEpsCount": 14
+        },
+        "20": {
+          "observedAtOrAbove": 1,
+          "positiveEpsCount": 14
+        }
+      },
+      "priceOnlyReturnTargetMet": 0,
+      "scenarioGrid": [
+        {
+          "growthPct": -20,
+          "exitMultiple": 8,
+          "observedJointAchievement": 8,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 12,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 15,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -20,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 8,
+          "observedJointAchievement": 4,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 12,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 15,
+          "observedJointAchievement": 3,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": -10,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 6,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 8,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 1,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 12,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 6,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 0,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 8,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 8,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 2,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 12,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 5,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 8,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 5,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 9,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 8,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 3,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 12,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 7,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 8,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 10,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 9,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 8,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 4,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 12,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 8,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 9,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 15,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 10,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 8,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 5,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 12,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 8,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 15,
+          "observedJointAchievement": 1,
+          "entryGatePicked": 9,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 20,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 11,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 8,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 8,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 12,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 9,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 15,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 10,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        },
+        {
+          "growthPct": 30,
+          "exitMultiple": 20,
+          "observedJointAchievement": 0,
+          "entryGatePicked": 12,
+          "pickedAchievingBoth": 0,
+          "pickedPriceOnlyReturnTargetMet": 0,
+          "pickedAdjustedReturnTargetMet": 0
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "year": 2016,
+      "code": "131030",
+      "name": "\uc635\ud22c\uc2a4\uc81c\uc57d",
+      "market": "K",
+      "track": "verified",
+      "scope": "OFS",
+      "entry": "2016-11-21",
+      "end": "2019-11-20",
+      "symbol": "131030.KQ",
+      "entryOpenWon": 7800.0,
+      "exitCloseWon": 7700.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=131030&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        7800.0,
+        7840.0,
+        7005.72216796875,
+        38603
+      ],
+      "primaryExitBar": [
+        7950.0,
+        7700.0,
+        7137.58544921875,
+        67096
+      ],
+      "adjustedReturnPct": 1.89395,
+      "priceOnlyNetReturnPct": -1.77441,
+      "corp": "00831428",
+      "entryReceipt": "20161111000150",
+      "exitReceipt": "20191114000483",
+      "entryEps9m": 517,
+      "exitEps9m": 689,
+      "realizedEpsCagrPct": 10.0465,
+      "entryAnnualizedNineMonthEpsMultiple": 11.3153,
+      "exitAnnualizedNineMonthEpsMultiple": 8.3817,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2016,
+      "code": "041830",
+      "name": "\uc778\ubc14\ub514",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2016-11-21",
+      "end": "2019-11-20",
+      "symbol": "041830.KQ",
+      "entryOpenWon": 26800.0,
+      "exitCloseWon": 22700.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=041830&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        26800.0,
+        26000.0,
+        23441.095703125,
+        135097
+      ],
+      "primaryExitBar": [
+        23500.0,
+        22700.0,
+        20728.560546875,
+        99059
+      ],
+      "adjustedReturnPct": -14.63923,
+      "priceOnlyNetReturnPct": -15.72096,
+      "corp": "00269922",
+      "entryReceipt": "20161114002463",
+      "exitReceipt": "20191114002647",
+      "entryEps9m": 924,
+      "exitEps9m": 1287,
+      "realizedEpsCagrPct": 11.6783,
+      "entryAnnualizedNineMonthEpsMultiple": 21.7532,
+      "exitAnnualizedNineMonthEpsMultiple": 13.2284,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2016,
+      "code": "049430",
+      "name": "\ucf54\uba54\ub860",
+      "market": "K",
+      "track": "profitLed",
+      "scope": "CFS",
+      "entry": "2016-11-21",
+      "end": "2019-11-20",
+      "symbol": "049430.KQ",
+      "entryOpenWon": 10300.0,
+      "exitCloseWon": 8040.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=049430&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        10300.0,
+        11150.0,
+        8754.716796875,
+        880514
+      ],
+      "primaryExitBar": [
+        8190.0,
+        8040.0,
+        6618.9267578125,
+        15468
+      ],
+      "adjustedReturnPct": -18.5649,
+      "priceOnlyNetReturnPct": -22.33107,
+      "corp": "00152783",
+      "entryReceipt": "20161109000250",
+      "exitReceipt": "20191114001326",
+      "entryEps9m": 1104,
+      "exitEps9m": 1421,
+      "realizedEpsCagrPct": 8.7781,
+      "entryAnnualizedNineMonthEpsMultiple": 6.9973,
+      "exitAnnualizedNineMonthEpsMultiple": 4.2435,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2016,
+      "code": "023910",
+      "name": "\ub300\ud55c\uc57d\ud488",
+      "market": "K",
+      "track": "verified",
+      "scope": "OFS",
+      "entry": "2016-11-21",
+      "end": "2019-11-20",
+      "symbol": "023910.KQ",
+      "entryOpenWon": 29750.0,
+      "exitCloseWon": 32200.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=023910&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        29750.0,
+        29600.0,
+        24725.828125,
+        7929
+      ],
+      "primaryExitBar": [
+        32600.0,
+        32200.0,
+        27529.853515625,
+        16176
+      ],
+      "adjustedReturnPct": 10.22658,
+      "priceOnlyNetReturnPct": 7.69547,
+      "corp": "00113128",
+      "entryReceipt": "20161111000160",
+      "exitReceipt": "20191114000825",
+      "entryEps9m": 2274,
+      "exitEps9m": 3396,
+      "realizedEpsCagrPct": 14.3034,
+      "entryAnnualizedNineMonthEpsMultiple": 9.812,
+      "exitAnnualizedNineMonthEpsMultiple": 7.1113,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2016,
+      "code": "074430",
+      "name": "\uc544\ubbf8\ub178\ub85c\uc9c1\uc2a4",
+      "market": "K",
+      "track": "salesImproving",
+      "scope": "CFS",
+      "entry": "2016-11-21",
+      "end": "2019-11-20",
+      "symbol": "074430.KQ",
+      "entryOpenWon": 3040.0,
+      "exitCloseWon": 2020.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=074430&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        3040.0,
+        3290.0,
+        3290.0,
+        1079032
+      ],
+      "primaryExitBar": [
+        2090.0,
+        2020.0,
+        2020.0,
+        337457
+      ],
+      "adjustedReturnPct": -33.88404,
+      "priceOnlyNetReturnPct": -33.88404,
+      "corp": "00466428",
+      "entryReceipt": "20161111000662",
+      "exitReceipt": "20191113000618",
+      "entryEps9m": 11,
+      "exitEps9m": 17,
+      "realizedEpsCagrPct": 15.6162,
+      "entryAnnualizedNineMonthEpsMultiple": 207.2727,
+      "exitAnnualizedNineMonthEpsMultiple": 89.1176,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2016,
+      "code": "141000",
+      "name": "\ube44\uc544\ud2b8\ub860",
+      "market": "K",
+      "track": "verified",
+      "scope": "OFS",
+      "entry": "2016-11-21",
+      "end": "2019-11-20",
+      "symbol": "141000.KQ",
+      "entryOpenWon": 21900.0,
+      "exitCloseWon": 9230.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=141000&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        21900.0,
+        21150.0,
+        19453.388671875,
+        178492
+      ],
+      "primaryExitBar": [
+        9590.0,
+        9230.0,
+        8656.4521484375,
+        49446
+      ],
+      "adjustedReturnPct": -57.23983,
+      "priceOnlyNetReturnPct": -58.06409,
+      "corp": "00610083",
+      "entryReceipt": "20161114001666",
+      "exitReceipt": "20191114002136",
+      "entryEps9m": 579,
+      "exitEps9m": 414,
+      "realizedEpsCagrPct": -10.5788,
+      "entryAnnualizedNineMonthEpsMultiple": 28.3679,
+      "exitAnnualizedNineMonthEpsMultiple": 16.721,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2016,
+      "code": "043150",
+      "name": "\ubc14\ud14d",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2016-11-21",
+      "end": "2019-11-20",
+      "symbol": "043150.KQ",
+      "entryOpenWon": 33050.0,
+      "exitCloseWon": 27000.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=043150&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        33050.0,
+        32650.0,
+        31123.001953125,
+        41441
+      ],
+      "primaryExitBar": [
+        27650.0,
+        27000.0,
+        26010.21484375,
+        41925
+      ],
+      "adjustedReturnPct": -17.85092,
+      "priceOnlyNetReturnPct": -18.71305,
+      "corp": "00264255",
+      "entryReceipt": "20161114000863",
+      "exitReceipt": "20191114000131",
+      "entryEps9m": 1087,
+      "exitEps9m": 1960,
+      "realizedEpsCagrPct": 21.7145,
+      "entryAnnualizedNineMonthEpsMultiple": 22.8036,
+      "exitAnnualizedNineMonthEpsMultiple": 10.3316,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2016,
+      "code": "013120",
+      "name": "\ub3d9\uc6d0\uac1c\ubc1c",
+      "market": "K",
+      "track": "profitLed",
+      "scope": "OFS",
+      "entry": "2016-11-21",
+      "end": "2019-11-20",
+      "symbol": "013120.KQ",
+      "entryOpenWon": 4465.0,
+      "exitCloseWon": 4135.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=013120&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        4465.0,
+        4495.0,
+        3148.022216796875,
+        147516
+      ],
+      "primaryExitBar": [
+        4175.0,
+        4135.0,
+        3234.540771484375,
+        122626
+      ],
+      "adjustedReturnPct": 2.9228,
+      "priceOnlyNetReturnPct": -7.85271,
+      "corp": "00117966",
+      "entryReceipt": "20161114000666",
+      "exitReceipt": "20191114000584",
+      "entryEps9m": 810,
+      "exitEps9m": 712,
+      "realizedEpsCagrPct": -4.2075,
+      "entryAnnualizedNineMonthEpsMultiple": 4.1343,
+      "exitAnnualizedNineMonthEpsMultiple": 4.3557,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2019,
+      "code": "278280",
+      "name": "\ucc9c\ubcf4",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2019-11-21",
+      "end": "2022-11-18",
+      "symbol": "278280.KQ",
+      "entryOpenWon": 59500.0,
+      "exitCloseWon": 242300.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=278280&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        59500.0,
+        57600.0,
+        57043.890625,
+        48165
+      ],
+      "primaryExitBar": [
+        246800.0,
+        242300.0,
+        241796.890625,
+        64045
+      ],
+      "adjustedReturnPct": 308.29646,
+      "priceOnlyNetReturnPct": 305.19583,
+      "corp": "00897752",
+      "entryReceipt": "20191106000065",
+      "exitReceipt": "20221111000010",
+      "entryEps9m": 1755,
+      "exitEps9m": 4228,
+      "realizedEpsCagrPct": 34.0559,
+      "entryAnnualizedNineMonthEpsMultiple": 25.4274,
+      "exitAnnualizedNineMonthEpsMultiple": 42.9813,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2019,
+      "code": "214180",
+      "name": "\ud5e5\ud1a0\uc774\ub178\ubca0\uc774\uc158",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2019-11-21",
+      "end": "2022-11-18",
+      "symbol": "214180.KQ",
+      "entryOpenWon": 17350.0,
+      "exitCloseWon": 13550.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=214180&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        17350.0,
+        17000.0,
+        14177.7353515625,
+        110545
+      ],
+      "primaryExitBar": [
+        13650.0,
+        13550.0,
+        11935.818359375,
+        39320
+      ],
+      "adjustedReturnPct": -17.92265,
+      "priceOnlyNetReturnPct": -22.29153,
+      "corp": "01013311",
+      "entryReceipt": "20191114000907",
+      "exitReceipt": "20221114000039",
+      "entryEps9m": 1140,
+      "exitEps9m": 1690,
+      "realizedEpsCagrPct": 14.0234,
+      "entryAnnualizedNineMonthEpsMultiple": 11.4145,
+      "exitAnnualizedNineMonthEpsMultiple": 6.0133,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2019,
+      "code": "093320",
+      "name": "\ucf00\uc774\uc544\uc774\uc5d4\uc5d1\uc2a4",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2019-11-21",
+      "end": "2022-11-18",
+      "symbol": "093320.KQ",
+      "entryOpenWon": 35900.0,
+      "exitCloseWon": 56600.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=093320&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        35900.0,
+        35050.0,
+        32958.79296875,
+        43699
+      ],
+      "primaryExitBar": [
+        56200.0,
+        56600.0,
+        54928.17578125,
+        4389
+      ],
+      "adjustedReturnPct": 61.89967,
+      "priceOnlyNetReturnPct": 56.87383,
+      "corp": "00603348",
+      "entryReceipt": "20191114001256",
+      "exitReceipt": "20221114000938",
+      "entryEps9m": 2273,
+      "exitEps9m": 4349,
+      "realizedEpsCagrPct": 24.1452,
+      "entryAnnualizedNineMonthEpsMultiple": 11.8456,
+      "exitAnnualizedNineMonthEpsMultiple": 9.7609,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2019,
+      "code": "201490",
+      "name": "\ubbf8\ud22c\uc628",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2019-11-21",
+      "end": "2022-11-18",
+      "symbol": "201490.KQ",
+      "entryOpenWon": 6600.0,
+      "exitCloseWon": 4780.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=201490&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        6600.0,
+        6200.0,
+        6130.63671875,
+        557981
+      ],
+      "primaryExitBar": [
+        4840.0,
+        4780.0,
+        4780.0,
+        568472
+      ],
+      "adjustedReturnPct": -27.12164,
+      "priceOnlyNetReturnPct": -27.93698,
+      "corp": "00965813",
+      "entryReceipt": "20191114002336",
+      "exitReceipt": "20221114002217",
+      "entryEps9m": 268,
+      "exitEps9m": 217,
+      "realizedEpsCagrPct": -6.7945,
+      "entryAnnualizedNineMonthEpsMultiple": 18.4701,
+      "exitAnnualizedNineMonthEpsMultiple": 16.5207,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2019,
+      "code": "101160",
+      "name": "\uc6d4\ub371\uc2a4",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2019-11-21",
+      "end": "2022-11-18",
+      "symbol": "101160.KQ",
+      "entryOpenWon": 6700.0,
+      "exitCloseWon": 21150.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=101160&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        6700.0,
+        6530.0,
+        6362.0654296875,
+        142377
+      ],
+      "primaryExitBar": [
+        21350.0,
+        21150.0,
+        20867.73828125,
+        59725
+      ],
+      "adjustedReturnPct": 218.0857,
+      "priceOnlyNetReturnPct": 214.09722,
+      "corp": "00580065",
+      "entryReceipt": "20191113000125",
+      "exitReceipt": "20221114000673",
+      "entryEps9m": 964,
+      "exitEps9m": 1976,
+      "realizedEpsCagrPct": 27.0291,
+      "entryAnnualizedNineMonthEpsMultiple": 5.2127,
+      "exitAnnualizedNineMonthEpsMultiple": 8.0276,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2019,
+      "code": "067160",
+      "name": "SOOP",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2019-11-21",
+      "end": "2022-11-18",
+      "symbol": "067160.KQ",
+      "entryOpenWon": 74200.0,
+      "exitCloseWon": 88900.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=067160&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        74200.0,
+        74100.0,
+        66414.625,
+        141020
+      ],
+      "primaryExitBar": [
+        90900.0,
+        88900.0,
+        81475.1015625,
+        309209
+      ],
+      "adjustedReturnPct": 21.90009,
+      "priceOnlyNetReturnPct": 19.21376,
+      "corp": "00399694",
+      "entryReceipt": "20191113000456",
+      "exitReceipt": "20221114001626",
+      "entryEps9m": 2502,
+      "exitEps9m": 5143,
+      "realizedEpsCagrPct": 27.1481,
+      "entryAnnualizedNineMonthEpsMultiple": 22.2422,
+      "exitAnnualizedNineMonthEpsMultiple": 12.9642,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2019,
+      "code": "120240",
+      "name": "\ub300\uc815\ud654\uae08",
+      "market": "K",
+      "track": "verified",
+      "scope": "OFS",
+      "entry": "2019-11-21",
+      "end": "2022-11-18",
+      "symbol": "120240.KQ",
+      "entryOpenWon": 15250.0,
+      "exitCloseWon": 17200.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=120240&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        15250.0,
+        15250.0,
+        12953.146484375,
+        198525
+      ],
+      "primaryExitBar": [
+        17450.0,
+        17200.0,
+        15247.16015625,
+        74569
+      ],
+      "adjustedReturnPct": 17.12301,
+      "priceOnlyNetReturnPct": 12.22436,
+      "corp": "00250997",
+      "entryReceipt": "20191114000654",
+      "exitReceipt": "20221114000250",
+      "entryEps9m": 997,
+      "exitEps9m": 1607,
+      "realizedEpsCagrPct": 17.2484,
+      "entryAnnualizedNineMonthEpsMultiple": 11.4719,
+      "exitAnnualizedNineMonthEpsMultiple": 8.0274,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2019,
+      "code": "035900",
+      "name": "JYP Ent.",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2019-11-21",
+      "end": "2022-11-18",
+      "symbol": "035900.KQ",
+      "entryOpenWon": 22950.0,
+      "exitCloseWon": 59500.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=035900&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        22950.0,
+        22200.0,
+        21107.72265625,
+        418792
+      ],
+      "primaryExitBar": [
+        61500.0,
+        59500.0,
+        57590.26171875,
+        389579
+      ],
+      "adjustedReturnPct": 162.60711,
+      "priceOnlyNetReturnPct": 157.9662,
+      "corp": "00258689",
+      "entryReceipt": "20191114001337",
+      "exitReceipt": "20221114001018",
+      "entryEps9m": 755,
+      "exitEps9m": 1642,
+      "realizedEpsCagrPct": 29.5613,
+      "entryAnnualizedNineMonthEpsMultiple": 22.798,
+      "exitAnnualizedNineMonthEpsMultiple": 27.1772,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "011070",
+      "name": "LG\uc774\ub178\ud14d",
+      "market": "Y",
+      "track": "salesImproving",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "011070.KS",
+      "entryOpenWon": 293000.0,
+      "exitCloseWon": 165700.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=011070&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        293000.0,
+        285500.0,
+        270637.1875,
+        490937
+      ],
+      "primaryExitBar": [
+        165800.0,
+        165700.0,
+        162721.734375,
+        85306
+      ],
+      "adjustedReturnPct": -41.70583,
+      "priceOnlyNetReturnPct": -43.72916,
+      "corp": "00105961",
+      "entryReceipt": "20211115000246",
+      "exitReceipt": "20241113000400",
+      "entryEps9m": 26445,
+      "exitEps9m": 14467,
+      "realizedEpsCagrPct": -18.2141,
+      "entryAnnualizedNineMonthEpsMultiple": 8.3097,
+      "exitAnnualizedNineMonthEpsMultiple": 8.5902,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "108320",
+      "name": "LX\uc138\ubbf8\ucf58",
+      "market": "Y",
+      "track": "salesImproving",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "108320.KS",
+      "entryOpenWon": 119100.0,
+      "exitCloseWon": 58900.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=108320&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        119100.0,
+        114000.0,
+        95734.15625,
+        195582
+      ],
+      "primaryExitBar": [
+        59100.0,
+        58900.0,
+        55322.33203125,
+        17415
+      ],
+      "adjustedReturnPct": -44.96295,
+      "priceOnlyNetReturnPct": -50.79241,
+      "corp": "00525934",
+      "entryReceipt": "20211115000740",
+      "exitReceipt": "20241114001362",
+      "entryEps9m": 14030,
+      "exitEps9m": 6747.0,
+      "realizedEpsCagrPct": -21.6538,
+      "entryAnnualizedNineMonthEpsMultiple": 6.3667,
+      "exitAnnualizedNineMonthEpsMultiple": 6.5474,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "011200",
+      "name": "HMM",
+      "market": "Y",
+      "track": "salesImproving",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "011200.KS",
+      "entryOpenWon": 25500.0,
+      "exitCloseWon": 18320.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=011200&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        25500.0,
+        25750.0,
+        21554.525390625,
+        2940451
+      ],
+      "primaryExitBar": [
+        18150.0,
+        18320.0,
+        17239.94140625,
+        968001
+      ],
+      "adjustedReturnPct": -19.63575,
+      "priceOnlyNetReturnPct": -28.51518,
+      "corp": "00164645",
+      "entryReceipt": "20211112000546",
+      "exitReceipt": "20241113000353",
+      "entryEps9m": 7163,
+      "exitEps9m": 3992.0,
+      "realizedEpsCagrPct": -17.7066,
+      "entryAnnualizedNineMonthEpsMultiple": 2.67,
+      "exitAnnualizedNineMonthEpsMultiple": 3.4419,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "016580",
+      "name": "\ud658\uc778\uc81c\uc57d",
+      "market": "Y",
+      "track": "profitLed",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "016580.KS",
+      "entryOpenWon": 17350.0,
+      "exitCloseWon": 12240.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=016580&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        17350.0,
+        17450.0,
+        15695.9716796875,
+        24267
+      ],
+      "primaryExitBar": [
+        12350.0,
+        12240.0,
+        11628.7998046875,
+        9019
+      ],
+      "adjustedReturnPct": -25.85683,
+      "priceOnlyNetReturnPct": -29.80431,
+      "corp": "00166573",
+      "entryReceipt": "20211112000092",
+      "exitReceipt": "20241112000173",
+      "entryEps9m": 1494,
+      "exitEps9m": 1297,
+      "realizedEpsCagrPct": -4.6041,
+      "entryAnnualizedNineMonthEpsMultiple": 8.7098,
+      "exitAnnualizedNineMonthEpsMultiple": 7.0779,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "302440",
+      "name": "SK\ubc14\uc774\uc624\uc0ac\uc774\uc5b8\uc2a4",
+      "market": "Y",
+      "track": "verified",
+      "scope": "OFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "302440.KS",
+      "entryOpenWon": 243000.0,
+      "exitCloseWon": 49650.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=302440&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        243000.0,
+        238000.0,
+        238000.0,
+        280863
+      ],
+      "primaryExitBar": [
+        46350.0,
+        49650.0,
+        49650.0,
+        336543
+      ],
+      "adjustedReturnPct": -79.66981,
+      "priceOnlyNetReturnPct": -79.66981,
+      "corp": "01319899",
+      "entryReceipt": "20211115001444",
+      "exitReceipt": "20241113000539",
+      "entryEps9m": 2369,
+      "exitEps9m": -597,
+      "realizedEpsCagrPct": null,
+      "entryAnnualizedNineMonthEpsMultiple": 76.9312,
+      "exitAnnualizedNineMonthEpsMultiple": null,
+      "exitMultipleStatus": "nonPositiveEps"
+    },
+    {
+      "year": 2021,
+      "code": "290270",
+      "name": "\ud734\ub124\uc2dc\uc628",
+      "market": "K",
+      "track": "salesImproving",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "290270.KQ",
+      "entryOpenWon": 6090.0,
+      "exitCloseWon": 3450.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=290270&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        6090.0,
+        5920.0,
+        5622.10400390625,
+        66912
+      ],
+      "primaryExitBar": [
+        3380.0,
+        3450.0,
+        3362.848388671875,
+        15819
+      ],
+      "adjustedReturnPct": -42.14494,
+      "priceOnlyNetReturnPct": -43.6323,
+      "corp": "01251577",
+      "entryReceipt": "20211115001204",
+      "exitReceipt": "20241114001008",
+      "entryEps9m": 54,
+      "exitEps9m": -45.0,
+      "realizedEpsCagrPct": null,
+      "entryAnnualizedNineMonthEpsMultiple": 84.5833,
+      "exitAnnualizedNineMonthEpsMultiple": null,
+      "exitMultipleStatus": "nonPositiveEps"
+    },
+    {
+      "year": 2021,
+      "code": "100120",
+      "name": "\ubdf0\uc6cd\uc2a4",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "100120.KQ",
+      "entryOpenWon": 39050.0,
+      "exitCloseWon": 21650.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=100120&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        39050.0,
+        38350.0,
+        34040.49609375,
+        15930
+      ],
+      "primaryExitBar": [
+        22200.0,
+        21650.0,
+        20304.349609375,
+        23484
+      ],
+      "adjustedReturnPct": -41.71376,
+      "priceOnlyNetReturnPct": -44.83478,
+      "corp": "00609324",
+      "entryReceipt": "20211115000492",
+      "exitReceipt": "20241114001403",
+      "entryEps9m": 2741,
+      "exitEps9m": 1313,
+      "realizedEpsCagrPct": -21.7558,
+      "entryAnnualizedNineMonthEpsMultiple": 10.685,
+      "exitAnnualizedNineMonthEpsMultiple": 12.3667,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "206640",
+      "name": "\ubc14\ub514\ud14d\uba54\ub4dc",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "206640.KQ",
+      "entryOpenWon": 15650.0,
+      "exitCloseWon": 16100.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=206640&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        15650.0,
+        15550.0,
+        14582.96484375,
+        154641
+      ],
+      "primaryExitBar": [
+        16200.0,
+        16100.0,
+        15737.5361328125,
+        82117
+      ],
+      "adjustedReturnPct": 6.69289,
+      "priceOnlyNetReturnPct": 2.36231,
+      "corp": "01046708",
+      "entryReceipt": "20211112000099",
+      "exitReceipt": "20241114000844",
+      "entryEps9m": 1684,
+      "exitEps9m": 1020,
+      "realizedEpsCagrPct": -15.3905,
+      "entryAnnualizedNineMonthEpsMultiple": 6.97,
+      "exitAnnualizedNineMonthEpsMultiple": 11.8382,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "111710",
+      "name": "\ub0a8\ud654\uc0b0\uc5c5",
+      "market": "K",
+      "track": "verified",
+      "scope": "OFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "111710.KQ",
+      "entryOpenWon": 9140.0,
+      "exitCloseWon": 5210.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=111710&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        9140.0,
+        8980.0,
+        7528.8251953125,
+        14220
+      ],
+      "primaryExitBar": [
+        5120.0,
+        5210.0,
+        4790.26953125,
+        2907
+      ],
+      "adjustedReturnPct": -37.79985,
+      "priceOnlyNetReturnPct": -43.28211,
+      "corp": "00245694",
+      "entryReceipt": "20211109000128",
+      "exitReceipt": "20241113000154",
+      "entryEps9m": 574,
+      "exitEps9m": 361.0,
+      "realizedEpsCagrPct": -14.3228,
+      "entryAnnualizedNineMonthEpsMultiple": 11.9425,
+      "exitAnnualizedNineMonthEpsMultiple": 10.8241,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "144510",
+      "name": "\uc9c0\uc528\uc140",
+      "market": "K",
+      "track": "salesImproving",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "144510.KQ",
+      "entryOpenWon": 102900.0,
+      "exitCloseWon": 26400.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=144510&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        102900.0,
+        101100.0,
+        100168.3515625,
+        104387
+      ],
+      "primaryExitBar": [
+        26500.0,
+        26400.0,
+        26400.0,
+        52010
+      ],
+      "adjustedReturnPct": -74.23455,
+      "priceOnlyNetReturnPct": -74.47198,
+      "corp": "01010642",
+      "entryReceipt": "20211115001117",
+      "exitReceipt": "20241114001245",
+      "entryEps9m": 1402,
+      "exitEps9m": -357,
+      "realizedEpsCagrPct": null,
+      "entryAnnualizedNineMonthEpsMultiple": 55.0464,
+      "exitAnnualizedNineMonthEpsMultiple": null,
+      "exitMultipleStatus": "nonPositiveEps"
+    },
+    {
+      "year": 2021,
+      "code": "263720",
+      "name": "\ub514\uc564\uc528\ubbf8\ub514\uc5b4",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "263720.KQ",
+      "entryOpenWon": 43400.0,
+      "exitCloseWon": 18110.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=263720&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        43400.0,
+        41000.0,
+        41000.0,
+        78175
+      ],
+      "primaryExitBar": [
+        18320.0,
+        18110.0,
+        18110.0,
+        15277
+      ],
+      "adjustedReturnPct": -58.48001,
+      "priceOnlyNetReturnPct": -58.48001,
+      "corp": "01186404",
+      "entryReceipt": "20211115000392",
+      "exitReceipt": "20241114002684",
+      "entryEps9m": 1063,
+      "exitEps9m": 768.0,
+      "realizedEpsCagrPct": -10.269,
+      "entryAnnualizedNineMonthEpsMultiple": 30.6209,
+      "exitAnnualizedNineMonthEpsMultiple": 17.6855,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "064760",
+      "name": "\ud2f0\uc528\ucf00\uc774",
+      "market": "K",
+      "track": "verified",
+      "scope": "OFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "064760.KQ",
+      "entryOpenWon": 143000.0,
+      "exitCloseWon": 70600.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=064760&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        143000.0,
+        142000.0,
+        132701.796875,
+        135580
+      ],
+      "primaryExitBar": [
+        70300.0,
+        70600.0,
+        68500.3515625,
+        30979
+      ],
+      "adjustedReturnPct": -48.99687,
+      "priceOnlyNetReturnPct": -50.87561,
+      "corp": "00245472",
+      "entryReceipt": "20211110000071",
+      "exitReceipt": "20241114000216",
+      "entryEps9m": 5243,
+      "exitEps9m": 4568,
+      "realizedEpsCagrPct": -4.49,
+      "entryAnnualizedNineMonthEpsMultiple": 20.4558,
+      "exitAnnualizedNineMonthEpsMultiple": 11.5915,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "213420",
+      "name": "\ub355\uc0b0\ub124\uc624\ub8e9\uc2a4",
+      "market": "K",
+      "track": "verified",
+      "scope": "OFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "213420.KQ",
+      "entryOpenWon": 65400.0,
+      "exitCloseWon": 24000.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=213420&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        65400.0,
+        63600.0,
+        63600.0,
+        356411
+      ],
+      "primaryExitBar": [
+        22950.0,
+        24000.0,
+        24000.0,
+        107152
+      ],
+      "adjustedReturnPct": -63.48578,
+      "priceOnlyNetReturnPct": -63.48578,
+      "corp": "01061558",
+      "entryReceipt": "20211108000101",
+      "exitReceipt": "20241113000016",
+      "entryEps9m": 1546,
+      "exitEps9m": 1189,
+      "realizedEpsCagrPct": -8.3799,
+      "entryAnnualizedNineMonthEpsMultiple": 31.727,
+      "exitAnnualizedNineMonthEpsMultiple": 15.1388,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "079940",
+      "name": "\uac00\ube44\uc544",
+      "market": "K",
+      "track": "verified",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "079940.KQ",
+      "entryOpenWon": 14250.0,
+      "exitCloseWon": 14040.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=079940&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        14250.0,
+        13950.0,
+        13607.443359375,
+        144760
+      ],
+      "primaryExitBar": [
+        14150.0,
+        14040.0,
+        13927.3701171875,
+        11145
+      ],
+      "adjustedReturnPct": -0.30338,
+      "priceOnlyNetReturnPct": -1.96509,
+      "corp": "00506294",
+      "entryReceipt": "20211111000041",
+      "exitReceipt": "20241114001664",
+      "entryEps9m": 664,
+      "exitEps9m": 633.0,
+      "realizedEpsCagrPct": -1.5811,
+      "entryAnnualizedNineMonthEpsMultiple": 16.0956,
+      "exitAnnualizedNineMonthEpsMultiple": 16.6351,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "039860",
+      "name": "\ub098\ub178\uc5d4\ud14d",
+      "market": "K",
+      "track": "salesImproving",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "039860.KQ",
+      "entryOpenWon": 7330.0,
+      "exitCloseWon": 3360.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=039860&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        7330.0,
+        7260.0,
+        7260.0,
+        111010
+      ],
+      "primaryExitBar": [
+        3380.0,
+        3360.0,
+        3360.0,
+        352411
+      ],
+      "adjustedReturnPct": -54.38961,
+      "priceOnlyNetReturnPct": -54.38961,
+      "corp": "00230425",
+      "entryReceipt": "20211115001336",
+      "exitReceipt": "20241114001744",
+      "entryEps9m": 226,
+      "exitEps9m": 29.0,
+      "realizedEpsCagrPct": -49.5614,
+      "entryAnnualizedNineMonthEpsMultiple": 24.3252,
+      "exitAnnualizedNineMonthEpsMultiple": 86.8966,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "059090",
+      "name": "\ubbf8\ucf54",
+      "market": "K",
+      "track": "salesImproving",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "059090.KQ",
+      "entryOpenWon": 13500.0,
+      "exitCloseWon": 8100.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=059090&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        13500.0,
+        13800.0,
+        13733.1484375,
+        576380
+      ],
+      "primaryExitBar": [
+        8380.0,
+        8100.0,
+        8100.0,
+        172992
+      ],
+      "adjustedReturnPct": -40.00863,
+      "priceOnlyNetReturnPct": -40.29925,
+      "corp": "00366942",
+      "entryReceipt": "20211112000784",
+      "exitReceipt": "20241114002020",
+      "entryEps9m": 220,
+      "exitEps9m": 394.0,
+      "realizedEpsCagrPct": 21.4389,
+      "entryAnnualizedNineMonthEpsMultiple": 46.0227,
+      "exitAnnualizedNineMonthEpsMultiple": 15.4188,
+      "exitMultipleStatus": "observedProxy"
+    },
+    {
+      "year": 2021,
+      "code": "130580",
+      "name": "\ub098\uc774\uc2a4\ub514\uc564\ube44",
+      "market": "K",
+      "track": "profitLed",
+      "scope": "CFS",
+      "entry": "2021-11-22",
+      "end": "2024-11-20",
+      "symbol": "130580.KQ",
+      "entryOpenWon": 9900.0,
+      "exitCloseWon": 5020.0,
+      "previouslyMatchedPriceEndpoints": true,
+      "secondarySource": "https://fchart.stock.naver.com/sise.nhn?symbol=130580&timeframe=day&count=3200&requestType=0",
+      "primaryEntryBar": [
+        9900.0,
+        9900.0,
+        8425.4326171875,
+        8119
+      ],
+      "primaryExitBar": [
+        5080.0,
+        5020.0,
+        4614.63623046875,
+        2078
+      ],
+      "adjustedReturnPct": -45.50285,
+      "priceOnlyNetReturnPct": -49.54583,
+      "corp": "00606293",
+      "entryReceipt": "20211115001951",
+      "exitReceipt": "20241114000998",
+      "entryEps9m": 742,
+      "exitEps9m": 792.0,
+      "realizedEpsCagrPct": 2.1975,
+      "entryAnnualizedNineMonthEpsMultiple": 10.0067,
+      "exitAnnualizedNineMonthEpsMultiple": 4.7538,
+      "exitMultipleStatus": "observedProxy"
+    }
+  ],
+  "excluded": [
+    {
+      "year": 2016,
+      "code": "099190",
+      "reason": "shareActionBasisUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "123330",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "084990",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "145020",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "092040",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "092730",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "067170",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "155650",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "214430",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "049470",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2016,
+      "code": "037950",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "234080",
+      "reason": "shareActionBasisUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "011330",
+      "reason": "shareActionBasisUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "137400",
+      "reason": "shareActionBasisUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "122450",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "141080",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "097800",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "290670",
+      "reason": "shareActionBasisUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "131970",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "178320",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "174900",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2019,
+      "code": "037070",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "050120",
+      "reason": "shareActionBasisUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "017650",
+      "reason": "shareActionBasisUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "068330",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "110790",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "214680",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "352770",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "058470",
+      "reason": "shareActionBasisUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "239890",
+      "reason": "stockOrBenchmarkUnverified"
+    },
+    {
+      "year": 2021,
+      "code": "131970",
+      "reason": "shareActionBasisUnverified"
+    }
+  ],
+  "ownAnnualHynix": {
+    "code": "000660",
+    "basis": "ownAnnualDilutedTrailingMultiple",
+    "asOf": "2026-12-08",
+    "observations": [
+      {
+        "fiscalYear": 2020,
+        "published": "2021-03-22",
+        "quoteDay": "2021-03-23",
+        "source": "https://kind.krx.co.kr/external/2021/03/22/001051/20210322004359/11011.htm",
+        "openingWon": 139000.0,
+        "annualDilutedEpsWon": 6950,
+        "observedTrailingPER": 20.0,
+        "annualOperatingMarginPct": 15.71,
+        "openingWitnesses": {
+          "yahoo": [
+            139000.0,
+            135000.0,
+            127977.875,
+            3839090
+          ],
+          "naver": [
+            139000.0,
+            135000.0,
+            3839090.0
+          ]
+        },
+        "nextOriginalComparativeMatched": true
+      },
+      {
+        "fiscalYear": 2021,
+        "published": "2022-03-22",
+        "quoteDay": "2022-03-23",
+        "source": "https://kind.krx.co.kr/external/2022/03/22/000770/20220322003251/11011.htm",
+        "openingWon": 124000.0,
+        "annualDilutedEpsWon": 13984,
+        "observedTrailingPER": 8.867,
+        "annualOperatingMarginPct": 28.86,
+        "openingWitnesses": {
+          "yahoo": [
+            124000.0,
+            123500.0,
+            118507.421875,
+            4085633
+          ],
+          "naver": [
+            124000.0,
+            123500.0,
+            4085633.0
+          ]
+        },
+        "nextOriginalComparativeMatched": true
+      },
+      {
+        "fiscalYear": 2022,
+        "published": "2023-03-21",
+        "quoteDay": "2023-03-22",
+        "source": "https://kind.krx.co.kr/external/2023/03/21/001502/20230321006605/11011.htm",
+        "openingWon": 85200.0,
+        "annualDilutedEpsWon": 3242,
+        "observedTrailingPER": 26.28,
+        "annualOperatingMarginPct": 15.26,
+        "openingWitnesses": {
+          "yahoo": [
+            85200.0,
+            86900.0,
+            84500.171875,
+            2667268
+          ],
+          "naver": [
+            85200.0,
+            86900.0,
+            2667268.0
+          ]
+        },
+        "nextOriginalComparativeMatched": true
+      },
+      {
+        "fiscalYear": 2023,
+        "published": "2024-03-19",
+        "quoteDay": "2024-03-20",
+        "source": "https://kind.krx.co.kr/external/2024/03/19/000901/20240319003843/11011.htm",
+        "openingWon": 160200.0,
+        "annualDilutedEpsWon": -13244,
+        "observedTrailingPER": null,
+        "annualOperatingMarginPct": -23.59,
+        "openingWitnesses": {
+          "yahoo": [
+            160200.0,
+            156500.0,
+            153828.296875,
+            5692523
+          ],
+          "naver": [
+            160200.0,
+            156500.0,
+            5692523.0
+          ]
+        },
+        "nextOriginalComparativeMatched": true
+      },
+      {
+        "fiscalYear": 2024,
+        "published": "2025-03-19",
+        "quoteDay": "2025-03-20",
+        "source": "https://kind.krx.co.kr/external/2025/03/19/000711/20250319003248/11011.htm",
+        "openingWon": 207000.0,
+        "annualDilutedEpsWon": 28419.0,
+        "observedTrailingPER": 7.284,
+        "annualOperatingMarginPct": 35.45,
+        "openingWitnesses": {
+          "yahoo": [
+            207000.0,
+            210000.0,
+            208703.828125,
+            2779557
+          ],
+          "naver": [
+            207000.0,
+            210000.0,
+            2779557.0
+          ]
+        },
+        "nextOriginalComparativeMatched": true
+      },
+      {
+        "fiscalYear": 2025,
+        "published": "2026-03-17",
+        "quoteDay": "2026-03-18",
+        "source": "https://kind.krx.co.kr/external/2026/03/17/000735/20260317002879/11011.htm",
+        "openingWon": 1000000.0,
+        "annualDilutedEpsWon": 60378,
+        "observedTrailingPER": 16.562,
+        "annualOperatingMarginPct": 48.59,
+        "openingWitnesses": {
+          "yahoo": [
+            1000000.0,
+            1056000.0,
+            1055594.625,
+            4347884
+          ],
+          "naver": [
+            1000000.0,
+            1056000.0,
+            4347884.0
+          ]
+        },
+        "nextOriginalComparativeMatched": null
+      }
+    ],
+    "positiveEpsSummary": {
+      "n": 5,
+      "min": 7.284,
+      "median": 16.562,
+      "max": 26.28
+    },
+    "lossYears": 1,
+    "terminalMultipleVerified": false,
+    "archiveSha256": "3b952ddf02b20000a7bf28fb3921745d79059bf7c719a05d0f9af3a25e4def71",
+    "sourceHashes": {
+      "growth-hynix-peer-multiple-plan.json": "cee5bf60e79e05d19fb847856a21211db2766c0724d760be6e27920ef88a2936",
+      "growth-hynix-cycle-valuation-results.json": "ecce3e480b1a1182b297819528370ef63a49236eb84b2be630635935775f4ebf",
+      "growth-candidate-valuation-review-results.json": "41ed04d44f59e542d9dd0111d81b6f9838c230e407eceec45d0b00a097a26ced",
+      "audit-growth-hynix-peer-multiple.py": "b51499e4087f2033ef4a2df52f6610b4eff51acbe3b9f2c3b27eb45d923ef83f"
+    }
+  }
+}

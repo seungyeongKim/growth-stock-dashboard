@@ -4,6 +4,7 @@ from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from itertools import product
 
 import growth_value_adjustments as value
+import growth_assumption_reference as reference
 
 
 MAX_SAFE = 2**53-1
@@ -102,7 +103,8 @@ def build(result):
         return None
     a, base = result["assumptions"], result["valuationBaseWon"]
     years = a["valueYears"]
-    rows, inverse = [], []
+    rows, inverse, downside = [], [], []
+    archived_reference = reference.load()
     try:
         for growth in dict.fromkeys((a["lowGrowthBps"], a["highGrowthBps"])):
             for multiple in dict.fromkeys((a["lowPER"], a["highPER"])):
@@ -116,7 +118,23 @@ def build(result):
                        "presentReviewValueMinWon": ranges["entryCeilingWon"], "presentReviewValueMaxWon": ranges["upperValueWon"]}
                 if any(not integer(row[k]) for k in row if k.endswith("Won")):
                     return None
+                if historical := reference.joint_reference(archived_reference, growth, multiple, a):
+                    row["historicalReference"] = historical
                 rows.append(row)
+        # A no-growth scenario is not a floor. Test deterioration within the
+        # existing model domain without changing the reviewed range or ceiling.
+        for growth in (value.MIN_GROWTH_BPS, -1000):
+            if growth >= a["lowGrowthBps"]:
+                continue
+            multiple = a["lowPER"]
+            stress = value.bounds({"lowGrowthBps": growth, "highGrowthBps": growth, "lowPER": multiple, "highPER": multiple}, base, branches, a)
+            row = {"growthBps": growth, "exitMultiple": multiple, "stressPresentMinWon": stress["entryCeilingWon"],
+                   "stressPresentMaxWon": stress["upperValueWon"], "usedForValuation": False}
+            if any(not integer(row[k]) for k in ("stressPresentMinWon", "stressPresentMaxWon")):
+                return None
+            if historical := reference.joint_reference(archived_reference, growth, multiple, a):
+                row["historicalReference"] = historical
+            downside.append(row)
         for multiple in dict.fromkeys((a["lowPER"], a["highPER"])):
             req = required_at_multiple(close, base, multiple, years, a["valueReturnBps"], a["assumedFeeBpsPerSide"], branches)
             if not req:
@@ -131,8 +149,8 @@ def build(result):
             "closeWon": close, "valuationBaseWon": base, "reviewCeilingWon": result["reviewCeilingWon"],
             "reviewedUpperPresentValueWon": result["improvementScenarioWon"], "years": years,
             "returnBps": a["valueReturnBps"], "reviewedGrowthRangeBps": [a["lowGrowthBps"], a["highGrowthBps"]],
-            "modelGrowthLimitBps": value.MAX_GROWTH_BPS, "futureGrowthForecastVerified": False,
+            "modelGrowthLimitBps": value.MAX_GROWTH_BPS, "futureGrowthForecastVerified": False, "terminalMultipleVerified": False,
             "terminalGrossBeforeImmediateCashStress": True, "cashStressInPresentValue": True,
             "pricePosition": "withinReviewCeiling" if close <= result["reviewCeilingWon"] else
                              "aboveReviewedUpperPresentValue" if close > result["improvementScenarioWon"] else "betweenReviewedPresentValues",
-            "scenarios": rows, "requiredGrowthAtClose": inverse}
+            "scenarios": rows, "requiredGrowthAtClose": inverse, "unapprovedDownsideStress": downside}

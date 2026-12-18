@@ -4,7 +4,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
@@ -26,6 +26,25 @@ test("conditional value shows terminal and present values separately and flags u
   assert.equal(scenarioEvidenceLines({...report, futureGrowthForecastVerified: true}).length, 0);
   assert.equal(scenarioEvidenceLines({...report, reviewedUpperPresentValueWon: 3528}).length, 0);
   assert.equal(scenarioEvidenceLines({...report, scenarios: [null]}).length, 0);
+  const ref = {basis: "historicalReportedBasicEpsAnnualizedProxy", asOf: "2026-12-17", usedForValuation: false,
+    terminalMultipleVerified: false, planned: 64, paired: 33, bothAssumptionsObserved: 6, proxyEntryGatePicked: 7, pickedPriceOnlyReturnTargetMet: 1};
+  report.scenarios[0].historicalReference = ref;
+  report.unapprovedDownsideStress = [{growthBps: -2000, exitMultiple: 12, stressPresentMinWon: 1248, stressPresentMaxWon: 1248, usedForValuation: false}];
+  const withReference = scenarioEvidenceLines(report);
+  assert.match(withReference[1], /동시 달성 6\/33건.*적정 배수 아님/);
+  assert.ok(withReference.some(line => /하락 스트레스 연 -20%.*현재 평가 1,248원.*기존 상한에 미반영/.test(line)));
+  ref.bothAssumptionsObserved = 34;
+  assert.doesNotMatch(scenarioEvidenceLines(report)[1], /동시 달성/);
+  assert.equal(scenarioEvidenceLines({...report, terminalMultipleVerified: true}).length, 0);
+});
+
+test("own observed diluted trailing multiple never certifies terminal value", () => {
+  const own = {basis: "ownAnnualDilutedTrailingMultiple", asOf: "2026-12-08", usedForValuation: false,
+    terminalMultipleVerified: false, positiveYears: 5, lossYears: 1, trailingPERMin: 7.284,
+    trailingPERMedian: 16.562, trailingPERMax: 26.28};
+  assert.match(ownMultipleHistoryLine(own), /7\.284~26\.28배.*중앙 16\.562배.*적자 1년.*적정 종료 배수 미검증/);
+  assert.equal(ownMultipleHistoryLine({...own, usedForValuation: true}), null);
+  assert.equal(ownMultipleHistoryLine({...own, trailingPERMin: 30}), null);
 });
 
 test("quarter momentum shows reported slowing without projecting value", () => {

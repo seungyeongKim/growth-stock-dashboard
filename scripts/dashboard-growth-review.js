@@ -155,9 +155,27 @@
       receipt: t.recentReceipt };
   }
 
+  function historicalAssumptionText(r) {
+    if (!r || r.basis !== "historicalReportedBasicEpsAnnualizedProxy" || r.usedForValuation !== false ||
+        r.terminalMultipleVerified !== false || !/^\d{4}-\d{2}-\d{2}$/.test(r.asOf || "") ||
+        !positive(r.planned) || !positive(r.paired) || r.paired > r.planned ||
+        ![r.bothAssumptionsObserved, r.proxyEntryGatePicked, r.pickedPriceOnlyReturnTargetMet].every(v => Number.isSafeInteger(v) && v >= 0 && v <= r.paired) ||
+        r.pickedPriceOnlyReturnTargetMet > r.proxyEntryGatePicked) return "";
+    return ` · 과거 3년 보고 EPS·배수 대용 동시 달성 ${r.bothAssumptionsObserved}/${r.paired}건 (전체 ${r.planned}건 중, ${r.asOf} 자료; 확정 성장률·적정 배수 아님)`;
+  }
+
+  function ownMultipleHistoryLine(r) {
+    if (!r || r.basis !== "ownAnnualDilutedTrailingMultiple" || r.usedForValuation !== false || r.terminalMultipleVerified !== false ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.asOf || "") || !positive(r.positiveYears) || !Number.isSafeInteger(r.lossYears) || r.lossYears < 0 ||
+        ![r.trailingPERMin, r.trailingPERMedian, r.trailingPERMax].every(v => Number.isFinite(v) && v > 0) ||
+        r.trailingPERMin > r.trailingPERMedian || r.trailingPERMedian > r.trailingPERMax) return null;
+    return `과거 연간 희석 EPS 기준 관측 PER ${r.trailingPERMin}~${r.trailingPERMax}배 (중앙 ${r.trailingPERMedian}배, 양수 ${r.positiveYears}년·적자 ${r.lossYears}년; ${r.asOf} 자료) · 적정 종료 배수 미검증`;
+  }
+
   function scenarioEvidenceLines(report) {
     if (!report || report.schema !== 1 || report.basis !== "reviewedConditionalValueOnly" || report.executionEnabled !== false ||
         report.changesValuation !== false || report.futureGrowthForecastVerified !== false ||
+        (report.terminalMultipleVerified !== undefined && report.terminalMultipleVerified !== false) ||
         report.terminalGrossBeforeImmediateCashStress !== true || report.cashStressInPresentValue !== true ||
         ![report.closeWon, report.valuationBaseWon, report.reviewCeilingWon, report.reviewedUpperPresentValueWon, report.years].every(positive) ||
         !Number.isSafeInteger(report.returnBps) || report.returnBps < 0 || !Number.isSafeInteger(report.modelGrowthLimitBps) ||
@@ -187,7 +205,7 @@
         report.reviewCeilingWon > Math.min(...report.scenarios.map(s => s.presentReviewValueMinWon))) return [];
     const lines = [`가치 계산 기준이익 ${eok(report.valuationBaseWon)} · 요구 수익률 연 ${report.returnBps/100}% · 검토 성장 가정 연 ${low/100}%~${high/100}%`];
     for (const s of report.scenarios) {
-      lines.push(`성장 ${s.growthBps/100}% · 종료 ${s.exitMultiple}배: ${report.years}년 뒤 조건부 주당 ${interval(s.terminalGrossPerShareMinWon, s.terminalGrossPerShareMaxWon)} (즉시 상환 스트레스 전), 현재 평가 ${interval(s.presentReviewValueMinWon, s.presentReviewValueMaxWon)}`);
+      lines.push(`성장 ${s.growthBps/100}% · 종료 ${s.exitMultiple}배: ${report.years}년 뒤 조건부 주당 ${interval(s.terminalGrossPerShareMinWon, s.terminalGrossPerShareMaxWon)} (즉시 상환 스트레스 전), 현재 평가 ${interval(s.presentReviewValueMinWon, s.presentReviewValueMaxWon)}${report.years === 3 ? historicalAssumptionText(s.historicalReference) : ""}`);
     }
     for (const r of report.requiredGrowthAtClose) {
       const relation = r.annualGrowthBps > high ? "aboveReviewedGrowth" : r.annualGrowthBps <= low ? "atOrBelowLowGrowth" : "withinReviewedGrowth";
@@ -195,6 +213,14 @@
           !Number.isSafeInteger(r.annualGrowthBps) || r.years !== report.years || r.returnBps !== report.returnBps ||
           r.growthVsReviewedRange !== relation || r.aboveModelGrowthLimit !== (r.annualGrowthBps > report.modelGrowthLimitBps)) return [];
       lines.push(`종가 ${amount(report.closeWon)}를 정당화하려면 종료 ${r.multiple}배에서 ${report.years}년 뒤 기준이익 ${eok(r.terminalBaseEarningsWon)}, 연 ${r.annualGrowthBps/100}% 성장 필요${relation === "aboveReviewedGrowth" ? " · 검토 가정 초과" : ""}${r.aboveModelGrowthLimit ? ` · 현 모델 성장 한도(${report.modelGrowthLimitBps/100}%) 초과` : ""}`);
+    }
+    if (Array.isArray(report.unapprovedDownsideStress)) {
+      for (const s of report.unapprovedDownsideStress.slice(0, 2)) {
+        if (!s || s.usedForValuation !== false || ![-2000, -1000].includes(s.growthBps) || s.growthBps >= low ||
+            s.exitMultiple !== Math.min(...exits) || ![s.stressPresentMinWon, s.stressPresentMaxWon].every(valueOk) ||
+            s.stressPresentMinWon > s.stressPresentMaxWon) continue;
+        lines.push(`별도 하락 스트레스 연 ${s.growthBps/100}% · 종료 ${s.exitMultiple}배: 현재 평가 ${interval(s.stressPresentMinWon, s.stressPresentMaxWon)} (기존 상한에 미반영)${report.years === 3 ? historicalAssumptionText(s.historicalReference) : ""}`);
+      }
     }
     lines.push("현재 평가는 요구 수익률·거래비용·상환 스트레스를 반영한 값이며, 미래 주가나 확정 성장 전망이 아닙니다.");
     return lines;
@@ -238,6 +264,8 @@
       if (link) p.append(document.createTextNode(" · "), link);
       detail.append(p);
     }
+    const history = ownMultipleHistoryLine(t.ownMultipleHistory);
+    if (history) detail.append(el("p", history));
     const p = t.priceRequirement;
     if (hasScenarios) return;
     if (p) {
@@ -691,7 +719,7 @@
     return { active, text: `${row.name} · ${label}${close}${value}` };
   }
 
-  function renderWatchDetail(target, row, session, includeSummary = true, includeScenarios = true) {
+  function renderWatchDetail(target, row, session, includeSummary = true, includeScenarios = true, includeOwnHistory = true) {
     const summary = watchSummary(row, session);
     if (includeSummary) target.append(el("p", summary.text));
     if (/^\d{4}-\d{2}-\d{2}$/.test(row.lastApproved?.asOf || "")) {
@@ -701,6 +729,8 @@
       target.append(el("p", `개선 시나리오 ${price(row.currentImprovementScenarioWon)}`));
     }
     if (summary.active && includeScenarios) renderValueScenarios(target, row.currentValuationScenarios);
+    const history = includeOwnHistory && ownMultipleHistoryLine(row.ownMultipleHistory);
+    if (history) target.append(el("p", history));
     const change = row.lastValueChange;
     if (positive(change?.previousCeilingWon) && positive(change.newCeilingWon) && /^\d{4}-\d{2}-\d{2}$/.test(change.asOf)) {
       target.append(el("p", `${change.asOf} 마지막 상한 변경 ${price(change.previousCeilingWon)} → ${price(change.newCeilingWon)}`));
@@ -999,8 +1029,9 @@
     panel.append(el("summary", summary));
     const body = el("div", null, "detail-group-body");
     body.append(el("p", timeLabel(), "review-time"));
-    if (watch) renderWatchDetail(body, watch, current.asOf, true, !(active && scenarioEvidenceLines(r?.valuationScenarios).length));
-    if (r && (!watch || active || r.status !== "calculated")) fill(body, r);
+    const showPrimary = r && (!watch || active || r.status !== "calculated");
+    if (watch) renderWatchDetail(body, watch, current.asOf, true, !(active && scenarioEvidenceLines(r?.valuationScenarios).length), !(showPrimary && ownMultipleHistoryLine(r?.thesisReview?.ownMultipleHistory)));
+    if (showPrimary) fill(body, r);
     else if (current && !watch) body.append(el("p", "일일 정밀 검토 목록에 포함되지 않아 가격을 산정하지 않았습니다."));
     panel.append(body);
     target.append(panel);
@@ -1037,7 +1068,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();
