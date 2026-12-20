@@ -93,7 +93,14 @@ jobs:
             args+=(--session-date "$SESSION_DATE")
           fi
           ledger=research/growth-first-entry-ledger.json
+          prior="$RUNNER_TEMP/growth-publication-before"
+          mkdir -p "$prior"
+          git show HEAD:data/daily-valuation-review.json > "$prior/review.json"
+          git show HEAD:"$ledger" > "$prior/ledger.json"
           python3 -Bu scripts/shadow/publish-growth-review.py "${args[@]}" --first-entry-ledger "$ledger"
+          if ! git diff --quiet -- data/daily-valuation-review.json "$ledger"; then
+            python3 -Bu scripts/shadow/verify_growth_publication.py --previous-feed "$prior/review.json" --previous-ledger "$prior/ledger.json"
+          fi
           git add -- data/daily-valuation-review.json "$ledger"
           if git diff --cached --quiet; then exit 0; fi
           if [[ "$GITHUB_EVENT_NAME" != "workflow_run" && -f research/growth-selection-latest.json ]]; then
@@ -173,6 +180,7 @@ jobs:
           python3 -B -m unittest discover -s scripts -p 'test_*.py'
           node --test scripts/test-dashboard-growth-review.js
           node scripts/check-dashboard.js index.html
+          python3 -Bu scripts/shadow/verify_growth_publication.py
       - name: Replay the sealed valuation archive without posting
         env:
           GH_TOKEN: ${{ github.token }}

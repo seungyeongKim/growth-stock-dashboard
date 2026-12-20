@@ -713,6 +713,15 @@
     target.replaceChildren();
     renderObservations(target, observations);
     if (!current) return;
+    const healthLines = reviewEvidenceHealthLines(current);
+    if (healthLines.length) {
+      const audit = el("details", null, "detail-group");
+      audit.append(el("summary", healthLines[0]));
+      const list = el("ul", null, "detail-group-body");
+      for (const line of healthLines.slice(1)) list.append(el("li", line));
+      audit.append(list);
+      target.append(audit);
+    }
     renderValuationWatch(target, current);
     const noteLines = noteContinuityLines(current);
     if (noteLines.length) {
@@ -990,6 +999,50 @@
     return rows;
   }
 
+  function reviewEvidenceHealthLines(feed) {
+    if (!feed || feed.executionEnabled !== false) return [];
+    const packets = [feed.reviewEvidenceHealth, feed.scanFollowup?.reviewEvidenceHealth].filter(Boolean);
+    if (!packets.length) return ["정기 실행 자료 점검 · 새 기록 점검 결과 미게시"];
+    const count = (v) => Number.isSafeInteger(v) && v >= 0;
+    const healthLabel = {checked: "기록 점검 완료", awaitingEvidence: "검증 근거 대기", incomplete: "기록 확인 필요"};
+    const outcomes = {recorded: "새 기록", unchangedBasis: "기존 근거 유지", inputUnverified: "입력 미확인", archiveUnverified: "기존 장부 미확인", missingOutcome: "기록 결과 누락"};
+    const topicLabel = {normalizedHistory: "조정 이익 장부", valueRevision: "가치 변경 장부"};
+    const peerLabel = {awaitingFirstUniverseScan: "선별 전 업종 비교 첫 스캔 대기", awaitingFreshUniverseScan: "새 업종 비교 스캔 대기",
+      scanAfterReviewCutoff: "검토 기준일 이후 스캔 · 다음 정기 검토에서 비교", unverifiedSnapshot: "업종 비교 근거 미확인", available: "업종 비교 근거 확보"};
+    const lines = [];
+    for (const p of packets) {
+      if (p.schema !== 1 || p.asOf !== feed.asOf || p.usedForValuation !== false || p.executionEnabled !== false ||
+          !["daily","supplement"].includes(p.scope) || !Object.hasOwn(healthLabel, p.status) ||
+          ![p.tracked,p.monitored,p.fullReviewRequested,p.fullApproved].every(count) || p.monitored > p.tracked ||
+          p.fullApproved > Math.min(p.fullReviewRequested,p.monitored) ||
+          !p.recordOutcomes || !p.storedCompanies || !Object.hasOwn(peerLabel,p.peerSnapshot?.state)) continue;
+      const valid = Object.keys(topicLabel).every(k => count(p.storedCompanies[k]) && p.storedCompanies[k] <= p.tracked &&
+        p.recordOutcomes[k] && Object.entries(p.recordOutcomes[k]).every(([s,n]) => Object.hasOwn(outcomes,s) && count(n)) &&
+        Object.values(p.recordOutcomes[k]).reduce((sum,n) => sum+n,0) === p.fullApproved);
+      if (!valid) continue;
+      lines.push(`${p.scope === "daily" ? "정기" : "추가"} 검토 · ${healthLabel[p.status]} · 추적 ${p.monitored}/${p.tracked}개 · 정밀 검토 요청 ${p.fullReviewRequested}개, 근거 충족 ${p.fullApproved}개`);
+      const h = p.holds;
+      if (h?.categoriesOverlap === true && count(h.held) &&
+          [h.collectionFailure,h.interpretationNeeded,h.confirmedWeakness,h.unclassified].every(n => count(n) && n <= h.held)) {
+        lines.push(`보류 ${h.held}개 · 수집 실패 ${h.collectionFailure}개 · 해석 필요 ${h.interpretationNeeded}개 · 확인된 약점 ${h.confirmedWeakness}개 · 미분류 ${h.unclassified}개 (사유 중복 포함)`);
+      }
+      for (const [topic,label] of Object.entries(topicLabel)) {
+        const items = Object.entries(p.recordOutcomes[topic]).filter(([,n]) => n > 0).map(([s,n]) => `${outcomes[s]} ${n}건`);
+        lines.push(`${label}: ${items.length ? items.join(" · ") : "이번 기록할 승인 근거 없음"} · 누적 장부 ${p.storedCompanies[topic]}종목`);
+      }
+      const peer = p.peerSnapshot;
+      lines.push(`${peerLabel[peer.state]}${peer.state === "available" && count(peer.eligible) && count(peer.matched) && peer.matched <= peer.eligible ?
+        ` · 조회 ${peer.eligible}개 중 대조 ${peer.matched}개` : ""}${count(peer.attachedCompanies) ? ` · 종목 근거 연결 ${peer.attachedCompanies}개` : ""}`);
+      for (const gap of (Array.isArray(p.archiveGaps) ? p.archiveGaps : []).slice(0,10)) {
+        if (gap && /^[A-Z0-9]{6}$/.test(gap.code) && Object.hasOwn(topicLabel,gap.topic) && Object.hasOwn(outcomes,gap.state)) {
+          lines.push(`${gap.code} · ${topicLabel[gap.topic]}: ${outcomes[gap.state]}`);
+        }
+      }
+    }
+    if (!lines.length) return ["정기 실행 자료 점검 · 점검 결과 검증 불가"];
+    return [`정기 실행 자료 점검 · ${packets.some(p => p.status === "incomplete") ? "기록 확인 필요" : "기록 현황"}`, ...lines];
+  }
+
   function entryTimingLines(feed) {
     const data = feed?.entryTimingComparison;
     const health = feed?.entryTimingHealth;
@@ -1182,7 +1235,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();

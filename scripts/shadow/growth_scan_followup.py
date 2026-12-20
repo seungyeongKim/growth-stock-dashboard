@@ -65,7 +65,7 @@ def append(previous, supplement, scanned, completed, verified, note_state, hold_
             set(previous["companies"]) & set(supplement["companies"])):
         raise ValueError("Supplement would replace an existing valuation; no data was changed.")
     rows = supplement["companies"]
-    diagnostics = {k: supplement[k] for k in ("cbEvidenceCoverage", "filingNoteContinuity") if k in supplement}
+    diagnostics = {k: supplement[k] for k in ("cbEvidenceCoverage", "filingNoteContinuity", "reviewEvidenceHealth") if k in supplement}
     timing_fields = {"entryTimingComparison", "entryTimingHealth"} & supplement.keys()
     if timing_fields:
         # Never confuse an older public preview with the durable timing state.

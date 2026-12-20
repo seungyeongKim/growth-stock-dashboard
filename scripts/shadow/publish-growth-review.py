@@ -25,6 +25,7 @@ import growth_valuation_watch as value_watch
 import growth_value_scenarios as value_scenarios
 import growth_assumption_reference as assumption_reference
 import growth_issuer_sector_reference as issuer_sector_reference
+import growth_review_health as review_health
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -509,6 +510,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if context := issuer_context(c):
             result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["valuationAssumptionSupport"] = context
     for c, record in watched.items():
+        if follow_scan and c not in (watch_codes | newly_registered):
+            continue
         value_watch.normalized_history.check_identity(record, mapping.get(c))
         value_watch.value_revision.current_identity(record, mapping.get(c))
         record.pop("ownMultipleHistory", None)
@@ -552,6 +555,9 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             lambda receipt: filings.fetch_original(receipt, when.strftime("%Y%m%d"), scan, key, fetcher=native), captures=new_raw)
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
     out["valuationWatch"] = watch_report
+    out["reviewEvidenceHealth"] = review_health.build(session_date, watched, watch_codes | newly_registered, set(originals_requested),
+                                                      results, market_scan, peer_snapshot, followup=follow_scan)
+    print(json.dumps({"stage": "reviewEvidenceHealth", **out["reviewEvidenceHealth"]}), flush=True)
     out["cbEvidenceCoverage"] = cb_coverage
     out["filingNoteCheckpoint"] = note_progress.seal(note_ledger, session_date)
     continuity = note_progress.continuity(previous, note_updates, out["filingNoteCheckpoint"], set(originals_requested), session_date)

@@ -233,6 +233,8 @@ class PublishReview(unittest.TestCase):
             for field in ("companies", "counts", "discovery", "observedAt", "asOf", "executionEnabled"):
                 self.assertEqual(supplemental[field], first_page[field])
             extra = supplemental["scanFollowup"]
+            self.assertEqual(supplemental["reviewEvidenceHealth"], first_page["reviewEvidenceHealth"])
+            self.assertEqual(extra["reviewEvidenceHealth"]["scope"], "supplement")
             self.assertEqual(list(extra["companies"]), [late_code])
             self.assertEqual(extra["companies"][late_code]["status"], "held")
             self.assertEqual(extra["discovery"]["scanSession"], OBSERVED.date().isoformat())

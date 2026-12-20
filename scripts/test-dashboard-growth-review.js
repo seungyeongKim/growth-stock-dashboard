@@ -3,11 +3,28 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
-  firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
+  firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
   watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("review evidence health separates first run, waiting, and missing required records", () => {
+  const f = {asOf: "2026-12-21", executionEnabled: false};
+  assert.match(reviewEvidenceHealthLines(f)[0], /미게시/);
+  const h = {schema: 1, asOf: f.asOf, scope: "daily", executionEnabled: false, usedForValuation: false, status: "awaitingEvidence",
+    tracked: 1, monitored: 1, fullReviewRequested: 1, fullApproved: 0,
+    recordOutcomes: {normalizedHistory: {}, valueRevision: {}}, storedCompanies: {normalizedHistory: 0, valueRevision: 0},
+    peerSnapshot: {state: "awaitingFirstUniverseScan", attachedCompanies: 0}, archiveGaps: []};
+  assert.ok(reviewEvidenceHealthLines({...f, reviewEvidenceHealth: h}).some(t => /이번 기록할 승인 근거 없음/.test(t)));
+  const broken = {...h, status: "incomplete", fullApproved: 1,
+    recordOutcomes: {normalizedHistory: {inputUnverified: 1}, valueRevision: {missingOutcome: 1}},
+    archiveGaps: [{code: "005690",topic: "valueRevision",state: "missingOutcome"}]};
+  const lines = reviewEvidenceHealthLines({...f,reviewEvidenceHealth:broken});
+  assert.match(lines[0], /기록 확인 필요/);
+  assert.ok(lines.some(t => /005690.*기록 결과 누락/.test(t)));
+  assert.match(reviewEvidenceHealthLines({...f,reviewEvidenceHealth: {...broken, fullApproved: 0}})[0], /검증 불가/);
+});
 
 test("normalized evidence distinguishes a modeled per-share amount from published EPS and holds missing comparisons", () => {
   const r = {basis: "reviewedAdjustedOwnerEarningsAndStressedCash", usedForValuation: false, accountingDilutedEps: false,

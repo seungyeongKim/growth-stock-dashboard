@@ -338,8 +338,10 @@ def finish(record, result, facts, review, session, *, full_review=False, full_ha
         record["lastApproved"]["priceScenarioBranches"] = branches
     if full_review:
         record["lastFullReviewOn"] = session
-        normalized_history.retain(record, result, facts, review, corp, session, full_hashes)
-        value_revision.capture(record, record["lastApproved"], corp, session, record.get("reasons", []))
+        record["latestReviewedEvidenceCheck"] = {
+            "asOf": session, "usedForValuation": False,
+            "normalizedHistory": normalized_history.retain(record, result, facts, review, corp, session, full_hashes),
+            "valueRevision": value_revision.capture(record, record["lastApproved"], corp, session, record.get("reasons", []))}
     record["state"] = "recalculated"
     record["reasons"] = []
     set_current(record)

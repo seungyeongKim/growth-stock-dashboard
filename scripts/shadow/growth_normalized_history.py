@@ -149,25 +149,38 @@ def summarize(book, *, current_basis=None):
 
 def check_identity(record, corp):
     book = record.get("normalizedHistory")
-    if book is not None and (not CORP.fullmatch(corp or "") or summarize(book) is None or
-                             any(p["corp"] != corp for p in book["observations"])):
+    if book is None:
+        return
+    if not isinstance(corp, str) or not CORP.fullmatch(corp):
+        record["normalizedHistoryStatus"] = "identityUnavailable"
+        return
+    summary = record.get("normalizedHistorySummary")
+    if (not isinstance(summary, dict) or summarize(book, current_basis=summary.get("basisId")) != summary or
+            any(p["corp"] != corp for p in book["observations"])):
         record["normalizedHistoryStatus"] = "archiveOrIssuerUnverified"
+        return
+    record["normalizedHistoryStatus"] = "reviewedEvidenceStored"
 
 
 def retain(record, result, facts, review, corp, session, hashes):
     new = point(result, facts, review, corp, session, hashes)
     if new is None:
-        return
+        return "inputUnverified"
     book = record.get("normalizedHistory")
+    outcome = "recorded"
     if book is None:
         book = {"schema": SCHEMA, "basis": BASIS, "usedForValuation": False, "observations": [new]}
     else:
         if summarize(book) is None or any(p["corp"] != corp for p in book["observations"]):
             record["normalizedHistoryStatus"] = "archiveOrIssuerUnverified"
-            return
+            return "archiveUnverified"
         if not any(p["basisId"] == new["basisId"] for p in book["observations"]):
             book = book | {"observations": [*book["observations"], new]}
+        else:
+            outcome = "unchangedBasis"
     if summary := summarize(book, current_basis=new["basisId"]):
         record["normalizedHistory"] = book
         record["normalizedHistorySummary"] = summary
         record["normalizedHistoryStatus"] = "reviewedEvidenceStored"
+        return outcome
+    return "archiveUnverified"

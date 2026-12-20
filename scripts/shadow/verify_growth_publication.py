@@ -1,0 +1,228 @@
+"""Check a published or staged research-only feed against its durable evidence."""
+
+import argparse
+from collections import Counter
+from datetime import date, datetime, timedelta
+import json
+from pathlib import Path
+
+import growth_entry_timing as timing
+import growth_first_entry as entry
+import growth_first_entry_ledger as ledger
+from growth_review_health import hold_summary
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PRICE_FIELDS = ("reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioWon", "valuationBaseWon", "dilutedShares", "assumptions")
+ACTIVE = {"unchangedBasis", "recalculated"}
+
+
+def verify_rows(section, label):
+    if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
+        raise ValueError(f"{label}: missing read-only company data")
+    counts = Counter()
+    for code, row in section["companies"].items():
+        if not entry.CODE.fullmatch(code) or not isinstance(row, dict) or row.get("status") not in {"held", "calculated"}:
+            raise ValueError(f"{label}: invalid company record")
+        counts[row["status"]] += 1
+        if row["status"] == "held":
+            if any(k in row for k in ("reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioWon", "valuationScenarios")):
+                raise ValueError(f"{label}: held company contains an active price")
+            continue
+        if (not all(k in row for k in PRICE_FIELDS) or not all(entry.positive(row.get(k)) for k in
+                ("closeWon", "reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioWon", "valuationBaseWon", "dilutedShares")) or
+                not row["reviewCeilingWon"] <= row["rawReviewCeilingWon"] <= row["improvementScenarioWon"]):
+            raise ValueError(f"{label}: calculated price basis invalid")
+        s = row.get("valuationScenarios")
+        if s is not None and (s.get("executionEnabled") is not False or s.get("changesValuation") is not False or
+                              s.get("reviewCeilingWon") != row["reviewCeilingWon"] or s.get("closeWon") != row["closeWon"]):
+            raise ValueError(f"{label}: conditional scenario differs from published price")
+    declared = section.get("counts")
+    if (not isinstance(declared, dict) or any(k not in ("held", "calculated") or type(v) is not int or v < 0 for k,v in declared.items()) or
+            dict(counts) != {k: v for k, v in declared.items() if v != 0}):
+        raise ValueError(f"{label}: result counts mismatch")
+    return dict(counts)
+
+
+def verify_watch(feed, previous, warnings):
+    watch = feed.get("valuationWatch")
+    old = (previous or {}).get("valuationWatch") or {}
+    old_records = old.get("records") or {}
+    if watch is None:
+        if old_records:
+            raise ValueError("Previously tracked issuers disappeared")
+        warnings.append("valuationWatchNotPublishedYet")
+        return {}
+    if watch.get("schema") != 1 or watch.get("executionEnabled") is not False or watch.get("asOf") != feed["asOf"] or not isinstance(watch.get("records"), dict):
+        raise ValueError("Invalid valuation watch publication")
+    records = watch["records"]
+    if set(old_records)-set(records):
+        raise ValueError("Previously tracked issuers disappeared")
+    if Counter(r.get("state") for r in records.values()) != Counter(watch.get("counts") or {}):
+        raise ValueError("Valuation watch counts mismatch")
+    for code, r in records.items():
+        if r.get("code") != code:
+            raise ValueError("Valuation watch issuer identity mismatch")
+        prior = old_records.get(code) or {}
+        for field in ("normalizedHistory", "valueRevisionHistory"):
+            if field in prior:
+                old_book = prior[field]
+                new_book = r.get(field)
+                old_points = old_book.get("observations") if isinstance(old_book, dict) else None
+                new_points = new_book.get("observations") if isinstance(new_book, dict) else None
+                if not isinstance(old_points, list):
+                    if old_book != new_book:
+                        raise ValueError(f"{code}: unverified archive was replaced")
+                elif not isinstance(new_points, list) or new_points[:len(old_points)] != old_points:
+                    raise ValueError(f"{code}: retained evidence was removed or changed")
+        if r.get("state") in ACTIVE:
+            approval = r.get("lastApproved") or {}
+            if (r.get("lastMonitoredOn") != feed["asOf"] or not entry.positive(r.get("currentCloseWon")) or
+                    not entry.positive(r.get("currentReviewCeilingWon")) or r.get("currentReviewCeilingWon") != approval.get("reviewCeilingWon") or
+                    r.get("currentImprovementScenarioWon") != approval.get("improvementScenarioWon")):
+                raise ValueError(f"{code}: active watch price differs from its approval")
+        elif any(k in r for k in ("currentReviewCeilingWon", "currentImprovementScenarioWon", "currentValuationScenarios")):
+            raise ValueError(f"{code}: inactive watch retains a current price")
+    return {"tracked": len(records), "states": watch["counts"]}
+
+
+def verify_journal(feed, book, old_book, warnings):
+    through, index = ledger.read(book)
+    day = date.fromisoformat(feed["asOf"])
+    if through and through > day:
+        raise ValueError("First-entry ledger is newer than the publication")
+    if through != day:
+        warnings.append("firstEntryLedgerNotCurrent")
+    if old_book:
+        old_day, old_index = ledger.read(old_book)
+        if old_day and (through is None or through < old_day):
+            raise ValueError("First-entry ledger date moved backwards")
+        if set(old_index)-set(index):
+            raise ValueError("Frozen first-entry cases disappeared")
+        retained = ledger.merge(old_index, {"schema": entry.SCHEMA, "asOf": through.isoformat(), "executionEnabled": False,
+                                            "performanceMeasured": False, "cases": list(index.values())}) if through else {}
+        if retained != index:
+            raise ValueError("Frozen first-entry observations changed")
+    journal = feed.get("firstEntryEvidence")
+    if journal is not None:
+        visible = journal.get("cases") or []
+        journal_day = date.fromisoformat(journal["asOf"])
+        if journal.get("executionEnabled") is not False or journal.get("performanceMeasured") is not False or journal_day > day or (through and journal_day > through):
+            raise ValueError("Public first-entry preview date or execution state invalid")
+        for r in visible:
+            stored = index.get(ledger.case_key(r, journal_day))
+            if stored != r and (not stored or journal_day == through or r["status"] != ledger.WAIT or
+                                any(stored.get(k) != r.get(k) for k in (stored.keys() | r.keys())-ledger.RESOLUTION)):
+                raise ValueError("Public first-entry preview differs from the ledger")
+        if journal_day != day:
+            warnings.append("firstEntryPreviewNotCurrent")
+        if journal_day == through:
+            expected = ledger.preview(journal, index)
+            if visible != expected["cases"] or ("longTerm" in journal and journal["longTerm"] != expected["longTerm"]):
+                raise ValueError("Public first-entry preview coverage differs from the ledger")
+    else:
+        warnings.append("firstEntryPreviewUnavailable")
+    state = book.get("entryTimingComparison")
+    pairs = timing.load(state, through, index)
+    if old_book and old_book.get("entryTimingComparison"):
+        old_through, old_index = ledger.read(old_book)
+        old_pairs = timing.load(old_book["entryTimingComparison"], old_through, old_index)
+        for key, old in old_pairs.items():
+            if key not in pairs:
+                raise ValueError("Fixed-ceiling comparison disappeared")
+            for stamp, item in old["openings"].items():
+                if item["status"] in timing.TERMINAL and pairs[key]["openings"].get(stamp) != item:
+                    raise ValueError("Verified opening changed")
+    public = feed.get("entryTimingComparison")
+    health = feed.get("entryTimingHealth")
+    if health is not None and (health.get("asOf") != feed["asOf"] or (state is not None and health.get("observationsAsOf") != state["asOf"])):
+        raise ValueError("Entry comparison health date mismatch")
+    if (public is not None and state is None) or (state is not None and public is None and health is not None):
+        raise ValueError("Entry comparison preview/ledger presence mismatch")
+    if state is None or public is None:
+        warnings.append("entryTimingPreviewUnavailable")
+    elif health is not None:
+        if timing.preview(state) != public:
+            raise ValueError("Entry comparison preview differs from the durable state")
+    else:
+        # Earlier publications predate the calendar detail fields.
+        expected = timing.preview(state)
+        if (public.get("asOf") != expected["asOf"] or public.get("total") != expected["total"] or
+                [r.get("caseId") for r in public.get("recent", [])] != [r["caseId"] for r in expected["recent"]]):
+            raise ValueError("Legacy entry comparison is not bound to the retained case")
+        for a, b in zip(public["recent"], expected["recent"]):
+            if (any(a.get(k) != b[k] for k in ("code", "ceilingWon", "signalDate", "waitThrough", "commonReviewOnOrAfter", "immediate")) or
+                    a.get("waitForCeiling", {}).get("state") != b["waitForCeiling"]["state"]):
+                raise ValueError("Legacy entry observation differs from the retained case")
+    return {"through": through.isoformat() if through else None, "cases": len(index), "comparisonCases": len(pairs)}
+
+
+def verify(feed, book, previous=None, old_book=None):
+    warnings = []
+    if (feed.get("schema") != 1 or feed.get("mode") != "dailyCollection" or feed.get("executionEnabled") is not False or
+            datetime.fromisoformat(feed["observedAt"]).date().isoformat() != feed["asOf"] or
+            datetime.fromisoformat(feed["observedAt"]).utcoffset() != timedelta(hours=9)):
+        raise ValueError("Invalid daily review publication header")
+    if previous and date.fromisoformat(previous["asOf"]) > date.fromisoformat(feed["asOf"]):
+        raise ValueError("Daily publication moved backwards")
+    if previous and previous["asOf"] == feed["asOf"] and previous.get("companies") != feed.get("companies"):
+        raise ValueError("Same-session follow-up replaced primary company records")
+    primary = verify_rows(feed, "primary")
+    supplement = feed.get("scanFollowup")
+    extra = {}
+    if supplement is not None:
+        if supplement.get("asOf") != feed["asOf"] or set(supplement.get("companies", {})) & set(feed["companies"]):
+            raise ValueError("Follow-up replaces primary company records")
+        extra = verify_rows(supplement, "follow-up")
+    watches = verify_watch(feed, previous, warnings)
+    entries = verify_journal(feed, book, old_book, warnings)
+    coverage = []
+    for section in (feed, supplement or {}):
+        h = section.get("reviewEvidenceHealth")
+        if h is None:
+            continue
+        if h.get("schema") != 1 or h.get("executionEnabled") is not False or h.get("usedForValuation") is not False or h.get("asOf") != feed["asOf"]:
+            raise ValueError("Invalid review evidence health header")
+        full = h.get("fullApproved")
+        counts = h.get("recordOutcomes") or {}
+        if (not all(type(h.get(k)) is int and h[k] >= 0 for k in ("tracked", "monitored", "fullReviewRequested", "fullApproved")) or
+                not 0 <= full <= min(h["monitored"], h["fullReviewRequested"]) or h["monitored"] > h["tracked"] or
+                set(counts) != {"normalizedHistory", "valueRevision"} or any(not isinstance(v, dict) or
+                    any(type(n) is not int or n < 0 for n in v.values()) or sum(v.values()) != full for v in counts.values())):
+            raise ValueError("Review evidence health counts mismatch")
+        if "holds" in h and h["holds"] != hold_summary(section["companies"]):
+            raise ValueError("Review evidence hold counts mismatch")
+        coverage.append(h)
+        if h.get("status") == "incomplete":
+            warnings.append("reviewEvidenceIncomplete")
+        elif h.get("status") == "awaitingEvidence":
+            warnings.append("reviewEvidenceAwaitingData")
+    if not coverage:
+        warnings.append("reviewEvidenceHealthNotPublishedYet")
+    return {"schema": 1, "asOf": feed["asOf"], "executionEnabled": False, "integrity": "verified",
+            "primary": primary, "followup": extra, "valuationWatch": watches, "firstEntry": entries,
+            "holdCoverage": hold_summary(feed["companies"] | ((supplement or {}).get("companies") or {})),
+            "evidenceHealth": coverage, "coverageWarnings": sorted(set(warnings))}
+
+
+def read(path):
+    return json.loads(path.read_bytes()) if path else None
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--feed", type=Path, default=ROOT/"data/daily-valuation-review.json")
+    p.add_argument("--ledger", type=Path, default=ROOT/"research/growth-first-entry-ledger.json")
+    p.add_argument("--previous-feed", type=Path)
+    p.add_argument("--previous-ledger", type=Path)
+    args = p.parse_args()
+    try:
+        report = verify(read(args.feed), read(args.ledger), read(args.previous_feed), read(args.previous_ledger))
+    except (AttributeError, KeyError, TypeError, ValueError, OSError) as exc:
+        print(json.dumps({"executionEnabled": False, "integrity": "invalid", "reason": str(exc)}, ensure_ascii=True))
+        raise SystemExit(1) from None
+    print(json.dumps(report, ensure_ascii=True))
+
+
+if __name__ == "__main__":
+    main()
