@@ -40,6 +40,7 @@ class ValuationWatch(unittest.TestCase):
         watch.finish(record, self.result, self.facts, self.review, TODAY, full_review=True, full_hashes=self.hashes, corp="12345678")
         self.assertEqual(record["state"], "recalculated")
         self.assertEqual(record["normalizedHistorySummary"]["distinctPeriods"], 1)
+        self.assertEqual(record["valueRevisionSummary"]["observations"], 1)
         return record
 
     def follow(self, record, row=None, quote=None, notice=None, session=NEXT):
@@ -59,6 +60,7 @@ class ValuationWatch(unittest.TestCase):
         self.assertEqual(current["lastFullReviewOn"], TODAY)
         self.assertNotEqual(current["currentValuationScenarios"]["requiredGrowthAtClose"][0]["annualGrowthBps"], previous_required)
         self.assertEqual(current["currentValuationScenarios"]["scenarios"], prior["currentValuationScenarios"]["scenarios"])
+        self.assertEqual(current["valueRevisionSummary"]["observations"], 1)
 
     def test_growth_change_and_missing_notices_remove_current_upper_bound_but_keep_history(self):
         old = self.fresh()

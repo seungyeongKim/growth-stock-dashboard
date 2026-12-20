@@ -10,6 +10,7 @@ import growth_filing_notes as notes
 import growth_review_prices as prices
 import growth_value_scenarios as value_scenarios
 import growth_normalized_history as normalized_history
+import growth_value_revision as value_revision
 
 
 SCHEMA = 1
@@ -338,6 +339,7 @@ def finish(record, result, facts, review, session, *, full_review=False, full_ha
     if full_review:
         record["lastFullReviewOn"] = session
         normalized_history.retain(record, result, facts, review, corp, session, full_hashes)
+        value_revision.capture(record, record["lastApproved"], corp, session, record.get("reasons", []))
     record["state"] = "recalculated"
     record["reasons"] = []
     set_current(record)

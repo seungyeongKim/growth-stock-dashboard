@@ -839,6 +839,18 @@
       const triggers = (Array.isArray(change.triggers) ? change.triggers : []).map(v => watchReasons[v]).filter(Boolean);
       if (triggers.length) target.append(el("p", `변경 계기: ${triggers.join(" · ")}`));
     }
+    const revision = row.valueRevisionSummary;
+    if (row.valueRevisionIdentityVerified === true && revision?.basis === "reviewedValueBasisHistory" && revision.usedForValuation === false && positive(revision.observations) &&
+        /^\d{4}-\d{2}-\d{2}$/.test(revision.asOf || "") &&
+        [revision.currentCeilingWon, revision.currentUpperWon, revision.currentBaseWon].every(positive)) {
+      const components = {earningsOrCashBase: "기준이익", capital: "희석·상환", filingEvidence: "공시 근거", reviewPrice: "가치 범위",
+        growth: "성장 가정", multiple: "종료 배수", returnAndCosts: "기간·수익률·비용", cashTax: "세금 가정"};
+      const changed = (Array.isArray(revision.changedComponents) ? revision.changedComponents : []).map(k => components[k]).filter(Boolean);
+      target.append(el("p", `검증된 가치 근거 기록 ${revision.observations}건 · 마지막 ${revision.asOf} 상한 ${price(revision.currentCeilingWon)}`));
+      if (positive(revision.previousCeilingWon) && positive(revision.previousUpperWon) && positive(revision.previousBaseWon)) {
+        target.append(el("p", `이전→새 상한 ${price(revision.previousCeilingWon)} → ${price(revision.currentCeilingWon)} · 개선 평가 ${price(revision.previousUpperWon)} → ${price(revision.currentUpperWon)}${changed.length ? ` · 변경 구성: ${changed.join(" · ")}` : ""}`));
+      }
+    }
     const metrics = row.currentFinancials;
     if (metrics && Number.isFinite(metrics.recentGrowth) && Number.isFinite(metrics.operatingMargin) && row.lastMonitoredOn === session) {
       target.append(el("p", `누적 매출 증가율 ${metrics.recentGrowth.toFixed(1)}% · 영업이익률 ${metrics.operatingMargin.toFixed(1)}%`));

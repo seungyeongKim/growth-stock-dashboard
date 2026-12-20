@@ -510,6 +510,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["valuationAssumptionSupport"] = context
     for c, record in watched.items():
         value_watch.normalized_history.check_identity(record, mapping.get(c))
+        value_watch.value_revision.current_identity(record, mapping.get(c))
         record.pop("ownMultipleHistory", None)
         record.pop("valuationAssumptionSupport", None)
         if own := own_multiple(c):
