@@ -16,24 +16,11 @@
       ]
     },
     {
-      "code": "003230",
-      "name": "삼양식품",
-      "industry": "식품/글로벌 라면",
-      "group": "deep",
-      "priority": 2,
-      "reviewFocus": [
-        "해외 매출",
-        "밀양2공장",
-        "재고",
-        "OPM 20%"
-      ]
-    },
-    {
       "code": "267260",
       "name": "HD현대일렉트릭",
       "industry": "전력기기",
       "group": "deep",
-      "priority": 3,
+      "priority": 2,
       "reviewFocus": [
         "북미 수주",
         "수주 마진",
@@ -46,12 +33,25 @@
       "name": "바디텍메드",
       "industry": "진단기기",
       "group": "deep",
-      "priority": 4,
+      "priority": 3,
       "reviewFocus": [
         "설치 장비",
         "카트리지",
         "지역별 매출",
         "허가"
+      ]
+    },
+    {
+      "code": "003230",
+      "name": "삼양식품",
+      "industry": "식품/글로벌 라면",
+      "group": "deep",
+      "priority": 4,
+      "reviewFocus": [
+        "해외 매출",
+        "밀양2공장",
+        "재고",
+        "OPM 20%"
       ]
     },
     {
@@ -146,29 +146,29 @@
       ]
     },
     {
-      "code": "214150",
-      "name": "클래시스",
-      "industry": "미용 의료기기",
-      "group": "watch",
-      "priority": 12,
-      "reviewFocus": [
-        "소모품 매출",
-        "브라질",
-        "미국/유럽",
-        "OPM 44%"
-      ]
-    },
-    {
       "code": "214450",
       "name": "파마리서치",
       "industry": "의료기기/스킨부스터",
       "group": "watch",
-      "priority": 13,
+      "priority": 12,
       "reviewFocus": [
         "의료기기 수출",
         "리쥬란 재주문",
         "국가별 매출",
         "OPM 40%"
+      ]
+    },
+    {
+      "code": "214150",
+      "name": "클래시스",
+      "industry": "미용 의료기기",
+      "group": "watch",
+      "priority": 13,
+      "reviewFocus": [
+        "소모품 매출",
+        "브라질",
+        "미국/유럽",
+        "OPM 44%"
       ]
     },
     {
@@ -263,5 +263,5 @@
       ]
     }
   ],
-  "selectionUpdatedAt": "2026-12-17T05:01:14"
+  "selectionUpdatedAt": "2026-12-19T01:28:57"
 }
