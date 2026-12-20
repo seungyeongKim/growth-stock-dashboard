@@ -96,7 +96,7 @@ def required_at_multiple(close, base, multiple, years, return_bps, fee_bps, bran
         return None
 
 
-def build(result):
+def build(result, *, as_of=None):
     branches = verified_branches(result)
     close = result.get("closeWon")
     if not branches or not integer(close, 1):
@@ -104,7 +104,7 @@ def build(result):
     a, base = result["assumptions"], result["valuationBaseWon"]
     years = a["valueYears"]
     rows, inverse, downside = [], [], []
-    archived_reference = reference.load()
+    archived_reference = reference.load_for_session(as_of)
     try:
         for growth in dict.fromkeys((a["lowGrowthBps"], a["highGrowthBps"])):
             for multiple in dict.fromkeys((a["lowPER"], a["highPER"])):

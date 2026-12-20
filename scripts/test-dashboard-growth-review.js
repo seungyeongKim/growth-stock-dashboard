@@ -4,10 +4,21 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("normalized evidence distinguishes a modeled per-share amount from published EPS and holds missing comparisons", () => {
+  const r = {basis: "reviewedAdjustedOwnerEarningsAndStressedCash", usedForValuation: false, accountingDilutedEps: false,
+    periodEnd: "2026-09-30", firstReviewedOn: "2026-12-18", mode: "ttm", adjustedOwnerWon: 39126230599,
+    stressedCashWon: 17314125458, valuationBaseWon: 17314125458, dilutedShares: 60354014, reviewedBasisCount: 1,
+    distinctPeriods: 1, adjustedOwnerPerModeledShareHundredthsWon: 64828, comparisonStatus: "priorComparablePeriodMissing"};
+  const lines = normalizedHistoryLines(r);
+  assert.match(lines[1], /회계상 희석 EPS 아님/);
+  assert.match(lines[2], /성장률 보류/);
+  assert.deepEqual(normalizedHistoryLines({...r, accountingDilutedEps: true}), []);
+});
 
 test("issuer durability does not infer missing years or approve industry multiples", () => {
   const r = {asOf: "2026-12-17", usedForValuation: false, futureGrowthForecastVerified: false, terminalMultipleVerified: false,

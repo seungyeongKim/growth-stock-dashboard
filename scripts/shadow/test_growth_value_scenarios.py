@@ -9,13 +9,14 @@ import replay_growth_value_scenarios as replay
 from test_growth_review_prices import fixture
 from test_build_growth_paper_evidence import engine, OBSERVED
 from test_run_growth_paper import POLICY
+from test_growth_first_entry import CODE as ENTRY_CODE, BOARD, FRI, mark
 
 
 class ConditionalValue(unittest.TestCase):
     def test_approved_ranges_and_inverse_reuse_the_original_formula(self):
         _, _, facts, review = fixture()
         result = prices.evaluate(facts, review, {"closeWon": 8000, "listedShares": 1200}, OBSERVED, POLICY, engine)
-        report = scenarios.build(result)
+        report = scenarios.build(result, as_of="2026-12-17")
         self.assertFalse(report["changesValuation"])
         self.assertFalse(report["futureGrowthForecastVerified"])
         self.assertFalse(report["terminalMultipleVerified"])
@@ -29,11 +30,14 @@ class ConditionalValue(unittest.TestCase):
         self.assertEqual(report["scenarios"][-1]["presentReviewValueMaxWon"], result["improvementScenarioWon"])
         old = thesis.observed_branch(result)
         self.assertTrue(all(report["requiredGrowthAtClose"][0][k] == v for k, v in old.items()))
-        higher = scenarios.build(result | {"closeWon": result["improvementScenarioWon"]*3})
+        higher = scenarios.build(result | {"closeWon": result["improvementScenarioWon"]*3}, as_of="2026-12-18")
         self.assertEqual(higher["pricePosition"], "aboveReviewedUpperPresentValue")
         self.assertTrue(all(r["aboveModelGrowthLimit"] for r in higher["requiredGrowthAtClose"]))
         self.assertEqual(higher["scenarios"], report["scenarios"])
         self.assertEqual(higher["unapprovedDownsideStress"], report["unapprovedDownsideStress"])
+        earlier = scenarios.build(result, as_of="2026-12-10")
+        self.assertFalse(any("historicalReference" in s for s in earlier["scenarios"] + earlier["unapprovedDownsideStress"]))
+        self.assertEqual(earlier["reviewCeilingWon"], report["reviewCeilingWon"])
         self.assertIsNone(scenarios.build(result | {"status": "held"}))
         self.assertIsNone(scenarios.build(result | {"rawReviewCeilingWon": result["rawReviewCeilingWon"]+1}))
 
@@ -65,6 +69,12 @@ class ConditionalValue(unittest.TestCase):
                 "closeWon": result["closeWon"], "issuedShares": result["issuedShares"]}
         match = replay.matches_old_basis(result, case, review, OBSERVED)
         self.assertIsNotNone(scenarios.build(result | match))
+        archived = case | {"code": ENTRY_CODE, "market": BOARD}
+        later = result | {"closeWon": 8500}
+        quote = mark(FRI, closing=8500, shares=1200)
+        self.assertIsNotNone(replay.matches_old_basis(later, archived, review, FRI, current_quote=quote))
+        self.assertIsNone(replay.matches_old_basis(later, archived, review, FRI, current_quote=quote | {"listedSharesAtClose": 1201}))
+        self.assertIsNone(replay.matches_old_basis(later, archived, review, FRI))
         changed = deepcopy(review)
         instrument = next(iter(changed["capitalInstruments"].values()))
         instrument["kind"] = "convertibleBond"

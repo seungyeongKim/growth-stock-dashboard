@@ -9,6 +9,7 @@ import growth_first_entry as entry
 import growth_filing_notes as notes
 import growth_review_prices as prices
 import growth_value_scenarios as value_scenarios
+import growth_normalized_history as normalized_history
 
 
 SCHEMA = 1
@@ -195,7 +196,8 @@ def set_current(record):
         record["currentImprovementScenarioWon"] = historical["improvementScenarioWon"]
     record["pricePosition"] = "withinCeiling" if record["currentCloseWon"] <= limit else "aboveCeiling"
     if scenarios := value_scenarios.build(historical | {"status": "calculated", "executionEligible": False,
-                               "closeWon": record["currentCloseWon"], "scenarioBranches": historical.get("priceScenarioBranches")}):
+                               "closeWon": record["currentCloseWon"], "scenarioBranches": historical.get("priceScenarioBranches")},
+                               as_of=record.get("lastMonitoredOn")):
         record["currentValuationScenarios"] = scenarios
 
 
@@ -261,7 +263,7 @@ def clear_notices(record, facts, review, result):
             del record["pendingNotices"][receipt]
 
 
-def finish(record, result, facts, review, session, *, full_review=False, full_hashes=None):
+def finish(record, result, facts, review, session, *, full_review=False, full_hashes=None, corp=None):
     if full_review:
         record["lastDetailedAttempt"] = session
     record["latestDetailedReasons"] = (result or {}).get("reasonCodes", [])
@@ -335,6 +337,7 @@ def finish(record, result, facts, review, session, *, full_review=False, full_ha
         record["lastApproved"]["priceScenarioBranches"] = branches
     if full_review:
         record["lastFullReviewOn"] = session
+        normalized_history.retain(record, result, facts, review, corp, session, full_hashes)
     record["state"] = "recalculated"
     record["reasons"] = []
     set_current(record)

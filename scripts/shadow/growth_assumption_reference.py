@@ -29,6 +29,14 @@ def load():
     return data if valid_reference(data) else None
 
 
+def load_for_session(as_of):
+    report = load()
+    if (report and isinstance(as_of, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of) and
+            as_of >= report["asOf"]):
+        return report
+    return None
+
+
 def joint_reference(report, growth_bps, multiple, assumptions):
     """Exact archived grid cell only; a reported-EPS proxy is not normalized earnings or a forecast."""
     if not valid_reference(report) or type(growth_bps) is not int or growth_bps % 100 or type(multiple) is not int:

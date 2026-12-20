@@ -110,6 +110,22 @@ class EntryTimingComparison(unittest.TestCase):
         self.assertNotIn("openWon", outcome["immediate"])
         no_request.assert_not_called()
 
+    def test_existing_verified_open_survives_missing_year_calendar_but_not_an_unknown_earlier_day(self):
+        case = self.fixture()
+        state = self.run_day({}, [case], THU, 2520)
+        row = state[case["caseId"]]
+        note = timing.summarize(row, THU.date().isoformat())
+        self.assertEqual(note["immediate"]["openWon"], 2520)
+        self.assertEqual(note["waitForCeiling"]["unverifiedCalendarDays"], 0)
+        # A later observation never proves that an earlier weekday was closed.
+        later = timing.anchor(case) | {"openings": {FRI.date().isoformat(): timing.observe(row, mark(FRI, opening=2250), FRI)}}
+        lost = timing.summarize(later, FRI.date().isoformat())
+        self.assertEqual(lost["immediate"]["state"], "calendarUnverified")
+        self.assertEqual(lost["waitForCeiling"]["unverifiedCalendarDays"], 1)
+        self.assertEqual(lost["waitForCeiling"]["openWon"], 2250)
+        conflict = {"2026": CALENDAR["2026"] | {"closures": CALENDAR["2026"]["closures"] + [THU.date().isoformat()]}}
+        self.assertNotEqual(timing.summarize(row, THU.date().isoformat(), conflict)["immediate"]["state"], "observedOpen")
+
     def test_health_distinguishes_update_no_new_missing_and_retained(self):
         case = self.fixture()
         day = THU.date().isoformat()

@@ -233,6 +233,25 @@
     detail.append(group);
   }
 
+  function normalizedHistoryLines(r) {
+    if (!r || r.basis !== "reviewedAdjustedOwnerEarningsAndStressedCash" || r.usedForValuation !== false ||
+        r.accountingDilutedEps !== false || !/^\d{4}-\d{2}-\d{2}$/.test(r.periodEnd || "") ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.firstReviewedOn || "") || !["annual", "ttm"].includes(r.mode) ||
+        ![r.adjustedOwnerWon, r.stressedCashWon, r.valuationBaseWon, r.dilutedShares, r.reviewedBasisCount, r.distinctPeriods].every(positive) ||
+        r.distinctPeriods > r.reviewedBasisCount || !Number.isSafeInteger(r.adjustedOwnerPerModeledShareHundredthsWon) ||
+        r.adjustedOwnerPerModeledShareHundredthsWon < 0) return [];
+    const eok = n => `${(n/1e8).toLocaleString("ko-KR", {maximumFractionDigits: 2})}억원`;
+    const lines = [`정밀 검토 보관 ${r.periodEnd} ${r.mode === "ttm" ? "최근 12개월" : "연간"} · 조정 지배주주 이익 ${eok(r.adjustedOwnerWon)} · 세금·투자·리스 차감 현금 ${eok(r.stressedCashWon)} · 기준이익 ${eok(r.valuationBaseWon)}`,
+      `검토 희석 주식 ${won.format(r.dilutedShares)}주 기준 조정 이익 ${(r.adjustedOwnerPerModeledShareHundredthsWon/100).toLocaleString("ko-KR")}원/주 (회계상 희석 EPS 아님) · 고유 실적 기간 ${r.distinctPeriods}개`];
+    if (r.comparisonStatus === "comparableReviewedBasis" && [r.adjustedOwnerGrowthPct,r.stressedCashGrowthPct].every(Number.isFinite)) {
+      lines.push(`전년 동일 기준 검토 이익 ${r.adjustedOwnerGrowthPct}% · 조정 현금 ${r.stressedCashGrowthPct}%`);
+    } else {
+      lines.push(r.comparisonStatus === "shareBasisChanged" ? "주식 수 변동 기준 대조 필요: 주당 성장률 보류" :
+        r.comparisonStatus === "normalizationPolicyChanged" ? "정상화·현금 가정 변경: 성장률 보류" : "전년 동일 기준 검토 자료 미확보: 성장률 보류");
+    }
+    return lines;
+  }
+
   function scenarioEvidenceLines(report) {
     if (!report || report.schema !== 1 || report.basis !== "reviewedConditionalValueOnly" || report.executionEnabled !== false ||
         report.changesValuation !== false || report.futureGrowthForecastVerified !== false ||
@@ -794,6 +813,17 @@
     const history = includeOwnHistory && ownMultipleHistoryLine(row.ownMultipleHistory);
     if (history) target.append(el("p", history));
     if (includeOwnHistory) renderIssuerSectorEvidence(target, row.valuationAssumptionSupport);
+    if (row.normalizedHistoryStatus === "reviewedEvidenceStored") {
+      const lines = normalizedHistoryLines(row.normalizedHistorySummary);
+      if (lines.length) {
+        const group = el("details", null, "detail-group");
+        group.append(el("summary", "조정 이익·희석 주식 수 검토 기록"));
+        const list = el("ul", null, "detail-group-body");
+        for (const line of lines) list.append(el("li", line));
+        group.append(list);
+        target.append(group);
+      }
+    }
     const change = row.lastValueChange;
     if (positive(change?.previousCeilingWon) && positive(change.newCeilingWon) && /^\d{4}-\d{2}-\d{2}$/.test(change.asOf)) {
       target.append(el("p", `${change.asOf} 마지막 상한 변경 ${price(change.previousCeilingWon)} → ${price(change.newCeilingWon)}`));
@@ -1131,7 +1161,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
-    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
 })();

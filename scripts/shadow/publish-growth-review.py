@@ -99,7 +99,7 @@ def compact(as_of, observed, mode, names, results, closes):
             row.update(reviewCeilingWon=entry, rawReviewCeilingWon=raw, improvementScenarioWon=high,
                        valuationBaseWon=r["valuationBaseWon"], dilutedShares=r["dilutedShares"],
                        assumptions=r["assumptions"])
-            if scenarios := value_scenarios.build(r):
+            if scenarios := value_scenarios.build(r, as_of=as_of):
                 row["valuationScenarios"] = scenarios
         if "thesisReview" in r:
             row["thesisReview"] = r["thesisReview"]
@@ -466,7 +466,7 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                 if interpreted:
                     record["latestEarningsCapitalAnalysis"] = {"asOf": session_date} | interpreted
             value_watch.finish(record, result, valuation_facts.get(c), valuation_proofs.get(c), session_date,
-                               full_review=c in originals_requested, full_hashes=full_hashes.get(c))
+                               full_review=c in originals_requested, full_hashes=full_hashes.get(c), corp=mapping.get(c))
         if (c in results and (c not in newly_registered or c in originals_requested) and results[c]["status"] == "calculated" and
                 record.get("state") not in {"unchangedBasis", "recalculated"}):
             prior_result = results[c]
@@ -484,22 +484,26 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             pending.pop(c, None)
             if (recheck_results.get(c) or {}).get("outcome") != "calculated":
                 recheck_results.pop(c, None)
-    reference = assumption_reference.load()
+    reference = assumption_reference.load_for_session(session_date)
     issuer_reference = issuer_sector_reference.load()
     def issuer_context(c):
         row = rows.get(c) or {}
         metrics = row.get("metrics") or {}
         return issuer_sector_reference.assess(issuer_reference, c, mapping.get(c), metrics.get("scope"), row.get("market"),
                                              row.get("industry"), metrics.get("recentReceipt"), session_date)
+    def own_multiple(c):
+        if c == "000660" and mapping.get(c) == "00164779" and ((rows.get(c) or {}).get("metrics") or {}).get("scope") == "CFS":
+            return assumption_reference.own_multiple_reference(reference, c)
     for c, result in results.items():
-        if own := assumption_reference.own_multiple_reference(reference, c):
+        if own := own_multiple(c):
             result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["ownMultipleHistory"] = own
         if context := issuer_context(c):
             result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["valuationAssumptionSupport"] = context
     for c, record in watched.items():
+        value_watch.normalized_history.check_identity(record, mapping.get(c))
         record.pop("ownMultipleHistory", None)
         record.pop("valuationAssumptionSupport", None)
-        if own := assumption_reference.own_multiple_reference(reference, c):
+        if own := own_multiple(c):
             record["ownMultipleHistory"] = own
         if context := issuer_context(c):
             record["valuationAssumptionSupport"] = context

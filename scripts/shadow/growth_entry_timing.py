@@ -91,8 +91,30 @@ def earliest(cases):
     return first
 
 
+def observed_session(row, day, calendar):
+    market = krx.state(day, calendar)
+    if market != "unknown":
+        return market
+    # A preserved two-source regular-session quote can establish this particular
+    # trading day even when its annual calendar is unavailable. Never infer gaps.
+    event = row.get("openings", {}).get(day.isoformat()) or {}
+    if event.get("status") == "verifiedOpen":
+        quote = event.get("quote") or {}
+        observed = datetime.combine(day, time(23, 59), entry.regular.KST)
+        if (entry.valid_at(quote, row["code"], row["market"], observed) and quote["listedSharesAtClose"] == row["issuedShares"] and
+                event.get("openWon") == quote["witnesses"]["daum"]["ohlc"][0]):
+            return "scheduled"
+    return "unknown"
+
+
 def first_session(row, calendar):
-    return krx.next_session(date.fromisoformat(row["firstCandidateSession"]), date.fromisoformat(row["waitThrough"]), calendar)
+    start, stop = (date.fromisoformat(row[k]) for k in ("firstCandidateSession", "waitThrough"))
+    while start <= stop:
+        status = observed_session(row, start, calendar)
+        if status != "closed":
+            return start.isoformat(), status
+        start += timedelta(days=1)
+    return None, "closed"
 
 
 def summarize(row, as_of, calendar=None):
@@ -108,14 +130,14 @@ def summarize(row, as_of, calendar=None):
     direct = {"state": immediate_state, "session": first}
     if immediate_state == "observedOpen":
         direct["openWon"] = immediate["openWon"]
-    confirmed = {day: mark for day, mark in events.items() if krx.state(date.fromisoformat(day), calendar) == "scheduled"}
+    confirmed = {day: mark for day, mark in events.items() if observed_session(row, date.fromisoformat(day), calendar) == "scheduled"}
     change = next((day for day, mark in sorted(confirmed.items()) if mark["status"] == "shareBasisChanged"), None)
     hit = next((day for day, mark in sorted(confirmed.items()) if mark["status"] == "verifiedOpen" and
                 mark["openWon"] <= limit and (change is None or day < change)), None)
     through = min(as_of, row["waitThrough"], hit or change or as_of)
     gaps = Counter()
     for day in dates(date.fromisoformat(start), date.fromisoformat(through)):
-        market = krx.state(date.fromisoformat(day), calendar)
+        market = observed_session(row, date.fromisoformat(day), calendar)
         if market != "scheduled":
             gaps[market] += 1
         elif day not in confirmed or confirmed[day]["status"] == "openUnverified":

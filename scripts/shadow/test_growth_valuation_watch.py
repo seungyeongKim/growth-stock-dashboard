@@ -37,8 +37,9 @@ class ValuationWatch(unittest.TestCase):
     def fresh(self):
         record = watch.seed(CODE, "Sample", TODAY, self.result)
         watch.monitor(record, self.row, self.mark, self.notice(), TODAY, TRACKS)
-        watch.finish(record, self.result, self.facts, self.review, TODAY, full_review=True, full_hashes=self.hashes)
+        watch.finish(record, self.result, self.facts, self.review, TODAY, full_review=True, full_hashes=self.hashes, corp="12345678")
         self.assertEqual(record["state"], "recalculated")
+        self.assertEqual(record["normalizedHistorySummary"]["distinctPeriods"], 1)
         return record
 
     def follow(self, record, row=None, quote=None, notice=None, session=NEXT):
