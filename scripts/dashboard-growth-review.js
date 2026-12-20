@@ -217,6 +217,15 @@
       const ranged = s.n > 0 && [s.min,s.median,s.max].every(v => Number.isFinite(v) && v > 0) && s.min <= s.median && s.median <= s.max;
       lines.push(`${c.quoteDate} 선별 후보 중 동일 KIND 업종·시장·회계범위·규모 타사 ${c.peerCount}건${ranged ? ` · 양수 보고 순이익 기준 PER 대용 ${s.min}~${s.max}배 (중앙 ${s.median}배)` : " · 비교 배수 미확보"} · 전체 업종 또는 적정 PER 아님`);
     }
+    const u = r.universeIndustryPeers, us = u?.observedPerProxy;
+    if (u && u.basis === "eligibleUniverseAnnualTotalNetMultipleProxy" && u.usedForValuation === false && u.terminalMultipleVerified === false &&
+        /^\d{4}-\d{2}-\d{2}$/.test(u.quoteDate || "") && /^\d{4}-12-31$/.test(u.annualPeriod || "") &&
+        positive(u.eligible) && count(u.matched, u.eligible) && count(u.peerCount, u.matched) &&
+        count(u.positiveNetCount, u.peerCount) && count(u.nonPositiveNetCount, u.peerCount) && u.positiveNetCount+u.nonPositiveNetCount === u.peerCount &&
+        us && us.n === u.positiveNetCount) {
+      const range = us.n > 0 && [us.min,us.median,us.max].every(v => Number.isFinite(v) && v > 0) && us.min <= us.median && us.median <= us.max;
+      lines.push(`${u.quoteDate} 선별 전 조회 대상 ${u.eligible}개 중 시세·연간 실적 대조 ${u.matched}개: 동일 KIND 업종·시장·회계범위·연간 매출 규모 타사 ${u.peerCount}개 (비양수 순이익 ${u.nonPositiveNetCount}개)${range ? ` · ${u.annualPeriod.slice(0,4)}년 보고 순이익 배수 대용 ${us.min}~${us.max}배, 중앙 ${us.median}배` : " · 배수 미확보"} · 단일 시세 참고, 적정 배수 아님`);
+    }
     if (!lines.length) lines.push("동일 법인·회계범위의 비교 자료 미확보");
     lines.push("정상화 이익 성장률과 적정 종료 배수는 아직 미검증 · 가격 산정 가정 미변경");
     return lines;

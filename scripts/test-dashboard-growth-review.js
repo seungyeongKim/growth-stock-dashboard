@@ -34,6 +34,10 @@ test("issuer durability does not infer missing years or approve industry multipl
   assert.ok(lines.some(t => /적정 종료 배수는 아직 미검증/.test(t)));
   assert.deepEqual(issuerSectorEvidenceLines({...r, terminalMultipleVerified: true}), []);
   assert.ok(!issuerSectorEvidenceLines({...r, issuerReportedHistory: {...r.issuerReportedHistory, oneYearComparisons: 3}}).some(t => /공백 2년/.test(t)));
+  const peers = {basis: "eligibleUniverseAnnualTotalNetMultipleProxy", usedForValuation: false, terminalMultipleVerified: false,
+    quoteDate: "2026-12-17", annualPeriod: "2025-12-31", eligible: 100, matched: 90, peerCount: 10,
+    positiveNetCount: 8, nonPositiveNetCount: 2, observedPerProxy: {n: 8,min: 7,median: 10,max: 20}};
+  assert.ok(issuerSectorEvidenceLines({...r, universeIndustryPeers: peers}).some(t => /선별 전 조회 대상 100개.*비양수 순이익 2개.*배수 대용 7~20배.*적정 배수 아님/.test(t)));
 });
 
 test("conditional value shows terminal and present values separately and flags unsupported required growth", () => {

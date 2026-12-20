@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FEED = ROOT / "data/daily-valuation-review.json"
 MARKET_SCAN = ROOT / "data/market-growth-scan.json"
 HANDOFF = ROOT / "research/growth-selection-handoff-latest.json"
+SELECTION_AUDIT = ROOT / "research/growth-selection-latest.json"
 THESIS_RECORDS = Path(__file__).with_name("growth-thesis-evidence.json")
 SCHEDULE_KST = time(20, 43)
 MAX_CATCH_UP = timedelta(hours=48)
@@ -119,7 +120,7 @@ def replay(path, when, registry, policy):
 
 
 def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=None, session_day=None, thesis_records=None,
-            previous_handoff=None, follow_scan=False, entry_history=None, entry_comparisons=None, entry_timing_saved=None):
+            previous_handoff=None, follow_scan=False, entry_history=None, entry_comparisons=None, entry_timing_saved=None, selection_audit=None):
     start = datetime.now(scan.KST)
     if (scheduled_at is not None and not follow_scan and previous and previous.get("schema") == 1 and
             previous.get("executionEnabled") is False and previous.get("mode") == "dailyCollection"):
@@ -486,11 +487,19 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                 recheck_results.pop(c, None)
     reference = assumption_reference.load_for_session(session_date)
     issuer_reference = issuer_sector_reference.load()
+    peer_snapshot = scan.market_peer_reference.validated_snapshot(market_scan, selection_audit, session_date)
     def issuer_context(c):
         row = rows.get(c) or {}
         metrics = row.get("metrics") or {}
-        return issuer_sector_reference.assess(issuer_reference, c, mapping.get(c), metrics.get("scope"), row.get("market"),
-                                             row.get("industry"), metrics.get("recentReceipt"), session_date)
+        context = issuer_sector_reference.assess(issuer_reference, c, mapping.get(c), metrics.get("scope"), row.get("market"),
+                                                 row.get("industry"), metrics.get("recentReceipt"), session_date)
+        peers = scan.market_peer_reference.reference_for(peer_snapshot, c, mapping.get(c), row.get("market"), row.get("industry"),
+                                                         metrics.get("scope"), metrics.get("annualReceipt"))
+        if peers and context is None:
+            context = {"asOf": session_date, "usedForValuation": False, "futureGrowthForecastVerified": False, "terminalMultipleVerified": False}
+        if peers:
+            context["universeIndustryPeers"] = peers
+        return context
     def own_multiple(c):
         if c == "000660" and mapping.get(c) == "00164779" and ((rows.get(c) or {}).get("metrics") or {}).get("scope") == "CFS":
             return assumption_reference.own_multiple_reference(reference, c)
@@ -677,6 +686,10 @@ def main():
         previous_handoff = paper.read(HANDOFF) if args.collect or args.follow_market_scan else None
     except (OSError, ValueError):
         previous_handoff = None
+    try:
+        selection_audit = paper.read(SELECTION_AUDIT) if args.collect or args.follow_market_scan else None
+    except (OSError, ValueError):
+        selection_audit = None
     previous = paper.read(args.output) if args.output.is_file() else None
     ledger_day, archive, timing_archive, timing_saved = None, None, None, None
     if args.first_entry_ledger:
@@ -695,7 +708,7 @@ def main():
                           scheduled_at=args.scheduled_created_at, session_day=args.session_date,
                           thesis_records=paper.read(THESIS_RECORDS), previous_handoff=previous_handoff,
                           follow_scan=args.follow_market_scan, entry_history=archive,
-                          entry_comparisons=timing_archive, entry_timing_saved=timing_saved)
+                          entry_comparisons=timing_archive, entry_timing_saved=timing_saved, selection_audit=selection_audit)
               if args.collect or args.follow_market_scan else
                   replay(args.replay, paper.local(args.as_of), registry, policy))
     except SessionAlreadyPublished as exc:

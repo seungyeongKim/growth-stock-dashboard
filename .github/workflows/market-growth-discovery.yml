@@ -1,5 +1,5 @@
 name: Market growth discovery
-run-name: ${{ inputs.mode == 'verify-observation' && 'Growth observation read-only diagnostic' || inputs.mode == 'verify-industry' && 'Growth industry read-only diagnostic' || 'Market growth discovery' }}
+run-name: ${{ inputs.mode == 'verify-observation' && 'Growth observation read-only diagnostic' || inputs.mode == 'verify-industry' && 'Growth industry read-only diagnostic' || inputs.mode == 'verify-peer-basis' && 'Growth peer basis read-only diagnostic' || 'Market growth discovery' }}
 
 on:
   schedule:
@@ -9,13 +9,13 @@ on:
       mode:
         type: choice
         default: publish
-        options: [publish, verify-observation, verify-industry]
+        options: [publish, verify-observation, verify-industry, verify-peer-basis]
 
 permissions:
   contents: write
 
 concurrency:
-  group: ${{ (inputs.mode == 'verify-observation' || inputs.mode == 'verify-industry') && format('growth-market-diagnostic-{0}-{1}', inputs.mode, github.ref_name) || 'growth-dashboard-main' }}
+  group: ${{ (inputs.mode == 'verify-observation' || inputs.mode == 'verify-industry' || inputs.mode == 'verify-peer-basis') && format('growth-market-diagnostic-{0}-{1}', inputs.mode, github.ref_name) || 'growth-dashboard-main' }}
   cancel-in-progress: false
 
 jobs:
@@ -32,6 +32,7 @@ jobs:
           python3 -B -m unittest discover -s scripts -p test_growth_rank_validation.py
           python3 -B -m unittest discover -s scripts -p test_growth_observation_lanes.py
           python3 -B -m unittest discover -s scripts -p test_growth_industry_archive.py
+          python3 -B -m unittest discover -s scripts -p test_growth_market_peer_snapshot.py
       - name: Check market data sources
         timeout-minutes: 3
         env:
@@ -108,3 +109,19 @@ jobs:
           path: ${{ runner.temp }}/growth-industry-snapshots/*.json
           if-no-files-found: error
           retention-days: 30
+  verify-peer-basis:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-peer-basis'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test peer evidence contracts
+        run: python3 -B -m unittest discover -s scripts -p test_growth_market_peer_snapshot.py
+      - name: Check actual DART and market sample without publishing
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/scan_market_growth.py --probe-peer-basis

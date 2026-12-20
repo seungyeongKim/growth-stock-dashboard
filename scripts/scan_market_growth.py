@@ -24,6 +24,7 @@ from zipfile import BadZipFile, ZipFile
 import growth_selection_audit as audit
 import growth_observation_lanes as observation
 import growth_industry_archive as industry_archive
+import growth_market_peer_snapshot as market_peer_reference
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -520,11 +521,14 @@ def publish_observations(path, eligible, mappings, annuals, quarterly, annual_ye
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--probe", action="store_true", help="Verify upstreams without publishing or scanning the full market")
+    parser.add_argument("--probe-peer-basis", action="store_true", help="Verify a small annual peer input sample without publishing")
     parser.add_argument("--audit-output", type=Path, help="Record every screening decision separately from the dashboard")
     parser.add_argument("--observation-output", type=Path, help="Record an independent matched research sample")
     parser.add_argument("--industry-archive", type=Path, help="Archive the actual KIND industry observation date")
     parser.add_argument("--industry-only", action="store_true", help="Collect current industry evidence without a market scan")
     args = parser.parse_args()
+    if args.probe_peer_basis and (args.probe or args.audit_output or args.observation_output or args.industry_archive or args.industry_only):
+        parser.error("--probe-peer-basis is read-only and cannot be combined with publishing modes")
     if args.industry_only and (not args.industry_archive or args.probe or args.audit_output or args.observation_output):
         parser.error("--industry-only requires only --industry-archive")
     if args.probe and args.industry_archive:
@@ -539,6 +543,17 @@ def main():
         raise SystemExit("DART_API_KEY is required; prior scan is unchanged.")
     now = dt.datetime.now(KST)
     annual_year, interim = period_plan(now.date())
+    if args.probe_peer_basis:
+        sample = {"000660": "00164779", "005930": "00126380"}
+        annual = fetch_financials(key, list(sample.values()), annual_year, "11011")
+        market_rows = json.loads(fetch(f"{NAVER}/KOSPI", {"page": 1, "pageSize": PAGE_SIZE}))
+        quotes = {r["itemCode"]: r for r in market_rows["stocks"] if r.get("itemCode") in sample}
+        details = {code: {"annual": bool(market_peer_reference.annual_basis(code, corp, annual.get(code, {}), annual_year, now)),
+                          "quote": bool(market_peer_reference.quote_basis(quotes.get(code), now))} for code, corp in sample.items()}
+        print(json.dumps({"stage": "industryMultipleInputProbe", "executionEnabled": False, "inputs": details}), flush=True)
+        if not all(all(v.values()) for v in details.values()):
+            raise RuntimeError("The sample annual financial/quote basis could not be verified")
+        return
     if args.probe:
         print("Checking OpenDART financial batch", flush=True)
         rows = fetch_financials(key, ["00164779", "00126380"], annual_year, "11011")
@@ -651,6 +666,18 @@ def main():
         "outsideWatchlist": verified["outsideWatchlist"], "previousRun": verified["previousRun"],
         "removed": verified["removed"], "items": verified["items"], "tracks": tracks,
     }
+    if observations is not None and used_kind:
+        try:
+            peer_reference, peer_rows = market_peer_reference.collect(eligible, mappings, annuals, quotes, annual_year, now)
+            if peer_reference:
+                payload["industryMultipleReference"] = {k: v for k, v in peer_reference.items() if k != "byCode"}
+                for code, row in peer_rows.items():
+                    observations[code]["annualPeerBasis"] = row
+                    observations[code]["annualPeerReference"] = peer_reference["byCode"][code]
+                print(json.dumps({"stage": "industryMultipleReference", "eligible": peer_reference["eligible"],
+                                  "matched": peer_reference["matched"], "usedForValuation": False}), flush=True)
+        except (AttributeError, KeyError, TypeError, ValueError, ArithmeticError):
+            print(json.dumps({"stage": "industryMultipleReference", "status": "unavailable"}), flush=True)
     if observations is not None:
         snapshot = audit.freeze(payload, observations, hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
         args.audit_output.parent.mkdir(parents=True, exist_ok=True)
