@@ -44,7 +44,56 @@ class FilingNoteProgress(unittest.TestCase):
         report = progress.continuity(previous, updates, progress.seal(ledger, DAY_TWO), set(), DAY_TWO)
         self.assertEqual(report["states"], {"resumed": 1, "notSelectedThisRun": 1})
         self.assertEqual(report["indexedItemsThisRun"], 24)
-        self.assertEqual(progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, fetch), {"state": "normalQueueResumed"})
+        self.assertEqual(progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, fetch),
+                         {"state": "reservedAlreadyAttemptedThisSession"})
+        fetch.assert_called_once()
+
+    def test_normal_progress_does_not_starve_parked_current_receipts(self):
+        codes, previous, rows = self.reserved_fixture()
+        ledger = progress.load(previous)
+        doc, report = progress.advance(indexed(), ledger[codes[0]]["documents"][RECEIPT], DAY_TWO)
+        ledger[codes[0]] = {"lastSeenOn": DAY_TWO, "documents": {RECEIPT: doc}}
+        updates = {codes[0]: {RECEIPT: report}}
+        fetch = Mock(return_value=archive()[RECEIPT])
+        result = progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, fetch)
+        self.assertEqual((result["state"], result["code"]), ("resumed", codes[1]))
+        self.assertFalse(result["clearedForValuation"])
+        fetch.assert_called_once_with(RECEIPT)
+        self.assertEqual(progress.continuity(previous, updates, progress.seal(ledger, DAY_TWO), set(), DAY_TWO)["states"],
+                         {"resumed": 2})
+        # A subsequent same-session capture must retain the reservation marker.
+        saved = ledger[codes[1]]["documents"][RECEIPT]
+        captured, _ = progress.advance(indexed(), saved, DAY_TWO)
+        self.assertEqual(captured, saved)
+        self.assertEqual(progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, fetch),
+                         {"state": "reservedAlreadyAttemptedThisSession"})
+        fetch.assert_called_once()
+
+    def test_pending_checkpoints_survive_candidate_turnover_and_cache_age(self):
+        codes, previous, rows = self.reserved_fixture()
+        old = progress.load(previous)
+        pending = old[codes[0]]["documents"][RECEIPT]
+        complete = pending | {"offset": pending["total"]}
+        expired = "2027-02-01"
+        # Newer completed checkpoints may fill the cache, not evict unfinished work.
+        current = {f"1{i:05d}": {"lastSeenOn": expired, "documents": {RECEIPT: complete}}
+                   for i in range(progress.ISSUER_LIMIT + 5)}
+        saved = progress.seal(old | current, expired)
+        self.assertEqual(len(saved["issuers"]), progress.ISSUER_LIMIT)
+        self.assertTrue(all(saved["issuers"][c] == old[c] for c in codes))
+        report = progress.continuity(previous, {}, saved, set(), expired)
+        self.assertEqual(report["states"], {"notSelectedThisRun": 2})
+        self.assertEqual((report["remainingIssuers"], report["olderThanRetentionWindowDocuments"]), (2, 2))
+        self.assertEqual(progress.reserve_issuers(previous, rows, set(), expired), codes)
+        fetch = Mock(return_value=archive()[RECEIPT])
+        resumed = progress.resume_reserved(previous, rows, {}, progress.load(previous), expired, fetch)
+        self.assertEqual((resumed["state"], resumed["code"], resumed["indexedBefore"]), ("resumed", codes[0], 24))
+        # The active backlog may exceed the completed-cache budget without losing a document.
+        overflow = {c: row | {"documents": {RECEIPT: pending}} for c, row in current.items()}
+        retained = progress.seal(old | overflow, expired)["issuers"]
+        self.assertEqual(retained, old | overflow)
+        self.assertEqual(progress.continuity(previous, {}, {"issuers": {}}, set(), expired)["states"],
+                         {"checkpointNotRetained": 2})
 
     def test_reserved_rotation_and_identity_change_do_not_advance_or_reuse(self):
         a, previous, rows = self.reserved_fixture()
@@ -171,7 +220,10 @@ class FilingNoteProgress(unittest.TestCase):
         self.assertEqual(progress.load({"executionEnabled": False, "filingNoteCheckpoint": saved}), {"000001": state})
         self.assertEqual(progress.load({"executionEnabled": True, "filingNoteCheckpoint": saved}), {})
         self.assertEqual(progress.seal({"000001": state}, "2026-12-31")["issuers"], {"000001": state})
-        self.assertEqual(progress.seal({"000001": state}, "2027-02-01")["issuers"], {})
+        self.assertEqual(progress.seal({"000001": state}, "2027-02-01")["issuers"], {"000001": state})
+        done = deepcopy(state)
+        done["documents"][RECEIPT]["offset"] = done["documents"][RECEIPT]["total"]
+        self.assertEqual(progress.seal({"000001": done}, "2027-02-01")["issuers"], {})
 
     def test_continuity_distinguishes_resumed_waiting_archive_failure_and_reset(self):
         first, _ = progress.advance(indexed(), None, DAY_ONE)

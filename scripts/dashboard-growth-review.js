@@ -959,6 +959,12 @@
         !count(report.remainingItems) || !count(report.indexedItemsThisRun) ||
         !report.states || typeof report.states !== "object" || Array.isArray(report.states)) return [];
     const lines = [`공시 이어읽기 · 이번에 ${won.format(report.indexedItemsThisRun)}개 · 남은 ${won.format(report.remainingItems)}개`];
+    if (count(report.remainingIssuers) && count(report.remainingDocuments)) {
+      lines.push(`이어읽기 대기: ${won.format(report.remainingIssuers)}개 기업 · ${won.format(report.remainingDocuments)}건 공시`);
+      if (positive(report.olderThanRetentionWindowDocuments)) {
+        lines.push(`45일 초과 미완료 공시: ${won.format(report.olderThanRetentionWindowDocuments)}건 (기록 유지)`);
+      }
+    }
     for (const [state, label] of Object.entries(labels)) {
       if (positive(report.states[state])) lines.push(`${label}: ${report.states[state]}건`);
     }

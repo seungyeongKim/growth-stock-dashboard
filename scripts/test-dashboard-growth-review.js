@@ -352,6 +352,9 @@ test("filing continuation distinguishes verified progress, wait, and failures", 
   assert.match(lines[4], /불일치: 1건/);
   assert.deepEqual(report({ ...audit, asOf: "2026-01-01" }), []);
   assert.deepEqual(report({ ...audit, executionEnabled: true }), []);
+  const aged = report({ ...audit, remainingIssuers: 24, remainingDocuments: 58, olderThanRetentionWindowDocuments: 2 });
+  assert.match(aged[1], /24개 기업.*58건 공시/);
+  assert.match(aged[2], /45일 초과.*2건.*기록 유지/);
   const reservedContinuation = { state: "resumed", code: "000660", receipt: "20260317000635", previousOffset: 24,
     indexedBefore: 24, indexedNow: 24, previousRemaining: 45, remainingUnindexed: 21,
     clearedForValuation: false, priorCheckpointReused: true };

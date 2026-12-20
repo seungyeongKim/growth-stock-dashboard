@@ -128,6 +128,8 @@ def advance(document, previous, day):
                         "lastReadOn": day,
                         "resolutionVersion": RESOLUTION_VERSION, "decisionSha256": digest(reviewed),
                         "reviewedFindings": reviewed[:MAX_REVIEWED_FINDINGS]}
+    if reusable and previous.get("lastReservedOn") == day:
+        state["lastReservedOn"] = day
     summary = {"status": "awaitingSemanticReview" if end == len(ids) else "extractionPending",
                "source": document["source"], "scope": document["scope"], "documentSha256": identity["documentSha256"],
                "indexSha256": identity["indexSha256"], "totalActionable": len(ids), "indexedBefore": offset,
@@ -194,11 +196,15 @@ def load(previous):
 
 
 def seal(issuers, day):
+    """Keep unfinished work even outside the completed-checkpoint cache budget."""
     today = date.fromisoformat(day)
+    pending = {code for code, _, _ in unfinished(issuers)
+               if date.fromisoformat(issuers[code]["lastSeenOn"]) <= today}
     recent = {code: row for code, row in issuers.items()
-              if 0 <= (today - date.fromisoformat(row["lastSeenOn"])).days <= KEEP_DAYS}
+              if code not in pending and 0 <= (today - date.fromisoformat(row["lastSeenOn"])).days <= KEEP_DAYS}
     order = sorted(recent, key=lambda code: (-date.fromisoformat(recent[code]["lastSeenOn"]).toordinal(), code))
-    return {"schema": SCHEMA, "executionEnabled": False, "issuers": {code: recent[code] for code in order[:ISSUER_LIMIT]}}
+    retained = sorted(pending) + order[:max(0, ISSUER_LIMIT - len(pending))]
+    return {"schema": SCHEMA, "executionEnabled": False, "issuers": {code: issuers[code] for code in retained}}
 
 
 def unfinished(issuers):
@@ -227,13 +233,15 @@ def reserve_issuers(previous, roster, active, day):
                        date.fromisoformat(old[code].get("lastIdentityCheckedOn") or old[code]["lastSeenOn"]))
         except (KeyError, TypeError, ValueError):
             continue
-        if 0 <= (today - seen).days <= KEEP_DAYS and last < today and receipt[:8] < day.replace("-", ""):
+        if seen <= today and last < today and receipt[:8] < day.replace("-", ""):
             eligible.append((last, code))
     return list(dict.fromkeys(code for _, code in sorted(eligible)))[:RESERVE_ISSUER_LIMIT]
 
 
 def continuation_state(old, report, saved, *, attempted, day):
     if report is None:
+        if not saved and not attempted:
+            return "checkpointNotRetained"
         return "receiptNotInCurrentCapture" if attempted else "notSelectedThisRun"
     if report.get("status") == "sourceUnavailable":
         return "originalUnavailable"
@@ -263,13 +271,17 @@ def resume_reserved(previous, rows, updates, ledger, day, fetch_original, *, cap
     parked = list(unfinished(old))
     if not parked:
         return {"state": "noUnfinishedDocuments"}
+    if any(doc.get("lastReservedOn") == day for issuer in ledger.values()
+           for doc in issuer.get("documents", {}).values()):
+        return {"state": "reservedAlreadyAttemptedThisSession"}
     eligible = []
+    normal_resumed = False
     today = date.fromisoformat(day)
     for code, receipt, document in parked:
         report = updates.get(code, {}).get(receipt)
         saved = ledger.get(code, {}).get("documents", {}).get(receipt)
         if continuation_state(document, report, saved, attempted=False, day=day) == "resumed":
-            return {"state": "normalQueueResumed"}
+            normal_resumed = True
         row = rows.get(code, {})
         metrics = row.get("metrics") or {}
         try:
@@ -277,13 +289,13 @@ def resume_reserved(previous, rows, updates, ledger, day, fetch_original, *, cap
             last = date.fromisoformat(document.get("lastReservedOn") or document["lastIndexedOn"])
         except (KeyError, TypeError, ValueError):
             continue
-        if (report is None and row.get("dartCorpCode") and 0 <= (today - seen).days <= KEEP_DAYS and last < today and
+        if (report is None and row.get("dartCorpCode") and seen <= today and last < today and
                 document.get("scope") in {"CFS", "OFS"} and metrics.get("scope") == document["scope"] and
                 receipt in (metrics.get("annualReceipt"), metrics.get("recentReceipt"), metrics.get("priorPeriodReceipt"))
                 and receipt[:8] < day.replace("-", "")):
             eligible.append((last, code, receipt, document))
     if not eligible:
-        return {"state": "noEligibleCurrentReceipt"}
+        return {"state": "normalQueueResumed" if normal_resumed else "noEligibleCurrentReceipt"}
     _, code, receipt, prior = min(eligible, key=lambda entry: entry[:3])
     result = {"code": code, "receipt": receipt, "previousOffset": prior["offset"],
               "previousRemaining": prior["total"] - prior["offset"], "clearedForValuation": False}
@@ -301,7 +313,7 @@ def resume_reserved(previous, rows, updates, ledger, day, fetch_original, *, cap
     issuer = ledger.get(code) or old[code]
     current = issuer["documents"].copy()
     if state == "resumed":
-        current[receipt] = proposed
+        current[receipt] = proposed | {"lastReservedOn": day}
         issuer = issuer | {"lastSeenOn": day}
     else:
         current[receipt] = (current.get(receipt) or prior) | {"lastReservedOn": day}
@@ -373,9 +385,14 @@ def continuity(previous, updates, checkpoint, attempted, day):
         states[state] += 1
         if state not in {"resumed", "notSelectedThisRun", "alreadyIndexedThisSession"} and len(examples) < 8:
             examples.append({"code": code, "receipt": receipt, "state": state, "previousOffset": old["offset"]})
-    open_documents = [doc for _, _, doc in unfinished(candidate_issuers)]
+    pending = list(unfinished(candidate_issuers))
+    open_documents = [doc for _, _, doc in pending]
+    today = date.fromisoformat(day)
     return {"asOf": day, "executionEnabled": False, "previouslyOpenDocuments": states.total(),
             "states": dict(states), "examples": examples,
             "indexedItemsThisRun": sum(doc["indexedNow"] for docs in updates.values() for doc in docs.values()),
             "remainingDocuments": len(open_documents),
+            "remainingIssuers": len({code for code, _, _ in pending}),
+            "olderThanRetentionWindowDocuments": sum(
+                (today - date.fromisoformat(doc["lastIndexedOn"])).days > KEEP_DAYS for doc in open_documents),
             "remainingItems": sum(doc["total"] - doc["offset"] for doc in open_documents)}
