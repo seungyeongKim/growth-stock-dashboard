@@ -16,11 +16,24 @@
       ]
     },
     {
+      "code": "003230",
+      "name": "삼양식품",
+      "industry": "식품/글로벌 라면",
+      "group": "deep",
+      "priority": 2,
+      "reviewFocus": [
+        "해외 매출",
+        "밀양2공장",
+        "재고",
+        "OPM 20%"
+      ]
+    },
+    {
       "code": "267260",
       "name": "HD현대일렉트릭",
       "industry": "전력기기",
       "group": "deep",
-      "priority": 2,
+      "priority": 3,
       "reviewFocus": [
         "북미 수주",
         "수주 마진",
@@ -33,25 +46,12 @@
       "name": "바디텍메드",
       "industry": "진단기기",
       "group": "deep",
-      "priority": 3,
+      "priority": 4,
       "reviewFocus": [
         "설치 장비",
         "카트리지",
         "지역별 매출",
         "허가"
-      ]
-    },
-    {
-      "code": "003230",
-      "name": "삼양식품",
-      "industry": "식품/글로벌 라면",
-      "group": "deep",
-      "priority": 4,
-      "reviewFocus": [
-        "해외 매출",
-        "밀양2공장",
-        "재고",
-        "OPM 20%"
       ]
     },
     {
@@ -263,5 +263,5 @@
       ]
     }
   ],
-  "selectionUpdatedAt": "2026-12-19T01:28:57"
+  "selectionUpdatedAt": "2026-12-22T04:56:32"
 }

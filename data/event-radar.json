@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T01:28:55",
+  "updatedAt": "2026-12-22T04:56:31",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -12,9 +12,19 @@
     "192080": {
       "code": "192080",
       "name": "더블유게임즈",
-      "status": "변화 없음",
-      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
-      "items": []
+      "status": "주의",
+      "headline": "사업구조: [기재정정]주요사항보고서(타법인주식및출자증권양수결정)",
+      "items": [
+        {
+          "date": "20261221",
+          "title": "[기재정정]주요사항보고서(타법인주식및출자증권양수결정)",
+          "receiptNo": "20261221000238",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000238",
+          "category": "사업구조",
+          "severity": "주의",
+          "impact": "성장 논리와 자본배분 영향 확인"
+        }
+      ]
     },
     "196170": {
       "code": "196170",
@@ -33,37 +43,9 @@
     "207940": {
       "code": "207940",
       "name": "삼성바이오로직스",
-      "status": "정보",
-      "headline": "일반 공시: 특수관계인과의보험거래",
-      "items": [
-        {
-          "date": "20261218",
-          "title": "특수관계인과의보험거래",
-          "receiptNo": "20261218000375",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000375",
-          "category": "일반 공시",
-          "severity": "정보",
-          "impact": "원문 필요성 확인"
-        },
-        {
-          "date": "20261218",
-          "title": "특수관계인과의보험거래",
-          "receiptNo": "20261218000373",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000373",
-          "category": "일반 공시",
-          "severity": "정보",
-          "impact": "원문 필요성 확인"
-        },
-        {
-          "date": "20261218",
-          "title": "특수관계인과의보험거래",
-          "receiptNo": "20261218000371",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000371",
-          "category": "일반 공시",
-          "severity": "정보",
-          "impact": "원문 필요성 확인"
-        }
-      ]
+      "status": "변화 없음",
+      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
+      "items": []
     },
     "214150": {
       "code": "214150",
@@ -107,35 +89,26 @@
       "headline": "최근 수집 범위에서 주요 DART 공시 없음",
       "items": []
     },
-    "003230": {
-      "code": "003230",
-      "name": "삼양식품",
-      "status": "주의",
-      "headline": "지분변동: 최대주주등소유주식변동신고서              ",
-      "items": [
-        {
-          "date": "20261218",
-          "title": "최대주주등소유주식변동신고서              ",
-          "receiptNo": "20261218800804",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800804",
-          "category": "지분변동",
-          "severity": "주의",
-          "impact": "지분 변화 이유와 규모 확인"
-        },
-        {
-          "date": "20261218",
-          "title": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "receiptNo": "20261218000363",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000363",
-          "category": "지분변동",
-          "severity": "주의",
-          "impact": "지분 변화 이유와 규모 확인"
-        }
-      ]
-    },
     "000660": {
       "code": "000660",
       "name": "SK하이닉스",
+      "status": "정보",
+      "headline": "일반 공시: 자기주식취득결과보고서",
+      "items": [
+        {
+          "date": "20261221",
+          "title": "자기주식취득결과보고서",
+          "receiptNo": "20261221000336",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000336",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        }
+      ]
+    },
+    "003230": {
+      "code": "003230",
+      "name": "삼양식품",
       "status": "변화 없음",
       "headline": "최근 수집 범위에서 주요 DART 공시 없음",
       "items": []
