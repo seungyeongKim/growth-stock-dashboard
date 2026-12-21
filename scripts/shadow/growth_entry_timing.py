@@ -61,8 +61,13 @@ def check_row(row, as_of):
                 raise ValueError("Opening does not match its two source observations")
         elif event["status"] == "shareBasisChanged":
             if (not entry.positive(event["listedSharesAtClose"]) or event["listedSharesAtClose"] == row["issuedShares"] or
-                    set(event) != {"status", "listedSharesAtClose"}):
+                    set(event) not in ({"status", "listedSharesAtClose"}, {"status", "listedSharesAtClose", "quote"})):
                 raise ValueError("Unknown corporate change cannot be treated as a price")
+            if "quote" in event:
+                observed = datetime.combine(day, time(23, 59), entry.regular.KST)
+                if (not entry.valid_at(event["quote"], row["code"], row["market"], observed) or
+                        event["quote"]["listedSharesAtClose"] != event["listedSharesAtClose"]):
+                    raise ValueError("Changed share basis lacks its dated quote witness")
         elif event != {"status": "openUnverified"}:
             raise ValueError("An unverified session cannot have a comparison price")
 
@@ -103,6 +108,12 @@ def observed_session(row, day, calendar):
         observed = datetime.combine(day, time(23, 59), entry.regular.KST)
         if (entry.valid_at(quote, row["code"], row["market"], observed) and quote["listedSharesAtClose"] == row["issuedShares"] and
                 event.get("openWon") == quote["witnesses"]["daum"]["ohlc"][0]):
+            return "scheduled"
+    elif event.get("status") == "shareBasisChanged" and "quote" in event:
+        quote = event["quote"]
+        observed = datetime.combine(day, time(23, 59), entry.regular.KST)
+        if (entry.valid_at(quote, row["code"], row["market"], observed) and
+                quote["listedSharesAtClose"] == event.get("listedSharesAtClose") != row["issuedShares"]):
             return "scheduled"
     return "unknown"
 
@@ -159,7 +170,7 @@ def observe(row, quote, observed):
         return {"status": "openUnverified"}
     shares = quote["listedSharesAtClose"]
     if row["issuedShares"] != shares:
-        return {"status": "shareBasisChanged", "listedSharesAtClose": shares}
+        return {"status": "shareBasisChanged", "listedSharesAtClose": shares, "quote": quote}
     return {"status": "verifiedOpen", "openWon": quote["witnesses"]["daum"]["ohlc"][0], "quote": quote}
 
 
@@ -183,8 +194,8 @@ def update(saved, cases, roster, quotes, observed, *, calendar=None, activity=No
         nonlocal usable
         when = observed if stamp == session else datetime.combine(date.fromisoformat(stamp), time(23, 59), entry.regular.KST)
         market = krx.state(when.date(), calendar)
-        if market != "scheduled":
-            activity["marketClosed" if market == "closed" else "calendarUnverified"] += 1
+        if market == "closed":
+            activity["marketClosed"] += 1
             return None
         code = row["code"]
         market_row = roster.get(code) or {}
@@ -205,6 +216,12 @@ def update(saved, cases, roster, quotes, observed, *, calendar=None, activity=No
                 except entry.SOURCE_ERRORS:
                     cache[key] = {}
         item = observe(row, cache[key], when)
+        if market == "unknown":
+            if item["status"] == "openUnverified":
+                activity["calendarUnverified"] += 1
+                return None
+            # An exact, independently verified regular bar proves only its own session.
+            activity["calendarRecoveredFromQuote"] += 1
         activity[item["status"]] += 1
         return item
 
@@ -254,7 +271,7 @@ def health(as_of, state, activity=None, reason=None):
             "counts": counts, "reason": reason}
 
 
-def refresh_calendar(saved, cases, session, captured, *, fetch=krx.fetch):
+def refresh_calendar(saved, cases, session, captured, *, fetch=krx.fetch, activity=None):
     years = set()
     anchors = [*saved.values(), *(anchor(case) for case in earliest(cases).values())]
     earliest_date = session - timedelta(days=RETRY_DAYS)
@@ -269,10 +286,20 @@ def refresh_calendar(saved, cases, session, captured, *, fetch=krx.fetch):
             years.update(day.year for day in (begin, end))
     results, missed = {}, 0
     for year in sorted(years):
-        try:
-            results[str(year)] = fetch(year, captured)
-        except (OSError, ValueError, TypeError, KeyError):
-            missed += 1
+        for attempt in range(2):
+            try:
+                row = fetch(year, captured)
+                krx.validate({str(year): row})
+                results[str(year)] = row
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                if attempt:
+                    missed += 1
+                    if activity is not None:
+                        activity["calendarFailure" + type(exc).__name__] += 1
+            else:
+                if attempt and activity is not None:
+                    activity["calendarFetchRecovered"] += 1
+                break
     return results, missed
 
 
@@ -285,7 +312,8 @@ def refresh_comparison(prior, saved, archived, journal, roster, quotes, observed
         failure = "comparisonProcessingFailed"
         try:
             cases = ledger.merge(archived, journal)
-            fresh, missed = refresh_calendar(saved, cases.values(), observed.date(), captured, fetch=fetch_calendar)
+            fresh, missed = refresh_calendar(saved, cases.values(), observed.date(), captured, fetch=fetch_calendar,
+                                             activity=activity)
             if missed:
                 activity["calendarFetchFailed"] = missed
             calendar = ((prior or {}).get("marketCalendar") or {}) | fresh

@@ -62,6 +62,30 @@ class RegularQuotes(unittest.TestCase):
         paused = ROW | {"marketQuote":{"tradability":"halt"}}
         self.assertEqual(close.inspect(paused,OBSERVED,providers())["status"],"currentTradabilityUnverified")
 
+    def test_bounded_recheck_preserves_disputed_evidence_and_requires_full_second_witness(self):
+        initial = close.inspect(ROW, OBSERVED, providers(y=250500))
+        agreed = close.inspect(ROW, OBSERVED, providers())
+        calls = []
+        def lookup(code):
+            calls.append(code)
+            return code, agreed if code == CODE else initial
+        def parallel(fn, codes, workers):
+            return [fn(code) for code in codes]
+        marks = {CODE: initial, **{f"9{i:05d}": initial for i in range(6)}, "000001": agreed}
+        rechecked, tried = close.recheck_marks(marks, lookup, parallel)
+        self.assertEqual(len(calls), close.RECHECK_LIMIT)
+        self.assertIn(CODE, tried)
+        self.assertNotIn("000001", tried)
+        self.assertTrue(close.valid(rechecked[CODE], CODE, "KOSDAQ", OBSERVED))
+        self.assertEqual(rechecked["900000"], initial)
+        self.assertEqual(rechecked["900005"], initial)
+        report = close.diagnostic(initial, rechecked[CODE], True, True)
+        self.assertEqual(report["initial"]["daumOHLC"][-1], 252000)
+        self.assertEqual(report["initial"]["yahooOHLC"][-1], 250500)
+        self.assertEqual(report["final"]["status"], "closeObserved")
+        self.assertFalse(report["usedForValuation"])
+        self.assertFalse(close.valid(rechecked["900000"], "900000", "KOSDAQ", OBSERVED))
+
     def test_unselected_aggregate_price_never_enters_paper_close(self):
         payload = {"observedAt":OBSERVED.isoformat(),"blockers":["noVerifiedSameDayClose"],
                    "rows":[ROW, ROW | {"code":"000660","market":"KOSPI"}]}

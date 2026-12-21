@@ -2,12 +2,26 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines,
+const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
   watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("regular close diagnostics show disputed source values without inventing a price", () => {
+  const initial = { status: "regularDailyPricesDisagree", daumOHLC: [14550, 14690, 14340, 14690],
+    yahooOHLC: [14550, 14690, 14340, 14550] };
+  const d = { initial, final: initial, retried: true, verified: false, usedForValuation: false };
+  const lines = regularCloseDiagnosticLines({ regularCloseDiagnostic: d });
+  assert.match(lines[0], /불일치.*재대조 실패/);
+  assert.match(lines[1], /14,690.*Yahoo.*14,550/);
+  assert.match(regularCloseDiagnosticLines({ regularCloseDiagnostic: { ...d, final: { status: "closeObserved" }, verified: true } })[0], /재대조 일치/);
+  assert.deepEqual(regularCloseDiagnosticLines({ regularCloseDiagnostic: { ...d, usedForValuation: true } }), []);
+  const feed = { asOf: "2026-12-21", entryTimingHealth: { asOf: "2026-12-21", status: "incomplete",
+    counts: { calendarFetchFailed: 1, calendarRecoveredFromQuote: 1 } } };
+  assert.match(entryTimingLines(feed)[0], /달력 수집 실패 1건.*정규장 일봉으로 거래일 확인 1건/);
+});
 
 test("review evidence health separates first run, waiting, and missing required records", () => {
   const f = {asOf: "2026-12-21", executionEnabled: false};

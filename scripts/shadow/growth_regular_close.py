@@ -16,6 +16,9 @@ HISTORICAL_BASIS = "krxDatedRegularDailyDaumYahooV1"
 MARKETS = {"KOSPI": (".KS", "KSC"), "KOSDAQ": (".KQ", "KOE")}
 DAUM = "https://finance.daum.net"
 YAHOO = ("https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com")
+RECHECK_LIMIT = 4
+RECHECKABLE = {"regularDailyPricesDisagree", "daumDailySourceUnavailable", "yahooDailySourceUnavailable",
+               "yahooRegularMarketPriceConflict", "yahooRegularCloseTimeUnverified"}
 
 
 class QuoteGap(ValueError):
@@ -161,6 +164,21 @@ def valid(quote, code, board, observed):
 
 def valid_historical(quote, code, board, observed):
     return _valid(quote, code, board, observed, historical=True)
+
+
+def recheck_marks(marks, fetch, parallel):
+    """Retry a bounded set with both sources; never choose a single disputed witness."""
+    candidates = sorted(code for code, mark in marks.items() if mark.get("status") in RECHECKABLE)
+    second = dict(parallel(fetch, candidates[:RECHECK_LIMIT], workers=4)) if candidates else {}
+    return marks | second, second.keys()
+
+
+def diagnostic(first, last, retried, verified):
+    def evidence(mark):
+        # Keep the actual disputed OHLC values, not an inferred executable price.
+        return {k: mark[k] for k in ("status", "daumOHLC", "yahooOHLC") if k in mark}
+    return {"initial": evidence(first), "final": evidence(last), "retried": retried,
+            "verified": verified, "usedForValuation": False}
 
 
 def _valid(quote, code, board, observed, *, historical):

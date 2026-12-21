@@ -203,12 +203,16 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             return code, market.inspect(row | {
                 "marketQuote": paper.shadow.mark(groups[row["market"]].get(code), map_time)}, map_time)
         valid = market.valid
-    marks = dict(scan.parallel(get_mark, sorted(rows), workers=5))
+    initial_marks = dict(scan.parallel(get_mark, sorted(rows), workers=5))
+    marks, retried = market.recheck_marks(initial_marks, get_mark, scan.parallel)
     verified = {code: mark for code, mark in marks.items()
                 if valid(mark, code, rows[code]["market"], map_time)}
+    quote_diagnostics = {code: market.diagnostic(initial_marks[code], mark, code in retried, code in verified)
+                         for code, mark in marks.items() if code in retried or code not in verified}
     print(json.dumps({"stage": "regularCloses", "session": session_date, "catchUp": delayed,
                       "requested": len(rows), "verified": len(verified),
-                      "coverage": dict(Counter(m.get("status") for m in marks.values()))}), flush=True)
+                      "coverage": dict(Counter(m.get("status") for m in marks.values())),
+                      "rechecked": len(retried), "diagnostics": quote_diagnostics}), flush=True)
     if not (verified.keys() & standard_codes):
         raise ValueError(f"No cross-checked KRX closes for {session_date}; retaining the last published result.")
     mapped = [mapping[c] for c in sorted(rows.keys() & standard_codes) if c in mapping]
@@ -554,6 +558,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         reserved = note_progress.resume_reserved(previous, rows | reserve_rows, note_updates, note_ledger, session_date,
             lambda receipt: filings.fetch_original(receipt, when.strftime("%Y%m%d"), scan, key, fetcher=native), captures=new_raw)
     out = compact(session_date, stamp, "dailyCollection", names, results, closes)
+    for code in out["companies"].keys() & quote_diagnostics.keys():
+        out["companies"][code]["regularCloseDiagnostic"] = quote_diagnostics[code]
     out["valuationWatch"] = watch_report
     out["reviewEvidenceHealth"] = review_health.build(session_date, watched, watch_codes | newly_registered, set(originals_requested),
                                                       results, market_scan, peer_snapshot, followup=follow_scan)

@@ -1,3 +1,4 @@
+from collections import Counter
 from datetime import timedelta
 import unittest
 from unittest.mock import Mock
@@ -99,16 +100,62 @@ class EntryTimingComparison(unittest.TestCase):
         self.assertEqual(outcome["waitForCeiling"]["confirmedClosedWeekdays"], 1)
         self.assertEqual(outcome["waitForCeiling"]["unverifiedCalendarDays"], 0)
 
-    def test_no_official_year_never_invents_next_session_or_records_a_price(self):
+    def test_missing_calendar_accepts_only_a_verified_bar_for_its_own_date(self):
         case = self.fixture()
-        no_request = Mock(side_effect=AssertionError("a price does not prove the prior calendar"))
-        checked = timing.update({}, [case], ROSTER, {CODE: mark(THU)}, THU, get_stock=no_request)
+        no_request = Mock(side_effect=AssertionError("use the already verified current quote"))
+        activity = Counter()
+        checked = timing.update({}, [case], ROSTER, {CODE: mark(THU)}, THU, get_stock=no_request, activity=activity)
         outcome = timing.summarize(checked[case["caseId"]], THU.date().isoformat())
+        self.assertEqual(outcome["immediate"]["state"], "observedOpen")
+        self.assertEqual(outcome["waitForCeiling"]["unverifiedCalendarDays"], 0)
+        self.assertEqual(activity["calendarRecoveredFromQuote"], 1)
+        # A stale or incomplete quote is not a trading day or a holiday.
+        invalid = timing.update({}, [case], ROSTER, {CODE: mark(WED)}, THU, get_stock=no_request)
+        outcome = timing.summarize(invalid[case["caseId"]], THU.date().isoformat())
         self.assertEqual(outcome["immediate"]["state"], "calendarUnverified")
         self.assertEqual(outcome["waitForCeiling"]["missingTradingDayQuotes"], 0)
         self.assertEqual(outcome["waitForCeiling"]["unverifiedCalendarDays"], 1)
         self.assertNotIn("openWon", outcome["immediate"])
         no_request.assert_not_called()
+
+    def test_missing_calendar_retries_historical_gap_without_guessing_holidays(self):
+        case = self.fixture()
+        start = timing.update({}, [case], ROSTER, {CODE: mark(WED)}, WED)
+        later_quote = mark(FRI, opening=2600)
+        fetch = Mock(return_value=mark(THU, opening=2350))
+        activity = Counter()
+        checked = timing.update(start, [case], ROSTER, {CODE: later_quote}, FRI, get_stock=fetch, activity=activity)
+        result = timing.summarize(checked[case["caseId"]], FRI.date().isoformat())
+        self.assertEqual(result["immediate"]["openWon"], 2350)
+        self.assertEqual(result["waitForCeiling"]["session"], THU.date().isoformat())
+        self.assertEqual(activity["calendarRecoveredFromQuote"], 2)
+        fetch.assert_called_once()
+
+    def test_share_basis_change_with_missing_calendar_retains_verifiable_witness(self):
+        case = self.fixture()
+        checked = timing.update({}, [case], ROSTER, {CODE: mark(THU, shares=30000)}, THU)
+        key = case["caseId"]
+        day = THU.date().isoformat()
+        row = checked[key]
+        self.assertEqual(timing.summarize(row, day)["waitForCeiling"]["state"], "shareBasisChanged")
+        self.assertEqual(timing.load(timing.serialize(checked, day), THU.date(), {key: case}), checked)
+        event = row["openings"][day] | {"quote": mark(WED, shares=30000)}
+        with self.assertRaisesRegex(ValueError, "dated quote witness"):
+            timing.load(timing.serialize({key: row | {"openings": {day: event}}}, day), THU.date(), {key: case})
+
+    def test_calendar_fetch_retries_once_and_records_the_final_failure_type(self):
+        case = self.fixture()
+        activity = Counter()
+        fetch = Mock(side_effect=[OSError("temporary network"), CALENDAR["2026"]])
+        result, missed = timing.refresh_calendar({}, [case], THU.date(), THU, fetch=fetch, activity=activity)
+        self.assertEqual((result, missed), (CALENDAR, 0))
+        self.assertEqual(activity["calendarFetchRecovered"], 1)
+        self.assertEqual(fetch.call_count, 2)
+        fetch = Mock(side_effect=TimeoutError("timed out"))
+        result, missed = timing.refresh_calendar({}, [case], THU.date(), THU, fetch=fetch, activity=activity)
+        self.assertEqual((result, missed), ({}, 1))
+        self.assertEqual(activity["calendarFailureTimeoutError"], 1)
+        self.assertEqual(fetch.call_count, 2)
 
     def test_existing_verified_open_survives_missing_year_calendar_but_not_an_unknown_earlier_day(self):
         case = self.fixture()

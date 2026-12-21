@@ -122,6 +122,22 @@
     return record.reasonCodes.map((code) => labels[code] || "검토 근거 재확인").join(" · ");
   }
 
+  function regularCloseDiagnosticLines(record) {
+    const d = record?.regularCloseDiagnostic;
+    if (!d || d.usedForValuation !== false || typeof d.retried !== "boolean" || typeof d.verified !== "boolean") return [];
+    const states = { regularDailyPricesDisagree: "두 출처 일봉 불일치", daumDailySourceUnavailable: "다음 시세 미수집",
+      yahooDailySourceUnavailable: "Yahoo 시세 미수집", yahooRegularMarketPriceConflict: "Yahoo 정규장 시세 불일치",
+      yahooRegularCloseTimeUnverified: "Yahoo 정규장 시각 미확인", closeObserved: "일봉 대조 성공" };
+    const first = d.initial?.status === "closeObserved" && !d.verified ? "일봉 검증 실패" : states[d.initial?.status] || "미확인";
+    const lines = [`종가 대조 · ${first}${d.retried ? ` → ${d.verified ? "재대조 일치" : "재대조 실패"}` : ""}`];
+    const disagreement = d.final?.status === "regularDailyPricesDisagree" ? d.final : d.initial;
+    if (disagreement?.status === "regularDailyPricesDisagree" && [disagreement.daumOHLC, disagreement.yahooOHLC]
+        .every(bar => Array.isArray(bar) && bar.length === 4 && bar.every(v => Number.isSafeInteger(v) && v > 0))) {
+      lines.push(`불일치 관측 (시·고·저·종) · 다음 ${disagreement.daumOHLC.map(v => won.format(v)).join("/")} · Yahoo ${disagreement.yahooOHLC.map(v => won.format(v)).join("/")}`);
+    }
+    return lines;
+  }
+
   function sourceLink(source, label) {
     try {
       const url = new URL(source);
@@ -666,6 +682,7 @@
     } else if (positive(r.closeWon)) {
       detail.append(el("p", `정규장 종가 ${price(r.closeWon)}`));
     }
+    for (const line of regularCloseDiagnosticLines(r)) detail.append(el("p", line));
     renderEvidence(detail, r);
     renderThesis(detail, r.thesisReview, renderValueScenarios(detail, r.valuationScenarios));
     if (r.recheck) {
@@ -1060,7 +1077,8 @@
       const observed = dateLike(health.observationsAsOf) ? ` · 비교 기록 기준 ${health.observationsAsOf}` : "";
       const latest = dateLike(health.latestVerifiedOpenSession) ? ` · 마지막 시가 확인 ${health.latestVerifiedOpenSession}` : "";
       const counts = { verifiedOpen: "시가 확인", openUnverified: "거래일 시가 미확인", marketClosed: "공식 휴장",
-        calendarFetchFailed: "달력 수집 실패", calendarUnverified: "거래일 달력 미확인", quoteDeferred: "시세 확인 이월" };
+        calendarFetchFailed: "달력 수집 실패", calendarFetchRecovered: "달력 재수집 성공",
+        calendarRecoveredFromQuote: "정규장 일봉으로 거래일 확인", calendarUnverified: "거래일 달력 미확인", quoteDeferred: "시세 확인 이월" };
       const details = Object.entries(counts).filter(([key]) => positive(health.counts?.[key]))
         .map(([key, label]) => `${label} ${health.counts[key]}건`);
       healthLines.push(`${healthStates[health.status]}${observed}${latest}${details.length ? " · " + details.join(" · ") : ""}`);
@@ -1240,7 +1258,7 @@
   }
 
   if (typeof module === "object" && module.exports) module.exports = {
-    validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines,
+    validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
     validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary,
   };
   else window.growthReview = { init, renderCompany };
