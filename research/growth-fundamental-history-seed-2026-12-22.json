@@ -1,0 +1,85 @@
+[
+  {
+    "basis": "reviewedSignedFundamentalPeriods",
+    "usedForValuation": false,
+    "priceIndependent": true,
+    "normalizedFutureEarningsVerified": false,
+    "code": "005690",
+    "corp": "00145163",
+    "scope": "OFS",
+    "periodEnd": "2026-09-30",
+    "mode": "interim",
+    "reviewedFinancialBasisSha256": "7b5d420f787e1e8ffdba3207da4e18171aa206fa1289eb3178e3e56488636786",
+    "cashTaxStressBps": 2200,
+    "methods": [
+      "afterTaxAttributable",
+      "grossGainRemovalStress"
+    ],
+    "periods": {
+      "annual": {
+        "periodEnd": "2025-12-31",
+        "receipt": "20260318000243",
+        "documentSha256": "21c6fc34342e759933a37c785df14602bb85661673ea1027221aff3b130b3533",
+        "salesWon": 114061538479,
+        "operatingWon": 34304034471,
+        "cfoWon": 41054698193,
+        "tangibleSpendWon": 7453097928,
+        "intangibleSpendWon": 37960000,
+        "reportedOwnerWon": 40288986397,
+        "ownerReductionWon": 6868361000,
+        "adjustedOwnerWon": 33420625397,
+        "leaseSpendWon": 323371812,
+        "cashTaxPaidWon": 39408250,
+        "pretaxWon": 34767366553,
+        "cashTaxReserveWon": 7648820642,
+        "reportedPostInvestmentWon": 33240268453,
+        "stressedCashWon": 25630856061
+      },
+      "recent": {
+        "periodEnd": "2026-09-30",
+        "receipt": "20261112000058",
+        "documentSha256": "649fca250802bd56f0a9f6fba3d9ef2b09f40143f5c0f8add8b5f50956965682",
+        "salesWon": 112638505767,
+        "operatingWon": 38240072341,
+        "cfoWon": 31485889614,
+        "tangibleSpendWon": 14144989068,
+        "intangibleSpendWon": 41506000,
+        "reportedOwnerWon": 30372717888,
+        "ownerReductionWon": 126422000,
+        "adjustedOwnerWon": 30246295888,
+        "leaseSpendWon": 163972463,
+        "cashTaxPaidWon": 90119670,
+        "pretaxWon": 38270145013,
+        "cashTaxReserveWon": 8419431903,
+        "reportedPostInvestmentWon": 17135422083,
+        "stressedCashWon": 8806109850
+      },
+      "prior": {
+        "periodEnd": "2025-09-30",
+        "receipt": "20251113000199",
+        "documentSha256": "602f4b578bb612db63a98e5c42206c5439d5ee9687c4816f83c3f6cc074d6dee",
+        "salesWon": 79439804567,
+        "operatingWon": 24686210906,
+        "cfoWon": 23784965167,
+        "tangibleSpendWon": 960597928,
+        "intangibleSpendWon": 37150000,
+        "reportedOwnerWon": 24616885686,
+        "ownerReductionWon": 76195000,
+        "adjustedOwnerWon": 24540690686,
+        "leaseSpendWon": 271560125,
+        "cashTaxPaidWon": 22898190,
+        "pretaxWon": 24616885686,
+        "cashTaxReserveWon": 5415714851,
+        "reportedPostInvestmentWon": 22515657114,
+        "stressedCashWon": 17122840453
+      }
+    },
+    "basisId": "a350de76900d613d2ba41ddaab55acf203f08d7ed65ccea2229a3285e48b0114",
+    "reviewSession": "2026-12-10",
+    "firstObservedOn": "2026-12-22",
+    "archiveProof": {
+      "source": "https://github.com/seungyeongKim/growth-stock-dashboard/actions/runs/48533774902",
+      "sealedStateSha256": "2271049cfb55ecc68516e30ea76448cb9e3bd8c98898066c98d65c9e41bbfefb"
+    }
+  }
+]

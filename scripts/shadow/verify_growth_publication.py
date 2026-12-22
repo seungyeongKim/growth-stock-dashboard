@@ -11,6 +11,7 @@ import growth_first_entry as entry
 import growth_first_entry_ledger as ledger
 from growth_review_health import hold_summary
 import growth_joint_requirements as joint
+import growth_fundamental_history as fundamental_history
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -141,6 +142,68 @@ def verify_rows(section, label):
             dict(counts) != {k: v for k, v in declared.items() if v != 0}):
         raise ValueError(f"{label}: result counts mismatch")
     return dict(counts)
+
+
+def verify_fundamentals(feed, previous):
+    book = feed.get("fundamentalHistory")
+    old = (previous or {}).get("fundamentalHistory")
+    if book is None:
+        if old is not None:
+            raise ValueError("Fundamental evidence archive disappeared")
+        return
+    if not fundamental_history.valid_book(book) or book["asOf"] != feed["asOf"]:
+        raise ValueError("Invalid fundamental evidence archive")
+    if old is not None:
+        if not fundamental_history.valid_book(old):
+            raise ValueError("Unverified prior fundamental archive")
+        for field in ("records","reportedCashRecords"):
+            for corp, points in old.get(field,{}).items():
+                if book.get(field,{}).get(corp,[])[:len(points)] != points:
+                    raise ValueError("Fundamental period evidence changed or disappeared")
+    primary = feed.get("companies") or {}
+    extra = (feed.get("scanFollowup") or {}).get("companies") or {}
+    watch = (feed.get("valuationWatch") or {}).get("records") or {}
+    summaries = [(c,(r.get("thesisReview") or {}).get("fundamentalHistory")) for c,r in (primary|extra).items()]
+    summaries.extend((c,r.get("fundamentalHistorySummary")) for c,r in watch.items())
+    for code,s in summaries:
+        if s is None:
+            continue
+        if not isinstance(s,dict) or type(s.get("currentBasisObserved")) is not bool:
+            raise ValueError("Invalid fundamental history summary")
+        # Same-session supplement can append observations. Keep the original
+        # primary summary frozen at its particular archived basis if appended.
+        corp = s.get("corp")
+        packets = book["records"].get(corp) or []
+        target = next((i for i,p in enumerate(packets) if p["basisId"] == s.get("basisId")),None)
+        if target is None or s.get("code") != code:
+            raise ValueError("Fundamental history missing its issuer basis")
+        expected = fundamental_history.summarize(packets,code,corp,s.get("scope"),feed["asOf"],
+                         current_basis=s["basisId"] if s["currentBasisObserved"] else None)
+        if expected != s:
+            # A follow-up is allowed to retain the immutable original summary.
+            frozen = fundamental_history.summarize(packets[:target+1],code,corp,s.get("scope"),feed["asOf"],
+                         current_basis=s["basisId"] if s["currentBasisObserved"] else None)
+            if not feed.get("scanFollowup") or frozen != s:
+                raise ValueError("Fundamental history summary differs from reviewed records")
+    summaries = [(c,(r.get("thesisReview") or {}).get("annualCashHistory")) for c,r in (primary|extra).items()]
+    summaries.extend((c,r.get("annualCashHistory")) for c,r in watch.items())
+    for code,s in summaries:
+        if s is None:
+            continue
+        if not isinstance(s,dict) or type(s.get("currentBasisObserved")) is not bool or s.get("code") != code:
+            raise ValueError("Invalid annual cash history summary")
+        corp = s.get("corp")
+        packets = book.get("reportedCashRecords",{}).get(corp) or []
+        target = next((i for i,p in enumerate(packets) if p["basisId"]==s.get("basisId")),None)
+        if target is None:
+            raise ValueError("Annual cash history missing its issuer basis")
+        expected = fundamental_history.cash_summary(packets,code,corp,s.get("scope"),feed["asOf"],
+                    current_basis=s["basisId"] if s["currentBasisObserved"] else None)
+        if expected != s:
+            frozen = fundamental_history.cash_summary(packets[:target+1],code,corp,s.get("scope"),feed["asOf"],
+                         current_basis=s["basisId"] if s["currentBasisObserved"] else None)
+            if not feed.get("scanFollowup") or frozen != s:
+                raise ValueError("Annual cash history differs from original records")
 
 
 def verify_watch(feed, previous, warnings):
@@ -274,6 +337,7 @@ def verify(feed, book, previous=None, old_book=None):
             raise ValueError("Follow-up replaces primary company records")
         extra = verify_rows(supplement, "follow-up")
     watches = verify_watch(feed, previous, warnings)
+    verify_fundamentals(feed, previous)
     entries = verify_journal(feed, book, old_book, warnings)
     coverage = []
     for section in (feed, supplement or {}):

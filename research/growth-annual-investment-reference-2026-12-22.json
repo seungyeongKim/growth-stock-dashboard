@@ -1,0 +1,116 @@
+{
+  "000660": {
+    "corp": "00164779",
+    "scope": "CFS",
+    "asOf": "2026-12-08",
+    "sourceSha256": "ecce3e480b1a1182b297819528370ef63a49236eb84b2be630635935775f4ebf",
+    "usedForValuation": false,
+    "points": [
+      {
+        "year": 2020,
+        "salesWon": 31900418000000,
+        "operatingWon": 5012624000000,
+        "cashAfterTangibleWon": 2245909000000,
+        "dilutedEpsWon": 6950,
+        "source": "https://kind.krx.co.kr/external/2021/03/22/001051/20210322004359/11011.htm",
+        "cfoWon": 12314571000000,
+        "grossTangibleSpendWon": 10068662000000
+      },
+      {
+        "year": 2021,
+        "salesWon": 42997792000000,
+        "operatingWon": 12410340000000,
+        "cashAfterTangibleWon": 7311013000000,
+        "dilutedEpsWon": 13984,
+        "source": "https://kind.krx.co.kr/external/2022/03/22/000770/20220322003251/11011.htm",
+        "cfoWon": 19797648000000,
+        "grossTangibleSpendWon": 12486635000000
+      },
+      {
+        "year": 2022,
+        "salesWon": 44621568000000,
+        "operatingWon": 6809417000000,
+        "cashAfterTangibleWon": -4229744000000,
+        "dilutedEpsWon": 3242,
+        "source": "https://kind.krx.co.kr/external/2023/03/21/001502/20230321006605/11011.htm",
+        "cfoWon": 14780517000000,
+        "grossTangibleSpendWon": 19010261000000
+      },
+      {
+        "year": 2023,
+        "salesWon": 32765719000000,
+        "operatingWon": -7730313000000,
+        "cashAfterTangibleWon": -4046947000000,
+        "dilutedEpsWon": -13244,
+        "source": "https://kind.krx.co.kr/external/2024/03/19/000901/20240319003843/11011.htm",
+        "cfoWon": 4278191000000,
+        "grossTangibleSpendWon": 8325138000000
+      },
+      {
+        "year": 2024,
+        "salesWon": 66192960000000,
+        "operatingWon": 23467319000000,
+        "cashAfterTangibleWon": 13850351000000,
+        "dilutedEpsWon": 28419.0,
+        "source": "https://kind.krx.co.kr/external/2025/03/19/000711/20250319003248/11011.htm",
+        "cfoWon": 29795885000000,
+        "grossTangibleSpendWon": 15945534000000
+      },
+      {
+        "year": 2025,
+        "salesWon": 97146675000000,
+        "operatingWon": 47206319000000,
+        "cashAfterTangibleWon": 25854202000000,
+        "dilutedEpsWon": 60378,
+        "source": "https://kind.krx.co.kr/external/2026/03/17/000735/20260317002879/11011.htm",
+        "cfoWon": 53373126000000,
+        "grossTangibleSpendWon": 27518924000000
+      }
+    ]
+  },
+  "089970": {
+    "corp": "00544577",
+    "scope": "CFS",
+    "asOf": "2026-12-08",
+    "sourceSha256": "3feedcc85a86a5d2dc8f47da7390ebcda691402aa0256f6ade04aec4e36b8ef0",
+    "usedForValuation": false,
+    "points": [
+      {
+        "year": 2022,
+        "salesWon": 141385258259,
+        "operatingWon": 30932088487,
+        "cashAfterTangibleWon": -9149798182,
+        "source": "https://kind.krx.co.kr/external/2023/03/22/001583/20230322006667/11011.htm",
+        "cfoWon": -8211542547,
+        "grossTangibleSpendWon": 938255635
+      },
+      {
+        "year": 2023,
+        "salesWon": 26008551330,
+        "operatingWon": -10962872787,
+        "cashAfterTangibleWon": -17252449564,
+        "source": "https://kind.krx.co.kr/external/2024/03/20/001639/20240320007514/11011.htm",
+        "cfoWon": -15589313567,
+        "grossTangibleSpendWon": 1663135997
+      },
+      {
+        "year": 2024,
+        "salesWon": 70277411560,
+        "operatingWon": -8599624774,
+        "cashAfterTangibleWon": 16054585410,
+        "source": "https://kind.krx.co.kr/external/2025/03/21/001794/20250321006725/11011.htm",
+        "cfoWon": 22168074796,
+        "grossTangibleSpendWon": 6113489386
+      },
+      {
+        "year": 2025,
+        "salesWon": 144411787537,
+        "operatingWon": 24673087730,
+        "cashAfterTangibleWon": 10143454704,
+        "source": "https://kind.krx.co.kr/external/2026/03/20/000801/20260320003160/11011.htm",
+        "cfoWon": 18311472375,
+        "grossTangibleSpendWon": 8168017671
+      }
+    ]
+  }
+}

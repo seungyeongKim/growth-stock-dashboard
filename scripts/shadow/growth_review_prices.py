@@ -146,7 +146,10 @@ def cash_bridge(facts, review, base, links):
             "cashTaxReserveWon": reserves, "taxStressedPostInvestmentWon": stressed}
 
 
-def priced(facts, review, quote, when, policy, engine, retrospective):
+def reviewed_fundamentals(facts, review, when, policy, engine):
+    """Reuse the exact accounting review even if a price cannot be approved."""
+    if review["status"] != "reviewed":
+        raise value.InputGap("issuerReviewIncomplete")
     links = support(review, engine)
     check_current(facts, review, when, policy, engine)
     base = financial_basis(facts)
@@ -165,6 +168,17 @@ def priced(facts, review, quote, when, policy, engine, retrospective):
     cash = cash_bridge(facts, review, base, links)
     stressed = cash["taxStressedPostInvestmentWon"]
     selected = min(*earnings.values(), stressed["annual"], stressed.get("ttm", stressed["annual"]))
+    return {"earnings": earnings, "removed": removed, "cash": cash, "selected": selected,
+            "base": base, "periodAdjustedOwnerWon": {p: reported_earnings[p]-removed[p] for p in base},
+            "sources": links}
+
+
+def priced(facts, review, quote, when, policy, engine, retrospective):
+    if review.get("accountingOnly") is True:
+        raise value.InputGap("issuerReviewIncomplete")
+    accounting = reviewed_fundamentals(facts, review, when, policy, engine)
+    earnings, removed, cash, selected, links = (accounting[k] for k in ("earnings", "removed", "cash", "selected", "sources"))
+    stressed = cash["taxStressedPostInvestmentWon"]
     if selected <= 0 or stressed.get("recent", selected) <= 0:
         raise value.InputGap("normalizedCashOrEarningsNonPositive")
 
@@ -244,6 +258,8 @@ def evaluate(facts, review, quote, when, policy, engine, *, ready=True, retrospe
         return held(blockers)
     try:
         links = support(review, engine)
+        if review.get("accountingOnly") is True:
+            return held(blockers + ["issuerReviewIncomplete"], evidence=links)
         if not isinstance(review["nextChecks"], list) or not review["nextChecks"] or not all(
                 isinstance(s, str) and s.strip() for s in review["nextChecks"]):
             raise value.InputGap("invalidReviewedEvidence")

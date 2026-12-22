@@ -61,6 +61,17 @@ class AutoReviewTest(unittest.TestCase):
         self.assertEqual(result["status"], "calculated")
         self.assertFalse(result["executionEligible"])
 
+    def test_accounting_review_can_be_retained_when_share_basis_blocks_price(self):
+        proof,audit = self.build(quote={"closeWon":8000,"listedShares":1199})
+        self.assertIsNone(proof)
+        self.assertIn("autoDilutionUnresolved",audit["reasonCodes"])
+        accounting=audit["accountingReview"]
+        self.assertTrue(accounting["accountingOnly"])
+        result=prices.evaluate(self.facts,accounting,self.quote,OBSERVED,POLICY,engine)
+        self.assertEqual(result["status"],"held")
+        self.assertNotIn("reviewCeilingWon",result)
+        self.assertGreater(prices.reviewed_fundamentals(self.facts,accounting,OBSERVED,POLICY,engine)["selected"],0)
+
     def test_silence_and_reported_extraordinary_gain_are_holds(self):
         for raw in (official_fixture(self.facts, proof=False),
                     official_fixture(self.facts, risk="<TABLE><TR><TD>유형자산처분이익</TD><TD>123,000,000</TD></TR></TABLE>")):

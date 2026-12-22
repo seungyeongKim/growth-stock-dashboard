@@ -4,10 +4,28 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("fundamental history shows signed cash and insufficient longitudinal evidence without activating a price", () => {
+  const h={basis:"reviewedSignedFundamentalPeriods",usedForValuation:false,normalizedFutureEarningsVerified:false,projectPaybackVerified:false,
+    reviewSession:"2026-12-10",firstObservedOn:"2026-12-22",periodEnd:"2026-09-30",currentBasisObserved:false,distinctAnnualPeriods:1,
+    directlyLinkedSamePeriodCount:2,threeYearPathObserved:false,
+    samePeriodPoints:[{periodEnd:"2025-09-30",receipt:"20251113000199",adjustedOwnerWon:24540690686,stressedCashWon:17122840453},
+      {periodEnd:"2026-09-30",receipt:"20261112000058",adjustedOwnerWon:30246295888,stressedCashWon:8806109850}]};
+  const lines=fundamentalHistoryLines(h,null);
+  assert.match(lines[0],/과거 확인 기록/);
+  assert.match(lines[3],/23.25%.*-48.57%/);
+  assert.match(lines[4],/장기 정상화 이익 지속성 판단 보류/);
+  assert.deepEqual(fundamentalHistoryLines({...h,normalizedFutureEarningsVerified:true},null),[]);
+  const negative={basis:"matchedReportedAnnualCash",usedForValuation:false,projectPaybackVerified:false,reviewSession:"2026-12-21",
+    points:[{year:2025,cfoWon:100,tangibleSpendWon:200,intangibleSpendWon:0,leaseSpendWon:0,reportedPostInvestmentWon:-100}],
+    recovery:{projectPaybackVerified:false,scopeContinuityBeyondReportsVerified:false,periods:1,netCashWon:-100,negativeCashYears:1,
+      episodes:[{startYear:2025,deficitWon:100,subsequentSurplusWon:0,outstandingWon:100,coveredOnYear:null}]}};
+  assert.ok(fundamentalHistoryLines(null,negative).some(x=>/직접 투자 회수 미검증/.test(x)));
+});
 
 test("business evidence never equates estimated backlog or physical capacity to forecast sales", () => {
   const d = { state: "observed", receipt: "20261113000537", usedForValuation: false, forecastRevenueVerified: false,

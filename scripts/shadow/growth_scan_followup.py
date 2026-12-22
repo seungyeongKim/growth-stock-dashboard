@@ -70,7 +70,7 @@ def append(previous, supplement, scanned, completed, verified, note_state, hold_
     if timing_fields:
         # Never confuse an older public preview with the durable timing state.
         previous = {k: v for k, v in previous.items() if k not in {"entryTimingComparison", "entryTimingHealth"}}
-    first_entry = {k: supplement[k] for k in ("firstEntryEvidence", "valuationWatch", *sorted(timing_fields)) if k in supplement}
+    first_entry = {k: supplement[k] for k in ("firstEntryEvidence", "valuationWatch", "fundamentalHistory", *sorted(timing_fields)) if k in supplement}
     return previous | {
         "filingNoteCheckpoint": note_state,
         "holdRechecks": previous.get("holdRechecks", {}) | {"queue": hold_queue},

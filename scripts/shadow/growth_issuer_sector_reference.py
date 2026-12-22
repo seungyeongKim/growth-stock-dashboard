@@ -5,9 +5,11 @@ import json
 from pathlib import Path
 import re
 from math import isfinite
+import growth_fundamental_history as fundamental
 
 
 REFERENCE = Path(__file__).resolve().parents[2] / "research/growth-issuer-sector-basis-2026-12-17.json"
+INVESTMENT = REFERENCE.with_name("growth-annual-investment-reference-2026-12-22.json")
 
 
 def count(n, maximum):
@@ -87,6 +89,32 @@ def annual_reference(item, corp, scope):
     return result
 
 
+@lru_cache(maxsize=1)
+def investment_reference():
+    try:
+        return json.loads(INVESTMENT.read_bytes())
+    except (OSError, ValueError):
+        return {}
+
+
+def annual_investment(item, recorded):
+    if (not isinstance(recorded,dict) or recorded.get("usedForValuation") is not False or
+            any(recorded.get(k) != item.get(k) for k in ("corp","scope","asOf","sourceSha256")) or
+            not isinstance(recorded.get("points"),list) or len(recorded["points"]) != len(item["points"])):
+        return None
+    try:
+        for a,b in zip(item["points"],recorded["points"],strict=True):
+            if ({k:v for k,v in b.items() if k not in {"cfoWon","grossTangibleSpendWon"}} != a or
+                    not fundamental.signed(b["cfoWon"]) or not fundamental.signed(b["grossTangibleSpendWon"]) or
+                    b["grossTangibleSpendWon"] < 0 or b["cfoWon"]-b["grossTangibleSpendWon"] != b["cashAfterTangibleWon"]):
+                return None
+        return {"basis":"auditedAnnualCashAfterTangibleOnly","usedForValuation":False,"projectPaybackVerified":False,
+                "normalizationVerified":False,"asOf":recorded["asOf"],"points":recorded["points"],
+                "recovery":fundamental.recovery(recorded["points"],"cashAfterTangibleWon")}
+    except (KeyError,TypeError,ValueError):
+        return None
+
+
 def assess(report, code, corp, scope, market, industry, receipt, session):
     if (not valid(report, session) or not isinstance(code, str) or not re.fullmatch(r"[0-9A-Z]{6}", code) or
             not isinstance(corp, str) or not re.fullmatch(r"[0-9]{8}", corp) or scope not in ("CFS", "OFS") or
@@ -105,6 +133,8 @@ def assess(report, code, corp, scope, market, industry, receipt, session):
                                                      "observedPositiveExitCount": r["n"], "exitProxyMin": r["min"], "exitProxyMax": r["max"]}
     if annual := annual_reference(report["auditedAnnualSeries"].get(code), corp, scope):
         result["annualOriginalHistory"] = annual
+        if session >= "2026-12-22" and (invest := annual_investment(report["auditedAnnualSeries"][code],investment_reference().get(code))):
+            result["annualInvestmentRecovery"] = invest
     current = report["screenedCurrentMultiples"]
     by_code = current.get("byCode")
     candidate = by_code.get(code) if isinstance(by_code, dict) else None

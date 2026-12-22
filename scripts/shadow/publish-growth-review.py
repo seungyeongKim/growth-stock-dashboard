@@ -26,6 +26,7 @@ import growth_value_scenarios as value_scenarios
 import growth_assumption_reference as assumption_reference
 import growth_issuer_sector_reference as issuer_sector_reference
 import growth_review_health as review_health
+import growth_fundamental_history as fundamental_history
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -502,6 +503,39 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                 recheck_results.pop(c, None)
     reference = assumption_reference.load_for_session(session_date)
     issuer_reference = issuer_sector_reference.load()
+    # Store verified accounting periods before removing any held price; a
+    # quote gap or a reviewed loss must not erase the fundamental history.
+    fresh_fundamentals = []
+    for c, facts in valuation_facts.items():
+        proof = valuation_proofs.get(c)
+        if not proof or proof.get("status") != "reviewed":
+            proof = ((watch_audits.get(c) or automatic.get(c) or note_audits.get(c) or {}).get("accountingReview"))
+        corp = mapping.get(c)
+        if not proof or proof.get("status") != "reviewed" or not isinstance(corp, str):
+            continue
+        hashes = fundamental_history.original_hashes(facts, new_raw.get(c) or raw.get(c), full_hashes.get(c))
+        if observation := fundamental_history.capture(c, corp, facts, proof, hashes, when, policy, paper):
+            fresh_fundamentals.append(observation)
+    fresh_cash = []
+    for c, audit in (note_audits | automatic | watch_audits).items():
+        facts = valuation_facts.get(c) or {}
+        if observation := fundamental_history.annual_cash(c, mapping.get(c), facts.get("scope"), facts.get("periodEnd"),
+                                                            facts.get("annualReceipt"), audit, session_date):
+            fresh_cash.append(observation)
+    fundamentals = fundamental_history.update(previous, session_date, fresh_fundamentals, fresh_cash=fresh_cash)
+    fresh_ids = {p["code"]: p["basisId"] for p in fresh_fundamentals}
+    fresh_cash_ids = {p["code"]:p["basisId"] for p in fresh_cash}
+    def fundamental_context(c):
+        corp = mapping.get(c)
+        metrics = (rows.get(c) or {}).get("metrics") or {}
+        scope = metrics.get("scope") or (valuation_facts.get(c) or {}).get("scope")
+        return fundamental_history.summarize(fundamentals["records"].get(corp), c, corp, scope, session_date,
+                                             current_basis=fresh_ids.get(c))
+    def annual_cash_context(c):
+        corp = mapping.get(c)
+        scope = ((rows.get(c) or {}).get("metrics") or {}).get("scope") or (valuation_facts.get(c) or {}).get("scope")
+        return fundamental_history.cash_summary(fundamentals["reportedCashRecords"].get(corp),c,corp,scope,session_date,
+                                                current_basis=fresh_cash_ids.get(c))
     peer_snapshot = scan.market_peer_reference.validated_snapshot(market_scan, selection_audit, session_date)
     def issuer_context(c):
         row = rows.get(c) or {}
@@ -519,6 +553,10 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if c == "000660" and mapping.get(c) == "00164779" and ((rows.get(c) or {}).get("metrics") or {}).get("scope") == "CFS":
             return assumption_reference.own_multiple_reference(reference, c)
     for c, result in results.items():
+        if summary := fundamental_context(c):
+            result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["fundamentalHistory"] = summary
+        if summary := annual_cash_context(c):
+            result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["annualCashHistory"] = summary
         if own := own_multiple(c):
             result.setdefault("thesisReview", {"evidenceStatus": "unverified"})["ownMultipleHistory"] = own
         if context := issuer_context(c):
@@ -530,6 +568,12 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         value_watch.value_revision.current_identity(record, mapping.get(c))
         record.pop("ownMultipleHistory", None)
         record.pop("valuationAssumptionSupport", None)
+        record.pop("fundamentalHistorySummary", None)
+        record.pop("annualCashHistory", None)
+        if summary := fundamental_context(c):
+            record["fundamentalHistorySummary"] = summary
+        if summary := annual_cash_context(c):
+            record["annualCashHistory"] = summary
         if own := own_multiple(c):
             record["ownMultipleHistory"] = own
         if context := issuer_context(c):
@@ -571,6 +615,11 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     for code in out["companies"].keys() & quote_diagnostics.keys():
         out["companies"][code]["regularCloseDiagnostic"] = quote_diagnostics[code]
     out["valuationWatch"] = watch_report
+    out["fundamentalHistory"] = fundamentals
+    print(json.dumps({"stage":"fundamentalHistory","asOf":session_date,"executionEnabled":False,
+                      "issuers":len(fundamentals["records"]),"reviewedThisRun":len(fresh_fundamentals),
+                      "storedPackets":sum(len(ps) for ps in fundamentals["records"].values()),
+                      "annualCashReviewedThisRun":len(fresh_cash),"annualCashIssuers":len(fundamentals["reportedCashRecords"])}), flush=True)
     out["reviewEvidenceHealth"] = review_health.build(session_date, watched, watch_codes | newly_registered, set(originals_requested),
                                                       results, market_scan, peer_snapshot, followup=follow_scan)
     print(json.dumps({"stage": "reviewEvidenceHealth", **out["reviewEvidenceHealth"]}), flush=True)

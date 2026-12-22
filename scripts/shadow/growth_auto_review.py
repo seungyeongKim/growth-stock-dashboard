@@ -346,6 +346,19 @@ def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
         if alignment := joint.observed_cash_alignment(drivers.reported(facts, when), observed_cash):
             observed_cash["growthAlignment"] = alignment
         audit["cashTrend"] = observed_cash
+    # Accounting comparability is independent of market share reconciliation.
+    # This subset is never returned as a price review.
+    if has_originals and cash_ok and earnings_ok and scope_ok and events_ok:
+        audit["accountingReview"] = {k:facts[k] for k in prices.BINDING} | {
+            "status":"reviewed","accountingOnly":True,"reviewedAt":when.isoformat(timespec="seconds"),
+            "scopeComparable":True,"earningsReviewed":True,"checkedEventReceipts":[],
+            "financialBasisSha256":engine.shadow.fingerprint(prices.financial_basis(facts)),
+            "sources":list(dict.fromkeys(audit["sources"])), "earningsAdjustments":{},
+            "cashEvidence":{p:{"receipt":facts[k],"source":filing.PUBLIC_DOC+facts[k]} |
+                            {key:facts[p][key] for key in prices.CASH_FIELDS} for p,k in periods.items()},
+            "cashTaxStressBps":2500,
+            "cashTaxRationale":"보고 현금세와 세전이익의 25% 중 큰 값을 사용하는 스트레스 가정."
+        }
     reasons.extend(CHECK_CODES[topic] for topic, passed in audit["checks"].items() if not passed)
     if reasons:
         return None, audit | {"reasonCodes": reasons, "nextChecks": [CHECKS[c] for c in reasons]}

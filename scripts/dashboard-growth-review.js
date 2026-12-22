@@ -221,6 +221,15 @@
         lines.push(`연간 희석 EPS가 양수에서 증가한 횟수 ${a.dilutedEpsIncreasedFromPositive}/${a.oneYearComparisons}회 · 비양수 EPS ${a.nonPositiveDilutedEpsYears}년`);
       }
     }
+    const inv = r.annualInvestmentRecovery;
+    if (inv?.basis === "auditedAnnualCashAfterTangibleOnly" && inv.usedForValuation === false &&
+        inv.projectPaybackVerified === false && inv.normalizationVerified === false && Array.isArray(inv.points) &&
+        inv.points.length && inv.points.every(p=>[p.cfoWon,p.grossTangibleSpendWon,p.cashAfterTangibleWon].every(Number.isSafeInteger) &&
+          p.grossTangibleSpendWon>=0 && p.cfoWon-p.grossTangibleSpendWon===p.cashAfterTangibleWon)) {
+      const p = inv.points.at(-1);
+      lines.push(`${inv.points[0].year}~${p.year}년 원문 연간 현금·유형투자 비교 · ${p.year}년 영업현금 ${eokSigned(p.cfoWon)}, 유형투자 ${eokSigned(p.grossTangibleSpendWon)}, 차감 후 ${eokSigned(p.cashAfterTangibleWon)} (무형·리스 별도)`);
+      lines.push(...recoveryLines(inv.recovery));
+    }
     const p = r.historicalIndustryPeers;
     if (p && Number.isSafeInteger(p.entryYear) &&
         count(p.peerCount, 1000) && count(p.observedPositiveExitCount, p.peerCount)) {
@@ -276,6 +285,78 @@
         r.comparisonStatus === "normalizationPolicyChanged" ? "정상화·현금 가정 변경: 성장률 보류" : "전년 동일 기준 검토 자료 미확보: 성장률 보류");
     }
     return lines;
+  }
+
+  function eokSigned(n) {
+    return `${(n/1e8).toLocaleString("ko-KR",{maximumFractionDigits:2})}억원`;
+  }
+
+  function recoveryLines(r) {
+    if (r?.projectPaybackVerified !== false || r.scopeContinuityBeyondReportsVerified !== false ||
+        !Number.isSafeInteger(r.periods) || r.periods < 1 || !Number.isSafeInteger(r.netCashWon) ||
+        !Number.isSafeInteger(r.negativeCashYears) || r.negativeCashYears < 0 || r.negativeCashYears > r.periods ||
+        !Array.isArray(r.episodes)) return [];
+    const lines = [`연속 연간 ${r.periods}개 기간 · 차감 후 누적 현금 ${eokSigned(r.netCashWon)}, 음수 ${r.negativeCashYears}년 (기업 전체 현금, 개별 프로젝트 투자 회수율 아님)`];
+    for (const e of r.episodes.slice(-3)) {
+      if (!Number.isSafeInteger(e.startYear) || ![e.deficitWon,e.subsequentSurplusWon,e.outstandingWon].every(v=>Number.isSafeInteger(v)&&v>=0) ||
+          e.outstandingWon!==Math.max(0,e.deficitWon-e.subsequentSurplusWon) ||
+          !(e.coveredOnYear===null || Number.isSafeInteger(e.coveredOnYear)&&e.coveredOnYear>=e.startYear&&e.outstandingWon===0)) continue;
+      lines.push(`${e.startYear}년부터 발생한 음수 현금 합계 ${eokSigned(e.deficitWon)} · 후속 양수 현금 ${eokSigned(e.subsequentSurplusWon)} · ${e.coveredOnYear===null?`미상쇄 ${eokSigned(e.outstandingWon)}`:`${e.coveredOnYear}년까지 보고 현금 부족액 상쇄`} (직접 투자 회수 미검증)`);
+    }
+    return lines;
+  }
+
+  function fundamentalHistoryLines(h, cash) {
+    const lines = [], dated = v => /^\d{4}-\d{2}-\d{2}$/.test(v||"");
+    if (h?.basis === "reviewedSignedFundamentalPeriods" && h.usedForValuation === false &&
+        h.normalizedFutureEarningsVerified === false && h.projectPaybackVerified === false && dated(h.reviewSession) &&
+        dated(h.firstObservedOn) && dated(h.periodEnd) && Array.isArray(h.samePeriodPoints) &&
+        h.samePeriodPoints.length===h.directlyLinkedSamePeriodCount &&
+        h.samePeriodPoints.every((p,i,all)=>dated(p.periodEnd)&&(!i||all[i-1].periodEnd<p.periodEnd)&&
+          /^\d{14}$/.test(p.receipt)&&[p.adjustedOwnerWon,p.stressedCashWon].every(Number.isSafeInteger))) {
+      lines.push(`조정 이익·현금 검토 ${h.reviewSession} · ${h.currentBasisObserved?"당일 동일 기준 재검토":"과거 확인 기록 (당일 검토 승인 아님)"} · 연결된 동일 기간 ${h.directlyLinkedSamePeriodCount}개, 연간 ${h.distinctAnnualPeriods}개`);
+      for (const p of h.samePeriodPoints.slice(-4)) lines.push(`${p.periodEnd} 누적 조정 주주이익 ${eokSigned(p.adjustedOwnerWon)} · 세금·투자·리스 차감 스트레스 현금 ${eokSigned(p.stressedCashWon)}`);
+      if (h.samePeriodPoints.length>=2) {
+        const p=h.samePeriodPoints.at(-2), n=h.samePeriodPoints.at(-1);
+        const pct=(a,b)=>a>0?`${((b/a-1)*100).toFixed(2)}%`:"비양수 기준, 증감률 보류";
+        lines.push(`동일 기간 조정 이익 ${pct(p.adjustedOwnerWon,n.adjustedOwnerWon)} · 스트레스 현금 ${pct(p.stressedCashWon,n.stressedCashWon)}`);
+      }
+      lines.push(h.threeYearPathObserved===true?"동일 기준 3년 관측 경로 확보 (미래 지속성은 미검증)":"장기 정상화 이익 지속성 판단 보류 · 같은 기준의 3년 비교 기간 부족");
+      if (Array.isArray(h.annualPoints) && h.annualPoints.every(p=>Number.isSafeInteger(p.year)&&
+          [p.adjustedOwnerWon,p.stressedCashWon].every(Number.isSafeInteger))) {
+        for (const p of h.annualPoints.slice(-4)) lines.push(`${p.year}년 연간 조정 주주이익 ${eokSigned(p.adjustedOwnerWon)} · 스트레스 현금 ${eokSigned(p.stressedCashWon)}`);
+        if (h.annualPoints.length>=2) lines.push(h.annualMethodComparable===true?"연간 조정 분류·세금 가정 동일 (개별 연간 원문 검토, 사업구성 동일성 별도)":"연간 검토 방법 차이 · 성장률 직접 비교 보류");
+      }
+      if (!cash) lines.push(...recoveryLines(h.annualReportedCashRecovery));
+    }
+    if (cash?.basis === "matchedReportedAnnualCash" && cash.usedForValuation === false && cash.projectPaybackVerified === false &&
+        dated(cash.reviewSession)&&Array.isArray(cash.points)&&cash.points.length&&cash.points.every(p=>
+          [p.cfoWon,p.tangibleSpendWon,p.intangibleSpendWon,p.leaseSpendWon,p.reportedPostInvestmentWon].every(Number.isSafeInteger)&&
+          p.cfoWon-p.tangibleSpendWon-p.intangibleSpendWon-p.leaseSpendWon===p.reportedPostInvestmentWon)) {
+      const p=cash.points.at(-1);
+      lines.push(`연간 공시 원문/API 대조 · ${cash.reviewSession} ${cash.currentBasisObserved?"동일 자료 재확인":"과거 확인"} · ${p.year}년 영업현금 ${eokSigned(p.cfoWon)}, 유형·무형투자 및 리스 ${eokSigned(p.tangibleSpendWon+p.intangibleSpendWon+p.leaseSpendWon)}, 차감 후 ${eokSigned(p.reportedPostInvestmentWon)}`);
+      lines.push(...recoveryLines(cash.recovery));
+      if (cash.points.length<2) lines.push("직접 확인된 연간 자료 부족 · 후속 연도 회수 여부 판단 대기");
+    }
+    return lines;
+  }
+
+  function renderFundamentalHistory(target,h,cash) {
+    const lines=fundamentalHistoryLines(h,cash);
+    if (!lines.length) return;
+    const block=el("details",null,"detail-group");
+    block.append(el("summary","투자 이후 현금 회수·조정 이익 지속성"));
+    const list=el("ul",null,"detail-group-body");
+    for (const line of lines) list.append(el("li",line));
+    const receipts=new Set([...(Array.isArray(h?.samePeriodPoints)?h.samePeriodPoints.slice(-2).map(p=>p.receipt):[]),
+      ...(Array.isArray(h?.annualPoints)?h.annualPoints.slice(-1).map(p=>p.receipt):[]),
+      ...(Array.isArray(cash?.points)?cash.points.slice(-1).map(p=>p.receipt):[])]);
+    for (const receipt of receipts) {
+      if (!/^\d{14}$/.test(receipt||"")) continue;
+      const link=sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${receipt}`,"재무 공시 원문");
+      if (link) { const item=el("li"); item.append(link); list.append(item); }
+    }
+    block.append(list); target.append(block);
   }
 
   function scenarioEvidenceLines(report) {
@@ -522,6 +603,7 @@
       detail.append(el("p", `전년 동기 대비 매출 ${f.format(t.reportedTrend.salesGrowthPct)}% · 영업이익률 ${f.format(t.reportedTrend.operatingMarginChangePp)}%p`));
     }
     for (const line of businessGrowthLines(t)) detail.append(el("p", line));
+    renderFundamentalHistory(detail,t.fundamentalHistory,t.annualCashHistory);
     renderBusinessFiling(detail, t);
     const line = momentumEvidenceLine(t.quarterMomentum);
     if (line) {
@@ -1025,6 +1107,7 @@
     const history = includeOwnHistory && ownMultipleHistoryLine(row.ownMultipleHistory);
     if (history) target.append(el("p", history));
     if (includeOwnHistory) renderIssuerSectorEvidence(target, row.valuationAssumptionSupport);
+    if (includeOwnHistory) renderFundamentalHistory(target,row.fundamentalHistorySummary,row.annualCashHistory);
     if (row.normalizedHistoryStatus === "reviewedEvidenceStored") {
       const lines = normalizedHistoryLines(row.normalizedHistorySummary);
       if (lines.length) {
@@ -1455,7 +1538,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines,
   };
   else window.growthReview = { init, renderCompany };
 })();
