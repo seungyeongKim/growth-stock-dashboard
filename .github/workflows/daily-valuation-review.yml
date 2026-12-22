@@ -74,8 +74,6 @@ jobs:
           gh run download 48533774902 --repo "$GITHUB_REPOSITORY" --name growth-paper-isolated-pilot-1 --dir "$dir"
           python3 -Bu scripts/shadow/publish-growth-review.py --replay "$dir/state.json" --as-of 2026-12-10T21:30:00+09:00 --output "$dir/review.json"
           node -e 'const r=require(process.argv[1]); const p=r.companies["005690"]; if(r.executionEnabled!==false||r.counts.calculated!==1||r.counts.held!==11||p.reviewCeilingWon!==2400)process.exit(1)' "$dir/review.json"
-          python3 -Bu scripts/shadow/replay_growth_driver_quality.py --valuation-archive "$dir/state.json" > "$dir/business-drivers.json"
-          node -e 'const r=require(process.argv[1]), a=r.archivedValuation; if(r.executionEnabled!==false||r.changesValuation!==false||a.reviewCeilingWon!==2400||a.pamcell.conditional.forecastVerified!==false)process.exit(1); console.log(JSON.stringify({stage:"archivedBusinessDrivers",issuerScopeCount:r.historical.issuerScopeCount,ownerBridgeCount:a.ownerBridgeCount,conditional:a.pamcell.conditional.rows}))' "$dir/business-drivers.json"
       - name: Collect current session and publish review data
         if: github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.mode == 'collect'
         env:
@@ -191,3 +189,5 @@ jobs:
           gh run download 48533774902 --repo "$GITHUB_REPOSITORY" --name growth-paper-isolated-pilot-1 --dir "$dir"
           python3 -Bu scripts/shadow/publish-growth-review.py --replay "$dir/state.json" --as-of 2026-12-10T21:30:00+09:00 --output "$dir/review.json"
           node -e 'const r=require(process.argv[1]); const p=r.companies["005690"]; if(r.executionEnabled!==false||r.counts.calculated!==1||r.counts.held!==11||p.reviewCeilingWon!==2400)process.exit(1)' "$dir/review.json"
+          python3 -Bu scripts/shadow/replay_growth_driver_quality.py --valuation-archive "$dir/state.json" > "$dir/business-drivers.json"
+          node -e 'const r=require(process.argv[1]), a=r.archivedValuation; if(r.executionEnabled!==false||r.changesValuation!==false||a.reviewCeilingWon!==2400||a.pamcell.conditional.forecastVerified!==false)process.exit(1); console.log(JSON.stringify({stage:"archivedBusinessDrivers",issuerScopeCount:r.historical.issuerScopeCount,ownerBridgeCount:a.ownerBridgeCount,conditional:a.pamcell.conditional.rows}))' "$dir/business-drivers.json"
