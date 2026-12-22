@@ -21,8 +21,9 @@ class PublishReview(unittest.TestCase):
         for period, proof in reviewed["cashEvidence"].items():
             facts[period].update({k: proof[k] for k in publisher.review.CASH_FIELDS})
         facts["directPrior"] = facts["prior"].copy()
+        count = publisher.note_progress.PAGE_SIZE + 6
         risk = "<TABLE>" + "".join(
-            f"<TR><TD>유형자산처분이익</TD><TD>0.{i*'0'}원</TD></TR>" for i in range(1, 31)) + "</TABLE>"
+            f"<TR><TD>유형자산처분이익</TD><TD>0.{i*'0'}원</TD></TR>" for i in range(1, count + 1)) + "</TABLE>"
         fresh = "123458"
         raw = official_fixture(facts, risk=risk)
         row = {"metrics": {k: facts[k] for k in ("scope", "annualReceipt", "recentReceipt")},
@@ -59,7 +60,7 @@ class PublishReview(unittest.TestCase):
             self.assertEqual(result["status"], "calculated")
             self.assertEqual(result["valuationScenarios"]["basis"], "reviewedConditionalValueOnly")
             self.assertTrue(result["discovery"]["automaticReview"]["checks"]["originals"])
-            self.assertEqual(result["discovery"]["manifestCoverage"]["automaticallyResolvedCount"], 90)
+            self.assertEqual(result["discovery"]["manifestCoverage"]["automaticallyResolvedCount"], 3 * count)
             self.assertFalse(second["executionEnabled"])
             self.assertEqual(second["valuationWatch"]["records"][fresh]["state"], "recalculated")
             self.assertEqual(second["valuationWatch"]["records"][fresh]["currentValuationScenarios"]["closeWon"], result["closeWon"])
@@ -156,8 +157,9 @@ class PublishReview(unittest.TestCase):
                 followup = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan, previous=failed)
             self.assertIn(fresh, probe.call_args.args[0])
             many_notes = bundle()
+            count = publisher.note_progress.PAGE_SIZE + 20
             many_notes["originalDocuments"][receipt] = original(receipt, "".join(
-                f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, 45)))
+                f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, count + 1)))
             collector.return_value = {CODE: original_bundle, fresh: many_notes, second: original_bundle}
             clock.now.return_value = OBSERVED
             first_page = publisher.collect({"valuationReviews": docket}, POLICY, market_scan=new_scan)
@@ -174,7 +176,7 @@ class PublishReview(unittest.TestCase):
             self.assertNotIn("reviewCeilingWon", next_page["companies"][fresh])
             earnings = next_page["companies"][fresh]["filingNoteWork"]["topics"]["earnings"]
             self.assertEqual(earnings["state"], "interpretationPending")
-            self.assertEqual((earnings["indexed"], earnings["remaining"]), (44, 0))
+            self.assertEqual((earnings["indexed"], earnings["remaining"]), (count, 0))
             self.assertEqual(earnings["nextComparison"]["receipt"], receipt)
             other_queue = first_page | {"filingNoteCheckpoint": first_page["filingNoteCheckpoint"] | {
                 "issuers": {second: first_page["filingNoteCheckpoint"]["issuers"][fresh]}}}

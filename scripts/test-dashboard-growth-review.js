@@ -369,6 +369,10 @@ test("filing continuation distinguishes verified progress, wait, and failures", 
   const aged = report({ ...audit, remainingIssuers: 24, remainingDocuments: 58, olderThanRetentionWindowDocuments: 2 });
   assert.match(aged[1], /24개 기업.*58건 공시/);
   assert.match(aged[2], /45일 초과.*2건.*기록 유지/);
+  const populated = report({ ...audit, previouslyOpenDocuments: 58, queueFlow: { previousRemainingItems: 1897, resumedItems: 55,
+    indexCompletedDocuments: 1, newOrChangedPendingDocuments: 15, newOrChangedPendingItems: 335 } });
+  assert.match(populated[1], /1,897개.*55개.*색인 완료 1건/);
+  assert.match(populated[2], /신규·변경 대기 15건.*335개.*회계 해석과 별도/);
   const reservedContinuation = { state: "resumed", code: "000660", receipt: "20260317000635", previousOffset: 24,
     indexedBefore: 24, indexedNow: 24, previousRemaining: 45, remainingUnindexed: 21,
     clearedForValuation: false, priorCheckpointReused: true };

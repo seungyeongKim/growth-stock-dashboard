@@ -10,11 +10,13 @@ from growth_filing_notes import PUBLIC, inspect_item
 RECEIPT = "20261116001006"
 DAY_ONE = "2026-12-15"
 DAY_TWO = "2026-12-16"
+PAGE = progress.PAGE_SIZE
+TOTAL = 2 * PAGE + 21
 
 
-def archive(receipt=RECEIPT, changed=""):
+def archive(receipt=RECEIPT, changed="", total=TOTAL):
     return {receipt: original(receipt, changed + "".join(
-        f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, 70)))}
+        f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, total + 1)))}
 
 
 def indexed(receipt=RECEIPT, *, changed="", scope="OFS"):
@@ -37,13 +39,16 @@ class FilingNoteProgress(unittest.TestCase):
         report = progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, fetch)
         fetch.assert_called_once_with(RECEIPT)
         self.assertEqual((report["state"], report["code"], report["indexedBefore"], report["indexedNow"],
-                          report["previousRemaining"], report["remainingUnindexed"]), ("resumed", codes[0], 24, 24, 45, 21))
+                          report["previousRemaining"], report["remainingUnindexed"]), ("resumed", codes[0], PAGE, PAGE, PAGE + 21, 21))
         self.assertIs(report["priorCheckpointReused"], True)
         self.assertIs(report["clearedForValuation"], False)
         self.assertEqual(ledger[codes[1]], progress.load(previous)[codes[1]])
         report = progress.continuity(previous, updates, progress.seal(ledger, DAY_TWO), set(), DAY_TWO)
         self.assertEqual(report["states"], {"resumed": 1, "notSelectedThisRun": 1})
-        self.assertEqual(report["indexedItemsThisRun"], 24)
+        self.assertEqual(report["indexedItemsThisRun"], PAGE)
+        self.assertEqual(report["queueFlow"], {"previousRemainingItems": 2 * (PAGE + 21), "resumedItems": PAGE,
+                                              "indexCompletedDocuments": 0, "newOrChangedPendingDocuments": 0,
+                                              "newOrChangedPendingItems": 0})
         self.assertEqual(progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, fetch),
                          {"state": "reservedAlreadyAttemptedThisSession"})
         fetch.assert_called_once()
@@ -87,7 +92,7 @@ class FilingNoteProgress(unittest.TestCase):
         self.assertEqual(progress.reserve_issuers(previous, rows, set(), expired), codes)
         fetch = Mock(return_value=archive()[RECEIPT])
         resumed = progress.resume_reserved(previous, rows, {}, progress.load(previous), expired, fetch)
-        self.assertEqual((resumed["state"], resumed["code"], resumed["indexedBefore"]), ("resumed", codes[0], 24))
+        self.assertEqual((resumed["state"], resumed["code"], resumed["indexedBefore"]), ("resumed", codes[0], PAGE))
         # The active backlog may exceed the completed-cache budget without losing a document.
         overflow = {c: row | {"documents": {RECEIPT: pending}} for c, row in current.items()}
         retained = progress.seal(old | overflow, expired)["issuers"]
@@ -101,14 +106,14 @@ class FilingNoteProgress(unittest.TestCase):
         source = Mock(return_value=archive(changed="<P>정정 내용</P>")[RECEIPT])
         result = progress.resume_reserved(previous, rows, updates, ledger, DAY_TWO, source)
         self.assertEqual((result["state"], result["indexedNow"], ledger[a[0]]["documents"][RECEIPT]["offset"]),
-                         ("documentOrScopeChanged", 0, 24))
+                         ("documentOrScopeChanged", 0, PAGE))
         checkpoint = progress.seal(ledger, DAY_TWO)
         previous = previous | {"filingNoteCheckpoint": checkpoint}
         source.side_effect = OSError("unavailable")
         updates = {}
         result = progress.resume_reserved(previous, rows, updates, ledger, "2026-12-17", source)
         self.assertEqual((result["state"], result["code"]), ("originalUnavailable", a[1]))
-        self.assertEqual(ledger[a[1]]["documents"][RECEIPT]["offset"], 24)
+        self.assertEqual(ledger[a[1]]["documents"][RECEIPT]["offset"], PAGE)
 
     def test_reserved_skips_replaced_receipts_or_scope_and_does_not_redownload_a_capture(self):
         codes, previous, rows = self.reserved_fixture()
@@ -128,8 +133,8 @@ class FilingNoteProgress(unittest.TestCase):
         doc = indexed()
         first, a = progress.advance(doc, None, DAY_ONE)
         second, b = progress.advance(indexed(), first, DAY_TWO)
-        self.assertEqual((a["indexedBefore"], a["indexedNow"], a["remainingUnindexed"]), (0, 24, 45))
-        self.assertEqual((b["indexedBefore"], b["indexedNow"], b["remainingUnindexed"]), (24, 24, 21))
+        self.assertEqual((a["indexedBefore"], a["indexedNow"], a["remainingUnindexed"]), (0, PAGE, PAGE + 21))
+        self.assertEqual((b["indexedBefore"], b["indexedNow"], b["remainingUnindexed"]), (PAGE, PAGE, 21))
         self.assertTrue(b["priorCheckpointReused"])
         self.assertFalse({r["id"] for r in a["page"]} & {r["id"] for r in b["page"]})
         _, c = progress.advance(indexed(), second, "2026-12-17")
@@ -138,6 +143,36 @@ class FilingNoteProgress(unittest.TestCase):
         self.assertTrue(c["requiresSemanticReview"])
         self.assertFalse(c["clearedForValuation"])
         self.assertEqual(len(inspect_item(archive(), RECEIPT, "OFS")["findings"]), 12)
+
+    def test_legacy_24_item_checkpoint_completes_deterministic_index_without_approving_earnings(self):
+        doc = inspect_item(archive(total=160), RECEIPT, "OFS", include_actionable_index=True)
+        with patch.object(progress, "PAGE_SIZE", 24):
+            prior, _ = progress.advance(doc, None, DAY_ONE)
+        # Earlier published checkpoints did not yet include the reconstructed decision manifest.
+        prior = {k: v for k, v in prior.items() if k not in {"reviewedFindings", "decisionSha256", "resolutionVersion"}}
+        self.assertFalse(progress.review_index(doc, prior, DAY_TWO)["indexComplete"])
+        saved, report = progress.advance(doc, prior, DAY_TWO)
+        self.assertEqual((report["indexedBefore"], report["indexedNow"], report["remainingUnindexed"]), (24, 136, 0))
+        self.assertEqual(len(report["page"]), 136)
+        self.assertTrue(report["priorCheckpointReused"])
+        self.assertTrue(report["requiresSemanticReview"])
+        self.assertFalse(report["clearedForValuation"])
+        index = progress.review_index(doc, saved, DAY_TWO)
+        self.assertTrue(index["checkpointValidated"])
+        self.assertTrue(index["indexComplete"])
+        self.assertEqual(index["topics"]["earnings"]["unresolved"], 160)
+        self.assertEqual(progress.review_work({RECEIPT: report}, {"checks": {"earnings": False}})["topics"]["earnings"]["state"],
+                         "interpretationPending")
+
+        new_doc, new_report = progress.advance(indexed(), None, DAY_TWO)
+        previous = {"executionEnabled": False, "filingNoteCheckpoint": progress.seal({
+            "000001": {"lastSeenOn": DAY_ONE, "documents": {RECEIPT: prior}}}, DAY_ONE)}
+        current = progress.seal({"000001": {"lastSeenOn": DAY_TWO, "documents": {RECEIPT: saved}},
+                                 "000002": {"lastSeenOn": DAY_TWO, "documents": {RECEIPT: new_doc}}}, DAY_TWO)
+        flow = progress.continuity(previous, {"000001": {RECEIPT: report}, "000002": {RECEIPT: new_report}},
+                                   current, {"000001", "000002"}, DAY_TWO)["queueFlow"]
+        self.assertEqual(flow, {"previousRemainingItems": 136, "resumedItems": 136, "indexCompletedDocuments": 1,
+                                "newOrChangedPendingDocuments": 1, "newOrChangedPendingItems": PAGE + 21})
 
     def test_complete_current_original_can_exceed_retained_preview_limit(self):
         doc = indexed()
@@ -148,7 +183,7 @@ class FilingNoteProgress(unittest.TestCase):
             report = progress.review_index(doc, complete, "2026-12-17")
             self.assertTrue(report["indexComplete"])
             self.assertTrue(report["retainedPreviewLimited"])
-            self.assertEqual(report["topics"]["earnings"]["unresolved"], 69)
+            self.assertEqual(report["topics"]["earnings"]["unresolved"], TOTAL)
             self.assertEqual(len(complete["reviewedFindings"]), 5)
             self.assertIsNone(progress.retained_event(complete, RECEIPT, "OFS", "2026-12-17"))
 
@@ -170,7 +205,7 @@ class FilingNoteProgress(unittest.TestCase):
         absent = "20260301001234"
         audit = {"checks": {"earnings": False, "dilution": False}, "receiptBasis": {
             "recent": {"receipt": RECEIPT}, "annual": {"receipt": absent, "issue": "originalMissingOrUnreadable"}}}
-        for summary, position in ((start, 25), (next_page, 49)):
+        for summary, position in ((start, PAGE + 1), (next_page, 2 * PAGE + 1)):
             work = progress.review_work({RECEIPT: summary}, audit)
             topic = work["topics"]["earnings"]
             self.assertEqual(topic["state"], "indexPending")
@@ -181,7 +216,7 @@ class FilingNoteProgress(unittest.TestCase):
             self.assertEqual(work["sourceGaps"], [{"receipt": absent, "state": "originalMissingOrUnreadable"}])
         work = progress.review_work({RECEIPT: complete}, audit)
         topic = work["topics"]["earnings"]
-        self.assertEqual((topic["state"], topic["indexed"], topic["remaining"]), ("interpretationPending", 69, 0))
+        self.assertEqual((topic["state"], topic["indexed"], topic["remaining"]), ("interpretationPending", TOTAL, 0))
         self.assertEqual(topic["nextComparison"]["receipt"], RECEIPT)
         self.assertFalse(work["usedForValuation"])
 
@@ -244,7 +279,7 @@ class FilingNoteProgress(unittest.TestCase):
                                            "receiptNotInCurrentCapture": 1})
         self.assertEqual(report["previouslyOpenDocuments"], 6)
         self.assertEqual(report["remainingDocuments"], 6)
-        self.assertEqual(report["remainingItems"], 246)
+        self.assertEqual(report["remainingItems"], 6 * (PAGE + 21) - PAGE)
         self.assertFalse(report["executionEnabled"])
 
     def test_same_session_does_not_count_as_resumed_and_index_version_change_is_not_an_error(self):

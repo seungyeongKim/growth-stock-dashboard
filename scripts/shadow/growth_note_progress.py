@@ -11,7 +11,9 @@ import growth_filing_notes as notes
 SCHEMA = 1
 INDEX_VERSION = "dart-note-findings-v1"
 RESOLUTION_VERSION = "explicit-review-v1"
-PAGE_SIZE = 24
+# The complete actionable index is already extracted from the current original.
+# Bound checkpoint work independently of the smaller display/semantic sample.
+PAGE_SIZE = 256
 MAX_REVIEWED_FINDINGS = 1500
 KEEP_DAYS = 45
 ISSUER_LIMIT = 40
@@ -378,15 +380,23 @@ def continuity(previous, updates, checkpoint, attempted, day):
     """Report what happened to previously unfinished notes without rescheduling or reading any filing."""
     states, examples = Counter(), []
     candidate_issuers = checkpoint["issuers"]
-    for code, receipt, old in unfinished(load(previous)):
+    old_pending = {(code, receipt): doc for code, receipt, doc in unfinished(load(previous))}
+    resumed_items, completed_documents = 0, 0
+    for (code, receipt), old in old_pending.items():
         report = updates.get(code, {}).get(receipt)
         saved = candidate_issuers.get(code, {}).get("documents", {}).get(receipt)
         state = continuation_state(old, report, saved, attempted=code in attempted, day=day)
         states[state] += 1
+        if state == "resumed":
+            resumed_items += report["indexedNow"]
+            completed_documents += report["remainingUnindexed"] == 0
         if state not in {"resumed", "notSelectedThisRun", "alreadyIndexedThisSession"} and len(examples) < 8:
             examples.append({"code": code, "receipt": receipt, "state": state, "previousOffset": old["offset"]})
     pending = list(unfinished(candidate_issuers))
     open_documents = [doc for _, _, doc in pending]
+    new_pending = [doc for code, receipt, doc in pending
+                   if any((old_pending.get((code, receipt)) or {}).get(k) != doc.get(k)
+                          for k in ("documentSha256", "scope", "indexVersion", "indexSha256", "total"))]
     today = date.fromisoformat(day)
     return {"asOf": day, "executionEnabled": False, "previouslyOpenDocuments": states.total(),
             "states": dict(states), "examples": examples,
@@ -395,4 +405,8 @@ def continuity(previous, updates, checkpoint, attempted, day):
             "remainingIssuers": len({code for code, _, _ in pending}),
             "olderThanRetentionWindowDocuments": sum(
                 (today - date.fromisoformat(doc["lastIndexedOn"])).days > KEEP_DAYS for doc in open_documents),
+            "queueFlow": {"previousRemainingItems": sum(doc["total"] - doc["offset"] for doc in old_pending.values()),
+                          "resumedItems": resumed_items, "indexCompletedDocuments": completed_documents,
+                          "newOrChangedPendingDocuments": len(new_pending),
+                          "newOrChangedPendingItems": sum(doc["total"] - doc["offset"] for doc in new_pending)},
             "remainingItems": sum(doc["total"] - doc["offset"] for doc in open_documents)}

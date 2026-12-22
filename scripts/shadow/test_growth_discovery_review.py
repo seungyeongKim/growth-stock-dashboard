@@ -110,8 +110,9 @@ class DiscoveryReview(unittest.TestCase):
         item = source["payload"]["rows"][0]
         receipt = facts["recentReceipt"]
         raw = bundle()
+        count = notes_progress.PAGE_SIZE + 5
         raw["originalDocuments"][receipt] = original(receipt, "".join(
-            f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, 30)))
+            f"<P>일회성 처분이익 {i}억원을 인식하였습니다.</P>" for i in range(1, count + 1)))
         next_day = OBSERVED + timedelta(days=1)
         checkpoint, first = notes_progress.update(raw, facts, None, OBSERVED.date().isoformat())
         complete, second = notes_progress.update(raw, facts, checkpoint, next_day.date().isoformat())
@@ -124,7 +125,7 @@ class DiscoveryReview(unittest.TestCase):
                                     POLICY, engine)
         self.assertTrue(second[receipt]["requiresSemanticReview"])
         self.assertNotIn("discoveryOriginalsIncomplete", draft["reasonCodes"])
-        self.assertEqual(len(draft["findingRequirements"]), 29)
+        self.assertEqual(len(draft["findingRequirements"]), count)
         self.assertEqual(held["status"], "held")
         self.assertNotIn("reviewCeilingWon", held)
 

@@ -153,8 +153,9 @@ class AutoReviewTest(unittest.TestCase):
 
     def test_completed_objective_findings_can_price_and_changed_original_resets(self):
         # Distinct explicit zero rows exercise paging beyond the old fixed preview cap.
+        count = progress.PAGE_SIZE + 6
         risk = "<TABLE>" + "".join(
-            f"<TR><TD>유형자산처분이익</TD><TD>0.{i*'0'}원</TD></TR>" for i in range(1, 31)) + "</TABLE>"
+            f"<TR><TD>유형자산처분이익</TD><TD>0.{i*'0'}원</TD></TR>" for i in range(1, count + 1)) + "</TABLE>"
         raw = official_fixture(self.facts, risk=risk)
         first, _ = progress.update(raw, self.facts, None, OBSERVED.date().isoformat())
         proof, pending = auto.build(self.facts, raw, self.quote, OBSERVED, engine, engine.filings, checkpoint=first)
@@ -166,7 +167,7 @@ class AutoReviewTest(unittest.TestCase):
         proof, audited = auto.build(self.facts, raw, self.quote, following, engine, engine.filings, checkpoint=complete)
         self.assertTrue(all(audited["checks"].values()))
         self.assertTrue(audited["receiptBasis"]["recent"]["resolutionProgress"]["checkpointValidated"])
-        self.assertEqual(audited["receiptBasis"]["recent"]["resolutionProgress"]["topics"]["earnings"]["resolved"], 30)
+        self.assertEqual(audited["receiptBasis"]["recent"]["resolutionProgress"]["topics"]["earnings"]["resolved"], count)
         actual = prices.evaluate(self.facts, proof, self.quote, following, POLICY, engine)
         self.assertEqual(actual["status"], "calculated")
         self.assertFalse(actual["executionEligible"])

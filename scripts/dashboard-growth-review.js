@@ -982,6 +982,13 @@
         lines.push(`45일 초과 미완료 공시: ${won.format(report.olderThanRetentionWindowDocuments)}건 (기록 유지)`);
       }
     }
+    const flow = report.queueFlow;
+    if (flow && [flow.previousRemainingItems, flow.resumedItems, flow.indexCompletedDocuments,
+      flow.newOrChangedPendingDocuments, flow.newOrChangedPendingItems].every(count) &&
+      flow.resumedItems <= flow.previousRemainingItems && flow.indexCompletedDocuments <= report.previouslyOpenDocuments) {
+      lines.push(`기존 대기 ${won.format(flow.previousRemainingItems)}개 중 ${won.format(flow.resumedItems)}개 이어읽음 · 색인 완료 ${won.format(flow.indexCompletedDocuments)}건`);
+      lines.push(`신규·변경 대기 ${won.format(flow.newOrChangedPendingDocuments)}건 · ${won.format(flow.newOrChangedPendingItems)}개 (회계 해석과 별도)`);
+    }
     for (const [state, label] of Object.entries(labels)) {
       if (positive(report.states[state])) lines.push(`${label}: ${report.states[state]}건`);
     }
