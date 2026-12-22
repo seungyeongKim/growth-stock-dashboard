@@ -68,10 +68,16 @@ def sections(blocks):
 
 
 def order_region(rows):
-    starts = [i for i, kind, parts, _ in rows if kind != "row" and len(notes.compact(" ".join(parts))) <= 35 and
-              not re.match(r"^[1-9]\.", notes.compact(" ".join(parts))) and
-              re.search(r"(?:수주상황|수주현황|수주잔고)$", notes.compact(" ".join(parts)))]
-    return [r for r in rows if not starts or r[0] >= starts[0]]
+    for i, kind, parts, table in rows:
+        if kind == "row":
+            continue
+        text = " ".join(parts)
+        compact = notes.compact(text)
+        if len(compact) <= 35 and not re.match(r"^[1-9]\.매출", compact) and re.search(r"(?:수주상황|수주현황|수주잔고)$", compact):
+            return [r for r in rows if r[0] >= i], True
+        if match := re.search(r"(?:[1-9]\.|[가-하]\.)\s*수주\s*(?:상황|현황)", text):
+            return [(i, kind, [text[match.start():]], table), *(r for r in rows if r[0] > i)], True
+    return rows, False
 
 
 def order_tables(rows):
@@ -103,14 +109,14 @@ def order_tables(rows):
 
 
 def order_evidence(rows):
-    region = order_region(rows)
+    region, explicit = order_region(rows)
+    tables = order_tables(region)
     relevant = [(i, " ".join(c)) for i, k, c, _ in region if k != "row" and
                 (ESTIMATE.search(notes.compact(" ".join(c))) or UNDISCLOSED.search(notes.compact(" ".join(c))) or
-                 CONTRACT.search(notes.compact(" ".join(c))))]
+                 CONTRACT.search(notes.compact(" ".join(c))))] if explicit or tables else []
     estimated = any(ESTIMATE.search(notes.compact(v)) for _, v in relevant)
     undisclosed = any(UNDISCLOSED.search(notes.compact(v)) for _, v in relevant)
     contract = any(CONTRACT.search(notes.compact(v)) and "체결" in notes.compact(v) for _, v in relevant)
-    tables = order_tables(region)
     state = ("estimatedDemandBacklog" if tables and estimated else "reportedBacklogCommitmentUnverified" if tables else
              "contractTermsNotDisclosed" if contract and undisclosed else "contractReportedWithoutVerifiedAmount" if contract else
              "noVerifiedBacklogAmount")

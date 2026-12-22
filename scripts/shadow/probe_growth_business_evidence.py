@@ -1,9 +1,12 @@
 """Reopen six existing operating-review originals for a read-only business-evidence check."""
 
+import argparse
+import base64
 from datetime import datetime
 import importlib
 import json
 import os
+from pathlib import Path
 import subprocess
 
 import growth_business_evidence as business
@@ -15,6 +18,11 @@ RECEIPTS = {"000660": "20261116001715", "005690": "20261112000058", "053610": "2
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive-dir", type=Path)
+    args = parser.parse_args()
+    if args.archive_dir:
+        args.archive_dir.mkdir(parents=True, exist_ok=True)
     publisher = importlib.import_module("publish-growth-review")
     key = os.environ.get("DART_API_KEY") or os.environ.get("OPENDART_API_KEY")
     if not key:
@@ -32,9 +40,13 @@ def main():
         if not identical:
             return {"code": code, "receipt": receipt, "state": "originalIdentityNotVerified",
                     "sourceIssue": item.get("issue"), "matchesPublishedHash": False}
+        if args.archive_dir:
+            (args.archive_dir / (receipt + ".zip")).write_bytes(base64.b64decode(item["zipBase64"], validate=True))
         return {"code": code, "name": baseline["companies"][code]["name"], "matchesPublishedHash": True, **result}
 
     rows = publisher.scan.parallel(one, sorted(RECEIPTS), workers=3)
+    if args.archive_dir:
+        (args.archive_dir / "manifest.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     for row in rows:
         print(json.dumps({"stage": "businessOriginalProbe", "executionEnabled": False, "publishesData": False, **row}, ensure_ascii=True), flush=True)
     print(json.dumps({"stage": "businessProbeSummary", "requested": len(rows),

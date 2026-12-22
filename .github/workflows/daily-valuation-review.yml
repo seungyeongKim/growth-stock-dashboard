@@ -168,7 +168,14 @@ jobs:
         if: inputs.mode == 'verify-business-evidence'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: python3 -Bu scripts/shadow/probe_growth_business_evidence.py
+        run: python3 -Bu scripts/shadow/probe_growth_business_evidence.py --archive-dir "$RUNNER_TEMP/growth-business-originals"
+      - name: Retain verified public filing originals for read-only replay
+        if: inputs.mode == 'verify-business-evidence'
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-business-originals
+          path: ${{ runner.temp }}/growth-business-originals
+          retention-days: 7
   verify-release:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-release'
     permissions:
