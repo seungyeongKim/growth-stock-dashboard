@@ -148,6 +148,17 @@ class BusinessEvidence(unittest.TestCase):
         facts["directPrior"]["salesWon"] += 1
         self.assertIsNone(business.compare_sales_mix(raw, facts, data, OBSERVED.date().isoformat()))
 
+    def test_unchanged_mix_is_a_condition_not_a_forecast(self):
+        t = thesis.build(self.result, self.facts, None, OBSERVED, engine)
+        evidence = {"salesMix": {"futureSalesVerified": False, "reportedTotalSalesWon": 1000,
+                                 "parts": [{"label": "A", "reportedSalesWon": 800, "sharePct": 80},
+                                           {"label": "B", "reportedSalesWon": 200, "sharePct": 20}]}}
+        a = business.assess(t, evidence)
+        self.assertFalse(a["forecastVerified"])
+        for r, req in zip(a["requiredGrowthScenarios"], t["businessPriceRequirement"]["rows"], strict=True):
+            self.assertEqual(r["unchangedMixRequirement"]["requiredTerminalPrimarySalesWon"], (req["requiredTerminalSalesAtSameConversionWon"]*800+999)//1000)
+            self.assertFalse(r["unchangedMixRequirement"]["futureMixVerified"])
+
 
 if __name__ == "__main__":
     unittest.main()

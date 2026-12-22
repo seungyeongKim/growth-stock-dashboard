@@ -444,6 +444,9 @@
           if (!positive(s.multiple) || !Number.isSafeInteger(s.requiredAnnualSalesGrowthBps) || !Number.isSafeInteger(s.requiredTerminalSalesIncreaseWon)) continue;
           const observed = Number.isSafeInteger(s.observedYtdSalesGrowthBps) ? ` · 최근 누적 매출 증가 ${(s.observedYtdSalesGrowthBps/100).toFixed(1)}%` : " · 과거 비교값 미확인";
           lines.push(`종료 ${s.multiple}배 · 요구 연 매출 성장 ${(s.requiredAnnualSalesGrowthBps/100).toFixed(1)}%${observed} · 추가 종료 매출 ${amount(s.requiredTerminalSalesIncreaseWon)} (과거 실적은 전망 아님)`);
+          const mix = s.unchangedMixRequirement;
+          if (mix?.futureMixVerified === false && typeof mix.label === "string" && positive(mix.requiredTerminalPrimarySalesWon))
+            lines.push(`현재 사업 비중 유지 가정 · ${mix.label}의 종료 연간 매출 ${amount(mix.requiredTerminalPrimarySalesWon)} 필요 (기업 전망치 아님)`);
         }
       }
       for (const item of (isTextArray(a.nextEvidence) ? a.nextEvidence : []).slice(0,3)) lines.push(`확인: ${item}`);

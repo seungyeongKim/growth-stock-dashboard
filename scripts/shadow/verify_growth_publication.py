@@ -62,6 +62,14 @@ def verify_business_feasibility(row):
                       for r in assessment["requiredGrowthScenarios"]]
             if row["status"] != "calculated" or assessment["state"] != "forwardRevenueEvidenceInsufficient" or actual != expected:
                 raise ValueError("Inconsistent required business growth")
+            for required, observed in zip(requirement["rows"], assessment["requiredGrowthScenarios"], strict=True):
+                if (mix_requirement := observed.get("unchangedMixRequirement")) is not None:
+                    mix = report["salesMix"]
+                    primary = max(mix["parts"], key=lambda p:p["reportedSalesWon"])
+                    total = mix["reportedTotalSalesWon"]
+                    if (mix_requirement.get("futureMixVerified") is not False or mix_requirement["label"] != primary["label"] or
+                            mix_requirement["requiredTerminalPrimarySalesWon"] != (required["requiredTerminalSalesAtSameConversionWon"]*primary["reportedSalesWon"]+total-1)//total):
+                        raise ValueError("Unverified unchanged-mix requirement")
         if report.get("state") in {"observed", "noVerifiedQuantitativeEvidence", "businessSectionNotLocated"}:
             if any(report.get(k) is not False for k in ("usedForValuation", "forecastRevenueVerified", "businessMetricScopeVerified")):
                 raise ValueError("Unverified business evidence used as forecast")
@@ -84,7 +92,7 @@ def verify_business_feasibility(row):
                                     sum(p["reportedSalesWon"] for p in mix["parts"]) != mix["reportedTotalSalesWon"] or
                                     abs(mix["reportedTotalSalesWon"]-mix["financialSalesWon"])*2 > mix["unitWon"]):
                 raise ValueError("Sales mix mismatch")
-    except (KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
         raise ValueError("Unverified business feasibility evidence") from None
 
 

@@ -428,10 +428,19 @@ def assess(thesis, evidence):
     current, prior = growth.get("currentSalesWon"), growth.get("priorSalesWon")
     observed = (int((Decimal(current)/prior-1)*10000) if type(current) is int and type(prior) is int and prior > 0 else None)
     scenarios = []
+    mix = evidence.get("salesMix") or {}
+    primary = max(mix.get("parts", []), key=lambda p: p["reportedSalesWon"], default=None) if mix.get("futureSalesVerified") is False else None
     for row in req.get("rows", []):
         required = row["requiredAnnualSalesGrowthBps"]
-        scenarios.append({"multiple": row["multiple"], "requiredAnnualSalesGrowthBps": required,
+        scenario = {"multiple": row["multiple"], "requiredAnnualSalesGrowthBps": required,
                           "observedYtdSalesGrowthBps": observed,
                           "observedComparison": "notComparable" if observed is None else "belowRequired" if observed < required else "atOrAboveRequired",
-                          "requiredTerminalSalesIncreaseWon": row["requiredTerminalSalesAtSameConversionWon"]-req["trailingSalesWon"]})
+                          "requiredTerminalSalesIncreaseWon": row["requiredTerminalSalesAtSameConversionWon"]-req["trailingSalesWon"]}
+        if primary and (total := mix.get("reportedTotalSalesWon", 0)) > 0:
+            required_primary = (row["requiredTerminalSalesAtSameConversionWon"]*primary["reportedSalesWon"]+total-1)//total
+            if 0 < required_primary < 2**53:
+                scenario["unchangedMixRequirement"] = {"label": primary["label"], "reportedSharePct": primary["sharePct"],
+                                                       "requiredTerminalPrimarySalesWon": required_primary,
+                                                       "futureMixVerified": False}
+        scenarios.append(scenario)
     return base | {"state": "forwardRevenueEvidenceInsufficient", "requiredGrowthScenarios": scenarios}
