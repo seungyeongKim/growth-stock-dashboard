@@ -58,6 +58,7 @@
          !strings([t.businessEvidence, t.counterpoint, t.nextCheck, t.section, t.source]))) return false;
     if (t.reportedTrend && ![t.reportedTrend.salesGrowthPct, t.reportedTrend.operatingMarginChangePp].every(Number.isFinite)) return false;
     if (t.filingChecks !== undefined && !isTextArray(t.filingChecks)) return false;
+    if (t.businessPriceRequirement !== undefined && record.status !== "calculated") return false;
     const p = t.priceRequirement;
     return p === undefined || (record.status === "calculated" && p && positive(p.terminalEpsWon) &&
       positive(p.years) && positive(p.multiple) && Number.isSafeInteger(p.annualGrowthBps) &&
@@ -343,6 +344,42 @@
     return true;
   }
 
+  function businessGrowthLines(t) {
+    const lines = [], d = t?.reportedGrowthDrivers, op = d?.operating;
+    const amount = v => `${(v / 1e8).toLocaleString("ko-KR", { maximumFractionDigits: 2, signDisplay: "exceptZero" })}억원`;
+    const safe = v => Number.isSafeInteger(v);
+    if (d?.schema === 1 && d.basis === "reportedYtdOperatingBridge" && d.usedForValuation === false &&
+        d.organicGrowthVerified === false && /^\d{14}$/.test(d.recentReceipt) && /^\d{14}$/.test(d.priorReceipt) &&
+        op && [op.operatingChangeWon, op.salesEffectWon, op.marginEffectWon].every(safe) &&
+        op.salesEffectWon + op.marginEffectWon === op.operatingChangeWon) {
+      const labels = { salesLed: "매출 증가 효과 우세", marginLed: "이익률 개선 효과 우세", turnedProfitable: "흑자 전환",
+        notBothGrowingFromProfit: "동반 성장·양수 이익 조건 미충족" };
+      if (Object.hasOwn(labels, op.classification)) lines.push(`누적 영업이익 증감 ${amount(op.operatingChangeWon)} · 기존 이익률 기준 매출 효과 ${amount(op.salesEffectWon)} · 이익률 효과 ${amount(op.marginEffectWon)} (${labels[op.classification]}, 유기적 성장 미확인)`);
+      const o = d.ownerBridge;
+      if (o?.normalizedOwnerGrowthVerified === false && [o.ownerChangeWon, o.ownerLessOperatingChangeWon].every(safe) &&
+          o.ownerChangeWon === op.operatingChangeWon + o.ownerLessOperatingChangeWon) {
+        lines.push(`${d.scope === "CFS" ? "지배주주" : "별도"} 순이익 증감 ${amount(o.ownerChangeWon)} · 영업이익 이후 잔차 ${amount(o.ownerLessOperatingChangeWon)} (일회성·세금·귀속 미분리)`);
+        if ([o.pretaxChangeWon, o.pretaxLessOperatingChangeWon, o.ownerLessPretaxChangeWon].every(safe) &&
+            o.pretaxChangeWon === op.operatingChangeWon + o.pretaxLessOperatingChangeWon &&
+            o.ownerChangeWon === o.pretaxChangeWon + o.ownerLessPretaxChangeWon) {
+          lines.push(`세전이익과 영업이익 간 증감 차이 ${amount(o.pretaxLessOperatingChangeWon)} · 세전이익 이후 귀속 차이 ${amount(o.ownerLessPretaxChangeWon)}`);
+        }
+      }
+    }
+    const req = t?.businessPriceRequirement;
+    if (req?.schema === 1 && req.basis === "reviewedBaseToTrailingSalesConditional" && req.usedForValuation === false &&
+        req.forecastVerified === false && req.terminalMultipleVerified === false && req.changesValuation === false &&
+        [req.closeWon, req.trailingSalesWon, req.reviewedBaseWon, req.years].every(positive) &&
+        safe(req.baseToSalesBps) && req.baseToSalesBps >= 0 && req.baseToSalesBps <= 10000 && Array.isArray(req.rows)) {
+      lines.push(`현재 가격의 사업 실적 조건 · 최근 12개월 매출 ${amount(req.trailingSalesWon)} · 검토 기준이익/매출 ${(req.baseToSalesBps/100).toFixed(2)}% (회계상 이익률 아님)`);
+      for (const r of req.rows.slice(0, 2)) {
+        if (![r.multiple, r.requiredTerminalBaseWon, r.requiredTerminalSalesAtSameConversionWon, r.requiredConversionAtFlatSalesBps].every(positive) || !safe(r.requiredAnnualSalesGrowthBps)) continue;
+        lines.push(`종료 ${r.multiple}배 가정 · ${req.years}년 뒤 기준이익 ${amount(r.requiredTerminalBaseWon)}: 환산 비율 유지 시 매출 ${amount(r.requiredTerminalSalesAtSameConversionWon)}(연 ${(r.requiredAnnualSalesGrowthBps/100).toFixed(1)}%), 매출 불변 시 기준이익/매출 ${(r.requiredConversionAtFlatSalesBps/100).toFixed(1)}% 필요`);
+      }
+    }
+    return lines;
+  }
+
   function renderThesis(detail, t, hasScenarios = false) {
     if (!t) return;
     detail.append(el("p", "성장 가설 검토", "review-strong"));
@@ -362,6 +399,7 @@
       const f = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 1, signDisplay: "exceptZero" });
       detail.append(el("p", `전년 동기 대비 매출 ${f.format(t.reportedTrend.salesGrowthPct)}% · 영업이익률 ${f.format(t.reportedTrend.operatingMarginChangePp)}%p`));
     }
+    for (const line of businessGrowthLines(t)) detail.append(el("p", line));
     const line = momentumEvidenceLine(t.quarterMomentum);
     if (line) {
       const p = el("p", line.text);
@@ -906,6 +944,13 @@
     if (row.latestThesis?.evidenceStatus === "observed" && typeof row.latestThesis.businessEvidence === "string") {
       target.append(el("p", `마지막 정밀 검토의 성장 근거: ${row.latestThesis.businessEvidence}`));
     }
+    if (row.lastMonitoredOn === session && includeOwnHistory && row.latestThesis && row.currentFinancials?.recentReceipt) {
+      const driver = row.latestThesis.reportedGrowthDrivers, requirement = row.latestThesis.businessPriceRequirement;
+      const currentThesis = { reportedGrowthDrivers: driver?.recentReceipt === row.currentFinancials.recentReceipt ? driver : null,
+        businessPriceRequirement: summary.active && requirement?.recentReceipt === row.currentFinancials.recentReceipt &&
+          requirement?.closeWon === row.currentCloseWon && requirement?.reviewedBaseWon === row.currentValuationScenarios?.valuationBaseWon ? requirement : null };
+      for (const line of businessGrowthLines(currentThesis)) target.append(el("p", line));
+    }
     if (/^\d{4}-\d{2}-\d{2}$/.test(row.latestQuarterMomentum?.asOf || "")) {
       const momentum = momentumEvidenceLine(row.latestQuarterMomentum);
       if (momentum) {
@@ -1266,7 +1311,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary, businessGrowthLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

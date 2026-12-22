@@ -6,6 +6,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import growth_momentum
 import growth_value_scenarios as value_scenarios
+import growth_business_drivers as drivers
 
 
 RECEIPT = re.compile(r"\d{14}")
@@ -86,6 +87,10 @@ def build(result, facts, record, when, engine):
                                     "operatingMarginChangePp": float(round(margin, 1))}
     if market := observed_branch(result):
         thesis["priceRequirement"] = market
+    if not newer_report and (growth := drivers.reported(facts, when)):
+        thesis["reportedGrowthDrivers"] = growth
+    if not newer_report and (requirement := drivers.requirements(result, facts, when, engine)):
+        thesis["businessPriceRequirement"] = requirement
     if not newer_report and (momentum := growth_momentum.reported_momentum(facts, when)):
         thesis["quarterMomentum"] = momentum
     return thesis

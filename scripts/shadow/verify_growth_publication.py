@@ -17,6 +17,31 @@ PRICE_FIELDS = ("reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioW
 ACTIVE = {"unchangedBasis", "recalculated"}
 
 
+def verify_business_requirement(row):
+    requirement = (row.get("thesisReview") or {}).get("businessPriceRequirement")
+    if requirement is None:
+        return
+    try:
+        scenario = row["valuationScenarios"]
+        sales, base = requirement["trailingSalesWon"], requirement["reviewedBaseWon"]
+        if (row["status"] != "calculated" or requirement["basis"] != "reviewedBaseToTrailingSalesConditional" or
+                requirement["schema"] != 1 or any(requirement.get(k) is not False for k in (
+                    "usedForValuation", "forecastVerified", "terminalMultipleVerified", "changesValuation")) or
+                not entry.positive(sales) or base != row["valuationBaseWon"] or not 0 < base <= sales or
+                requirement["closeWon"] != row["closeWon"] or requirement["baseToSalesBps"] != base * 10000 // sales or
+                requirement["years"] != scenario["years"] or requirement["returnBps"] != scenario["returnBps"]):
+            raise ValueError("Invalid business requirement basis")
+        expected = [{"multiple": r["multiple"], "requiredTerminalBaseWon": r["terminalBaseEarningsWon"],
+                     "requiredTerminalSalesAtSameConversionWon": (r["terminalBaseEarningsWon"] * sales + base - 1) // base,
+                     "requiredAnnualSalesGrowthBps": r["annualGrowthBps"],
+                     "requiredConversionAtFlatSalesBps": (r["terminalBaseEarningsWon"] * 10000 + sales - 1) // sales}
+                    for r in scenario["requiredGrowthAtClose"]]
+        if not expected or requirement["rows"] != expected:
+            raise ValueError("Business requirement differs from approved inverse values")
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        raise ValueError("Unverified business requirement") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -26,7 +51,8 @@ def verify_rows(section, label):
             raise ValueError(f"{label}: invalid company record")
         counts[row["status"]] += 1
         if row["status"] == "held":
-            if any(k in row for k in ("reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioWon", "valuationScenarios")):
+            if (any(k in row for k in ("reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioWon", "valuationScenarios")) or
+                    (row.get("thesisReview") or {}).get("businessPriceRequirement") is not None):
                 raise ValueError(f"{label}: held company contains an active price")
             continue
         if (not all(k in row for k in PRICE_FIELDS) or not all(entry.positive(row.get(k)) for k in
@@ -37,6 +63,7 @@ def verify_rows(section, label):
         if s is not None and (s.get("executionEnabled") is not False or s.get("changesValuation") is not False or
                               s.get("reviewCeilingWon") != row["reviewCeilingWon"] or s.get("closeWon") != row["closeWon"]):
             raise ValueError(f"{label}: conditional scenario differs from published price")
+        verify_business_requirement(row)
     declared = section.get("counts")
     if (not isinstance(declared, dict) or any(k not in ("held", "calculated") or type(v) is not int or v < 0 for k,v in declared.items()) or
             dict(counts) != {k: v for k, v in declared.items() if v != 0}):

@@ -2,12 +2,29 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines,
+const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
   watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("growth drivers reconcile operating and owner changes and requirements remain conditional", () => {
+  const d = { schema: 1, basis: "reportedYtdOperatingBridge", usedForValuation: false, organicGrowthVerified: false,
+    scope: "CFS", recentReceipt: "20261112000058", priorReceipt: "20251113000199",
+    operating: { operatingChangeWon: 13553861435, salesEffectWon: 10316618276, marginEffectWon: 3237243159, classification: "salesLed" },
+    ownerBridge: { ownerChangeWon: 5755832202, ownerLessOperatingChangeWon: -7798029233, normalizedOwnerGrowthVerified: false } };
+  const req = { schema: 1, basis: "reviewedBaseToTrailingSalesConditional", forecastVerified: false, terminalMultipleVerified: false,
+    usedForValuation: false, changesValuation: false, closeWon: 9220, reviewedBaseWon: 17314125458, trailingSalesWon: 147260239679,
+    baseToSalesBps: 1175, years: 3, rows: [{ multiple: 12, requiredTerminalBaseWon: 65475885299,
+      requiredTerminalSalesAtSameConversionWon: 556886028447, requiredAnnualSalesGrowthBps: 5580, requiredConversionAtFlatSalesBps: 4447 }] };
+  const lines = businessGrowthLines({ reportedGrowthDrivers: d, businessPriceRequirement: req });
+  assert.match(lines[0], /매출 증가 효과 우세.*유기적 성장 미확인/);
+  assert.match(lines[1], /지배주주 순이익 증감.*잔차.*미분리/);
+  assert.match(lines[3], /종료 12배 가정.*매출 불변 시/);
+  assert.deepEqual(businessGrowthLines({ reportedGrowthDrivers: { ...d, organicGrowthVerified: true },
+    businessPriceRequirement: { ...req, forecastVerified: true } }), []);
+});
 
 test("regular close diagnostics show disputed source values without inventing a price", () => {
   const initial = { status: "regularDailyPricesDisagree", daumOHLC: [14550, 14690, 14340, 14690],

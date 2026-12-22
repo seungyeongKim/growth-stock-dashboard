@@ -213,6 +213,7 @@ def priced(facts, review, quote, when, policy, engine, retrospective):
             "improvementScenarioWon": ranges["upperValueWon"], "scenarioBranches": ranges["branches"],
             "annualAndTrailingAdjustedEarningsWon": earnings, "earningsReductionsWon": removed,
             "cashBridge": cash, "valuationBaseWon": selected, "issuedShares": issued, "dilutedShares": diluted,
+            "reviewedFinancialBinding": {k: facts[k] for k in BINDING} | {"sha256": review["financialBasisSha256"]},
             "assumptions": assumptions | {k: policy[k] for k in ("valueYears", "valueReturnBps", "assumedFeeBpsPerSide")}
             | {"cashTaxStressBps": review["cashTaxStressBps"], "cashTaxRationale": review["cashTaxRationale"],
                "valuationRationale": review["valuationRationale"]},
