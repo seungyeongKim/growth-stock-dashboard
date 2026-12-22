@@ -380,6 +380,71 @@
     return lines;
   }
 
+  function businessFilingLines(t) {
+    const d = t?.businessFilingEvidence, a = t?.growthFeasibility, lines = [];
+    const amount = v => `${(v/1e8).toLocaleString("ko-KR", {maximumFractionDigits: 2})}억원`;
+    const orderLabel = {estimatedDemandBacklog: "예상 물량 기반 추정 수주잔고 (확정 매출 아님)",
+      reportedBacklogCommitmentUnverified: "보고 수주잔고 (납기·취소·매출 인식 미검증)",
+      contractTermsNotDisclosed: "공급계약 체결 공시 · 금액·기간 비공개",
+      contractReportedWithoutVerifiedAmount: "계약 관련 공시 · 금액 미확인", noVerifiedBacklogAmount: "검증된 수주잔고 금액 없음"};
+    if (d?.state === "originalNotCollected") lines.push("사업 전망 공시 원문 수집 대기");
+    else if (d?.state === "originalUnavailable") lines.push("사업 전망 공시 원문 확보 실패");
+    else if (d?.usedForValuation === false && d.forecastRevenueVerified === false && /^[0-9]{14}$/.test(d.receipt || "")) {
+      if (d.carriedForward === true && /^\d{4}-\d{2}-\d{2}$/.test(d.capturedOn || "")) lines.push(`사업 공시 근거 ${d.capturedOn} 확보 · 동일 접수번호 이전 기록 유지 (당일 원문 신규 확보 아님)`);
+      const order = d.orders;
+      if (order?.firmCommitmentVerified === false && order.recognizedFutureRevenueVerified === false && Object.hasOwn(orderLabel, order.state)) {
+        lines.push(orderLabel[order.state] + (Number.isSafeInteger(order.estimateThroughYear) ? ` · ${order.estimateThroughYear}년까지의 추정` : ""));
+        for (const r of (Array.isArray(order.tables) ? order.tables : []).slice(0,4)) {
+          if ([r.reportedOrderTotalWon, r.reportedDeliveredWon, r.reportedBacklogWon].every(v => Number.isSafeInteger(v) && v >= 0) &&
+              r.reportedOrderTotalWon-r.reportedDeliveredWon === r.reportedBacklogWon && r.recognizedFutureRevenueVerified === false) {
+            lines.push(`공시 금액 · 수주총액 ${amount(r.reportedOrderTotalWon)} · 기납품 ${amount(r.reportedDeliveredWon)} · 잔고 ${amount(r.reportedBacklogWon)}`);
+          }
+        }
+      }
+      for (const c of (Array.isArray(d.capacity) ? d.capacity : []).slice(0,4)) {
+        if (c.salesCapacityVerified !== false || ![c.reportedUtilizationPct, c.capacity, c.actual].every(Number.isFinite) ||
+            c.actual < 0 || c.capacity <= 0 || c.actual > c.capacity || c.reportedUtilizationPct < 0 || c.reportedUtilizationPct > 100) continue;
+        const headroom = Number.isFinite(c.physicalHeadroomPct) ? ` · 기존 물리적 가동 여력 ${c.physicalHeadroomPct.toFixed(2)}%` : "";
+        lines.push(`공시 가동률 ${c.reportedUtilizationPct}%${headroom}${c.noReportedIdleCapacity === true ? " · 보고 유휴능력 없음" : ""} (매출 여력과 별도)`);
+      }
+    }
+    if (a?.usedForValuation === false && a.forecastVerified === false && a.annualSalesCoverageVerified === false &&
+        ["valuationBasisPending", "forwardRevenueEvidenceInsufficient"].includes(a.state)) {
+      if (a.state === "forwardRevenueEvidenceInsufficient") {
+        lines.push("요구 성장률 달성 가능성: 연도별 미래 매출 근거 미확인");
+        for (const s of (Array.isArray(a.requiredGrowthScenarios) ? a.requiredGrowthScenarios : []).slice(0,2)) {
+          if (!positive(s.multiple) || !Number.isSafeInteger(s.requiredAnnualSalesGrowthBps) || !Number.isSafeInteger(s.requiredTerminalSalesIncreaseWon)) continue;
+          const observed = Number.isSafeInteger(s.observedYtdSalesGrowthBps) ? ` · 최근 누적 매출 증가 ${(s.observedYtdSalesGrowthBps/100).toFixed(1)}%` : " · 과거 비교값 미확인";
+          lines.push(`종료 ${s.multiple}배 · 요구 연 매출 성장 ${(s.requiredAnnualSalesGrowthBps/100).toFixed(1)}%${observed} · 추가 종료 매출 ${amount(s.requiredTerminalSalesIncreaseWon)} (과거 실적은 전망 아님)`);
+        }
+      }
+      for (const item of (isTextArray(a.nextEvidence) ? a.nextEvidence : []).slice(0,3)) lines.push(`확인: ${item}`);
+    }
+    return lines;
+  }
+
+  function renderBusinessFiling(detail, t) {
+    const lines = businessFilingLines(t), d = t?.businessFilingEvidence;
+    if (!lines.length) return;
+    const block = el("details", null, "detail-group");
+    block.append(el("summary", "사업 전망 및 요구 성장률의 달성 근거"));
+    const body = el("div", null, "detail-group-body");
+    for (const line of lines) body.append(el("p", line));
+    if (/^[0-9]{14}$/.test(d?.receipt || "")) {
+      const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.receipt}`, "사업의 내용 원문");
+      if (link) body.append(link);
+    }
+    for (const n of (Array.isArray(d?.recentBusinessNotices) ? d.recentBusinessNotices : []).slice(-3)) {
+      if (!/^[0-9]{14}$/.test(n.receipt || "") || typeof n.title !== "string") continue;
+      const link = sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${n.receipt}`, n.title);
+      if (link) { const p = el("p", "추가 원문 확인 · "); p.append(link); body.append(p); }
+    }
+    for (const q of (Array.isArray(d?.orders?.qualifiers) ? d.orders.qualifiers : []).slice(0,2)) {
+      if (typeof q.text === "string" && Number.isSafeInteger(q.block)) body.append(el("p", `원문 ${q.block}번째 블록 · ${q.text}`));
+    }
+    block.append(body); detail.append(block);
+  }
+
   function renderThesis(detail, t, hasScenarios = false) {
     if (!t) return;
     detail.append(el("p", "성장 가설 검토", "review-strong"));
@@ -400,6 +465,7 @@
       detail.append(el("p", `전년 동기 대비 매출 ${f.format(t.reportedTrend.salesGrowthPct)}% · 영업이익률 ${f.format(t.reportedTrend.operatingMarginChangePp)}%p`));
     }
     for (const line of businessGrowthLines(t)) detail.append(el("p", line));
+    renderBusinessFiling(detail, t);
     const line = momentumEvidenceLine(t.quarterMomentum);
     if (line) {
       const p = el("p", line.text);
@@ -950,6 +1016,11 @@
         businessPriceRequirement: summary.active && requirement?.recentReceipt === row.currentFinancials.recentReceipt &&
           requirement?.closeWon === row.currentCloseWon && requirement?.reviewedBaseWon === row.currentValuationScenarios?.valuationBaseWon ? requirement : null };
       for (const line of businessGrowthLines(currentThesis)) target.append(el("p", line));
+      if (row.latestThesis.businessFilingEvidence?.receipt === row.currentFinancials.recentReceipt) {
+        renderBusinessFiling(target, { businessFilingEvidence: row.latestThesis.businessFilingEvidence,
+          growthFeasibility: summary.active && currentThesis.businessPriceRequirement ? row.latestThesis.growthFeasibility :
+            row.latestThesis.growthFeasibility?.state === "valuationBasisPending" ? row.latestThesis.growthFeasibility : null });
+      }
     }
     if (/^\d{4}-\d{2}-\d{2}$/.test(row.latestQuarterMomentum?.asOf || "")) {
       const momentum = momentumEvidenceLine(row.latestQuarterMomentum);
@@ -1311,7 +1382,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary, businessGrowthLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

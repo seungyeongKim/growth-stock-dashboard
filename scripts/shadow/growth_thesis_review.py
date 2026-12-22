@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 import growth_momentum
 import growth_value_scenarios as value_scenarios
 import growth_business_drivers as drivers
+import growth_business_evidence as business
 
 
 RECEIPT = re.compile(r"\d{14}")
@@ -43,7 +44,7 @@ def source_matches(record, when, receipt, engine):
                     for k in ("evidence", "counterpoint", "nextCheck", "section")))
 
 
-def build(result, facts, record, when, engine):
+def build(result, facts, record, when, engine, *, raw=None, prior_business=None):
     facts = facts or {}
     receipt = facts.get("recentReceipt")
     newer_report = any(
@@ -91,6 +92,16 @@ def build(result, facts, record, when, engine):
         thesis["reportedGrowthDrivers"] = growth
     if not newer_report and (requirement := drivers.requirements(result, facts, when, engine)):
         thesis["businessPriceRequirement"] = requirement
+    if not newer_report and isinstance(facts.get("eventFlags"), list):
+        evidence = business.from_original(raw, receipt, facts.get("scope"), facts.get("periodEnd"), when.date().isoformat())
+        evidence = business.retain(prior_business, evidence, facts, when.date().isoformat())
+        if evidence:
+            notices = facts.get("businessNotices")
+            if isinstance(notices, list):
+                evidence["recentBusinessNotices"] = [n | {"interpretationStatus": "sameDayTimingUnverified" if n["receipt"][:8] == when.strftime("%Y%m%d") else "originalTermsPending"}
+                                                     for n in notices[-8:]]
+            thesis["businessFilingEvidence"] = evidence
+        thesis["growthFeasibility"] = business.assess(thesis, evidence)
     if not newer_report and (momentum := growth_momentum.reported_momentum(facts, when)):
         thesis["quarterMomentum"] = momentum
     return thesis

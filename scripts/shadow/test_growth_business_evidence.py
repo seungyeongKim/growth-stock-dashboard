@@ -1,0 +1,105 @@
+from copy import deepcopy
+import unittest
+
+import growth_business_evidence as business
+import growth_review_prices as prices
+import growth_thesis_review as thesis
+from test_build_growth_paper_evidence import OBSERVED, engine, original, bundle, listed
+from test_growth_review_prices import fixture
+from test_run_growth_paper import POLICY
+
+
+def tr(*cells):
+    return "<TR>" + "".join(f"<TD>{c}</TD>" for c in cells) + "</TR>"
+
+
+def business_xml(*, estimate=True, amount="900", invalid_unit=False, confidential=False):
+    capacity = ("<P>2026년 3분기 생산능력 (단위 : 시간)</P><TABLE>" +
+                tr("사업부문", "가동가능시간", "실제가동시간", "평균가동률") + tr("합계", "100", "85", "85%") + "</TABLE>")
+    order = "<P>라. 수주상황</P>"
+    if confidential:
+        order += "<P>주요 고객사와 장기공급 계약을 체결하고 있습니다.</P><P>계약 총액과 기간은 영업비밀로 기재를 생략합니다.</P>"
+    else:
+        order += ("<P>(단위 : " + ("천USD" if invalid_unit else "천EA, 백만원") + ")</P><TABLE>" +
+                  tr("품목", "수주일자", "납기", "수주총액", "기납품액", "수주잔고") +
+                  tr("수량", "금액", "수량", "금액", "수량", "금액") +
+                  tr("합계", "100", "1300", "40", "400", "60", amount) + "</TABLE>")
+        if estimate:
+            order += "<P>2029년까지 납품예상수량에 평균단가를 적용하여 추정하였으며 납품 수량은 변동될 수 있습니다.</P>"
+    return ("<TITLE>II. 사업의 내용</TITLE><TITLE>3. 원재료 및 생산설비</TITLE>" + capacity +
+            "<TITLE>4. 매출 및 수주상황</TITLE>" + order + "<TITLE>III. 재무에 관한 사항</TITLE>")
+
+
+class BusinessEvidence(unittest.TestCase):
+    def setUp(self):
+        _, _, self.facts, review = fixture()
+        self.receipt = self.facts["recentReceipt"]
+        self.result = prices.evaluate(self.facts, review, {"closeWon": 8000, "listedShares": 1200}, OBSERVED, POLICY, engine)
+
+    def capture(self, **kw):
+        return {"originalDocuments": {self.receipt: original(self.receipt, business_xml(**kw))}}
+
+    def extract(self, **kw):
+        return business.from_original(self.capture(**kw), self.receipt, self.facts["scope"], self.facts["periodEnd"], OBSERVED.date().isoformat())
+
+    def test_estimated_backlog_and_hours_never_become_sales_coverage(self):
+        report = self.extract()
+        self.assertEqual(report["orders"]["state"], "estimatedDemandBacklog")
+        self.assertEqual(report["orders"]["estimateThroughYear"], 2029)
+        self.assertEqual(report["orders"]["tables"][0]["reportedBacklogWon"], 900_000_000)
+        self.assertFalse(report["orders"]["firmCommitmentVerified"])
+        self.assertFalse(report["forecastRevenueVerified"])
+        self.assertEqual(report["capacity"][0]["physicalHeadroomPct"], 17.65)
+        self.assertFalse(report["capacity"][0]["salesCapacityVerified"])
+
+    def test_omitted_and_malformed_numbers_are_not_zero_or_confirmed(self):
+        report = self.extract(confidential=True)
+        self.assertEqual(report["orders"]["state"], "contractTermsNotDisclosed")
+        self.assertEqual(report["orders"]["tables"], [])
+        self.assertEqual(self.extract(estimate=False)["orders"]["state"], "reportedBacklogCommitmentUnverified")
+        self.assertEqual(self.extract(amount="901")["orders"]["tables"], [])
+        self.assertEqual(self.extract(invalid_unit=True)["orders"]["tables"], [])
+        missing = business.from_original({}, self.receipt, self.facts["scope"], self.facts["periodEnd"], OBSERVED.date().isoformat())
+        self.assertEqual(missing["state"], "originalNotCollected")
+        raw = self.capture()
+        raw["originalDocuments"][self.receipt]["archiveSha256"] = "0" * 64
+        self.assertEqual(business.from_original(raw, self.receipt, self.facts["scope"], self.facts["periodEnd"], OBSERVED.date().isoformat())["state"], "originalUnavailable")
+
+    def test_compare_requirements_only_for_approved_and_same_period_basis(self):
+        data = thesis.build(self.result, self.facts, None, OBSERVED, engine, raw=self.capture())
+        assessment = data["growthFeasibility"]
+        self.assertEqual(assessment["state"], "forwardRevenueEvidenceInsufficient")
+        self.assertFalse(assessment["annualSalesCoverageVerified"])
+        self.assertEqual([x["multiple"] for x in assessment["requiredGrowthScenarios"]], [12, 15])
+        self.assertEqual(assessment["orderEvidenceState"], "estimatedDemandBacklog")
+        held = thesis.build(prices.held(["issuerReviewMissing"]), self.facts, None, OBSERVED, engine, raw=self.capture())
+        self.assertEqual(held["growthFeasibility"]["state"], "valuationBasisPending")
+        self.assertNotIn("requiredGrowthScenarios", held["growthFeasibility"])
+        self.assertNotIn("businessPriceRequirement", held)
+        changed = deepcopy(self.facts)
+        changed["eventFlags"] = [{"receipt": "20261129000001", "title": "[기재정정]분기보고서"}]
+        self.assertNotIn("businessFilingEvidence", thesis.build(self.result, changed, None, OBSERVED, engine, raw=self.capture()))
+
+    def test_business_notice_does_not_become_a_capital_event(self):
+        raw = bundle()
+        page = raw["events"][0]
+        page["list"].append(listed("20261129000001", "단일판매ㆍ공급계약체결"))
+        page["total_count"] += 1
+        r = page["list"][0]
+        common = (raw["events"], r["corp_code"], OBSERVED.strftime("%Y%m%d"), r["rcept_no"])
+        self.assertEqual(engine.filings.event_coverage(*common), [])
+        self.assertEqual(len(engine.filings.event_coverage(*common, all_titles=True)), 2)
+
+    def test_retains_only_same_receipt_business_evidence_and_explicitly_marks_old_capture(self):
+        first = self.extract()
+        missing = {"state": "originalNotCollected", "receipt": self.receipt}
+        held = business.retain(first, missing, self.facts, "2026-12-22")
+        self.assertTrue(held["carriedForward"])
+        self.assertEqual(held["capturedOn"], OBSERVED.date().isoformat())
+        self.assertEqual(held["currentOriginalState"], "originalNotCollected")
+        self.assertEqual(held["orders"], first["orders"])
+        self.assertEqual(business.retain(first, missing, self.facts | {"recentReceipt": "20261129000001"}, "2026-12-22"), missing)
+
+
+if __name__ == "__main__":
+    unittest.main()

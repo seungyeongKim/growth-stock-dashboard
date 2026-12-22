@@ -22,6 +22,7 @@ CONTINUITY_EVENTS = re.compile(
     r"전환가액|행사가액|증권\s*발행결과|타법인주식.*(?:취득|처분)|"
     r"조기상환|차환|차입금\s*증가|차입\s*결정|신용공여")
 PERIODIC = re.compile(r"사업보고서|반기보고서|분기보고서")
+BUSINESS_OUTLOOK = re.compile(r"단일판매.*공급계약|영업실적.*전망|신규시설투자|생산중단|생산재개|수주계약")
 
 FIELDS = {
     "salesWon": (INCOME, {"ifrs-full_Revenue", "ifrs-full_RevenueFromContractsWithCustomers"},
@@ -153,7 +154,7 @@ def share_floor(payload, corp, receipt, period_end):
     return {"commonIssuedShares": commons[0], "allIssuedSharesFloor": sum(capital_rows), "asOf": period_end}
 
 
-def event_coverage(pages, corp, through, receipt):
+def event_coverage(pages, corp, through, receipt, *, all_titles=False):
     if not isinstance(pages, list) or not pages:
         raise Gap("filingWindowUnavailable")
     flagged, seen = [], set()
@@ -170,7 +171,7 @@ def event_coverage(pages, corp, through, receipt):
                 or day != no[:8] or not receipt[:8] <= day <= through or not isinstance(title, str) or no in seen):
                 raise Gap("filingWindowDateOrIssuerMismatch")
             seen.add(no)
-            if (no != receipt and no >= receipt and PERIODIC.search(title)) or CONTINUITY_EVENTS.search(title):
+            if all_titles or (no != receipt and no >= receipt and PERIODIC.search(title)) or CONTINUITY_EVENTS.search(title):
                 flagged.append({"receipt": no, "title": title, "source": PUBLIC_DOC+no})
     if len(seen) != count or receipt not in seen:
         raise Gap("filingWindowIncomplete")
@@ -224,6 +225,9 @@ def reconcile(row, bundle, period, observed):
         except Gap as ex:
             diagnostics[field] = None
             diagnostics[field+"Issue"] = str(ex)
+    if isinstance(diagnostics.get("eventFlags"), list):
+        diagnostics["businessNotices"] = [r for r in event_coverage(bundle["events"], corp, through, recent_receipt, all_titles=True)
+                                          if BUSINESS_OUTLOOK.search(re.sub(r"\s+", "", r["title"]))]
     return {"scope": scope, "annualReceipt": annual_receipt, "recentReceipt": recent_receipt,
             "periodEnd": period_end, "annual": annual, "recent": recent, "prior": prior, "directPrior": direct_prior,
             "priorPeriodReceipt": prior_receipt if direct_prior is not None else None,

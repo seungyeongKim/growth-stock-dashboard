@@ -302,7 +302,7 @@ def inspect(text, receipt, source, scope, *, include_actionable_index=False):
     return result
 
 
-def inspect_item(docs, receipt, scope, *, include_actionable_index=False):
+def verified_body(docs, receipt):
     item = docs.get(receipt, {}) if isinstance(docs, dict) else {}
     if not isinstance(item, dict):
         raise ValueError("documentArchiveShapeInvalid")
@@ -314,7 +314,11 @@ def inspect_item(docs, receipt, scope, *, include_actionable_index=False):
     raw = base64.b64decode(encoded, validate=True)
     if item.get("archiveSha256") != sha(raw):
         raise ValueError("documentArchiveHashMismatch")
-    body = unwrap(raw, receipt)
+    return unwrap(raw, receipt)
+
+
+def inspect_item(docs, receipt, scope, *, include_actionable_index=False):
+    body = verified_body(docs, receipt)
     document = inspect(text_bytes(body), receipt, PUBLIC+receipt, scope, include_actionable_index=include_actionable_index)
     return document | {"documentSha256": sha(body)}
 

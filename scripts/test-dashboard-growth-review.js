@@ -2,12 +2,28 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines,
+const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
   watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("business evidence never equates estimated backlog or physical capacity to forecast sales", () => {
+  const d = { state: "observed", receipt: "20261113000537", usedForValuation: false, forecastRevenueVerified: false,
+    orders: { state: "estimatedDemandBacklog", estimateThroughYear: 2029, firmCommitmentVerified: false, recognizedFutureRevenueVerified: false,
+      tables: [{ reportedOrderTotalWon: 3279643000000, reportedDeliveredWon: 2380681000000, reportedBacklogWon: 898962000000, recognizedFutureRevenueVerified: false }] },
+    capacity: [{ capacity: 34513, actual: 29305, reportedUtilizationPct: 85, physicalHeadroomPct: 17.77, salesCapacityVerified: false }] };
+  const a = { state: "forwardRevenueEvidenceInsufficient", usedForValuation: false, forecastVerified: false, annualSalesCoverageVerified: false,
+    requiredGrowthScenarios: [{ multiple: 12, requiredAnnualSalesGrowthBps: 5580, observedYtdSalesGrowthBps: 4179, requiredTerminalSalesIncreaseWon: 409625788768 }], nextEvidence: ["납품 일정 확인"] };
+  const lines = businessFilingLines({ businessFilingEvidence: d, growthFeasibility: a });
+  assert.match(lines[0], /추정.*확정 매출 아님.*2029/);
+  assert.match(lines[1], /8,989.62억원/);
+  assert.match(lines[2], /85%.*17.77%.*매출 여력과 별도/);
+  assert.match(lines[3], /달성 가능성.*미확인/);
+  assert.match(lines[4], /55.8%.*41.8%.*과거 실적은 전망 아님/);
+  assert.deepEqual(businessFilingLines({ businessFilingEvidence: { ...d, forecastRevenueVerified: true }, growthFeasibility: {...a, forecastVerified: true} }), []);
+});
 
 test("growth drivers reconcile operating and owner changes and requirements remain conditional", () => {
   const d = { schema: 1, basis: "reportedYtdOperatingBridge", usedForValuation: false, organicGrowthVerified: false,

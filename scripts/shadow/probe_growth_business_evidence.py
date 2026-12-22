@@ -1,0 +1,48 @@
+"""Reopen six existing operating-review originals for a read-only business-evidence check."""
+
+from datetime import datetime
+import importlib
+import json
+import os
+import subprocess
+
+import growth_business_evidence as business
+
+
+BASELINE = "4bd2c7f"
+RECEIPTS = {"000660": "20261116001715", "005690": "20261112000058", "053610": "20261113000134",
+            "071970": "20261116001343", "128940": "20261113001605", "252990": "20261113000516"}
+
+
+def main():
+    publisher = importlib.import_module("publish-growth-review")
+    key = os.environ.get("DART_API_KEY") or os.environ.get("OPENDART_API_KEY")
+    if not key:
+        raise ValueError("OpenDART credential not configured")
+    baseline = json.loads(subprocess.check_output(["git", "show", f"{BASELINE}:data/daily-valuation-review.json"], cwd=publisher.ROOT))
+    day = datetime.now(publisher.scan.KST).date().isoformat()
+
+    def one(code):
+        receipt = RECEIPTS[code]
+        saved = baseline["filingNoteCheckpoint"]["issuers"][code]["documents"][receipt]
+        item = publisher.filings.fetch_original(receipt, day.replace("-", ""), publisher.scan, key,
+                                                 fetcher=publisher.filings.fetch_original_native)
+        result = business.from_original({"originalDocuments": {receipt: item}}, receipt, saved["scope"], "2026-09-30", day)
+        identical = bool(result and result.get("documentSha256") == saved["documentSha256"])
+        if not identical:
+            return {"code": code, "receipt": receipt, "state": "originalIdentityNotVerified",
+                    "sourceIssue": item.get("issue"), "matchesPublishedHash": False}
+        return {"code": code, "name": baseline["companies"][code]["name"], "matchesPublishedHash": True, **result}
+
+    rows = publisher.scan.parallel(one, sorted(RECEIPTS), workers=3)
+    for row in rows:
+        print(json.dumps({"stage": "businessOriginalProbe", "executionEnabled": False, "publishesData": False, **row}, ensure_ascii=True), flush=True)
+    print(json.dumps({"stage": "businessProbeSummary", "requested": len(rows),
+                      "verified": sum(r.get("matchesPublishedHash") is True for r in rows),
+                      "withNumericCapacity": sum(bool(r.get("capacity")) for r in rows),
+                      "withQuantifiedBacklog": sum(bool((r.get("orders") or {}).get("tables")) for r in rows),
+                      "publishesData": False, "executionEnabled": False}), flush=True)
+
+
+if __name__ == "__main__":
+    main()
