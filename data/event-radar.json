@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:56:31",
+  "updatedAt": "2026-12-23T02:40:00",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -12,19 +12,9 @@
     "192080": {
       "code": "192080",
       "name": "더블유게임즈",
-      "status": "주의",
-      "headline": "사업구조: [기재정정]주요사항보고서(타법인주식및출자증권양수결정)",
-      "items": [
-        {
-          "date": "20261221",
-          "title": "[기재정정]주요사항보고서(타법인주식및출자증권양수결정)",
-          "receiptNo": "20261221000238",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000238",
-          "category": "사업구조",
-          "severity": "주의",
-          "impact": "성장 논리와 자본배분 영향 확인"
-        }
-      ]
+      "status": "변화 없음",
+      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
+      "items": []
     },
     "196170": {
       "code": "196170",
@@ -93,13 +83,31 @@
       "code": "000660",
       "name": "SK하이닉스",
       "status": "정보",
-      "headline": "일반 공시: 자기주식취득결과보고서",
+      "headline": "일반 공시: 특수관계인에대한증여",
       "items": [
         {
-          "date": "20261221",
-          "title": "자기주식취득결과보고서",
-          "receiptNo": "20261221000336",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000336",
+          "date": "20261222",
+          "title": "특수관계인에대한증여",
+          "receiptNo": "20261222000515",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000515",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        },
+        {
+          "date": "20261222",
+          "title": "특수관계인에대한부동산임대",
+          "receiptNo": "20261222000511",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000511",
+          "category": "일반 공시",
+          "severity": "정보",
+          "impact": "원문 필요성 확인"
+        },
+        {
+          "date": "20261222",
+          "title": "특수관계인에대한부동산임대",
+          "receiptNo": "20261222000509",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000509",
           "category": "일반 공시",
           "severity": "정보",
           "impact": "원문 필요성 확인"
