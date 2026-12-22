@@ -23,6 +23,7 @@ on:
           - verify-note-work
           - verify-entry-timing
           - verify-business-evidence
+          - verify-business-prior
           - verify-release
       session_date:
         description: "Optional KRX session date (YYYY-MM-DD, collect only)"
@@ -127,7 +128,7 @@ jobs:
           path: ${{ runner.temp }}/growth-valuation-replay/review.json
           retention-days: 30
   diagnose-originals:
-    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals' || inputs.mode == 'verify-note-continuation' || inputs.mode == 'verify-note-work' || inputs.mode == 'verify-entry-timing' || inputs.mode == 'verify-business-evidence')
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'diagnose-originals' || inputs.mode == 'resume-originals' || inputs.mode == 'verify-note-continuation' || inputs.mode == 'verify-note-work' || inputs.mode == 'verify-entry-timing' || inputs.mode == 'verify-business-evidence' || inputs.mode == 'verify-business-prior')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -175,6 +176,18 @@ jobs:
         with:
           name: growth-business-originals
           path: ${{ runner.temp }}/growth-business-originals
+          retention-days: 7
+      - name: Verify matching earlier-year product sales originals
+        if: inputs.mode == 'verify-business-prior'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 -Bu scripts/shadow/probe_growth_business_evidence.py --prior-only --archive-dir "$RUNNER_TEMP/growth-business-prior"
+      - name: Retain verified prior-period business originals
+        if: inputs.mode == 'verify-business-prior'
+        uses: actions/upload-artifact@v4
+        with:
+          name: growth-business-prior-originals
+          path: ${{ runner.temp }}/growth-business-prior
           retention-days: 7
   verify-release:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-release'

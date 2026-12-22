@@ -93,7 +93,10 @@ def build(result, facts, record, when, engine, *, raw=None, prior_business=None)
     if not newer_report and (requirement := drivers.requirements(result, facts, when, engine)):
         thesis["businessPriceRequirement"] = requirement
     if not newer_report and isinstance(facts.get("eventFlags"), list):
-        evidence = business.from_original(raw, receipt, facts.get("scope"), facts.get("periodEnd"), when.date().isoformat())
+        evidence = business.from_original(raw, receipt, facts.get("scope"), facts.get("periodEnd"), when.date().isoformat(),
+                                          sales_won=(facts.get("recent") or {}).get("salesWon"))
+        if comparison := business.compare_sales_mix(raw, facts, evidence, when.date().isoformat()):
+            evidence["salesMixComparison"] = comparison
         evidence = business.retain(prior_business, evidence, facts, when.date().isoformat())
         if evidence:
             notices = facts.get("businessNotices")

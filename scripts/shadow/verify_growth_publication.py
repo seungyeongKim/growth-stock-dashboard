@@ -42,6 +42,52 @@ def verify_business_requirement(row):
         raise ValueError("Unverified business requirement") from None
 
 
+def verify_business_feasibility(row):
+    thesis = row.get("thesisReview") or {}
+    assessment = thesis.get("growthFeasibility")
+    report = thesis.get("businessFilingEvidence") or {}
+    if assessment is None:
+        return
+    try:
+        requirement = thesis.get("businessPriceRequirement")
+        if any(assessment.get(k) is not False for k in ("usedForValuation", "forecastVerified", "annualSalesCoverageVerified")):
+            raise ValueError("Unverified future sales coverage")
+        if requirement is None:
+            if assessment["state"] != "valuationBasisPending" or "requiredGrowthScenarios" in assessment:
+                raise ValueError("Missing reviewed requirement")
+        else:
+            expected = [(r["multiple"], r["requiredAnnualSalesGrowthBps"], r["requiredTerminalSalesAtSameConversionWon"]-requirement["trailingSalesWon"])
+                        for r in requirement["rows"]]
+            actual = [(r["multiple"], r["requiredAnnualSalesGrowthBps"], r["requiredTerminalSalesIncreaseWon"])
+                      for r in assessment["requiredGrowthScenarios"]]
+            if row["status"] != "calculated" or assessment["state"] != "forwardRevenueEvidenceInsufficient" or actual != expected:
+                raise ValueError("Inconsistent required business growth")
+        if report.get("state") in {"observed", "noVerifiedQuantitativeEvidence", "businessSectionNotLocated"}:
+            if any(report.get(k) is not False for k in ("usedForValuation", "forecastRevenueVerified", "businessMetricScopeVerified")):
+                raise ValueError("Unverified business evidence used as forecast")
+            orders = report.get("orders") or {}
+            for o in orders.get("tables", []):
+                if o.get("recognizedFutureRevenueVerified") is not False:
+                    raise ValueError("Backlog treated as future sales")
+                if o.get("basis") == "reportedBacklogRollforward":
+                    if o.get("newFirmOrdersVerified") is not False or o["reportedOpeningBacklogWon"]+o["reportedNetAdditionsWon"]-o["reportedDeliveryReductionWon"] != o["reportedBacklogWon"]:
+                        raise ValueError("Backlog rollforward mismatch")
+                elif o["reportedOrderTotalWon"]-o["reportedDeliveredWon"] != o["reportedBacklogWon"]:
+                    raise ValueError("Backlog mismatch")
+            if any(c.get("salesCapacityVerified") is not False for c in report.get("capacity", [])):
+                raise ValueError("Physical capacity treated as sales")
+            if any(p.get("incrementalSalesVerified") is not False or p.get("completionVerified") is not False or
+                   p["reportedTotalInvestmentWon"]-p["reportedInvestedWon"] != p["reportedRemainingInvestmentWon"] for p in report.get("investmentPlans", [])):
+                raise ValueError("Unverified investment completion")
+            mix = report.get("salesMix")
+            if mix is not None and (mix.get("futureSalesVerified") is not False or
+                                    sum(p["reportedSalesWon"] for p in mix["parts"]) != mix["reportedTotalSalesWon"] or
+                                    abs(mix["reportedTotalSalesWon"]-mix["financialSalesWon"])*2 > mix["unitWon"]):
+                raise ValueError("Sales mix mismatch")
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("Unverified business feasibility evidence") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -54,6 +100,7 @@ def verify_rows(section, label):
             if (any(k in row for k in ("reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioWon", "valuationScenarios")) or
                     (row.get("thesisReview") or {}).get("businessPriceRequirement") is not None):
                 raise ValueError(f"{label}: held company contains an active price")
+            verify_business_feasibility(row)
             continue
         if (not all(k in row for k in PRICE_FIELDS) or not all(entry.positive(row.get(k)) for k in
                 ("closeWon", "reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioWon", "valuationBaseWon", "dilutedShares")) or
@@ -64,6 +111,7 @@ def verify_rows(section, label):
                               s.get("reviewCeilingWon") != row["reviewCeilingWon"] or s.get("closeWon") != row["closeWon"]):
             raise ValueError(f"{label}: conditional scenario differs from published price")
         verify_business_requirement(row)
+        verify_business_feasibility(row)
     declared = section.get("counts")
     if (not isinstance(declared, dict) or any(k not in ("held", "calculated") or type(v) is not int or v < 0 for k,v in declared.items()) or
             dict(counts) != {k: v for k, v in declared.items() if v != 0}):

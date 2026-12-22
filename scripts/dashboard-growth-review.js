@@ -386,7 +386,8 @@
     const orderLabel = {estimatedDemandBacklog: "예상 물량 기반 추정 수주잔고 (확정 매출 아님)",
       reportedBacklogCommitmentUnverified: "보고 수주잔고 (납기·취소·매출 인식 미검증)",
       contractTermsNotDisclosed: "공급계약 체결 공시 · 금액·기간 비공개",
-      contractReportedWithoutVerifiedAmount: "계약 관련 공시 · 금액 미확인", noVerifiedBacklogAmount: "검증된 수주잔고 금액 없음"};
+      contractReportedWithoutVerifiedAmount: "계약 관련 공시 · 금액 미확인", shortCycleOrdersReported: "단기·수시 발주형 영업 (수주잔고가 매출을 대신하지 않음)",
+      backlogReportedNotApplicable: "회사가 수주잔고 항목 해당 없음으로 공시 (수요 0으로 해석하지 않음)", noVerifiedBacklogAmount: "검증된 수주잔고 금액 없음"};
     if (d?.state === "originalNotCollected") lines.push("사업 전망 공시 원문 수집 대기");
     else if (d?.state === "originalUnavailable") lines.push("사업 전망 공시 원문 확보 실패");
     else if (d?.usedForValuation === false && d.forecastRevenueVerified === false && /^[0-9]{14}$/.test(d.receipt || "")) {
@@ -394,18 +395,45 @@
       const order = d.orders;
       if (order?.firmCommitmentVerified === false && order.recognizedFutureRevenueVerified === false && Object.hasOwn(orderLabel, order.state)) {
         lines.push(orderLabel[order.state] + (Number.isSafeInteger(order.estimateThroughYear) ? ` · ${order.estimateThroughYear}년까지의 추정` : ""));
+        if (Array.isArray(order.reportedOrderLeadTimeWeeks) && order.reportedOrderLeadTimeWeeks.length === 2 && order.reportedOrderLeadTimeWeeks.every(positive))
+          lines.push(`공시 주문 접수 시점 · 통상 납품·생산 전 ${order.reportedOrderLeadTimeWeeks.join("~")}주 (반복 주문·미래 매출은 미확인)`);
         for (const r of (Array.isArray(order.tables) ? order.tables : []).slice(0,4)) {
-          if ([r.reportedOrderTotalWon, r.reportedDeliveredWon, r.reportedBacklogWon].every(v => Number.isSafeInteger(v) && v >= 0) &&
+          if (r.basis === "reportedBacklogRollforward" && r.newFirmOrdersVerified === false && r.recognizedFutureRevenueVerified === false &&
+              [r.reportedOpeningBacklogWon,r.reportedNetAdditionsWon,r.reportedDeliveryReductionWon,r.reportedBacklogWon].every(Number.isSafeInteger) &&
+              r.reportedOpeningBacklogWon+r.reportedNetAdditionsWon-r.reportedDeliveryReductionWon === r.reportedBacklogWon) {
+            lines.push(`수주 잔고 변동 · 기초 ${amount(r.reportedOpeningBacklogWon)} · 순증감 ${amount(r.reportedNetAdditionsWon)} · 납품 차감 ${amount(r.reportedDeliveryReductionWon)} · 기말 ${amount(r.reportedBacklogWon)} (계약 변경·환율 등 포함 가능)`);
+          } else if ([r.reportedOrderTotalWon, r.reportedDeliveredWon, r.reportedBacklogWon].every(v => Number.isSafeInteger(v) && v >= 0) &&
               r.reportedOrderTotalWon-r.reportedDeliveredWon === r.reportedBacklogWon && r.recognizedFutureRevenueVerified === false) {
             lines.push(`공시 금액 · 수주총액 ${amount(r.reportedOrderTotalWon)} · 기납품 ${amount(r.reportedDeliveredWon)} · 잔고 ${amount(r.reportedBacklogWon)}`);
           }
         }
       }
       for (const c of (Array.isArray(d.capacity) ? d.capacity : []).slice(0,4)) {
+        if (c.basis === "reportedProductionValue" && c.salesCapacityVerified === false && positive(c.capacity) && Number.isFinite(c.actual) && Number.isFinite(c.productionValueToCapacityPct)) {
+          lines.push(`생산실적 금액 ${amount(c.actual)} / 생산능력 금액 ${amount(c.capacity)} · ${c.productionValueToCapacityPct}% (생산 금액 기준, 물리 가동률·매출 아님)`);
+          continue;
+        }
         if (c.salesCapacityVerified !== false || ![c.reportedUtilizationPct, c.capacity, c.actual].every(Number.isFinite) ||
-            c.actual < 0 || c.capacity <= 0 || c.actual > c.capacity || c.reportedUtilizationPct < 0 || c.reportedUtilizationPct > 100) continue;
+            c.actual < 0 || c.capacity <= 0 || c.reportedUtilizationPct < 0 || (c.actual > c.capacity && c.aboveRatedCapacity !== true)) continue;
         const headroom = Number.isFinite(c.physicalHeadroomPct) ? ` · 기존 물리적 가동 여력 ${c.physicalHeadroomPct.toFixed(2)}%` : "";
-        lines.push(`공시 가동률 ${c.reportedUtilizationPct}%${headroom}${c.noReportedIdleCapacity === true ? " · 보고 유휴능력 없음" : ""} (매출 여력과 별도)`);
+        lines.push(`${c.label ? c.label+" · " : ""}공시 가동률 ${c.reportedUtilizationPct}%${headroom}${c.aboveRatedCapacity === true ? " · 명목 생산능력 초과" : c.noReportedIdleCapacity === true ? " · 보고 유휴능력 없음" : ""} (매출 여력과 별도)`);
+      }
+      for (const v of (Array.isArray(d.investmentPlans) ? d.investmentPlans : []).slice(0,2)) {
+        if (v.completionVerified !== false || v.incrementalSalesVerified !== false || ![v.reportedTotalInvestmentWon,v.reportedInvestedWon,v.reportedRemainingInvestmentWon].every(Number.isSafeInteger) ||
+            v.reportedTotalInvestmentWon-v.reportedInvestedWon !== v.reportedRemainingInvestmentWon) continue;
+        lines.push(`공시 생산시설 투자 · 계획 ${amount(v.reportedTotalInvestmentWon)} · 집행 ${amount(v.reportedInvestedWon)} · 잔여 ${amount(v.reportedRemainingInvestmentWon)} (설비 가동·증가 매출 미확인)`);
+        for (const p of (Array.isArray(v.projects) ? v.projects : []).slice(0,3)) if (typeof p.entity === "string" && typeof p.reportedInvestmentPeriod === "string")
+          lines.push(`${p.entity} · 공시 투자 기간 ${p.reportedInvestmentPeriod}`);
+      }
+      const mix = d.salesMix;
+      if (mix?.futureSalesVerified === false && positive(mix.reportedTotalSalesWon) && Array.isArray(mix.parts)) {
+        for (const p of [...mix.parts].filter(p => typeof p.label === "string" && Number.isSafeInteger(p.reportedSalesWon) && Number.isFinite(p.sharePct)).sort((a,b)=>b.reportedSalesWon-a.reportedSalesWon).slice(0,4))
+          lines.push(`보고서 매출 대조 · ${p.label} ${amount(p.reportedSalesWon)} (${p.sharePct}%)`);
+      }
+      const comparison = d.salesMixComparison;
+      if (comparison?.futureSalesVerified === false && comparison.sameBusinessCompositionVerified === false && Array.isArray(comparison.parts)) {
+        for (const p of [...comparison.parts].sort((a,b)=>Math.abs(b.changeWon)-Math.abs(a.changeWon)).slice(0,4))
+          if (typeof p.label === "string" && Number.isSafeInteger(p.changeWon)) lines.push(`전년 동일 기간 ${p.label} 매출 증감 ${amount(p.changeWon)} (동일 사업 구성 미검증)`);
       }
     }
     if (a?.usedForValuation === false && a.forecastVerified === false && a.annualSalesCoverageVerified === false &&
@@ -440,6 +468,9 @@
       if (link) { const p = el("p", "추가 원문 확인 · "); p.append(link); body.append(p); }
     }
     for (const q of (Array.isArray(d?.orders?.qualifiers) ? d.orders.qualifiers : []).slice(0,2)) {
+      if (typeof q.text === "string" && Number.isSafeInteger(q.block)) body.append(el("p", `원문 ${q.block}번째 블록 · ${q.text}`));
+    }
+    for (const q of (Array.isArray(d?.capacityQualifiers) ? d.capacityQualifiers : []).slice(0,2)) {
       if (typeof q.text === "string" && Number.isSafeInteger(q.block)) body.append(el("p", `원문 ${q.block}번째 블록 · ${q.text}`));
     }
     block.append(body); detail.append(block);
