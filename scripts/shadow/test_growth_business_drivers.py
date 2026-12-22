@@ -6,6 +6,7 @@ import growth_business_drivers as drivers
 import growth_review_prices as prices
 import growth_thesis_review as thesis
 import growth_value_scenarios as scenarios
+import growth_joint_requirements as joint
 import verify_growth_publication as verify
 from test_growth_review_prices import fixture
 from test_build_growth_paper_evidence import OBSERVED, engine
@@ -84,6 +85,42 @@ class GrowthDrivers(unittest.TestCase):
         held = prices.held(["issuerReviewMissing"]) | {"thesisReview": result["thesisReview"]}
         with self.assertRaisesRegex(ValueError, "held company"):
             verify.verify_rows({"executionEnabled": False, "companies": {"000001": held}, "counts": {"held": 1}}, "test")
+
+    def test_joint_requirement_preserves_binding_and_both_cash_and_owner_constraints(self):
+        b = drivers.requirements(self.result, self.facts, OBSERVED, engine)
+        j = b["jointEarningsCashRequirement"]
+        self.assertFalse(j["forecastVerified"])
+        self.assertEqual(j["limitingComponents"], ["annualStressedCashWon"])
+        self.assertEqual(j["reviewedComponents"]["trailingAdjustedOwnerWon"], 23_750_000)
+        self.assertEqual(j["reviewedComponents"]["trailingStressedCashWon"], 19_380_000)
+        self.assertEqual(j["conditionalTerminalSalesWon"], b["trailingSalesWon"] * j["observedYtdSalesWon"]**3 // j["priorYtdSalesWon"]**3)
+        for r in j["rows"]:
+            target = r["requiredTerminalBaseWon"]
+            self.assertEqual(r["requiredSalesToCoverBothAtUnchangedTrailingConversionsWon"],
+                             max(r["requiredSalesAtUnchangedTrailingOwnerConversionWon"], r["requiredSalesAtUnchangedTrailingCashConversionWon"]))
+            for metric, growth in (("trailingAdjustedOwnerWon", "requiredAnnualOwnerGrowthBps"),
+                                   ("trailingStressedCashWon", "requiredAnnualCashGrowthBps")):
+                start, g = j["reviewedComponents"][metric], r[growth]
+                self.assertGreaterEqual(start*(10000+g)**3, target*10000**3)
+                self.assertLess(start*(9999+g)**3, target*10000**3)
+            self.assertEqual(r["cashShortfallAtObservedSalesAndConversionWon"], max(0, target-j["conditionalTerminalStressedCashWon"]))
+        growth = drivers.reported(self.facts, OBSERVED)
+        self.assertIsNone(joint.build(b, growth, self.result | {"cashBridge": {}}))
+        self.assertIsNone(joint.build(b, growth, self.result | {"status": "held"}))
+        self.assertIsNone(joint.calculate(b, growth | {"recentReceipt": "20261111000000"}, j["reviewedComponents"]))
+        self.assertIsNone(joint.calculate(b, growth, j["reviewedComponents"] | {"annualStressedCashWon": 0}))
+        self.assertEqual(joint.growth_bps(100, 100, 3), 0)
+        self.assertEqual(joint.growth_bps(1000, 729, 3), -1000)
+
+    def test_joint_requirement_tampering_is_rejected(self):
+        r = self.result | {"thesisReview": thesis.build(self.result, self.facts, None, OBSERVED, engine),
+                           "valuationScenarios": scenarios.build(self.result)}
+        section = {"executionEnabled": False, "companies": {"000001": r}, "counts": {"calculated": 1}}
+        verify.verify_rows(section, "test")
+        j = r["thesisReview"]["businessPriceRequirement"]["jointEarningsCashRequirement"]
+        j["rows"][0]["cashShortfallAtObservedSalesAndConversionWon"] += 1
+        with self.assertRaisesRegex(ValueError, "Unverified business requirement"):
+            verify.verify_rows(section, "test")
 
 
 if __name__ == "__main__":

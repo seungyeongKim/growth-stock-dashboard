@@ -6,6 +6,7 @@ from decimal import Decimal
 import growth_momentum as momentum
 import growth_value_scenarios as scenarios
 import growth_review_prices as prices
+import growth_joint_requirements as joint
 
 
 def money(value):
@@ -116,8 +117,11 @@ def requirements(result, facts, when, engine):
                      "requiredTerminalSalesAtSameConversionWon": demand,
                      "requiredAnnualSalesGrowthBps": req["annualGrowthBps"],
                      "requiredConversionAtFlatSalesBps": conversion_bps})
-    return {"schema": 1, "basis": "reviewedBaseToTrailingSalesConditional", "usedForValuation": False,
+    output = {"schema": 1, "basis": "reviewedBaseToTrailingSalesConditional", "usedForValuation": False,
             "forecastVerified": False, "terminalMultipleVerified": False, "changesValuation": False,
             "periodEnd": facts["periodEnd"], "recentReceipt": facts["recentReceipt"], "trailingSalesWon": sales, "reviewedBaseWon": base,
             "baseToSalesBps": base * 10000 // sales, "closeWon": result["closeWon"],
             "years": a["valueYears"], "returnBps": a["valueReturnBps"], "rows": rows}
+    if combined := joint.build(output, reported(facts, when), result):
+        output["jointEarningsCashRequirement"] = combined
+    return output

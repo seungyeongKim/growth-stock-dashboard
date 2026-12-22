@@ -122,6 +122,12 @@ class AutoReviewTest(unittest.TestCase):
         self.assertIsNone(proof)
         trend = audit["cashTrend"]
         self.assertFalse(trend["usedForValuation"])
+        g = trend["growthAlignment"]
+        self.assertFalse(g["normalizedFutureCashVerified"])
+        self.assertEqual(g["cashChangeWon"], g["cfoChangeWon"]-g["investmentAndLeaseChangeWon"])
+        self.facts["directPrior"]["salesWon"] += 1
+        self.assertNotIn("growthAlignment", self.build(official_fixture(self.facts, proof=False))[1]["cashTrend"])
+        self.facts["directPrior"]["salesWon"] -= 1
         self.assertEqual(trend["periods"]["recent"]["cashAfterInvestmentAndFinancingLeaseWon"],
                          self.facts["recent"]["cfoWon"] - sum(self.facts["recent"][k] for k in auto.CASH_OUTFLOWS))
         self.facts["directPrior"]["cfoWon"] += 1

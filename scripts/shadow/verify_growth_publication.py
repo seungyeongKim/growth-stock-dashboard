@@ -10,6 +10,7 @@ import growth_entry_timing as timing
 import growth_first_entry as entry
 import growth_first_entry_ledger as ledger
 from growth_review_health import hold_summary
+import growth_joint_requirements as joint
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,6 +39,11 @@ def verify_business_requirement(row):
                     for r in scenario["requiredGrowthAtClose"]]
         if not expected or requirement["rows"] != expected:
             raise ValueError("Business requirement differs from approved inverse values")
+        if (combined := requirement.get("jointEarningsCashRequirement")) is not None:
+            growth = row["thesisReview"]["reportedGrowthDrivers"]
+            if (not isinstance(combined, dict) or
+                    joint.calculate(requirement, growth, combined.get("reviewedComponents")) != combined):
+                raise ValueError("Joint earnings and cash constraint differs from conditional requirements")
     except (KeyError, TypeError, ValueError, ZeroDivisionError):
         raise ValueError("Unverified business requirement") from None
 
@@ -104,6 +110,16 @@ def verify_rows(section, label):
         if not entry.CODE.fullmatch(code) or not isinstance(row, dict) or row.get("status") not in {"held", "calculated"}:
             raise ValueError(f"{label}: invalid company record")
         counts[row["status"]] += 1
+        audits = (((row.get("discovery") or {}).get("automaticReview") or {}),
+                  (((row.get("filingEvidenceLedger") or {}).get("topics") or {}).get("cash") or {}))
+        for audit in audits:
+            trend = audit.get("cashTrend") or {}
+            if (alignment := trend.get("growthAlignment")) is not None:
+                reported = (row.get("thesisReview") or {}).get("reportedGrowthDrivers")
+                # A newer periodic report can legitimately suppress the current
+                # thesis; the dated historical cash comparison is then not current.
+                if reported is not None and joint.observed_cash_alignment(reported, trend) != alignment:
+                    raise ValueError("Unverified growth and cash alignment")
         if row["status"] == "held":
             if (any(k in row for k in ("reviewCeilingWon", "rawReviewCeilingWon", "improvementScenarioWon", "valuationScenarios")) or
                     (row.get("thesisReview") or {}).get("businessPriceRequirement") is not None):

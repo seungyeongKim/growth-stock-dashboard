@@ -376,6 +376,29 @@
         if (![r.multiple, r.requiredTerminalBaseWon, r.requiredTerminalSalesAtSameConversionWon, r.requiredConversionAtFlatSalesBps].every(positive) || !safe(r.requiredAnnualSalesGrowthBps)) continue;
         lines.push(`종료 ${r.multiple}배 가정 · ${req.years}년 뒤 기준이익 ${amount(r.requiredTerminalBaseWon)}: 환산 비율 유지 시 매출 ${amount(r.requiredTerminalSalesAtSameConversionWon)}(연 ${(r.requiredAnnualSalesGrowthBps/100).toFixed(1)}%), 매출 불변 시 기준이익/매출 ${(r.requiredConversionAtFlatSalesBps/100).toFixed(1)}% 필요`);
       }
+      const j = req.jointEarningsCashRequirement, b = j?.reviewedComponents;
+      if (j?.schema === 1 && j.basis === "reviewedOwnerAndStressedCashJointRequirement" && j.usedForValuation === false &&
+          j.forecastVerified === false && j.changesValuation === false && j.sameSalesGrowthVerifiedInFuture === false &&
+          j.recentReceipt === req.recentReceipt && j.periodEnd === req.periodEnd && j.years === req.years &&
+          j.trailingSalesWon === req.trailingSalesWon && b && [b.annualAdjustedOwnerWon, b.trailingAdjustedOwnerWon,
+            b.annualStressedCashWon, b.trailingStressedCashWon].every(positive) &&
+          Math.min(b.annualAdjustedOwnerWon, b.trailingAdjustedOwnerWon, b.annualStressedCashWon, b.trailingStressedCashWon) === req.reviewedBaseWon &&
+          [j.trailingOwnerToSalesBps, j.trailingCashToSalesBps, j.observedYtdSalesGrowthBps].every(safe) &&
+          positive(j.conditionalTerminalSalesWon) && Array.isArray(j.rows)) {
+        const pct = v => (v/100).toFixed(2) + "%";
+        const labels = {annualAdjustedOwnerWon: "최근 연간 조정 주주이익", trailingAdjustedOwnerWon: "최근 12개월 조정 주주이익",
+          annualStressedCashWon: "최근 연간 스트레스 현금", trailingStressedCashWon: "최근 12개월 스트레스 현금"};
+        const limits = (Array.isArray(j.limitingComponents) ? j.limitingComponents : []).filter(k => Object.hasOwn(labels, k)).map(k => labels[k]);
+        lines.push(`가치 산정 제한 요인 · ${limits.join(", ")} · 최근 12개월 조정 주주이익 ${amount(b.trailingAdjustedOwnerWon)}(매출 대비 ${pct(j.trailingOwnerToSalesBps)}), 세금·투자·리스 차감 스트레스 현금 ${amount(b.trailingStressedCashWon)}(매출 대비 ${pct(j.trailingCashToSalesBps)})`);
+        lines.push(`조건부 민감도: 최근 동일 기간 매출 증가율 ${pct(j.observedYtdSalesGrowthBps)}가 ${j.years}년간 유지될 때 종료 매출 ${amount(j.conditionalTerminalSalesWon)} (실제 전망치 아님)`);
+        for (const s of j.rows.slice(0, 2)) {
+          if (!req.rows.some(r => r.multiple === s.multiple && r.requiredTerminalBaseWon === s.requiredTerminalBaseWon) ||
+              ![s.requiredAnnualOwnerGrowthBps, s.requiredAnnualCashGrowthBps, s.requiredOwnerAndCashToSalesAtObservedGrowthBps,
+                s.ownerShortfallAtObservedSalesAndConversionWon, s.cashShortfallAtObservedSalesAndConversionWon].every(safe) ||
+              !positive(s.requiredSalesToCoverBothAtUnchangedTrailingConversionsWon)) continue;
+          lines.push(`종료 ${s.multiple}배 · 조정 주주이익 연 ${pct(s.requiredAnnualOwnerGrowthBps)}, 스트레스 현금 연 ${pct(s.requiredAnnualCashGrowthBps)} 필요. 최근 매출 성장 유지 시 두 금액 모두 매출의 ${pct(s.requiredOwnerAndCashToSalesAtObservedGrowthBps)} 필요 · 현재 각 환산 비율 유지 시 부족액 이익 ${amount(s.ownerShortfallAtObservedSalesAndConversionWon)}, 현금 ${amount(s.cashShortfallAtObservedSalesAndConversionWon)}`);
+        }
+      }
     }
     return lines;
   }
@@ -695,6 +718,22 @@
           trend.state === direction(a.cashAfterInvestmentAndFinancingLeaseWon, b.cashAfterInvestmentAndFinancingLeaseWon) && ["cfoWon", "investmentAndFinancingLeaseWon",
           "cashAfterInvestmentAndFinancingLeaseWon"].every(k => b[k] - a[k] === trend.changesWon?.[k])) {
         lines.push({ text: `${trend.periodEnd} 누적 ${states[trend.state]} · 영업현금 ${amount(b.cfoWon)} · 투자·리스 ${amount(b.investmentAndFinancingLeaseWon)} · 차감 후 ${amount(b.cashAfterInvestmentAndFinancingLeaseWon)} (전년 ${amount(a.cashAfterInvestmentAndFinancingLeaseWon)}) · 정규화 이익·가격 판단 별도`, receipt: b.receipt });
+        const g = trend.growthAlignment, labels = {growthWithCashDeficit: "매출·영업이익 증가에도 투자 후 현금 적자",
+          growthWithLowerResidualCash: "매출·영업이익 증가에도 투자 후 현금 감소",
+          growthWithHigherResidualCash: "매출·영업이익과 투자 후 현금 동반 증가",
+          growthWithUnchangedResidualCash: "매출·영업이익 증가, 투자 후 현금 정체",
+          turnaroundWithCashDeficit: "매출 증가·영업흑자 전환에도 투자 후 현금 적자",
+          turnaroundWithNonNegativeCash: "매출 증가·영업흑자 전환, 투자 후 현금 비음수",
+          notBothGrowingFromPositiveOperating: "매출·양수 영업이익 동반 증가 미충족"};
+        if (g?.schema === 1 && g.basis === "matchedReportedSalesOperatingAndPostInvestmentCash" &&
+            g.usedForValuation === false && g.normalizedFutureCashVerified === false && g.scope === trend.scope &&
+            g.periodEnd === trend.periodEnd && g.priorReceipt === a.receipt && g.recentReceipt === b.receipt &&
+            Object.hasOwn(labels, g.state) && [g.priorCashToSalesBps,g.recentCashToSalesBps,g.cashChangeWon,
+              g.cfoChangeWon,g.investmentAndLeaseChangeWon].every(Number.isSafeInteger) &&
+            g.cashChangeWon === trend.changesWon.cashAfterInvestmentAndFinancingLeaseWon &&
+            g.cfoChangeWon-g.investmentAndLeaseChangeWon === g.cashChangeWon) {
+          lines.push({text: `${labels[g.state]} · 매출 대비 투자 후 현금 ${(g.priorCashToSalesBps/100).toFixed(2)}% → ${(g.recentCashToSalesBps/100).toFixed(2)}% · 영업현금 증감 ${amount(g.cfoChangeWon)}, 투자·리스 증감 ${amount(g.investmentAndLeaseChangeWon)} (보고 실적, 장기 회수·정상 이익 미확인)`, receipt: b.receipt});
+        }
         lines.push({ text: "전년 동기 비교 원문", receipt: a.receipt });
       }
     }

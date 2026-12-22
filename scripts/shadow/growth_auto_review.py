@@ -5,6 +5,8 @@ import re
 import growth_filing_notes as notes
 import growth_note_progress as progress
 import growth_review_prices as prices
+import growth_business_drivers as drivers
+import growth_joint_requirements as joint
 
 
 VERSION = "document-review-v2"
@@ -341,6 +343,8 @@ def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
                            dilution=dilution_ok, events=events_ok)
     audit["comparisonGaps"] = comparison_gaps(facts, docs, quote, audit["checks"])
     if observed_cash := cash_trend(audit):
+        if alignment := joint.observed_cash_alignment(drivers.reported(facts, when), observed_cash):
+            observed_cash["growthAlignment"] = alignment
         audit["cashTrend"] = observed_cash
     reasons.extend(CHECK_CODES[topic] for topic, passed in audit["checks"].items() if not passed)
     if reasons:

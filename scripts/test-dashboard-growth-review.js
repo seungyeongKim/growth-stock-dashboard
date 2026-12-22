@@ -42,6 +42,32 @@ test("growth drivers reconcile operating and owner changes and requirements rema
     businessPriceRequirement: { ...req, forecastVerified: true } }), []);
 });
 
+test("joint earnings and cash requirements do not turn sales growth into a forecast", () => {
+  const receipt = "20261112000058", periodEnd = "2026-09-30";
+  const req = {schema: 1, basis: "reviewedBaseToTrailingSalesConditional", forecastVerified: false, terminalMultipleVerified: false,
+    usedForValuation: false, changesValuation: false, closeWon: 9220, recentReceipt: receipt, periodEnd, years: 3,
+    reviewedBaseWon: 17314125458, trailingSalesWon: 147260239679, baseToSalesBps: 1175,
+    rows: [{multiple: 12, requiredTerminalBaseWon: 65475885299, requiredTerminalSalesAtSameConversionWon: 556886028447,
+      requiredAnnualSalesGrowthBps: 5580, requiredConversionAtFlatSalesBps: 4447}]};
+  const j = {schema: 1, basis: "reviewedOwnerAndStressedCashJointRequirement", usedForValuation: false,
+    forecastVerified: false, changesValuation: false, sameSalesGrowthVerifiedInFuture: false,
+    recentReceipt: receipt, periodEnd, years: 3, trailingSalesWon: req.trailingSalesWon,
+    reviewedComponents: {annualAdjustedOwnerWon: 33420625397, trailingAdjustedOwnerWon: 39126230599,
+      annualStressedCashWon: 25630856061, trailingStressedCashWon: req.reviewedBaseWon},
+    limitingComponents: ["trailingStressedCashWon"], trailingOwnerToSalesBps: 2656, trailingCashToSalesBps: 1175,
+    observedYtdSalesGrowthBps: 4179, conditionalTerminalSalesWon: 419789569618,
+    rows: [{multiple: 12, requiredTerminalBaseWon: 65475885299, requiredAnnualOwnerGrowthBps: 1873,
+      requiredAnnualCashGrowthBps: 5580, requiredOwnerAndCashToSalesAtObservedGrowthBps: 1560,
+      requiredSalesToCoverBothAtUnchangedTrailingConversionsWon: 556886028447,
+      ownerShortfallAtObservedSalesAndConversionWon: 0, cashShortfallAtObservedSalesAndConversionWon: 16119118733}]};
+  const lines = businessGrowthLines({businessPriceRequirement: {...req, jointEarningsCashRequirement: j}});
+  assert.match(lines[2], /제한 요인 · 최근 12개월 스트레스 현금/);
+  assert.match(lines[3], /41.79%.*실제 전망치 아님/);
+  assert.match(lines[4], /18.73%.*55.80%.*현금.*161.19억원/);
+  assert.equal(businessGrowthLines({businessPriceRequirement: {...req, jointEarningsCashRequirement: {...j, forecastVerified: true}}}).length, 2);
+  assert.equal(businessGrowthLines({businessPriceRequirement: {...req, jointEarningsCashRequirement: {...j, recentReceipt: "20261113000000"}}}).length, 2);
+});
+
 test("regular close diagnostics show disputed source values without inventing a price", () => {
   const initial = { status: "regularDailyPricesDisagree", daumOHLC: [14550, 14690, 14340, 14690],
     yahooOHLC: [14550, 14690, 14340, 14550] };
@@ -186,6 +212,13 @@ test("cash interpretation shows investment burden without approving valuation", 
   assert.match(lines[2].text, /법인세 납부 1,000원.*부호 해소/);
   assert.equal(cashEvidenceLines(row({cashTrend: {...trend, usedForValuation: true}})).length, 0);
   assert.equal(cashEvidenceLines(row({cashTrend: {...trend, changesWon: {...trend.changesWon, cfoWon: 201}}})).length, 0);
+  const growth = {schema: 1, basis: "matchedReportedSalesOperatingAndPostInvestmentCash", usedForValuation: false,
+    normalizedFutureCashVerified: false, scope: "CFS", periodEnd: trend.periodEnd, priorReceipt: prior.receipt, recentReceipt: recent.receipt,
+    state: "growthWithCashDeficit", priorCashToSalesBps: 200, recentCashToSalesBps: -300,
+    cashChangeWon: -400, cfoChangeWon: 200, investmentAndLeaseChangeWon: 600};
+  const enriched = {...trend, scope: "CFS", growthAlignment: growth};
+  assert.match(cashEvidenceLines(row({cashTrend: enriched}))[1].text, /매출·영업이익 증가에도 투자 후 현금 적자.*2.00% → -3.00%/);
+  assert.equal(cashEvidenceLines(row({cashTrend: {...enriched, growthAlignment: {...growth, normalizedFutureCashVerified: true}}})).length, 2);
 });
 
 test("priced watch is independent of rank and never labels stale prices current", () => {
