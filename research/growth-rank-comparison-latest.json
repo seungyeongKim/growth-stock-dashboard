@@ -1,7 +1,7 @@
 {
   "mode": "researchOnlyFrozenRankComparison",
-  "scanAt": "2026-12-17T05:16:09+09:00",
-  "auditSha256": "46acb41a59b7d889e26cba7197810fb06b60de7be9cec0af17ed3d5c162f1e25",
+  "scanAt": "2026-12-24T02:52:58+09:00",
+  "auditSha256": "080641fb943bfb1e4eec074ec89f61f5d0c30a32c65f20bf1ac9d52241b95044",
   "executionEnabled": false,
   "shortlistedCount": 59,
   "rankCutoffCount": 76,
@@ -835,5 +835,5 @@
     "status": "notMeasured"
   },
   "scope": "Exact route, board, industry and accounting basis; no reused controls; starting revenue within 3x.",
-  "planSha256": "fb2ae6436ed74b665da5374f3aaf86a29fa2339013f545b4ec586c25813ebb8c"
+  "planSha256": "cd243115a7b0f4d81eb845421a52d6760ab9cf6cd83ac979066525389bd54f7e"
 }
