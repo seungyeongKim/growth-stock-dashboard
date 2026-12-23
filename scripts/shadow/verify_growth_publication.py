@@ -16,6 +16,7 @@ import growth_shareholder_growth as shareholder
 import growth_cash_drivers as cash_drivers
 import growth_asset_efficiency as asset_efficiency
 import growth_customer_exposure as customer_exposure
+import growth_segment_profit as segment_profit
 import growth_value_scenarios as value_scenarios
 
 
@@ -223,6 +224,33 @@ def verify_customer_exposure(row, as_of=None):
         raise ValueError("Unverified customer exposure") from None
 
 
+def verify_segment_profit(row,as_of=None):
+    thesis=row.get("thesisReview") or {}
+    r=thesis.get("segmentProfit");state=thesis.get("segmentProfitStatus")
+    try:
+        if r is None:
+            if state not in (None,"originalEvidencePending","newerPeriodicReportPending"):
+                raise ValueError("Invalid segment evidence state")
+            return
+        c,p=r["current"],r["prior"]
+        if state!="observed" or not segment_profit.valid_report(c) or p is not None and not segment_profit.valid_report(p):
+            raise ValueError("Unverified segment original")
+        if as_of and (c["observedOn"]>as_of or p and p["observedOn"]>as_of):
+            raise ValueError("Future segment original")
+        if reported:=thesis.get("reportedGrowthDrivers"):
+            if (c["receipt"],c["scope"],c["periodEnd"])!=(reported["recentReceipt"],reported["scope"],reported["periodEnd"]) or p and p["receipt"]!=reported["priorReceipt"]:
+                raise ValueError("Unmatched reporting receipts")
+            o=reported["operating"]
+            facts={"recent":{"salesWon":o["currentSalesWon"],"operatingWon":o["currentOperatingWon"]},
+                   "prior":{"salesWon":o["priorSalesWon"],"operatingWon":o["priorOperatingWon"]}}
+            if not asset_efficiency.matches_facts(c,facts,"current","recent") or not asset_efficiency.matches_facts(c,facts,"comparative","prior") or p and not asset_efficiency.matches_facts(p,facts,"current","prior"):
+                raise ValueError("Unmatched corporate income")
+        if type(r["currentOriginalRechecked"]) is not bool or r!=segment_profit.compare(c,p)|{"currentOriginalRechecked":r["currentOriginalRechecked"]}:
+            raise ValueError("Unmatched segment reconciliation")
+    except (KeyError,TypeError,ValueError):
+        raise ValueError("Unverified segment profit") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -235,6 +263,7 @@ def verify_rows(section, label):
         verify_cash_drivers(row,section.get("asOf"))
         verify_asset_efficiency(row,section.get("asOf"))
         verify_customer_exposure(row,section.get("asOf"))
+        verify_segment_profit(row,section.get("asOf"))
         audits = (((row.get("discovery") or {}).get("automaticReview") or {}),
                   (((row.get("filingEvidenceLedger") or {}).get("topics") or {}).get("cash") or {}))
         for audit in audits:
@@ -380,6 +409,7 @@ def verify_watch(feed, previous, warnings):
         verify_cash_drivers({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_asset_efficiency({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_customer_exposure({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
+        verify_segment_profit({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
     return {"tracked": len(records), "states": watch["counts"]}
 
 

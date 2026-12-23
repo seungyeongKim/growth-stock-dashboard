@@ -1,0 +1,1523 @@
+{
+  "asOf": "2026-12-23",
+  "independentSample": false,
+  "usedForValuation": false,
+  "coverage": [
+    {
+      "receipt": "20261116001715",
+      "scope": "CFS",
+      "currentProfitVerified": false,
+      "priorReceipt": null,
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    },
+    {
+      "receipt": "20261112000058",
+      "scope": "OFS",
+      "currentProfitVerified": true,
+      "priorReceipt": "20251113000199",
+      "priorProfitVerified": false,
+      "priorSalesVerified": true
+    },
+    {
+      "receipt": "20261113000134",
+      "scope": "CFS",
+      "currentProfitVerified": true,
+      "priorReceipt": null,
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    },
+    {
+      "receipt": "20261116001343",
+      "scope": "CFS",
+      "currentProfitVerified": false,
+      "priorReceipt": null,
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    },
+    {
+      "receipt": "20261113001605",
+      "scope": "CFS",
+      "currentProfitVerified": true,
+      "priorReceipt": null,
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    },
+    {
+      "receipt": "20261113000516",
+      "scope": "OFS",
+      "currentProfitVerified": false,
+      "priorReceipt": "20251114000749",
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    },
+    {
+      "receipt": "20261113001686",
+      "scope": "CFS",
+      "currentProfitVerified": false,
+      "priorReceipt": "20251114000932",
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    },
+    {
+      "receipt": "20261116001322",
+      "scope": "CFS",
+      "currentProfitVerified": false,
+      "priorReceipt": "20251121000329",
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    },
+    {
+      "receipt": "20261113000882",
+      "scope": "CFS",
+      "currentProfitVerified": false,
+      "priorReceipt": "20251113000448",
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    },
+    {
+      "receipt": "20261116001659",
+      "scope": "CFS",
+      "currentProfitVerified": true,
+      "priorReceipt": null,
+      "priorProfitVerified": false,
+      "priorSalesVerified": false
+    }
+  ],
+  "historicalCases": [
+    {
+      "code": "067160",
+      "case": "soop",
+      "year": 2019,
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20191113000456",
+      "exitReceipt": "20241114001271",
+      "base": null,
+      "exit": null
+    },
+    {
+      "code": "201490",
+      "case": "me2on",
+      "year": 2019,
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20191114002336",
+      "exitReceipt": "20241114002937",
+      "base": {
+        "schema": 1,
+        "basis": "asFiledBusinessSegmentProfit",
+        "usedForValuation": false,
+        "organicGrowthVerified": false,
+        "forecastVerified": false,
+        "segmentProfitRecurringVerified": false,
+        "current": {
+          "receipt": "20191114002336",
+          "scope": "CFS",
+          "periodEnd": "2019-09-30",
+          "observedOn": "2026-12-23",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20191114002336",
+          "documentSha256": "12a92b8a210e559f52e85f04ec46e47c93b87314c4f84044b6d48f85070ed339",
+          "income": {
+            "unitWon": 1,
+            "rows": {
+              "sales": {
+                "block": 644,
+                "label": "\ub9e4\ucd9c\uc561",
+                "current": 85255409268,
+                "comparative": 73248155767
+              },
+              "operating": {
+                "block": 648,
+                "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+                "current": 29424996619,
+                "comparative": 23170399991
+              }
+            }
+          },
+          "periods": {
+            "current": {
+              "context": {
+                "region": "notes",
+                "contextBlock": 1566,
+                "contextText": "&cr;(2)\uc5f0\uacb0\uc2e4\uccb4\uc758\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc758\ubcf4\uace0\ubd80\ubb38\uc5d0\ub300\ud55c\uc815\ubcf4\ub294\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.&cr;",
+                "periodBlock": 1567,
+                "periodPrinted": [
+                  "\uac00.\uc81c10(\ub2f9)3\ubd84\uae30"
+                ],
+                "period": "current",
+                "unitBlock": 1568,
+                "unitPrinted": "(\ub2e8\uc704:\ucc9c\uc6d0)",
+                "unitWon": 1000
+              },
+              "headers": [
+                {
+                  "block": 1569,
+                  "cells": [
+                    "\uc9c0\uc5ed",
+                    "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+                    "\uad11\uace0\ub300\ud589",
+                    "\ub0b4\ubd80\uac70\ub798",
+                    "\ud569\uacc4"
+                  ]
+                }
+              ],
+              "salesRow": {
+                "block": 1570,
+                "cells": [
+                  "\ub9e4\ucd9c\uc561",
+                  "88,768,685",
+                  "3,518,986",
+                  "(7,032,262)",
+                  "85,255,409"
+                ]
+              },
+              "operatingRow": {
+                "block": 1575,
+                "cells": [
+                  "\uc601\uc5c5\uc774\uc775",
+                  "29,721,580",
+                  "(296,583)",
+                  "-",
+                  "29,424,997"
+                ]
+              },
+              "externalRow": {
+                "block": 1572,
+                "cells": [
+                  "\uc678\ubd80\uace0\uac1d\uc73c\ub85c\ubd80\ud130\uc758\ub9e4\ucd9c",
+                  "81,736,423",
+                  "3,518,986",
+                  "-",
+                  "85,255,409"
+                ]
+              }
+            },
+            "comparative": {
+              "context": {
+                "region": "notes",
+                "contextBlock": 1566,
+                "contextText": "&cr;(2)\uc5f0\uacb0\uc2e4\uccb4\uc758\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc758\ubcf4\uace0\ubd80\ubb38\uc5d0\ub300\ud55c\uc815\ubcf4\ub294\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.&cr;",
+                "periodBlock": 1576,
+                "periodPrinted": [
+                  "&cr;\ub098.\uc81c9(\uc804)3\ubd84\uae30"
+                ],
+                "period": "comparative",
+                "unitBlock": 1577,
+                "unitPrinted": "(\ub2e8\uc704:\ucc9c\uc6d0)",
+                "unitWon": 1000
+              },
+              "headers": [
+                {
+                  "block": 1578,
+                  "cells": [
+                    "\uc9c0\uc5ed",
+                    "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+                    "\uad11\uace0\ub300\ud589",
+                    "\ub0b4\ubd80\uac70\ub798",
+                    "\ud569\uacc4"
+                  ]
+                }
+              ],
+              "salesRow": {
+                "block": 1579,
+                "cells": [
+                  "\ub9e4\ucd9c\uc561",
+                  "77,764,699",
+                  "2,185,529",
+                  "(6,702,072)",
+                  "73,248,156"
+                ]
+              },
+              "operatingRow": {
+                "block": 1584,
+                "cells": [
+                  "\uc601\uc5c5\uc774\uc775",
+                  "23,435,423",
+                  "(265,023)",
+                  "-",
+                  "23,170,400"
+                ]
+              },
+              "externalRow": {
+                "block": 1581,
+                "cells": [
+                  "\uc678\ubd80\uace0\uac1d\uc73c\ub85c\ubd80\ud130\uc758\ub9e4\ucd9c",
+                  "71,062,627",
+                  "2,185,529",
+                  "-",
+                  "73,248,156"
+                ]
+              }
+            }
+          },
+          "noteLayout": "flat"
+        },
+        "prior": {
+          "receipt": "20181114001696",
+          "scope": "CFS",
+          "periodEnd": "2018-09-30",
+          "observedOn": "2026-12-23",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181114001696",
+          "documentSha256": "f3bc8ccc86f3eb778082a5c5fd57ea5daa28b611510ae8b1184d8279c5f43b81",
+          "income": {
+            "unitWon": 1,
+            "rows": {
+              "sales": {
+                "block": 635,
+                "label": "\ub9e4\ucd9c\uc561",
+                "current": 73248155767,
+                "comparative": 16481890033
+              },
+              "operating": {
+                "block": 639,
+                "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+                "current": 23170399991,
+                "comparative": 1713532850
+              }
+            }
+          },
+          "periods": {
+            "current": {
+              "context": {
+                "region": "notes",
+                "contextBlock": 1549,
+                "contextText": "&cr;(2)\uc5f0\uacb0\uc2e4\uccb4\uc758\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc758\ubcf4\uace0\ubd80\ubb38\uc5d0\ub300\ud55c\uc815\ubcf4\ub294\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.&cr;",
+                "periodBlock": 1550,
+                "periodPrinted": [
+                  "\uac00.\uc81c9(\ub2f9)3\ubd84\uae30"
+                ],
+                "period": "current",
+                "unitBlock": 1551,
+                "unitPrinted": "(\ub2e8\uc704:\ucc9c\uc6d0)",
+                "unitWon": 1000
+              },
+              "headers": [
+                {
+                  "block": 1552,
+                  "cells": [
+                    "\uc9c0\uc5ed",
+                    "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+                    "\uad11\uace0\ub300\ud589",
+                    "\ub0b4\ubd80\uac70\ub798",
+                    "\ud569\uacc4"
+                  ]
+                }
+              ],
+              "salesRow": {
+                "block": 1553,
+                "cells": [
+                  "\ub9e4\ucd9c\uc561",
+                  "77,764,699",
+                  "2,185,529",
+                  "(6,702,072)",
+                  "73,248,156"
+                ]
+              },
+              "operatingRow": {
+                "block": 1558,
+                "cells": [
+                  "\uc601\uc5c5\uc774\uc775",
+                  "23,435,423",
+                  "(265,023)",
+                  "-",
+                  "23,170,400"
+                ]
+              },
+              "externalRow": {
+                "block": 1555,
+                "cells": [
+                  "\uc678\ubd80\uace0\uac1d\uc73c\ub85c\ubd80\ud130\uc758\ub9e4\ucd9c",
+                  "71,062,627",
+                  "2,185,529",
+                  "-",
+                  "73,248,156"
+                ]
+              }
+            }
+          },
+          "noteLayout": "flat"
+        },
+        "currentPeriod": {
+          "basis": "reportedSegmentRevenueBeforeReconciliation",
+          "layout": "simple",
+          "unitWon": 1000,
+          "segments": [
+            {
+              "label": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+              "salesWon": 88768685000,
+              "externalSalesWon": 81736423000,
+              "operatingWon": 29721580000,
+              "operatingMarginBps": 3348
+            },
+            {
+              "label": "\uad11\uace0\ub300\ud589",
+              "salesWon": 3518986000,
+              "externalSalesWon": 3518986000,
+              "operatingWon": -296583000,
+              "operatingMarginBps": -843
+            }
+          ],
+          "financialSalesWon": 85255409268,
+          "reportedSalesTotalWon": 85255409000,
+          "reportedSalesAdjustmentWon": -7032262000,
+          "salesRoundingResidualWon": 268,
+          "operatingProof": "matched",
+          "financialOperatingWon": 29424996619,
+          "reportedOperatingTotalWon": 29424997000,
+          "reportedOperatingAdjustmentWon": null,
+          "operatingRoundingResidualWon": -381,
+          "positiveSegmentOperatingWon": 29721580000,
+          "lossSegmentOperatingWon": 296583000,
+          "largestPositiveSegment": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+          "largestPositiveProfitShareBps": 10000,
+          "lossOffsetOfPositiveProfitBps": 100
+        },
+        "comparativePeriod": {
+          "basis": "reportedSegmentRevenueBeforeReconciliation",
+          "layout": "simple",
+          "unitWon": 1000,
+          "segments": [
+            {
+              "label": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+              "salesWon": 77764699000,
+              "externalSalesWon": 71062627000,
+              "operatingWon": 23435423000,
+              "operatingMarginBps": 3014
+            },
+            {
+              "label": "\uad11\uace0\ub300\ud589",
+              "salesWon": 2185529000,
+              "externalSalesWon": 2185529000,
+              "operatingWon": -265023000,
+              "operatingMarginBps": -1213
+            }
+          ],
+          "financialSalesWon": 73248155767,
+          "reportedSalesTotalWon": 73248156000,
+          "reportedSalesAdjustmentWon": -6702072000,
+          "salesRoundingResidualWon": -233,
+          "operatingProof": "matched",
+          "financialOperatingWon": 23170399991,
+          "reportedOperatingTotalWon": 23170400000,
+          "reportedOperatingAdjustmentWon": null,
+          "operatingRoundingResidualWon": -9,
+          "positiveSegmentOperatingWon": 23435423000,
+          "lossSegmentOperatingWon": 265023000,
+          "largestPositiveSegment": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+          "largestPositiveProfitShareBps": 10000,
+          "lossOffsetOfPositiveProfitBps": 113
+        },
+        "directPriorPeriod": {
+          "basis": "reportedSegmentRevenueBeforeReconciliation",
+          "layout": "simple",
+          "unitWon": 1000,
+          "segments": [
+            {
+              "label": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+              "salesWon": 77764699000,
+              "externalSalesWon": 71062627000,
+              "operatingWon": 23435423000,
+              "operatingMarginBps": 3014
+            },
+            {
+              "label": "\uad11\uace0\ub300\ud589",
+              "salesWon": 2185529000,
+              "externalSalesWon": 2185529000,
+              "operatingWon": -265023000,
+              "operatingMarginBps": -1213
+            }
+          ],
+          "financialSalesWon": 73248155767,
+          "reportedSalesTotalWon": 73248156000,
+          "reportedSalesAdjustmentWon": -6702072000,
+          "salesRoundingResidualWon": -233,
+          "operatingProof": "matched",
+          "financialOperatingWon": 23170399991,
+          "reportedOperatingTotalWon": 23170400000,
+          "reportedOperatingAdjustmentWon": null,
+          "operatingRoundingResidualWon": -9,
+          "positiveSegmentOperatingWon": 23435423000,
+          "lossSegmentOperatingWon": 265023000,
+          "largestPositiveSegment": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+          "largestPositiveProfitShareBps": 10000,
+          "lossOffsetOfPositiveProfitBps": 113
+        },
+        "comparisonState": "directMatched",
+        "operatingChangeBridge": {
+          "operatingChangeWon": 6254596628,
+          "segments": [
+            {
+              "label": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+              "salesChangeWon": 11003986000,
+              "operatingChangeWon": 6286157000,
+              "marginChangeBps": 334
+            },
+            {
+              "label": "\uad11\uace0\ub300\ud589",
+              "salesChangeWon": 1333457000,
+              "operatingChangeWon": -31560000,
+              "marginChangeBps": 370
+            }
+          ],
+          "reconciliationAndRoundingResidualWon": -372,
+          "priorLargestSalesSegment": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5"
+        },
+        "followupChecks": [
+          "verifyPrimaryProfitDurability",
+          "verifyLossSegmentRecovery",
+          "companyProfitGrowthMasksSegmentDecline"
+        ]
+      },
+      "exit": {
+        "schema": 1,
+        "basis": "asFiledBusinessSegmentProfit",
+        "usedForValuation": false,
+        "organicGrowthVerified": false,
+        "forecastVerified": false,
+        "segmentProfitRecurringVerified": false,
+        "current": {
+          "receipt": "20241114002937",
+          "scope": "CFS",
+          "periodEnd": "2024-09-30",
+          "observedOn": "2026-12-23",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002937",
+          "documentSha256": "be84c4cb9a4ec64c109538211759fa7f7bf693effcc69d9b136f0b9fca2a66da",
+          "income": {
+            "unitWon": 1,
+            "rows": {
+              "sales": {
+                "block": 774,
+                "label": "\ub9e4\ucd9c\uc561",
+                "current": 72129705254,
+                "comparative": 81311256240
+              },
+              "operating": {
+                "block": 778,
+                "label": "\uc601\uc5c5\uc774\uc775",
+                "current": 11376557659,
+                "comparative": 18766931867
+              }
+            }
+          },
+          "periods": {
+            "current": {
+              "context": {
+                "region": "notes",
+                "contextBlock": 1669,
+                "contextText": "(2)\uc5f0\uacb0\uc2e4\uccb4\uc758\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc758\ubcf4\uace0\ubd80\ubb38\uc5d0\ub300\ud55c\uc815\ubcf4\ub294\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+                "periodBlock": 1670,
+                "periodPrinted": [
+                  "\uac00.\uc81c15(\ub2f9)3\ubd84\uae30"
+                ],
+                "period": "current",
+                "unitBlock": 1671,
+                "unitPrinted": "(\ub2e8\uc704:\ucc9c\uc6d0)",
+                "unitWon": 1000
+              },
+              "headers": [
+                {
+                  "block": 1672,
+                  "cells": [
+                    "\uc9c0\uc5ed",
+                    "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+                    "\ucf58\ud150\uce20\uc218\uc775/\uae30\ud0c0",
+                    "\ub0b4\ubd80\uac70\ub798",
+                    "\ud569\uacc4"
+                  ]
+                }
+              ],
+              "salesRow": {
+                "block": 1673,
+                "cells": [
+                  "\ub9e4\ucd9c\uc561",
+                  "60,648,619",
+                  "15,414,393",
+                  "(3,933,307)",
+                  "72,129,705"
+                ]
+              },
+              "operatingRow": {
+                "block": 1678,
+                "cells": [
+                  "\uc601\uc5c5\uc774\uc775",
+                  "11,418,319",
+                  "(41,761)",
+                  "-",
+                  "11,376,558"
+                ]
+              },
+              "externalRow": {
+                "block": 1675,
+                "cells": [
+                  "\uc678\ubd80\uace0\uac1d\uc73c\ub85c\ubd80\ud130\uc758\ub9e4\ucd9c",
+                  "56,715,312",
+                  "15,414,393",
+                  "-",
+                  "72,129,705"
+                ]
+              }
+            }
+          },
+          "noteLayout": "flat"
+        },
+        "prior": null,
+        "currentPeriod": {
+          "basis": "reportedSegmentRevenueBeforeReconciliation",
+          "layout": "simple",
+          "unitWon": 1000,
+          "segments": [
+            {
+              "label": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+              "salesWon": 60648619000,
+              "externalSalesWon": 56715312000,
+              "operatingWon": 11418319000,
+              "operatingMarginBps": 1883
+            },
+            {
+              "label": "\ucf58\ud150\uce20\uc218\uc775/\uae30\ud0c0",
+              "salesWon": 15414393000,
+              "externalSalesWon": 15414393000,
+              "operatingWon": -41761000,
+              "operatingMarginBps": -27
+            }
+          ],
+          "financialSalesWon": 72129705254,
+          "reportedSalesTotalWon": 72129705000,
+          "reportedSalesAdjustmentWon": -3933307000,
+          "salesRoundingResidualWon": 254,
+          "operatingProof": "matched",
+          "financialOperatingWon": 11376557659,
+          "reportedOperatingTotalWon": 11376558000,
+          "reportedOperatingAdjustmentWon": null,
+          "operatingRoundingResidualWon": -341,
+          "positiveSegmentOperatingWon": 11418319000,
+          "lossSegmentOperatingWon": 41761000,
+          "largestPositiveSegment": "\uc18c\ud504\ud2b8\uc6e8\uc5b4\uac1c\ubc1c/\uc720\ud1b5",
+          "largestPositiveProfitShareBps": 10000,
+          "lossOffsetOfPositiveProfitBps": 37
+        },
+        "comparativePeriod": null,
+        "directPriorPeriod": null,
+        "comparisonState": "priorOriginalPending",
+        "followupChecks": [
+          "verifyPrimaryProfitDurability",
+          "verifyLossSegmentRecovery",
+          "reconcileDirectPriorSegmentProfit"
+        ]
+      }
+    },
+    {
+      "code": "212560",
+      "case": "neooto",
+      "year": 2021,
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20211112001142",
+      "exitReceipt": "20261113000537",
+      "base": null,
+      "exit": null
+    },
+    {
+      "code": "051490",
+      "case": "nara",
+      "year": 2021,
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20211115001222",
+      "exitReceipt": "20261113000859",
+      "base": {
+        "schema": 1,
+        "basis": "asFiledBusinessSegmentProfit",
+        "usedForValuation": false,
+        "organicGrowthVerified": false,
+        "forecastVerified": false,
+        "segmentProfitRecurringVerified": false,
+        "current": {
+          "receipt": "20211115001222",
+          "scope": "CFS",
+          "periodEnd": "2021-09-30",
+          "observedOn": "2026-12-23",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211115001222",
+          "documentSha256": "e0705e8b69177bef64d81fc32b52da35a6547b70a00ce32b66250541d17bb313",
+          "income": {
+            "unitWon": 1,
+            "rows": {
+              "sales": {
+                "block": 631,
+                "label": "\uc218\uc775(\ub9e4\ucd9c\uc561)(\uc8fc5)",
+                "current": 140003247695,
+                "comparative": 119425454922
+              },
+              "operating": {
+                "block": 635,
+                "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)(\uc8fc5)",
+                "current": 3853517859,
+                "comparative": 1612317386
+              }
+            }
+          },
+          "periods": {
+            "current": {
+              "context": {
+                "region": "notes",
+                "contextBlock": 823,
+                "contextText": "&cr;(2)\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ubd80\ubb38\ub2f9\uae30\uc190\uc775\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+                "periodBlock": 825,
+                "periodPrinted": [
+                  "\uad6c\ubd84",
+                  "\ub2f9\ubd84\uae30",
+                  "\uc804\ubd84\uae30"
+                ],
+                "period": "both",
+                "unitBlock": 824,
+                "unitPrinted": "(\ub2e8\uc704:\ucc9c\uc6d0)",
+                "unitWon": 1000
+              },
+              "headers": [
+                {
+                  "block": 824,
+                  "cells": [
+                    "(\ub2e8\uc704:\ucc9c\uc6d0)"
+                  ]
+                },
+                {
+                  "block": 825,
+                  "cells": [
+                    "\uad6c\ubd84",
+                    "\ub2f9\ubd84\uae30",
+                    "\uc804\ubd84\uae30"
+                  ]
+                },
+                {
+                  "block": 826,
+                  "cells": [
+                    "\uae08\ud615\uc0ac\uc5c5\ubd80",
+                    "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+                    "\uc5f0\uacb0\uc870\uc815",
+                    "\ud569\uacc4",
+                    "\uae08\ud615\uc0ac\uc5c5\ubd80",
+                    "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+                    "\uc5f0\uacb0\uc870\uc815",
+                    "\ud569\uacc4"
+                  ]
+                }
+              ],
+              "salesRow": {
+                "block": 827,
+                "cells": [
+                  "\ucd1d\ub9e4\ucd9c\uc561",
+                  "64,706,116",
+                  "82,398,791",
+                  "(7,101,659)",
+                  "140,003,248",
+                  "58,011,191",
+                  "69,362,506",
+                  "(7,948,242)",
+                  "119,425,455"
+                ]
+              },
+              "operatingRow": {
+                "block": 830,
+                "cells": [
+                  "\uc601\uc5c5\uc774\uc775(*2)",
+                  "1,428,424",
+                  "2,236,327",
+                  "188,767",
+                  "3,853,518",
+                  "238,493",
+                  "1,427,037",
+                  "(53,212)",
+                  "1,612,317"
+                ]
+              },
+              "externalRow": {
+                "block": 828,
+                "cells": [
+                  "\uc678\ubd80\ub9e4\ucd9c\uc561",
+                  "57,604,457",
+                  "82,398,791",
+                  "-",
+                  "140,003,248",
+                  "50,062,949",
+                  "69,362,506",
+                  "-",
+                  "119,425,455"
+                ]
+              }
+            },
+            "comparative": {
+              "context": {
+                "region": "notes",
+                "contextBlock": 823,
+                "contextText": "&cr;(2)\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ubd80\ubb38\ub2f9\uae30\uc190\uc775\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+                "periodBlock": 825,
+                "periodPrinted": [
+                  "\uad6c\ubd84",
+                  "\ub2f9\ubd84\uae30",
+                  "\uc804\ubd84\uae30"
+                ],
+                "period": "both",
+                "unitBlock": 824,
+                "unitPrinted": "(\ub2e8\uc704:\ucc9c\uc6d0)",
+                "unitWon": 1000
+              },
+              "headers": [
+                {
+                  "block": 824,
+                  "cells": [
+                    "(\ub2e8\uc704:\ucc9c\uc6d0)"
+                  ]
+                },
+                {
+                  "block": 825,
+                  "cells": [
+                    "\uad6c\ubd84",
+                    "\ub2f9\ubd84\uae30",
+                    "\uc804\ubd84\uae30"
+                  ]
+                },
+                {
+                  "block": 826,
+                  "cells": [
+                    "\uae08\ud615\uc0ac\uc5c5\ubd80",
+                    "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+                    "\uc5f0\uacb0\uc870\uc815",
+                    "\ud569\uacc4",
+                    "\uae08\ud615\uc0ac\uc5c5\ubd80",
+                    "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+                    "\uc5f0\uacb0\uc870\uc815",
+                    "\ud569\uacc4"
+                  ]
+                }
+              ],
+              "salesRow": {
+                "block": 827,
+                "cells": [
+                  "\ucd1d\ub9e4\ucd9c\uc561",
+                  "64,706,116",
+                  "82,398,791",
+                  "(7,101,659)",
+                  "140,003,248",
+                  "58,011,191",
+                  "69,362,506",
+                  "(7,948,242)",
+                  "119,425,455"
+                ]
+              },
+              "operatingRow": {
+                "block": 830,
+                "cells": [
+                  "\uc601\uc5c5\uc774\uc775(*2)",
+                  "1,428,424",
+                  "2,236,327",
+                  "188,767",
+                  "3,853,518",
+                  "238,493",
+                  "1,427,037",
+                  "(53,212)",
+                  "1,612,317"
+                ]
+              },
+              "externalRow": {
+                "block": 828,
+                "cells": [
+                  "\uc678\ubd80\ub9e4\ucd9c\uc561",
+                  "57,604,457",
+                  "82,398,791",
+                  "-",
+                  "140,003,248",
+                  "50,062,949",
+                  "69,362,506",
+                  "-",
+                  "119,425,455"
+                ]
+              }
+            }
+          },
+          "noteLayout": "flat"
+        },
+        "prior": null,
+        "currentPeriod": {
+          "basis": "reportedSegmentRevenueBeforeReconciliation",
+          "layout": "simple",
+          "unitWon": 1000,
+          "segments": [
+            {
+              "label": "\uae08\ud615\uc0ac\uc5c5\ubd80",
+              "salesWon": 64706116000,
+              "externalSalesWon": 57604457000,
+              "operatingWon": 1428424000,
+              "operatingMarginBps": 221
+            },
+            {
+              "label": "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+              "salesWon": 82398791000,
+              "externalSalesWon": 82398791000,
+              "operatingWon": 2236327000,
+              "operatingMarginBps": 271
+            }
+          ],
+          "financialSalesWon": 140003247695,
+          "reportedSalesTotalWon": 140003248000,
+          "reportedSalesAdjustmentWon": -7101659000,
+          "salesRoundingResidualWon": -305,
+          "operatingProof": "matched",
+          "financialOperatingWon": 3853517859,
+          "reportedOperatingTotalWon": 3853518000,
+          "reportedOperatingAdjustmentWon": 188767000,
+          "operatingRoundingResidualWon": -141,
+          "positiveSegmentOperatingWon": 3664751000,
+          "lossSegmentOperatingWon": 0,
+          "largestPositiveSegment": "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+          "largestPositiveProfitShareBps": 6102,
+          "lossOffsetOfPositiveProfitBps": 0
+        },
+        "comparativePeriod": {
+          "basis": "reportedSegmentRevenueBeforeReconciliation",
+          "layout": "simple",
+          "unitWon": 1000,
+          "segments": [
+            {
+              "label": "\uae08\ud615\uc0ac\uc5c5\ubd80",
+              "salesWon": 58011191000,
+              "externalSalesWon": 50062949000,
+              "operatingWon": 238493000,
+              "operatingMarginBps": 41
+            },
+            {
+              "label": "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+              "salesWon": 69362506000,
+              "externalSalesWon": 69362506000,
+              "operatingWon": 1427037000,
+              "operatingMarginBps": 206
+            }
+          ],
+          "financialSalesWon": 119425454922,
+          "reportedSalesTotalWon": 119425455000,
+          "reportedSalesAdjustmentWon": -7948242000,
+          "salesRoundingResidualWon": -78,
+          "operatingProof": "matched",
+          "financialOperatingWon": 1612317386,
+          "reportedOperatingTotalWon": 1612317000,
+          "reportedOperatingAdjustmentWon": -53212000,
+          "operatingRoundingResidualWon": 386,
+          "positiveSegmentOperatingWon": 1665530000,
+          "lossSegmentOperatingWon": 0,
+          "largestPositiveSegment": "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+          "largestPositiveProfitShareBps": 8568,
+          "lossOffsetOfPositiveProfitBps": 0
+        },
+        "directPriorPeriod": null,
+        "comparisonState": "priorOriginalPending",
+        "operatingChangeBridge": {
+          "operatingChangeWon": 2241200473,
+          "segments": [
+            {
+              "label": "\uae08\ud615\uc0ac\uc5c5\ubd80",
+              "salesChangeWon": 6694925000,
+              "operatingChangeWon": 1189931000,
+              "marginChangeBps": 180
+            },
+            {
+              "label": "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+              "salesChangeWon": 13036285000,
+              "operatingChangeWon": 809290000,
+              "marginChangeBps": 65
+            }
+          ],
+          "reconciliationAndRoundingResidualWon": 241979473,
+          "priorLargestSalesSegment": "\ubd80\ud488\uc0ac\uc5c5\ubd80"
+        },
+        "followupChecks": [
+          "reconcileDirectPriorSegmentProfit"
+        ]
+      },
+      "exit": {
+        "schema": 1,
+        "basis": "asFiledBusinessSegmentProfit",
+        "usedForValuation": false,
+        "organicGrowthVerified": false,
+        "forecastVerified": false,
+        "segmentProfitRecurringVerified": false,
+        "current": {
+          "receipt": "20261113000859",
+          "scope": "CFS",
+          "periodEnd": "2026-09-30",
+          "observedOn": "2026-12-23",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000859",
+          "documentSha256": "f3540012e6d72e5da4bc33901cf51ae3d44cac794db01121304471bab0595965",
+          "income": {
+            "unitWon": 1,
+            "rows": {
+              "sales": {
+                "block": 655,
+                "label": "\uc218\uc775(\uc8fc5,31)",
+                "current": 144892300111,
+                "comparative": 139528897798
+              },
+              "operating": {
+                "block": 659,
+                "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)(\uc8fc5)",
+                "current": 2358314718,
+                "comparative": 3529605896
+              }
+            }
+          },
+          "periods": {
+            "current": {
+              "context": {
+                "region": "notes",
+                "contextBlock": 886,
+                "contextText": "*\ub2f9\ubd84\uae30\ubc0f\uc804\ubd84\uae30\uc911\uc5f0\uacb0\ud68c\uc0ac\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uc678\ubd80\uace0\uac1d\uc740\uc5c6\uc2b5\ub2c8\ub2e4.(2)\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ubd80\ubb38\ub2f9\uae30\uc190\uc775\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.(\ub2f9\ubd84\uae30)",
+                "periodBlock": 886,
+                "periodPrinted": [
+                  "*\ub2f9\ubd84\uae30\ubc0f\uc804\ubd84\uae30\uc911\uc5f0\uacb0\ud68c\uc0ac\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uc678\ubd80\uace0\uac1d\uc740\uc5c6\uc2b5\ub2c8\ub2e4.(2)\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ubd80\ubb38\ub2f9\uae30\uc190\uc775\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.(\ub2f9\ubd84\uae30)"
+                ],
+                "period": "current",
+                "unitBlock": 887,
+                "unitPrinted": "(\ub2e8\uc704:\ucc9c\uc6d0)",
+                "unitWon": 1000
+              },
+              "headers": [
+                {
+                  "block": 887,
+                  "cells": [
+                    "(\ub2e8\uc704:\ucc9c\uc6d0)"
+                  ]
+                },
+                {
+                  "block": 888,
+                  "cells": [
+                    "\uad6c\ubd84",
+                    "\ub2f9\ubd84\uae30"
+                  ]
+                },
+                {
+                  "block": 889,
+                  "cells": [
+                    "\uae08\ud615\uc0ac\uc5c5\ubd80",
+                    "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+                    "\uc804\uae30\ucc28\ubc30\ud130\ub9ac",
+                    "\uc5f0\uacb0\uc870\uc815",
+                    "\ud569\uacc4"
+                  ]
+                }
+              ],
+              "salesRow": {
+                "block": 890,
+                "cells": [
+                  "\ucd1d\ub9e4\ucd9c\uc561",
+                  "58,750,191",
+                  "18,976,231",
+                  "83,075,689",
+                  "(15,909,811)",
+                  "144,892,300"
+                ]
+              },
+              "operatingRow": {
+                "block": 893,
+                "cells": [
+                  "\uc601\uc5c5\uc774\uc775(*2)",
+                  "4,377,355",
+                  "(280,960)",
+                  "(1,458,601)",
+                  "(279,479)",
+                  "2,358,315"
+                ]
+              },
+              "externalRow": {
+                "block": 891,
+                "cells": [
+                  "\uc678\ubd80\ub9e4\ucd9c\uc561",
+                  "42,840,380",
+                  "18,976,231",
+                  "83,075,689",
+                  "0",
+                  "144,892,300"
+                ]
+              }
+            },
+            "comparative": {
+              "context": {
+                "region": "notes",
+                "contextBlock": 898,
+                "contextText": "(*1)\ubd80\ubb38\uac04\ub9e4\ucd9c\uac70\ub798\ub294\ub3c5\ub9bd\ub41c\ub2f9\uc0ac\uc790\uac04\uc758\uac70\ub798\uc870\uac74\uc5d0\ub530\ub77c\uc774\ub8e8\uc5b4\uc84c\uc2b5\ub2c8\ub2e4.(*2)\uc5f0\uacb0\ud68c\uc0ac\uc758\uacbd\uc601\uc9c4\uc740\uc601\uc5c5\uc774\uc775\uc5d0\uadfc\uac70\ud558\uc5ec\uc601\uc5c5\ubd80\ubb38\uc758\uc131\uacfc\ub97c\ud3c9\uac00\ud558\uace0\uc788\uc2b5\ub2c8\ub2e4.",
+                "periodBlock": 899,
+                "periodPrinted": [
+                  "(\uc804\ubd84\uae30)"
+                ],
+                "period": "comparative",
+                "unitBlock": 900,
+                "unitPrinted": "(\ub2e8\uc704:\ucc9c\uc6d0)",
+                "unitWon": 1000
+              },
+              "headers": [
+                {
+                  "block": 900,
+                  "cells": [
+                    "(\ub2e8\uc704:\ucc9c\uc6d0)"
+                  ]
+                },
+                {
+                  "block": 901,
+                  "cells": [
+                    "\uad6c\ubd84",
+                    "\uc804\ubd84\uae30"
+                  ]
+                },
+                {
+                  "block": 902,
+                  "cells": [
+                    "\uae08\ud615\uc0ac\uc5c5\ubd80",
+                    "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+                    "\uc804\uae30\ucc28\ubc30\ud130\ub9ac",
+                    "\uc5f0\uacb0\uc870\uc815",
+                    "\ud569\uacc4"
+                  ]
+                }
+              ],
+              "salesRow": {
+                "block": 903,
+                "cells": [
+                  "\ucd1d\ub9e4\ucd9c\uc561",
+                  "77,931,371",
+                  "21,035,491",
+                  "48,072,146",
+                  "(7,510,110)",
+                  "139,528,898"
+                ]
+              },
+              "operatingRow": {
+                "block": 906,
+                "cells": [
+                  "\uc601\uc5c5\uc774\uc775(*2)",
+                  "6,911,240",
+                  "348,991",
+                  "(3,366,812)",
+                  "(363,813)",
+                  "3,529,606"
+                ]
+              },
+              "externalRow": {
+                "block": 904,
+                "cells": [
+                  "\uc678\ubd80\ub9e4\ucd9c\uc561",
+                  "70,421,261",
+                  "21,035,491",
+                  "48,072,146",
+                  "0",
+                  "139,528,898"
+                ]
+              }
+            }
+          },
+          "noteLayout": "flat"
+        },
+        "prior": null,
+        "currentPeriod": {
+          "basis": "reportedSegmentRevenueBeforeReconciliation",
+          "layout": "simple",
+          "unitWon": 1000,
+          "segments": [
+            {
+              "label": "\uae08\ud615\uc0ac\uc5c5\ubd80",
+              "salesWon": 58750191000,
+              "externalSalesWon": 42840380000,
+              "operatingWon": 4377355000,
+              "operatingMarginBps": 745
+            },
+            {
+              "label": "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+              "salesWon": 18976231000,
+              "externalSalesWon": 18976231000,
+              "operatingWon": -280960000,
+              "operatingMarginBps": -148
+            },
+            {
+              "label": "\uc804\uae30\ucc28\ubc30\ud130\ub9ac",
+              "salesWon": 83075689000,
+              "externalSalesWon": 83075689000,
+              "operatingWon": -1458601000,
+              "operatingMarginBps": -176
+            }
+          ],
+          "financialSalesWon": 144892300111,
+          "reportedSalesTotalWon": 144892300000,
+          "reportedSalesAdjustmentWon": -15909811000,
+          "salesRoundingResidualWon": 111,
+          "operatingProof": "matched",
+          "financialOperatingWon": 2358314718,
+          "reportedOperatingTotalWon": 2358315000,
+          "reportedOperatingAdjustmentWon": -279479000,
+          "operatingRoundingResidualWon": -282,
+          "positiveSegmentOperatingWon": 4377355000,
+          "lossSegmentOperatingWon": 1739561000,
+          "largestPositiveSegment": "\uae08\ud615\uc0ac\uc5c5\ubd80",
+          "largestPositiveProfitShareBps": 10000,
+          "lossOffsetOfPositiveProfitBps": 3974
+        },
+        "comparativePeriod": {
+          "basis": "reportedSegmentRevenueBeforeReconciliation",
+          "layout": "simple",
+          "unitWon": 1000,
+          "segments": [
+            {
+              "label": "\uae08\ud615\uc0ac\uc5c5\ubd80",
+              "salesWon": 77931371000,
+              "externalSalesWon": 70421261000,
+              "operatingWon": 6911240000,
+              "operatingMarginBps": 887
+            },
+            {
+              "label": "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+              "salesWon": 21035491000,
+              "externalSalesWon": 21035491000,
+              "operatingWon": 348991000,
+              "operatingMarginBps": 166
+            },
+            {
+              "label": "\uc804\uae30\ucc28\ubc30\ud130\ub9ac",
+              "salesWon": 48072146000,
+              "externalSalesWon": 48072146000,
+              "operatingWon": -3366812000,
+              "operatingMarginBps": -700
+            }
+          ],
+          "financialSalesWon": 139528897798,
+          "reportedSalesTotalWon": 139528898000,
+          "reportedSalesAdjustmentWon": -7510110000,
+          "salesRoundingResidualWon": -202,
+          "operatingProof": "matched",
+          "financialOperatingWon": 3529605896,
+          "reportedOperatingTotalWon": 3529606000,
+          "reportedOperatingAdjustmentWon": -363813000,
+          "operatingRoundingResidualWon": -104,
+          "positiveSegmentOperatingWon": 7260231000,
+          "lossSegmentOperatingWon": 3366812000,
+          "largestPositiveSegment": "\uae08\ud615\uc0ac\uc5c5\ubd80",
+          "largestPositiveProfitShareBps": 9519,
+          "lossOffsetOfPositiveProfitBps": 4637
+        },
+        "directPriorPeriod": null,
+        "comparisonState": "priorOriginalPending",
+        "operatingChangeBridge": {
+          "operatingChangeWon": -1171291178,
+          "segments": [
+            {
+              "label": "\uae08\ud615\uc0ac\uc5c5\ubd80",
+              "salesChangeWon": -19181180000,
+              "operatingChangeWon": -2533885000,
+              "marginChangeBps": -142
+            },
+            {
+              "label": "\ubd80\ud488\uc0ac\uc5c5\ubd80",
+              "salesChangeWon": -2059260000,
+              "operatingChangeWon": -629951000,
+              "marginChangeBps": -314
+            },
+            {
+              "label": "\uc804\uae30\ucc28\ubc30\ud130\ub9ac",
+              "salesChangeWon": 35003543000,
+              "operatingChangeWon": 1908211000,
+              "marginChangeBps": 524
+            }
+          ],
+          "reconciliationAndRoundingResidualWon": 84333822,
+          "priorLargestSalesSegment": "\uae08\ud615\uc0ac\uc5c5\ubd80"
+        },
+        "followupChecks": [
+          "verifyPrimaryProfitDurability",
+          "verifyLossSegmentRecovery",
+          "reconcileDirectPriorSegmentProfit"
+        ]
+      }
+    },
+    {
+      "code": "000660",
+      "case": "skhynix",
+      "year": 2021,
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20211115001474",
+      "exitReceipt": "20261116001715",
+      "base": null,
+      "exit": null
+    },
+    {
+      "code": "093320",
+      "case": "kinx",
+      "year": 2019,
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20191114001256",
+      "exitReceipt": "20241114001491",
+      "base": null,
+      "exit": null
+    }
+  ],
+  "priorStudy": {
+    "sha256": "90894958f0203ff353de69fd1330b70b14e65a64affecd9c62d6ac89e7a08237",
+    "dependencyHashes": {
+      "growth-segment-deterioration-plan.json": "a083f291c9d425b6eec0a16cc0640ab9cf5cd9630e69985e076fb18e078bfd4a",
+      "growth-segment-deterioration-signal-kind.json": "7637dd086d21490a87ce23cb8d0f026cba5fef713bc360d4ac7f05fdd2e1df27",
+      "growth-segment-deterioration-features.json": "e35aa4770e5ca2ba6a77d7422e38cec10165d2054e89d94517d8ebb681e9c36f",
+      "growth-segment-deterioration-annual-kind.json": "4e4ce2193b4f7f7343fc12430455b21c2b70206d363b74214375a03833aae346"
+    },
+    "sample": 30,
+    "featureCoverage": {
+      "priorCorporateComparativesRestated": 3,
+      "corporateReconciliationUnavailable": 2,
+      "noVerifiableSegmentReconciliation": 16,
+      "matched": 9
+    },
+    "outcomeCoverage": {
+      "noEligibleSignal": 21,
+      "matched": 8,
+      "structuralScopeChange": 1
+    },
+    "matchedDirectionalGroups": {
+      "growth/dual": {
+        "n": 3,
+        "nextYearDualDecline": 1,
+        "alreadyVisible": 3
+      },
+      "industrial/neither": {
+        "n": 2,
+        "nextYearDualDecline": 0,
+        "alreadyVisible": 0
+      },
+      "growth/salesOnly": {
+        "n": 2,
+        "nextYearDualDecline": 2,
+        "alreadyVisible": 0
+      },
+      "growth/marginOnly": {
+        "n": 1,
+        "nextYearDualDecline": 0,
+        "alreadyVisible": 0
+      }
+    },
+    "rows": [
+      {
+        "code": "122870",
+        "cohort": "growth",
+        "segment": "\uc5d4\ud130\ud14c\uc778\uba3c\ud2b8",
+        "group": "dual",
+        "alreadyVisible": true,
+        "nextYearDualDecline": false,
+        "sources": {
+          "2023": {
+            "source": "https://kind.krx.co.kr/external/2023/11/14/001196/20231114002506/11013.htm",
+            "publishedOn": "2023-11-14"
+          },
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2024/11/14/000500/20241114001014/11013.htm",
+            "publishedOn": "2024-11-14"
+          }
+        },
+        "outcomeSources": {
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2025/03/20/002319/20250320009649/11011.htm",
+            "day": "2025-03-20"
+          },
+          "2025": {
+            "source": "https://kind.krx.co.kr/external/2026/03/19/002018/20260319008427/11011.htm",
+            "day": "2026-03-19"
+          }
+        }
+      },
+      {
+        "code": "298040",
+        "cohort": "industrial",
+        "segment": "\uc911\uacf5\uc5c5",
+        "group": "neither",
+        "alreadyVisible": false,
+        "nextYearDualDecline": false,
+        "sources": {
+          "2023": {
+            "source": "https://kind.krx.co.kr/external/2023/11/13/000717/20231113001470/11013.htm",
+            "publishedOn": "2023-11-13"
+          },
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2024/11/13/000766/20241113001622/11013.htm",
+            "publishedOn": "2024-11-13"
+          }
+        },
+        "outcomeSources": {
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2025/03/12/001595/20250312003988/11011.htm",
+            "day": "2025-03-12"
+          },
+          "2025": {
+            "source": "https://kind.krx.co.kr/external/2026/03/11/001787/20260311004183/11011.htm",
+            "day": "2026-03-11"
+          }
+        }
+      },
+      {
+        "code": "300720",
+        "cohort": "growth",
+        "segment": "\uc2dc\uba58\ud2b8",
+        "group": "salesOnly",
+        "alreadyVisible": false,
+        "nextYearDualDecline": true,
+        "sources": {
+          "2023": {
+            "source": "https://kind.krx.co.kr/external/2023/11/14/002398/20231114005294/11013.htm",
+            "publishedOn": "2023-11-14"
+          },
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2024/11/14/002748/20241114006229/11013.htm",
+            "publishedOn": "2024-11-14"
+          }
+        },
+        "outcomeSources": {
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2025/03/17/001296/20250317005475/11011.htm",
+            "day": "2025-03-17"
+          },
+          "2025": {
+            "source": "https://kind.krx.co.kr/external/2026/03/17/001239/20260317004593/11011.htm",
+            "day": "2026-03-17"
+          }
+        }
+      },
+      {
+        "code": "370090",
+        "cohort": "growth",
+        "segment": "\uc7a5\ube44",
+        "group": "dual",
+        "alreadyVisible": true,
+        "nextYearDualDecline": true,
+        "sources": {
+          "2023": {
+            "source": "https://kind.krx.co.kr/external/2023/11/10/000710/20231110001693/11013.htm",
+            "publishedOn": "2023-11-10"
+          },
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2024/11/13/000124/20241113000292/11013.htm",
+            "publishedOn": "2024-11-13"
+          }
+        },
+        "outcomeSources": {
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2025/03/13/000397/20250313001143/11011.htm",
+            "day": "2025-03-13"
+          },
+          "2025": {
+            "source": "https://kind.krx.co.kr/external/2026/03/10/001772/20260310003919/11011.htm",
+            "day": "2026-03-10"
+          }
+        }
+      },
+      {
+        "code": "036620",
+        "cohort": "growth",
+        "segment": "\uc758\ub958",
+        "group": "marginOnly",
+        "alreadyVisible": false,
+        "nextYearDualDecline": false,
+        "sources": {
+          "2023": {
+            "source": "https://kind.krx.co.kr/external/2023/11/13/000240/20231113000381/11013.htm",
+            "publishedOn": "2023-11-13"
+          },
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2024/11/14/000457/20241114000918/11013.htm",
+            "publishedOn": "2024-11-14"
+          }
+        },
+        "outcomeSources": {
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2025/03/18/001472/20250318006816/11011.htm",
+            "day": "2025-03-18"
+          },
+          "2025": {
+            "source": "https://kind.krx.co.kr/external/2026/03/18/002254/20260318010523/11011.htm",
+            "day": "2026-03-18"
+          }
+        }
+      },
+      {
+        "code": "037270",
+        "cohort": "growth",
+        "segment": "\uc74c\uc545\uc11c\ube44\uc2a4,\uad11\uace0\ub4f1",
+        "group": "dual",
+        "alreadyVisible": true,
+        "nextYearDualDecline": false,
+        "sources": {
+          "2023": {
+            "source": "https://kind.krx.co.kr/external/2023/11/14/001287/20231114002717/11013.htm",
+            "publishedOn": "2023-11-14"
+          },
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2024/11/14/001921/20241114004265/11013.htm",
+            "publishedOn": "2024-11-14"
+          }
+        },
+        "outcomeSources": {
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2025/03/20/001986/20250320008123/11011.htm",
+            "day": "2025-03-20"
+          },
+          "2025": {
+            "source": "https://kind.krx.co.kr/external/2026/03/19/001144/20260319004785/11011.htm",
+            "day": "2026-03-19"
+          }
+        }
+      },
+      {
+        "code": "038500",
+        "cohort": "growth",
+        "segment": "\uc2dc\uba58\ud2b8",
+        "group": "salesOnly",
+        "alreadyVisible": false,
+        "nextYearDualDecline": true,
+        "sources": {
+          "2023": {
+            "source": "https://kind.krx.co.kr/external/2023/11/14/002385/20231114005259/11013.htm",
+            "publishedOn": "2023-11-14"
+          },
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2024/11/14/002725/20241114006185/11013.htm",
+            "publishedOn": "2024-11-14"
+          }
+        },
+        "outcomeSources": {
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2025/03/21/001547/20250321005655/11011.htm",
+            "day": "2025-03-21"
+          },
+          "2025": {
+            "source": "https://kind.krx.co.kr/external/2026/03/20/001122/20260320004250/11011.htm",
+            "day": "2026-03-20"
+          }
+        }
+      },
+      {
+        "code": "064350",
+        "cohort": "industrial",
+        "segment": "\ubc29\uc0b0",
+        "group": "neither",
+        "alreadyVisible": false,
+        "nextYearDualDecline": false,
+        "sources": {
+          "2023": {
+            "source": "https://kind.krx.co.kr/external/2023/11/14/002560/20231114005682/11013.htm",
+            "publishedOn": "2023-11-14"
+          },
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2024/11/14/001831/20241114004048/11013.htm",
+            "publishedOn": "2024-11-14"
+          }
+        },
+        "outcomeSources": {
+          "2024": {
+            "source": "https://kind.krx.co.kr/external/2025/03/18/001105/20250318005085/11011.htm",
+            "day": "2025-03-18"
+          },
+          "2025": {
+            "source": "https://kind.krx.co.kr/external/2026/03/19/001937/20260319008028/11011.htm",
+            "day": "2026-03-19"
+          }
+        }
+      }
+    ],
+    "newPriceOrSelectionRuleVerified": false
+  }
+}

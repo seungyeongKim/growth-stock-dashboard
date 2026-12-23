@@ -4,10 +4,22 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("segment profit distinguishes underlying losses and reported technology revenue from forecasts",()=>{
+  const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-segment-profit-originals-2026-12-23.json"),"utf8"));
+  assert.ok(segmentProfitLines(s["20261112000058"]).some(x=>/이익 직접 대조 미완료/.test(x)));
+  assert.ok(segmentProfitLines(s["20261112000058"]).some(x=>/바이오메디컬.*-38.32억원/.test(x)));
+  const h=segmentProfitLines(s["20261113001605"]);
+  assert.ok(h.some(x=>/회사 전체 이익 성장에도 일부 부문 이익 감소/.test(x)));
+  assert.ok(h.some(x=>/84.27%.*해당 항목 제외 매출 변화 1.75%.*정상화 매출 아님/.test(x)));
+  assert.ok(segmentProfitLines(s["20261116001659"]).some(x=>/단일 보고 부문/.test(x)));
+  assert.deepEqual(segmentProfitLines({...s["20261113001605"],usedForValuation:true}),[]);
+  assert.match(segmentProfitLines(null,"originalEvidencePending")[0],/원문 근거 대기/);
+});
 
 test("material customer exposure separates observed dependence from stress and anonymous identity",()=>{
   const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-customer-originals-2026-12-23.json"),"utf8"));

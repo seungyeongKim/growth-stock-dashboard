@@ -708,6 +708,74 @@
     group.append(list);target.append(group);
   }
 
+  function segmentProfitLines(r,state) {
+    if(!r) return state==="originalEvidencePending"?["회사 전체 손익과 대조되는 사업부 영업이익 원문 근거 대기"]:
+      state==="newerPeriodicReportPending"?["새 정기·정정 공시 확인 · 기존 사업부 손익 판단 보류"]:[];
+    if(r.schema!==1||r.basis!=="asFiledBusinessSegmentProfit"||r.usedForValuation!==false||r.organicGrowthVerified!==false||
+      r.forecastVerified!==false||r.segmentProfitRecurringVerified!==false||!/^\d{14}$/.test(r.current?.receipt||"")||
+      !/^\d{4}-\d{2}-\d{2}$/.test(r.current?.periodEnd||"")||!/^\d{4}-\d{2}-\d{2}$/.test(r.current?.observedOn||"")) return [];
+    const a=r.currentPeriod,b=r.comparativePeriod;
+    if(a?.operatingProof!=="matched"||!Array.isArray(a.segments)||!a.segments.length||
+      ![a.financialSalesWon,a.financialOperatingWon,a.positiveSegmentOperatingWon,a.lossSegmentOperatingWon].every(Number.isSafeInteger)) return [];
+    const won100=v=>`${(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:2})}억원`;
+    const pct=v=>`${(v/100).toFixed(2)}%`;
+    const status={directMatched:"직접 전년 사업부 손익 대조 일치",directSalesMatchedProfitPending:"직접 전년 사업부 매출 대조 일치 · 사업부 이익 직접 대조 미완료",
+      directMismatch:"전년 직접 원문과 사업부 금액 불일치 · 증감 판단 보류",directNotComparable:"직접 전년 사업 구분·조정액 대조 불충분",
+      priorOriginalPending:"전년 직접 원문 미확보 · 현재 공시의 전년 비교값"}[r.comparisonState];
+    if(!status) return [];
+    const basis=a.basis==="reportedExternalRevenue"?"외부 매출 기준":"회사 공시 부문 매출 · 연결 조정 전";
+    const lines=[`${r.current.periodEnd} 누적 · ${r.current.scope==="CFS"?"연결":"별도"} · ${basis} · ${status} · ${r.currentOriginalRechecked?"당일 원문":"기존 원문 "+r.current.observedOn}`];
+    const matchedCurrent=r.comparisonState!=="directMismatch"&&r.comparisonState!=="directNotComparable"&&b?.basis===a.basis&&
+      b.operatingProof==="matched"&&Array.isArray(b.segments)&&b.segments.length===a.segments.length&&a.segments.every(x=>b.segments.some(y=>y.label===x.label));
+    for(const x of a.segments){
+      if(typeof x.label!=="string"||![x.salesWon,x.operatingWon].every(Number.isSafeInteger))continue;
+      const old=matchedCurrent?b.segments.find(y=>y.label===x.label):null;
+      const v=(k,fmt)=>`${Number.isSafeInteger(old?.[k])?fmt(old[k])+" → ":""}${fmt(x[k])}`;
+      lines.push(`${x.label}: 매출 ${v("salesWon",won100)} · 영업손익 ${v("operatingWon",won100)}${Number.isSafeInteger(x.operatingMarginBps)?" · 보고 부문 매출 대비 이익률 "+v("operatingMarginBps",pct):""}${Number.isSafeInteger(x.externalSalesWon)?" · 당기 외부 매출 "+won100(x.externalSalesWon):""}`);
+    }
+    lines.push(`회사 전체 영업이익 ${won100(a.financialOperatingWon)}${Number.isSafeInteger(a.reportedOperatingAdjustmentWon)?" · 보고 부문 조정 "+won100(a.reportedOperatingAdjustmentWon):""}`);
+    if(Number.isSafeInteger(a.largestPositiveProfitShareBps)) lines.push(`양수 부문 이익 합계 중 ${a.largestPositiveSegment} ${pct(a.largestPositiveProfitShareBps)} · 다른 적자 부문 이익 차감 ${won100(a.lossSegmentOperatingWon)}${Number.isSafeInteger(a.lossOffsetOfPositiveProfitBps)?" (양수 부문 이익 합계 대비 "+pct(a.lossOffsetOfPositiveProfitBps)+")":""}`);
+    const d=r.operatingChangeBridge;
+    if(matchedCurrent&&Number.isSafeInteger(d?.operatingChangeWon)&&Number.isSafeInteger(d?.reconciliationAndRoundingResidualWon)&&Array.isArray(d.segments)&&
+      d.segments.every(x=>typeof x.label==="string"&&Number.isSafeInteger(x.operatingChangeWon))&&
+      d.segments.reduce((s,x)=>s+x.operatingChangeWon,0)+d.reconciliationAndRoundingResidualWon===d.operatingChangeWon) {
+      lines.push(`회사 전체 영업이익 변화 ${won100(d.operatingChangeWon)}: ${d.segments.map(x=>x.label+" "+won100(x.operatingChangeWon)).join(" + ")} + 조정·반올림 잔차 ${won100(d.reconciliationAndRoundingResidualWon)}`);
+    }
+    const tech=r.reportedTechnologyRevenue;
+    if(tech?.recurringRevenueVerified===false&&tech.usedForValuation===false) {
+      const x=tech.periods?.current,y=tech.periods?.comparative;
+      if(typeof x?.label==="string"&&Number.isSafeInteger(x.reportedRevenueWon)&&Number.isSafeInteger(x.shareBps))
+        lines.push(`보고 ${x.label}: ${y?.label===x.label&&Number.isSafeInteger(y.reportedRevenueWon)?won100(y.reportedRevenueWon)+" → ":""}${won100(x.reportedRevenueWon)} · 현재 회사 매출의 ${pct(x.shareBps)} (반복 인식 미검증 · 사업부 이익에 임의 귀속하지 않음)`);
+      const d=tech.asFiledRevenueChange;
+      if([d?.totalSalesChangeWon,d?.reportedLineChangeWon,d?.lineShareOfPositiveSalesChangeBps].every(Number.isSafeInteger))
+        lines.push(`현재 보고서 비교 매출 증가 ${won100(d.totalSalesChangeWon)} 중 해당 항목 증가 ${won100(d.reportedLineChangeWon)} (${pct(d.lineShareOfPositiveSalesChangeBps)})${Number.isSafeInteger(d.remainingSalesGrowthBps)?" · 해당 항목 제외 매출 변화 "+pct(d.remainingSalesGrowthBps):""} (산술 비교, 정상화 매출 아님)`);
+    }
+    const checks=Array.isArray(r.followupChecks)?r.followupChecks:[];
+    const msg={singleReportableSegment:"단일 보고 부문: 품목·고객별 영업이익과 분산 정도는 별도 확인.",
+      verifyPrimaryProfitDurability:"양수 영업이익이 한 보고 부문에 집중: 주력 사업의 수요·이익률 지속 여부 확인.",
+      verifyLossSegmentRecovery:"적자 부문: 투자 이후 손익 회복 또는 추가 손실 부담 확인.",
+      companyProfitGrowthMasksSegmentDecline:"회사 전체 이익 성장에도 일부 부문 이익 감소: 부문별 성장 논리 재점검.",
+      verifyTechnologyRevenueRepeatability:"기술수익 증가: 계약 조건·실제 인식 시점·반복 가능성 확인."};
+    for(const k of checks) if(Object.hasOwn(msg,k)) lines.push("추적: "+msg[k]);
+    lines.push("동일 부문 명칭은 연결 사업 범위·유기적 성장·정상화 이익·장래 매출의 동일성이나 적정 가격을 입증하지 않음.");
+    return lines;
+  }
+
+  function renderSegmentProfit(target,r,state) {
+    const lines=segmentProfitLines(r,state);
+    if(!lines.length) return;
+    const group=el("details",null,"detail-group");
+    group.append(el("summary",r?"사업부별 이익과 성장 지속성":"사업부별 이익과 성장 지속성 · 근거 대기"));
+    const list=el("ul",null,"detail-group-body");
+    for(const line of lines) list.append(el("li",line));
+    for(const p of [r?.current,r?.prior]){
+      if(!/^\d{14}$/.test(p?.receipt||"")) continue;
+      const link=sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.receipt}`,"사업부문 손익 원문");
+      if(link){const item=el("li");item.append(link);list.append(item);}
+    }
+    group.append(list);target.append(group);
+  }
+
   function businessFilingLines(t) {
     const d = t?.businessFilingEvidence, a = t?.growthFeasibility, lines = [];
     const amount = v => `${(v/1e8).toLocaleString("ko-KR", {maximumFractionDigits: 2})}억원`;
@@ -831,6 +899,7 @@
     renderOperatingCashDrivers(detail,t.operatingCashDrivers);
     renderAssetEfficiency(detail,t.assetEfficiency,t.assetEfficiencyStatus);
     renderCustomerExposure(detail,t.customerExposure,t.customerExposureStatus);
+    renderSegmentProfit(detail,t.segmentProfit,t.segmentProfitStatus);
     renderFundamentalHistory(detail,t.fundamentalHistory,t.annualCashHistory);
     renderBusinessFiling(detail, t);
     const line = momentumEvidenceLine(t.quarterMomentum);
@@ -1408,6 +1477,8 @@
         renderAssetEfficiency(target,row.latestThesis.assetEfficiency,row.latestThesis.assetEfficiencyStatus);
       if (row.latestThesis.customerExposure?.current?.receipt===row.currentFinancials.recentReceipt)
         renderCustomerExposure(target,row.latestThesis.customerExposure,row.latestThesis.customerExposureStatus);
+      if (row.latestThesis.segmentProfit?.current?.receipt===row.currentFinancials.recentReceipt)
+        renderSegmentProfit(target,row.latestThesis.segmentProfit,row.latestThesis.segmentProfitStatus);
       if (row.latestThesis.businessFilingEvidence?.receipt === row.currentFinancials.recentReceipt) {
         renderBusinessFiling(target, { businessFilingEvidence: row.latestThesis.businessFilingEvidence,
           growthFeasibility: summary.active && currentThesis.businessPriceRequirement ? row.latestThesis.growthFeasibility :
@@ -1774,7 +1845,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines,
   };
   else window.growthReview = { init, renderCompany };
 })();
