@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:40:00",
+  "updatedAt": "2026-12-24T02:32:16",
   "sourcePolicy": "공식 공시와 회사 IR을 우선하고, 비공식 시세는 참고값으로만 표시",
   "targets": [
     {
@@ -36,10 +36,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "136,200",
-        "changeRate": "-4.42",
+        "price": "138,600",
+        "changeRate": "0.22",
         "marketCap": null,
-        "volume": "107,782",
+        "volume": "112,284",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -87,10 +87,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "228,000",
-        "changeRate": "-1.51",
+        "price": "229,500",
+        "changeRate": "0.44",
         "marketCap": null,
-        "volume": "27,665",
+        "volume": "47,698",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -138,10 +138,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "1,110,000",
-        "changeRate": "-0.36",
+        "price": "1,141,000",
+        "changeRate": "2.52",
         "marketCap": null,
-        "volume": "22,720",
+        "volume": "40,220",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
@@ -189,16 +189,24 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "151,400",
-        "changeRate": "-3.38",
+        "price": "156,600",
+        "changeRate": "1.69",
         "marketCap": null,
-        "volume": "334,688",
+        "volume": "397,550",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
         "enabled": true,
-        "items": [],
-        "note": "최근 14일 신규 DART 공시 없음"
+        "items": [
+          {
+            "date": "20261223",
+            "title": "[기재정정]단일판매ㆍ공급계약체결              ",
+            "corpName": "엘에스일렉트릭",
+            "receiptNo": "20261223800475",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800475"
+          }
+        ],
+        "note": "최근 14일 DART 공시 확인"
       },
       "decision": {
         "status": "관찰 유지",
@@ -240,10 +248,10 @@
       "quote": {
         "enabled": true,
         "source": "Naver Finance realtime",
-        "price": "28,200",
-        "changeRate": "-2.59",
+        "price": "28,800",
+        "changeRate": "1.41",
         "marketCap": null,
-        "volume": "298,663",
+        "volume": "395,254",
         "note": "비공식 시세 경로이므로 매수 전 증권사/거래소로 재확인"
       },
       "dart": {
