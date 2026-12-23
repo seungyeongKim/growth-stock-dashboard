@@ -1,6 +1,8 @@
 from copy import deepcopy
 from datetime import date, datetime
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 import growth_shareholder_growth as share
 import replay_growth_shareholder as replay
@@ -74,6 +76,12 @@ class ShareholderGrowth(unittest.TestCase):
         self.assertEqual(r["bothGrew"]["epsGrowth10"],12)
         self.assertEqual(r["bothGrew"]["multipleDeclined"],9)
         self.assertEqual(r["bothGrew"]["returnHurdleMet"],4)
+        read=Path.read_bytes
+        def lf_checkout(path):
+            data=read(path)
+            return data.replace(b"\r\n",b"\n") if path.name=="growth-assumption-basis-2026-12-17.json" else data
+        with patch.object(Path,"read_bytes",lf_checkout):
+            self.assertEqual(replay.historical(),r)
 
 
 if __name__=="__main__":

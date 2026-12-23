@@ -26,8 +26,11 @@ def historical():
     eps_bytes=(ROOT/"research/growth-assumption-basis-2026-12-17.json").read_bytes()
     eps=json.loads(eps_bytes)
     hist=reference.load()
+    # The retained reference hash was captured on Windows. Accept only the
+    # exact bytes or the equivalent CRLF checkout of this JSON file.
+    crlf=eps_bytes.replace(b"\r\n",b"\n").replace(b"\n",b"\r\n")
     if (not reference.valid(hist,DAY) or eps.get("executionEnabled") is not False or eps.get("changesValuation") is not False or
-            sha256(eps_bytes).hexdigest()!=hist.get("epsReferenceSha256")):
+            hist.get("epsReferenceSha256") not in {sha256(eps_bytes).hexdigest(),sha256(crlf).hexdigest()}):
         raise ValueError("Unverified historical reference")
     rows=[]
     for r in eps["rows"]:
