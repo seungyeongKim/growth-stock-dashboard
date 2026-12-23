@@ -14,6 +14,7 @@ import growth_joint_requirements as joint
 import growth_fundamental_history as fundamental_history
 import growth_shareholder_growth as shareholder
 import growth_cash_drivers as cash_drivers
+import growth_asset_efficiency as asset_efficiency
 import growth_value_scenarios as value_scenarios
 
 
@@ -163,6 +164,36 @@ def verify_cash_drivers(row, as_of=None):
         raise ValueError("Unverified operating cash drivers") from None
 
 
+def verify_asset_efficiency(row, as_of=None):
+    thesis = row.get("thesisReview") or {}
+    r = thesis.get("assetEfficiency")
+    state = thesis.get("assetEfficiencyStatus")
+    try:
+        if r is None:
+            if state not in (None,"originalEvidencePending","newerPeriodicReportPending"):
+                raise ValueError("Invalid pending asset evidence")
+            return
+        if state != "observed":
+            raise ValueError("Invalid asset evidence state")
+        c,p = r["current"],r["prior"]
+        if not asset_efficiency.valid_report(c) or p is not None and not asset_efficiency.valid_report(p):
+            raise ValueError("Unverified original balance statement")
+        if as_of and (c["observedOn"]>as_of or p and p["observedOn"]>as_of):
+            raise ValueError("Future original observation")
+        if reported := thesis.get("reportedGrowthDrivers"):
+            if (c["receipt"],c["scope"],c["periodEnd"]) != (reported["recentReceipt"],reported["scope"],reported["periodEnd"]) or p and p["receipt"]!=reported["priorReceipt"]:
+                raise ValueError("Mismatched financial receipts")
+            o = reported["operating"]
+            facts = {"recent":{"salesWon":o["currentSalesWon"],"operatingWon":o["currentOperatingWon"]},
+                     "prior":{"salesWon":o["priorSalesWon"],"operatingWon":o["priorOperatingWon"]}}
+            if not asset_efficiency.matches_facts(c,facts,"current","recent") or not asset_efficiency.matches_facts(c,facts,"comparative","prior") or p and not asset_efficiency.matches_facts(p,facts,"current","prior"):
+                raise ValueError("Unmatched operating amounts")
+        if type(r["currentOriginalRechecked"]) is not bool or r != asset_efficiency.compare(c,p)|{"currentOriginalRechecked":r["currentOriginalRechecked"]}:
+            raise ValueError("Asset bridge mismatch")
+    except (KeyError,TypeError,ValueError):
+        raise ValueError("Unverified asset efficiency") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -173,6 +204,7 @@ def verify_rows(section, label):
         counts[row["status"]] += 1
         verify_shareholder(row,section.get("asOf"))
         verify_cash_drivers(row,section.get("asOf"))
+        verify_asset_efficiency(row,section.get("asOf"))
         audits = (((row.get("discovery") or {}).get("automaticReview") or {}),
                   (((row.get("filingEvidenceLedger") or {}).get("topics") or {}).get("cash") or {}))
         for audit in audits:
@@ -316,6 +348,7 @@ def verify_watch(feed, previous, warnings):
             raise ValueError(f"{code}: inactive watch retains a current price")
         verify_shareholder({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_cash_drivers({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
+        verify_asset_efficiency({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
     return {"tracked": len(records), "states": watch["counts"]}
 
 

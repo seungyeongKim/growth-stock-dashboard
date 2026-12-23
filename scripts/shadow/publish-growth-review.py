@@ -366,7 +366,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         valuation_facts[c], valuation_proofs[c] = facts, d
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper, raw=capture.get(c), prior_business=prior_business(c),
                                                   prior_shareholder=prior_thesis_field(c,"shareholderGrowth"),
-                                                  prior_cash_drivers=prior_thesis_field(c,"operatingCashDrivers"))
+                                                  prior_cash_drivers=prior_thesis_field(c,"operatingCashDrivers"),
+                                                  prior_asset_efficiency=prior_thesis_field(c,"assetEfficiency"))
         audit = None
         continuation = False
         if c in pinned_due and results[c]["status"] == "held":
@@ -414,7 +415,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             automatic[c] = audit
         results[c]["thesisReview"] = thesis.build(results[c], facts, thesis_records.get(c), when, paper, raw=new_raw.get(c), prior_business=prior_business(c),
                                                   prior_shareholder=prior_thesis_field(c,"shareholderGrowth"),
-                                                  prior_cash_drivers=prior_thesis_field(c,"operatingCashDrivers"))
+                                                  prior_cash_drivers=prior_thesis_field(c,"operatingCashDrivers"),
+                                                  prior_asset_efficiency=prior_thesis_field(c,"assetEfficiency"))
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, new_raw.get(c), automatic.get(c))
         continuation = results[c]["status"] == "held" and (continuation or bool(draft["deferredOriginalReceipts"]))
         describe_evidence(c, new_raw.get(c), facts, automatic.get(c))
@@ -448,7 +450,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                     result[k] = list(dict.fromkeys([*result.get(k, []), *audit.get(k, [])]))
         result["thesisReview"] = thesis.build(result, facts, thesis_records.get(c), when, paper, raw=capture, prior_business=prior_business(c),
                                               prior_shareholder=prior_thesis_field(c,"shareholderGrowth"),
-                                              prior_cash_drivers=prior_thesis_field(c,"operatingCashDrivers"))
+                                              prior_cash_drivers=prior_thesis_field(c,"operatingCashDrivers"),
+                                              prior_asset_efficiency=prior_thesis_field(c,"assetEfficiency"))
         result["holdDiagnostics"] = holds.categorize(result, facts, capture, audit)
         valuation_facts[c], valuation_proofs[c] = facts, proof
         full_hashes[c] = draft["documentHashes"]
@@ -500,7 +503,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             held["thesisReview"] = thesis.build(held, valuation_facts.get(c), thesis_records.get(c), when, paper,
                                                  raw=new_raw.get(c) or raw.get(c), prior_business=prior_business(c),
                                                  prior_shareholder=prior_thesis_field(c,"shareholderGrowth"),
-                                                 prior_cash_drivers=prior_thesis_field(c,"operatingCashDrivers"))
+                                                 prior_cash_drivers=prior_thesis_field(c,"operatingCashDrivers"),
+                                                 prior_asset_efficiency=prior_thesis_field(c,"assetEfficiency"))
             held["holdDiagnostics"] = holds.categorize(held, valuation_facts.get(c), new_raw.get(c), automatic.get(c))
             results[c] = held
             if c in automatic:

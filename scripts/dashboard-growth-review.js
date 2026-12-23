@@ -587,6 +587,70 @@
     group.append(list);target.append(group);
   }
 
+  function assetEfficiencyLines(r,state) {
+    if (!r) return state==="originalEvidencePending"?["동일 범위 재무상태표·손익계산서 원문 대조 대기"]:
+      state==="newerPeriodicReportPending"?["새 정기·정정 공시 확인 · 기존 효율 계산 보류"]:[];
+    if (r.schema!==1||r.basis!=="reportedAverageTotalAssetEfficiency"||r.usedForValuation!==false||
+        r.forecastVerified!==false||r.investedCapitalVerified!==false||r.financingCashVerified!==false||
+        !/^\d{14}$/.test(r.current?.receipt||"")||!/^\d{4}-\d{2}-\d{2}$/.test(r.current?.periodEnd||"")||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.current?.observedOn||"")) return [];
+    const a=r.currentPeriod,b=r.priorPeriod,cl=r.closingBalanceWon,op=r.openingBalanceWon;
+    const keys=["averageAssetsTwiceWon","salesWon","operatingWon","turnoverBps","operatingReturnOnAverageAssetsBps","operatingMarginBps"];
+    if (!keys.every(k=>Number.isSafeInteger(a?.[k]))||!["assets","equity","liabilities","cash"].every(k=>Number.isSafeInteger(cl?.[k])&&Number.isSafeInteger(op?.[k]))) return [];
+    const amount=v=>`${(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:2})}억원`;
+    const pct=v=>`${(v/100).toFixed(2)}%`, turnover=v=>`${(v/10000).toFixed(3)}회`;
+    const matched=r.comparisonState==="directMatched"&&keys.every(k=>Number.isSafeInteger(b?.[k]));
+    const comparison=matched?"전년 동기 직접 원문 일치":r.comparisonState==="directMismatch"?"전년 손익 원문 불일치 · 비교 보류":"전년 동기 자산 효율 비교 근거 미확보";
+    const show=(k,fmt)=>`${matched?fmt(b[k])+" → ":""}${fmt(a[k])}`;
+    const lines=[`${r.current.periodEnd} 누적 · ${r.current.scope==="CFS"?"연결":"별도"} · ${comparison} · ${r.currentOriginalRechecked?"당일 원문 대조":r.current.observedOn+" 기존 원문 확인"}`,
+      `평균 총자산 ${show("averageAssetsTwiceWon",v=>amount(v/2))} · 매출 ${show("salesWon",amount)} · 영업이익 ${show("operatingWon",amount)}`,
+      `총자산회전율 ${show("turnoverBps",turnover)} · 평균 총자산 대비 영업이익 ${show("operatingReturnOnAverageAssetsBps",pct)} · 영업이익률 ${show("operatingMarginBps",pct)} (누적 기간, 연환산 아님)`];
+    const d=r.operatingChangeBridge;
+    if (matched&&[d?.operatingChangeWon,d?.assetScaleEffectWon,d?.assetTurnoverEffectWon,d?.operatingMarginEffectWon,d?.averageAssetsGrowthBps,d?.salesGrowthBps].every(Number.isSafeInteger)&&
+        d.assetScaleEffectWon+d.assetTurnoverEffectWon+d.operatingMarginEffectWon===d.operatingChangeWon) {
+      lines.push(`동일 기간 평균 총자산 증가율 ${pct(d.averageAssetsGrowthBps)} · 매출 증가율 ${pct(d.salesGrowthBps)}`);
+      lines.push(`영업이익 변화 ${amount(d.operatingChangeWon)} = 자산 규모 ${amount(d.assetScaleEffectWon)} + 회전율 ${amount(d.assetTurnoverEffectWon)} + 이익률 ${amount(d.operatingMarginEffectWon)} (순차 산술 분해)`);
+    }
+    lines.push(`전년 말 → 보고 기말: 총자산 ${amount(op.assets)} → ${amount(cl.assets)} / 부채 ${amount(op.liabilities)} → ${amount(cl.liabilities)} / 자본 ${amount(op.equity)} → ${amount(cl.equity)}`);
+    lines.push(`현금성자산 ${amount(op.cash)} → ${amount(cl.cash)}${Number.isSafeInteger(op.retained)&&Number.isSafeInteger(cl.retained)?" · 이익잉여금 "+amount(op.retained)+" → "+amount(cl.retained):""}`);
+    const ratios=[];
+    for (const [k,label] of [["currentRatioBps","유동비율"],["cashToCurrentLiabilitiesBps","현금성자산/유동부채"],["liabilitiesToEquityBps","부채비율"]]) {
+      if(Number.isSafeInteger(r.closingRatios?.[k])) ratios.push(`${label} ${Number.isSafeInteger(r.openingRatios?.[k])?pct(r.openingRatios[k])+" → ":""}${pct(r.closingRatios[k])}`);
+    }
+    if(ratios.length) lines.push(ratios.join(" · "));
+    const changes=Array.isArray(r.equityMovementsWon)?r.equityMovementsWon:[];
+    if(changes.length) {
+      const ranked=changes.filter(x=>typeof x.label==="string"&&Number.isSafeInteger(x.equityWon)&&Number.isSafeInteger(x.retainedWon))
+        .sort((x,y)=>Math.max(Math.abs(y.equityWon),Math.abs(y.retainedWon))-Math.max(Math.abs(x.equityWon),Math.abs(x.retainedWon))).slice(0,4);
+      if(ranked.length) lines.push("자본변동표 대조 주요 항목: "+ranked.map(x=>`${x.label} (자본 ${amount(x.equityWon)}, 이익잉여금 ${amount(x.retainedWon)})`).join(" · "));
+    }
+    const checks=Array.isArray(r.followupChecks)?r.followupChecks:[];
+    const messages={verifyUtilizationOfExpandedAssets:"자산 증가 대비 회전율 저하: 증설·재고·채권·금융자산 증가의 향후 매출 기여 확인.",
+      verifyProfitYieldOnExpandedAssets:"평균 총자산 대비 영업이익 하락: 추가 자산의 수익 창출과 마진 유지 확인.",
+      verifyNearTermFundingCapacity:"유동자산 또는 자본 여력 주의: 차입 만기와 실제 현금 확보 확인.",
+      reconcileEquityGrowthAndRetainedEarnings:"자본 증가와 이익잉여금 감소 공존: 자본변동표의 원인 확인.",
+      retainedEquityReclassificationObserved:"이익잉여금 감소에 자본 내부 재분류 영향 확인 (그 금액은 총자본 증감 없음).",
+      reconcileLiquidityAndLiabilityGrowth:"현금 감소와 부채 증가 공존: 차입·상환 및 자산 투자 확인."};
+    for(const k of checks) if(Object.hasOwn(messages,k)) lines.push("추적: "+messages[k]);
+    lines.push("총자산에는 금융·비영업 자산 포함. 투하자본수익률·성장투자 수익률·유기적 성장·미래 자본조달은 미검증.");
+    return lines;
+  }
+
+  function renderAssetEfficiency(target,r,state) {
+    const lines=assetEfficiencyLines(r,state);
+    if(!lines.length) return;
+    const group=el("details",null,"detail-group");
+    group.append(el("summary",r?"자산 효율성과 성장 재무 여력":"자산 효율성과 성장 재무 여력 · 근거 대기"));
+    const list=el("ul",null,"detail-group-body");
+    for(const line of lines) list.append(el("li",line));
+    for(const p of [r?.current,r?.prior]){
+      if(!/^\d{14}$/.test(p?.receipt||"")) continue;
+      const link=sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.receipt}`,"재무상태표·손익·자본변동 원문");
+      if(link){const item=el("li");item.append(link);list.append(item);}
+    }
+    group.append(list);target.append(group);
+  }
+
   function businessFilingLines(t) {
     const d = t?.businessFilingEvidence, a = t?.growthFeasibility, lines = [];
     const amount = v => `${(v/1e8).toLocaleString("ko-KR", {maximumFractionDigits: 2})}억원`;
@@ -708,6 +772,7 @@
     for (const line of businessGrowthLines(t)) detail.append(el("p", line));
     renderShareholderGrowth(detail,t.shareholderGrowth);
     renderOperatingCashDrivers(detail,t.operatingCashDrivers);
+    renderAssetEfficiency(detail,t.assetEfficiency,t.assetEfficiencyStatus);
     renderFundamentalHistory(detail,t.fundamentalHistory,t.annualCashHistory);
     renderBusinessFiling(detail, t);
     const line = momentumEvidenceLine(t.quarterMomentum);
@@ -1281,6 +1346,8 @@
         renderShareholderGrowth(target,row.latestThesis.shareholderGrowth);
       if (row.latestThesis.operatingCashDrivers?.current?.receipt===row.currentFinancials.recentReceipt)
         renderOperatingCashDrivers(target,row.latestThesis.operatingCashDrivers);
+      if (row.latestThesis.assetEfficiency?.current?.receipt===row.currentFinancials.recentReceipt)
+        renderAssetEfficiency(target,row.latestThesis.assetEfficiency,row.latestThesis.assetEfficiencyStatus);
       if (row.latestThesis.businessFilingEvidence?.receipt === row.currentFinancials.recentReceipt) {
         renderBusinessFiling(target, { businessFilingEvidence: row.latestThesis.businessFilingEvidence,
           growthFeasibility: summary.active && currentThesis.businessPriceRequirement ? row.latestThesis.growthFeasibility :
@@ -1647,7 +1714,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

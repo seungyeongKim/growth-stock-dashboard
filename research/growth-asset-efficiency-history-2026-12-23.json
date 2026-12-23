@@ -1,0 +1,1964 @@
+{
+  "asOf": "2026-12-23",
+  "basis": "selectedHistoricalCases",
+  "manifestSha256": "f206e5d186e5152fffa1fdf455e3e405327caaf5f4b4bd8e48c17fde4822dfa1",
+  "cohortSources": [
+    {
+      "year": 2016,
+      "sha256": "109028ed93eb263f839b352030a339ab0f853473f00f309835efa8a7f9f05edb"
+    },
+    {
+      "year": 2019,
+      "sha256": "e7b14ca0e7321e2cb7fa5627c94c3135231b62d97e3db99d81f315229d52db2a"
+    },
+    {
+      "year": 2021,
+      "sha256": "35a6b7961eb7f15524085d9ea123411136da7cb7146169bb091c5cf01a4776dd"
+    }
+  ],
+  "usedForValuation": false,
+  "changesSelection": false,
+  "independentSample": false,
+  "cases": [
+    {
+      "case": "soop",
+      "code": "067160",
+      "corp": "00399694",
+      "year": 2019,
+      "scope": "CFS",
+      "base": {
+        "receipt": "20191113000456",
+        "scope": "CFS",
+        "periodEnd": "2019-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "0e59028b960efca39e66c0eda5bffee18210da3aa167835d53538077cf654579",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20191113000456",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 466,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 215114005937,
+              "comparative": 157544019482
+            },
+            "currentAssets": {
+              "block": 448,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 132653608951,
+              "comparative": 95822126520
+            },
+            "noncurrentAssets": {
+              "block": 455,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 82460396986,
+              "comparative": 61721892962
+            },
+            "liabilities": {
+              "block": 479,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 98698651711,
+              "comparative": 64650995009
+            },
+            "currentLiabilities": {
+              "block": 468,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 84463446769,
+              "comparative": 64344158682
+            },
+            "noncurrentLiabilities": {
+              "block": 474,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 14235204942,
+              "comparative": 306836327
+            },
+            "equity": {
+              "block": 488,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 116415354226,
+              "comparative": 92893024473
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 489,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 215114005937,
+              "comparative": 157544019482
+            },
+            "cash": {
+              "block": 449,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 52233435518,
+              "comparative": 35720958925
+            },
+            "retained": {
+              "block": 486,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 68925960205,
+              "comparative": 46890838592
+            },
+            "tangible": {
+              "block": 458,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 27877121120,
+              "comparative": 25084592721
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 496,
+              "label": "\uc601\uc5c5\uc218\uc775",
+              "current": 124512718189,
+              "comparative": 89319590392
+            },
+            "operating": {
+              "block": 498,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+              "current": 29434996399,
+              "comparative": 19607845187
+            }
+          }
+        },
+        "equityMovement": {
+          "unitWon": 1,
+          "opening": {
+            "block": 544,
+            "label": "2019.01.01(\uae30\ucd08\uc790\ubcf8)",
+            "equity": 92893024473,
+            "retained": 46890838592
+          },
+          "closing": {
+            "block": 556,
+            "label": "2019.09.30(\uae30\ub9d0\uc790\ubcf8)",
+            "equity": 116415354226,
+            "retained": 68925960205
+          },
+          "rows": [
+            {
+              "block": 545,
+              "label": "\ud68c\uacc4\uc815\ucc45\ubcc0\uacbd\uc5d0\ub530\ub978\uc99d\uac00(\uac10\uc18c)",
+              "equity": 0,
+              "retained": 0
+            },
+            {
+              "block": 546,
+              "label": "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+              "equity": 26970064634,
+              "retained": 27117907943
+            },
+            {
+              "block": 547,
+              "label": "\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+              "equity": -38011115,
+              "retained": 0
+            },
+            {
+              "block": 548,
+              "label": "\uc9c0\ubd84\uc758\ubc1c\ud589",
+              "equity": 40000000,
+              "retained": 0
+            },
+            {
+              "block": 549,
+              "label": "\ubc30\ub2f9\uae08\uc9c0\uae09",
+              "equity": -5082786330,
+              "retained": -5082786330
+            },
+            {
+              "block": 550,
+              "label": "\uc790\uae30\uc8fc\uc2dd\uac70\ub798\ub85c\uc778\ud55c\uc99d\uac10",
+              "equity": 0,
+              "retained": 0
+            },
+            {
+              "block": 551,
+              "label": "\uc8fc\uc2dd\uae30\uc900\ubcf4\uc0c1\uac70\ub798",
+              "equity": 1633062564,
+              "retained": 0
+            },
+            {
+              "block": 552,
+              "label": "\ube44\uc9c0\ubc30\uc9c0\ubd84\uc758\ucd9c\uc790",
+              "equity": 8100000000,
+              "retained": 0
+            },
+            {
+              "block": 553,
+              "label": "\ube44\uc9c0\ubc30\uc9c0\ubd84\uc758\ubcc0\ub3d9",
+              "equity": -8100000000,
+              "retained": 0
+            },
+            {
+              "block": 554,
+              "label": "\ub300\uccb4\uc640\uae30\ud0c0\ubcc0\ub3d9\uc5d0\ub530\ub978\uc99d\uac00(\uac10\uc18c),\uc790\ubcf8",
+              "equity": 0,
+              "retained": 0
+            },
+            {
+              "block": 555,
+              "label": "\uc5f0\uacb0\ub300\uc0c1\ubc94\uc704\uc758\ubcc0\ub3d9",
+              "equity": 0,
+              "retained": 0
+            }
+          ]
+        }
+      },
+      "exit": {
+        "receipt": "20241114001271",
+        "scope": "CFS",
+        "periodEnd": "2024-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "7df07c4d1fca942ed362313e9fac5874aac7358c8283d0059f54418369f52111",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114001271",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 488,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 654588174726,
+              "comparative": 578068356015
+            },
+            "currentAssets": {
+              "block": 471,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 554187485871,
+              "comparative": 480797840927
+            },
+            "noncurrentAssets": {
+              "block": 479,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 100400688855,
+              "comparative": 97270515088
+            },
+            "liabilities": {
+              "block": 504,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 299163516669,
+              "comparative": 284722352753
+            },
+            "currentLiabilities": {
+              "block": 490,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 286626746646,
+              "comparative": 274084873864
+            },
+            "noncurrentLiabilities": {
+              "block": 499,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 12536770023,
+              "comparative": 10637478889
+            },
+            "equity": {
+              "block": 513,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 355424658057,
+              "comparative": 293346003262
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 514,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 654588174726,
+              "comparative": 578068356015
+            },
+            "cash": {
+              "block": 472,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 159123283641,
+              "comparative": 136289810003
+            },
+            "retained": {
+              "block": 511,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 355243606699,
+              "comparative": 288394103506
+            },
+            "tangible": {
+              "block": 482,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 35921651618,
+              "comparative": 35803197502
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 522,
+              "label": "\uc601\uc5c5\uc218\uc775",
+              "current": 311459334985,
+              "comparative": 247252568959
+            },
+            "operating": {
+              "block": 524,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+              "current": 85705490218,
+              "comparative": 63913015512
+            }
+          }
+        },
+        "equityMovement": {
+          "unitWon": 1,
+          "opening": {
+            "block": 571,
+            "label": "2024.01.01(\uae30\ucd08\uc790\ubcf8)",
+            "equity": 293346003262,
+            "retained": 288394103506
+          },
+          "closing": {
+            "block": 583,
+            "label": "2024.09.30(\uae30\ub9d0\uc790\ubcf8)",
+            "equity": 355424658057,
+            "retained": 355243606699
+          },
+          "rows": [
+            {
+              "block": 572,
+              "label": "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+              "equity": 76429782974,
+              "retained": 75964406793
+            },
+            {
+              "block": 573,
+              "label": "\uae30\ud0c0\ud3ec\uad04\uc190\uc775-\uacf5\uc815\uac00\uce58\uce21\uc815\uae08\uc735\uc790\uc0b0\ud3c9\uac00\uc190\uc775",
+              "equity": 0,
+              "retained": 0
+            },
+            {
+              "block": 574,
+              "label": "\uae30\ud0c0\ud3ec\uad04\uc190\uc775-\uacf5\uc815\uac00\uce58\ub85c\uce21\uc815\ub418\ub294\uae08\uc735\uc790\uc0b0\uc758\uc138\ud6c4\uc7ac\ubd84\ub958\uc870\uc815",
+              "equity": 0,
+              "retained": 0
+            },
+            {
+              "block": 575,
+              "label": "\ud574\uc678\uc0ac\uc5c5\ud658\uc0b0\uc190\uc775",
+              "equity": 111472559,
+              "retained": 0
+            },
+            {
+              "block": 576,
+              "label": "\uc18c\uc720\uc8fc\uc5d0\ub300\ud55c\ubc30\ubd84\uc73c\ub85c\uc778\uc2dd\ub41c\ubc30\ub2f9\uae08",
+              "equity": -9114903600,
+              "retained": -9114903600
+            },
+            {
+              "block": 577,
+              "label": "\uc8fc\uc2dd\ubcf4\uc0c1\ube44\uc6a9",
+              "equity": 3882734794,
+              "retained": 0
+            },
+            {
+              "block": 578,
+              "label": "\uc8fc\uc2dd\uc120\ud0dd\uad8c\uc758\ud589\uc0ac",
+              "equity": -85017291,
+              "retained": 0
+            },
+            {
+              "block": 579,
+              "label": "\uc9c0\ubd84\uc758\ubc1c\ud589",
+              "equity": 0,
+              "retained": 0
+            },
+            {
+              "block": 580,
+              "label": "\uc790\uae30\uc8fc\uc2dd\uc758\ucde8\ub4dd",
+              "equity": -9145418400,
+              "retained": 0
+            },
+            {
+              "block": 581,
+              "label": "\ube44\uc9c0\ubc30\uc9c0\ubd84\uc758\ubcc0\ub3d9",
+              "equity": 0,
+              "retained": 0
+            },
+            {
+              "block": 582,
+              "label": "\uc5f0\uacb0\ub300\uc0c1\ubc94\uc704\uc758\ubcc0\ub3d9",
+              "equity": 3759,
+              "retained": 0
+            }
+          ]
+        }
+      },
+      "directPrior": null,
+      "baselineComparison": "priorOriginalPending",
+      "baselinePriorPeriod": null,
+      "basePeriod": {
+        "openingAssetsWon": 157544019482,
+        "closingAssetsWon": 215114005937,
+        "averageAssetsTwiceWon": 372658025419,
+        "salesWon": 124512718189,
+        "operatingWon": 29434996399,
+        "turnoverBps": 6682,
+        "operatingReturnOnAverageAssetsBps": 1580,
+        "operatingMarginBps": 2364
+      },
+      "exitPeriod": {
+        "openingAssetsWon": 578068356015,
+        "closingAssetsWon": 654588174726,
+        "averageAssetsTwiceWon": 1232656530741,
+        "salesWon": 311459334985,
+        "operatingWon": 85705490218,
+        "turnoverBps": 5053,
+        "operatingReturnOnAverageAssetsBps": 1391,
+        "operatingMarginBps": 2752
+      },
+      "fiveYearOperatingBridge": {
+        "operatingChangeWon": 56270493819,
+        "assetScaleEffectWon": 67928371806,
+        "assetTurnoverEffectWon": -23733906596,
+        "operatingMarginEffectWon": 12076028609,
+        "averageAssetsGrowthBps": 23077,
+        "salesGrowthBps": 15014
+      },
+      "cohortFiveYearSuccess": true,
+      "bothAtLeast10PctCagr": true
+    },
+    {
+      "case": "me2on",
+      "code": "201490",
+      "corp": "00965813",
+      "year": 2019,
+      "scope": "CFS",
+      "base": {
+        "receipt": "20191114002336",
+        "scope": "CFS",
+        "periodEnd": "2019-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "12a92b8a210e559f52e85f04ec46e47c93b87314c4f84044b6d48f85070ed339",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20191114002336",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 611,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 168845049694,
+              "comparative": 152485030570
+            },
+            "currentAssets": {
+              "block": 595,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 63973266885,
+              "comparative": 51320507968
+            },
+            "noncurrentAssets": {
+              "block": 603,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 104871782809,
+              "comparative": 101164522602
+            },
+            "liabilities": {
+              "block": 627,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 76545898633,
+              "comparative": 61179903854
+            },
+            "currentLiabilities": {
+              "block": 613,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 69500009850,
+              "comparative": 36879537816
+            },
+            "noncurrentLiabilities": {
+              "block": 621,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 7045888783,
+              "comparative": 24300366038
+            },
+            "equity": {
+              "block": 635,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 92299151061,
+              "comparative": 91305126716
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 636,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 168845049694,
+              "comparative": 152485030570
+            },
+            "cash": {
+              "block": 596,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 41838417125,
+              "comparative": 33207378964
+            },
+            "retained": {
+              "block": 633,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 26788402338,
+              "comparative": 18406628090
+            },
+            "tangible": {
+              "block": 606,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 1301137940,
+              "comparative": 1479443003
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 644,
+              "label": "\ub9e4\ucd9c\uc561",
+              "current": 85255409268,
+              "comparative": 73248155767
+            },
+            "operating": {
+              "block": 648,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+              "current": 29424996619,
+              "comparative": 23170399991
+            }
+          }
+        }
+      },
+      "exit": {
+        "receipt": "20241114002937",
+        "scope": "CFS",
+        "periodEnd": "2024-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "be84c4cb9a4ec64c109538211759fa7f7bf693effcc69d9b136f0b9fca2a66da",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002937",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 741,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 271294767953,
+              "comparative": 260840916648
+            },
+            "currentAssets": {
+              "block": 725,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 92890371075,
+              "comparative": 91254016733
+            },
+            "noncurrentAssets": {
+              "block": 733,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 178404396878,
+              "comparative": 169586899915
+            },
+            "liabilities": {
+              "block": 757,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 40546168985,
+              "comparative": 35082469734
+            },
+            "currentLiabilities": {
+              "block": 743,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 33046535184,
+              "comparative": 31698576998
+            },
+            "noncurrentLiabilities": {
+              "block": 752,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 7499633801,
+              "comparative": 3383892736
+            },
+            "equity": {
+              "block": 765,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 230748598968,
+              "comparative": 225758446914
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 766,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 271294767953,
+              "comparative": 260840916648
+            },
+            "cash": {
+              "block": 726,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 73099066492,
+              "comparative": 39071583293
+            },
+            "retained": {
+              "block": 763,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08",
+              "current": 68194493656,
+              "comparative": 63518598798
+            },
+            "tangible": {
+              "block": 735,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 5130816978,
+              "comparative": 4479347582
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 774,
+              "label": "\ub9e4\ucd9c\uc561",
+              "current": 72129705254,
+              "comparative": 81311256240
+            },
+            "operating": {
+              "block": 778,
+              "label": "\uc601\uc5c5\uc774\uc775",
+              "current": 11376557659,
+              "comparative": 18766931867
+            }
+          }
+        }
+      },
+      "directPrior": {
+        "receipt": "20181114001696",
+        "scope": "CFS",
+        "periodEnd": "2018-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "f3bc8ccc86f3eb778082a5c5fd57ea5daa28b611510ae8b1184d8279c5f43b81",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181114001696",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 604,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 143416239967,
+              "comparative": 149419199215
+            },
+            "currentAssets": {
+              "block": 588,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 46999823854,
+              "comparative": 50394239976
+            },
+            "noncurrentAssets": {
+              "block": 596,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 96416416113,
+              "comparative": 99024959239
+            },
+            "liabilities": {
+              "block": 619,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 59830202154,
+              "comparative": 83899504492
+            },
+            "currentLiabilities": {
+              "block": 606,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 32106269160,
+              "comparative": 37511103079
+            },
+            "noncurrentLiabilities": {
+              "block": 613,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 27723932994,
+              "comparative": 46388401413
+            },
+            "equity": {
+              "block": 627,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 83586037813,
+              "comparative": 65519694723
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 628,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 143416239967,
+              "comparative": 149419199215
+            },
+            "cash": {
+              "block": 589,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 26154865406,
+              "comparative": 35829215926
+            },
+            "retained": {
+              "block": 625,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 14519691605,
+              "comparative": 7671946769
+            },
+            "tangible": {
+              "block": 599,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 584097900,
+              "comparative": 263343267
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 635,
+              "label": "\ub9e4\ucd9c\uc561",
+              "current": 73248155767,
+              "comparative": 16481890033
+            },
+            "operating": {
+              "block": 639,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+              "current": 23170399991,
+              "comparative": 1713532850
+            }
+          }
+        }
+      },
+      "baselineComparison": "directMatched",
+      "baselinePriorPeriod": {
+        "openingAssetsWon": 149419199215,
+        "closingAssetsWon": 143416239967,
+        "averageAssetsTwiceWon": 292835439182,
+        "salesWon": 73248155767,
+        "operatingWon": 23170399991,
+        "turnoverBps": 5003,
+        "operatingReturnOnAverageAssetsBps": 1582,
+        "operatingMarginBps": 3163
+      },
+      "basePeriod": {
+        "openingAssetsWon": 152485030570,
+        "closingAssetsWon": 168845049694,
+        "averageAssetsTwiceWon": 321330080264,
+        "salesWon": 85255409268,
+        "operatingWon": 29424996619,
+        "turnoverBps": 5306,
+        "operatingReturnOnAverageAssetsBps": 1831,
+        "operatingMarginBps": 3451
+      },
+      "exitPeriod": {
+        "openingAssetsWon": 260840916648,
+        "closingAssetsWon": 271294767953,
+        "averageAssetsTwiceWon": 532135684601,
+        "salesWon": 72129705254,
+        "operatingWon": 11376557659,
+        "turnoverBps": 2711,
+        "operatingReturnOnAverageAssetsBps": 428,
+        "operatingMarginBps": 1577
+      },
+      "fiveYearOperatingBridge": {
+        "operatingChangeWon": -18048438960,
+        "assetScaleEffectWon": 19303994789,
+        "assetTurnoverEffectWon": -23834191753,
+        "operatingMarginEffectWon": -13518241996,
+        "averageAssetsGrowthBps": 6560,
+        "salesGrowthBps": -1540
+      },
+      "cohortFiveYearSuccess": false,
+      "bothAtLeast10PctCagr": false
+    },
+    {
+      "case": "neooto",
+      "code": "212560",
+      "corp": "00876865",
+      "year": 2021,
+      "scope": "OFS",
+      "base": {
+        "receipt": "20211112001142",
+        "scope": "OFS",
+        "periodEnd": "2021-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "e7e0370b9d4a8015d2a3f03e53670bffcfb060d471f6e6f26a9715bd1722fb54",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211112001142",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 594,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 135559872694,
+              "comparative": 144432892509
+            },
+            "currentAssets": {
+              "block": 582,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 42945734888,
+              "comparative": 50306736408
+            },
+            "noncurrentAssets": {
+              "block": 588,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 92614137806,
+              "comparative": 94126156101
+            },
+            "liabilities": {
+              "block": 608,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 47864396748,
+              "comparative": 61730200683
+            },
+            "currentLiabilities": {
+              "block": 596,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 29246824419,
+              "comparative": 47360683404
+            },
+            "noncurrentLiabilities": {
+              "block": 603,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 18617572329,
+              "comparative": 14369517279
+            },
+            "equity": {
+              "block": 614,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 87695475946,
+              "comparative": 82702691826
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 615,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 135559872694,
+              "comparative": 144432892509
+            },
+            "cash": {
+              "block": 583,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 12399369801,
+              "comparative": 21442435844
+            },
+            "retained": {
+              "block": 613,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 71220658886,
+              "comparative": 66227874766
+            },
+            "tangible": {
+              "block": 590,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 89311201430,
+              "comparative": 90923460090
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 622,
+              "label": "\ub9e4\ucd9c\uc561",
+              "current": 104449958125,
+              "comparative": 83382621473
+            },
+            "operating": {
+              "block": 626,
+              "label": "\uc601\uc5c5\uc774\uc775",
+              "current": 3966955784,
+              "comparative": 1479881882
+            }
+          }
+        },
+        "equityMovement": {
+          "unitWon": 1,
+          "opening": {
+            "block": 651,
+            "label": "2021.01.01(\uae30\ucd08\uc790\ubcf8)",
+            "equity": 82702691826,
+            "retained": 66227874766
+          },
+          "closing": {
+            "block": 655,
+            "label": "2021.09.30(\uae30\ub9d0\uc790\ubcf8)",
+            "equity": 87695475946,
+            "retained": 71220658886
+          },
+          "rows": [
+            {
+              "block": 652,
+              "label": "\ub2f9\uae30\uc21c\uc774\uc775",
+              "equity": 5394473454,
+              "retained": 5394473454
+            },
+            {
+              "block": 653,
+              "label": "\ud655\uc815\uae09\uc5ec\uc81c\ub3c4\uc758\uc7ac\uce21\uc815\uc694\uc18c",
+              "equity": -7961484,
+              "retained": -7961484
+            },
+            {
+              "block": 654,
+              "label": "\ubc30\ub2f9\uae08\uc9c0\uae09",
+              "equity": -393727850,
+              "retained": -393727850
+            }
+          ]
+        }
+      },
+      "exit": {
+        "receipt": "20261113000537",
+        "scope": "OFS",
+        "periodEnd": "2026-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "6371f3c5242629c7765c7b884c0b80493b1f46e4492f3d055c4138f6c94a651d",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000537",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 718,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 223619337509,
+              "comparative": 224367055315
+            },
+            "currentAssets": {
+              "block": 701,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 86899199821,
+              "comparative": 105073591885
+            },
+            "noncurrentAssets": {
+              "block": 709,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 136720137688,
+              "comparative": 119293463430
+            },
+            "liabilities": {
+              "block": 734,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 64546658207,
+              "comparative": 86807650607
+            },
+            "currentLiabilities": {
+              "block": 720,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 60779777283,
+              "comparative": 78410215724
+            },
+            "noncurrentLiabilities": {
+              "block": 730,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 3766880924,
+              "comparative": 8397434883
+            },
+            "equity": {
+              "block": 741,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 159072679302,
+              "comparative": 137559404708
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 742,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 223619337509,
+              "comparative": 224367055315
+            },
+            "cash": {
+              "block": 702,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 12423803442,
+              "comparative": 28924129716
+            },
+            "retained": {
+              "block": 740,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 128067432836,
+              "comparative": 121089430408
+            },
+            "tangible": {
+              "block": 712,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 125863415501,
+              "comparative": 107622227731
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 750,
+              "label": "\uc218\uc775",
+              "current": 182635852133,
+              "comparative": 176697537325
+            },
+            "operating": {
+              "block": 754,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+              "current": 11399663337,
+              "comparative": 11322962319
+            }
+          }
+        }
+      },
+      "directPrior": {
+        "receipt": "20201113000204",
+        "scope": "OFS",
+        "periodEnd": "2020-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "241ff920389fc6a07a5d78f201a164b0afbc150e275445fefe476cc10abd018a",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201113000204",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 548,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 146133129378,
+              "comparative": 141061457890
+            },
+            "currentAssets": {
+              "block": 536,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 51505072633,
+              "comparative": 39651205562
+            },
+            "noncurrentAssets": {
+              "block": 542,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 94628056745,
+              "comparative": 101410252328
+            },
+            "liabilities": {
+              "block": 562,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 64507988067,
+              "comparative": 61702965615
+            },
+            "currentLiabilities": {
+              "block": 550,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 47783042369,
+              "comparative": 34354800840
+            },
+            "noncurrentLiabilities": {
+              "block": 557,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 16724945698,
+              "comparative": 27348164775
+            },
+            "equity": {
+              "block": 568,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 81625141311,
+              "comparative": 79358492275
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 569,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 146133129378,
+              "comparative": 141061457890
+            },
+            "cash": {
+              "block": 537,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 23468476976,
+              "comparative": 13521546822
+            },
+            "retained": {
+              "block": 567,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 65150324251,
+              "comparative": 62883675215
+            },
+            "tangible": {
+              "block": 544,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 91355335572,
+              "comparative": 96759498199
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 576,
+              "label": "\ub9e4\ucd9c\uc561",
+              "current": 83382621473,
+              "comparative": 87040916368
+            },
+            "operating": {
+              "block": 580,
+              "label": "\uc601\uc5c5\uc774\uc775",
+              "current": 1479881882,
+              "comparative": 615859677
+            }
+          }
+        },
+        "equityMovement": {
+          "unitWon": 1,
+          "opening": {
+            "block": 605,
+            "label": "2020.01.01(\uae30\ucd08\uc790\ubcf8)",
+            "equity": 79358492275,
+            "retained": 62883675215
+          },
+          "closing": {
+            "block": 609,
+            "label": "2020.09.30(\uae30\ub9d0\uc790\ubcf8)",
+            "equity": 81625141311,
+            "retained": 65150324251
+          },
+          "rows": [
+            {
+              "block": 606,
+              "label": "\ub2f9\uae30\uc21c\uc774\uc775",
+              "equity": 2667269866,
+              "retained": 2667269866
+            },
+            {
+              "block": 607,
+              "label": "\ud655\uc815\uae09\uc5ec\uc81c\ub3c4\uc758\uc7ac\uce21\uc815\uc694\uc18c",
+              "equity": -6892980,
+              "retained": -6892980
+            },
+            {
+              "block": 608,
+              "label": "\ubc30\ub2f9\uae08\uc9c0\uae09",
+              "equity": -393727850,
+              "retained": -393727850
+            }
+          ]
+        }
+      },
+      "baselineComparison": "directMatched",
+      "baselinePriorPeriod": {
+        "openingAssetsWon": 141061457890,
+        "closingAssetsWon": 146133129378,
+        "averageAssetsTwiceWon": 287194587268,
+        "salesWon": 83382621473,
+        "operatingWon": 1479881882,
+        "turnoverBps": 5807,
+        "operatingReturnOnAverageAssetsBps": 103,
+        "operatingMarginBps": 177
+      },
+      "basePeriod": {
+        "openingAssetsWon": 144432892509,
+        "closingAssetsWon": 135559872694,
+        "averageAssetsTwiceWon": 279992765203,
+        "salesWon": 104449958125,
+        "operatingWon": 3966955784,
+        "turnoverBps": 7461,
+        "operatingReturnOnAverageAssetsBps": 283,
+        "operatingMarginBps": 380
+      },
+      "exitPeriod": {
+        "openingAssetsWon": 224367055315,
+        "closingAssetsWon": 223619337509,
+        "averageAssetsTwiceWon": 447986392824,
+        "salesWon": 182635852133,
+        "operatingWon": 11399663337,
+        "turnoverBps": 8154,
+        "operatingReturnOnAverageAssetsBps": 509,
+        "operatingMarginBps": 624
+      },
+      "fiveYearOperatingBridge": {
+        "operatingChangeWon": 7432707553,
+        "assetScaleEffectWon": 2380144688,
+        "assetTurnoverEffectWon": 589315425,
+        "operatingMarginEffectWon": 4463247440,
+        "averageAssetsGrowthBps": 6000,
+        "salesGrowthBps": 7485
+      },
+      "cohortFiveYearSuccess": true,
+      "bothAtLeast10PctCagr": true
+    },
+    {
+      "case": "nara",
+      "code": "051490",
+      "corp": "00297095",
+      "year": 2021,
+      "scope": "CFS",
+      "base": {
+        "receipt": "20211115001222",
+        "scope": "CFS",
+        "periodEnd": "2021-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "e0705e8b69177bef64d81fc32b52da35a6547b70a00ce32b66250541d17bb313",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211115001222",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 601,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 222861177919,
+              "comparative": 217893205762
+            },
+            "currentAssets": {
+              "block": 588,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 130989858518,
+              "comparative": 122349305010
+            },
+            "noncurrentAssets": {
+              "block": 594,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 91871319401,
+              "comparative": 95543900752
+            },
+            "liabilities": {
+              "block": 615,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 134093668018,
+              "comparative": 136698862709
+            },
+            "currentLiabilities": {
+              "block": 603,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 120652452771,
+              "comparative": 125264497717
+            },
+            "noncurrentLiabilities": {
+              "block": 610,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 13441215247,
+              "comparative": 11434364992
+            },
+            "equity": {
+              "block": 623,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 88767509901,
+              "comparative": 81194343053
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 624,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 222861177919,
+              "comparative": 217893205762
+            },
+            "cash": {
+              "block": 589,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0(\uc8fc3,7,8)",
+              "current": 12348584661,
+              "comparative": 9926593868
+            },
+            "retained": {
+              "block": 621,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)(\uc8fc27)",
+              "current": 64042852049,
+              "comparative": 60192367924
+            },
+            "tangible": {
+              "block": 597,
+              "label": "\uc720\ud615\uc790\uc0b0(\uc8fc5,15,37)",
+              "current": 81215687506,
+              "comparative": 84480381957
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 631,
+              "label": "\uc218\uc775(\ub9e4\ucd9c\uc561)(\uc8fc5)",
+              "current": 140003247695,
+              "comparative": 119425454922
+            },
+            "operating": {
+              "block": 635,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)(\uc8fc5)",
+              "current": 3853517859,
+              "comparative": 1612317386
+            }
+          }
+        }
+      },
+      "exit": {
+        "receipt": "20261113000859",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "f3540012e6d72e5da4bc33901cf51ae3d44cac794db01121304471bab0595965",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000859",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 623,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 269524541311,
+              "comparative": 268650904285
+            },
+            "currentAssets": {
+              "block": 611,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 165368749426,
+              "comparative": 154393773250
+            },
+            "noncurrentAssets": {
+              "block": 617,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 104155791885,
+              "comparative": 114257131035
+            },
+            "liabilities": {
+              "block": 638,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 174921746270,
+              "comparative": 160688195969
+            },
+            "currentLiabilities": {
+              "block": 625,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 154079808987,
+              "comparative": 137065112731
+            },
+            "noncurrentLiabilities": {
+              "block": 632,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 20841937283,
+              "comparative": 23623083238
+            },
+            "equity": {
+              "block": 646,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 94602795041,
+              "comparative": 107962708316
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 647,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 269524541311,
+              "comparative": 268650904285
+            },
+            "cash": {
+              "block": 612,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0(\uc8fc3,7,9)",
+              "current": 26843298467,
+              "comparative": 27825185675
+            },
+            "retained": {
+              "block": 644,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)(\uc8fc30)",
+              "current": 75703144908,
+              "comparative": 85867210779
+            },
+            "tangible": {
+              "block": 619,
+              "label": "\uc720\ud615\uc790\uc0b0(\uc8fc5,17)",
+              "current": 97170089222,
+              "comparative": 102694099366
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 655,
+              "label": "\uc218\uc775(\uc8fc5,31)",
+              "current": 144892300111,
+              "comparative": 139528897798
+            },
+            "operating": {
+              "block": 659,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)(\uc8fc5)",
+              "current": 2358314718,
+              "comparative": 3529605896
+            }
+          }
+        }
+      },
+      "directPrior": {
+        "receipt": "20201116000960",
+        "scope": "CFS",
+        "periodEnd": "2020-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "e3665d5739949931c112b66d9198caea88ac85eb9a72ff232a0b40b498dc66be",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201116000960",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 659,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 225987637871,
+              "comparative": 217201627721
+            },
+            "currentAssets": {
+              "block": 646,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 129391511356,
+              "comparative": 123096395759
+            },
+            "noncurrentAssets": {
+              "block": 652,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 96596126515,
+              "comparative": 94105231962
+            },
+            "liabilities": {
+              "block": 673,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 143462004360,
+              "comparative": 136460590379
+            },
+            "currentLiabilities": {
+              "block": 661,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 129490963566,
+              "comparative": 120734329258
+            },
+            "noncurrentLiabilities": {
+              "block": 668,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 13971040794,
+              "comparative": 15726261121
+            },
+            "equity": {
+              "block": 681,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 82525633511,
+              "comparative": 80741037342
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 682,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 225987637871,
+              "comparative": 217201627721
+            },
+            "cash": {
+              "block": 647,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 13120169136,
+              "comparative": 8988807360
+            },
+            "retained": {
+              "block": 679,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 60531050971,
+              "comparative": 58889313808
+            },
+            "tangible": {
+              "block": 655,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 84340302619,
+              "comparative": 83326762234
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 689,
+              "label": "\uc218\uc775(\ub9e4\ucd9c\uc561)",
+              "current": 119425454922,
+              "comparative": 107660061298
+            },
+            "operating": {
+              "block": 693,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+              "current": 1612317386,
+              "comparative": 1372449087
+            }
+          }
+        }
+      },
+      "baselineComparison": "directMatched",
+      "baselinePriorPeriod": {
+        "openingAssetsWon": 217201627721,
+        "closingAssetsWon": 225987637871,
+        "averageAssetsTwiceWon": 443189265592,
+        "salesWon": 119425454922,
+        "operatingWon": 1612317386,
+        "turnoverBps": 5389,
+        "operatingReturnOnAverageAssetsBps": 73,
+        "operatingMarginBps": 135
+      },
+      "basePeriod": {
+        "openingAssetsWon": 217893205762,
+        "closingAssetsWon": 222861177919,
+        "averageAssetsTwiceWon": 440754383681,
+        "salesWon": 140003247695,
+        "operatingWon": 3853517859,
+        "turnoverBps": 6353,
+        "operatingReturnOnAverageAssetsBps": 175,
+        "operatingMarginBps": 275
+      },
+      "exitPeriod": {
+        "openingAssetsWon": 268650904285,
+        "closingAssetsWon": 269524541311,
+        "averageAssetsTwiceWon": 538175445596,
+        "salesWon": 144892300111,
+        "operatingWon": 2358314718,
+        "turnoverBps": 5385,
+        "operatingReturnOnAverageAssetsBps": 88,
+        "operatingMarginBps": 163
+      },
+      "fiveYearOperatingBridge": {
+        "operatingChangeWon": -1495203141,
+        "assetScaleEffectWon": 851752849,
+        "assetTurnoverEffectWon": -717184179,
+        "operatingMarginEffectWon": -1629771811,
+        "averageAssetsGrowthBps": 2210,
+        "salesGrowthBps": 349
+      },
+      "cohortFiveYearSuccess": false,
+      "bothAtLeast10PctCagr": false
+    },
+    {
+      "case": "skhynix",
+      "code": "000660",
+      "corp": "00164779",
+      "year": 2021,
+      "scope": "CFS",
+      "base": {
+        "receipt": "20211115001474",
+        "scope": "CFS",
+        "periodEnd": "2021-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "3ceaa09acab582489d267c9ec0a6724beadd358f75e546ba8ee431254f7d7f2b",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211115001474",
+        "balance": {
+          "unitWon": 1000000,
+          "rows": {
+            "assets": {
+              "block": 777,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 83269048,
+              "comparative": 71173853
+            },
+            "currentAssets": {
+              "block": 755,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 24910504,
+              "comparative": 16570953
+            },
+            "noncurrentAssets": {
+              "block": 765,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 58358544,
+              "comparative": 54602900
+            },
+            "liabilities": {
+              "block": 798,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 24554602,
+              "comparative": 19264756
+            },
+            "currentLiabilities": {
+              "block": 779,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 10545603,
+              "comparative": 9072360
+            },
+            "noncurrentLiabilities": {
+              "block": 789,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 14008999,
+              "comparative": 10192396
+            },
+            "equity": {
+              "block": 807,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 58714446,
+              "comparative": 51909097
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 808,
+              "label": "\ubd80\ucc44\ubc0f\uc790\ubcf8\ucd1d\uacc4",
+              "current": 83269048,
+              "comparative": 71173853
+            },
+            "cash": {
+              "block": 756,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 2761977,
+              "comparative": 2975989
+            },
+            "retained": {
+              "block": 805,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08",
+              "current": 52460405,
+              "comparative": 46995728
+            },
+            "tangible": {
+              "block": 770,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 44307734,
+              "comparative": 41230562
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1000000,
+          "rows": {
+            "sales": {
+              "block": 816,
+              "label": "\ub9e4\ucd9c\uc561",
+              "current": 30621183,
+              "comparative": 23934193
+            },
+            "operating": {
+              "block": 820,
+              "label": "\uc601\uc5c5\uc774\uc775",
+              "current": 8190816,
+              "comparative": 4053727
+            }
+          }
+        }
+      },
+      "exit": {
+        "receipt": "20261116001715",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "c89e5010f480b1280f4ae1e0a7c67d4b2b812ac3f4ecf3e02d74e38014be6185",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+        "balance": {
+          "unitWon": 1000000,
+          "rows": {
+            "assets": {
+              "block": 602,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 391800038,
+              "comparative": 176107659
+            },
+            "currentAssets": {
+              "block": 580,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 195941926,
+              "comparative": 69458073
+            },
+            "noncurrentAssets": {
+              "block": 590,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 195858112,
+              "comparative": 106649586
+            },
+            "liabilities": {
+              "block": 623,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 82712457,
+              "comparative": 55440908
+            },
+            "currentLiabilities": {
+              "block": 604,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 62903474,
+              "comparative": 37378999
+            },
+            "noncurrentLiabilities": {
+              "block": 614,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 19808983,
+              "comparative": 18061909
+            },
+            "equity": {
+              "block": 632,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 309087581,
+              "comparative": 120666751
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 633,
+              "label": "\ubd80\ucc44\ubc0f\uc790\ubcf8\ucd1d\uacc4",
+              "current": 391800038,
+              "comparative": 176107659
+            },
+            "cash": {
+              "block": 581,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0(\uc8fc5,6)",
+              "current": 38324414,
+              "comparative": 14923766
+            },
+            "retained": {
+              "block": 630,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uc8fc20)",
+              "current": 281506662,
+              "comparative": 106576548
+            },
+            "tangible": {
+              "block": 595,
+              "label": "\uc720\ud615\uc790\uc0b0(\uc8fc11,29)",
+              "current": 97211093,
+              "comparative": 77502704
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1000000,
+          "rows": {
+            "sales": {
+              "block": 641,
+              "label": "\ub9e4\ucd9c\uc561(\uc8fc4,21,28)",
+              "current": 236510516,
+              "comparative": 64320022
+            },
+            "operating": {
+              "block": 645,
+              "label": "\uc601\uc5c5\uc774\uc775",
+              "current": 181486709,
+              "comparative": 28036745
+            }
+          }
+        }
+      },
+      "directPrior": null,
+      "baselineComparison": "priorOriginalPending",
+      "baselinePriorPeriod": null,
+      "basePeriod": {
+        "openingAssetsWon": 71173853000000,
+        "closingAssetsWon": 83269048000000,
+        "averageAssetsTwiceWon": 154442901000000,
+        "salesWon": 30621183000000,
+        "operatingWon": 8190816000000,
+        "turnoverBps": 3965,
+        "operatingReturnOnAverageAssetsBps": 1061,
+        "operatingMarginBps": 2675
+      },
+      "exitPeriod": {
+        "openingAssetsWon": 176107659000000,
+        "closingAssetsWon": 391800038000000,
+        "averageAssetsTwiceWon": 567907697000000,
+        "salesWon": 236510516000000,
+        "operatingWon": 181486709000000,
+        "turnoverBps": 8329,
+        "operatingReturnOnAverageAssetsBps": 6391,
+        "operatingMarginBps": 7674
+      },
+      "fiveYearOperatingBridge": {
+        "operatingChangeWon": 173295893000000,
+        "assetScaleEffectWon": 21927936114807,
+        "assetTurnoverEffectWon": 33145104105935,
+        "operatingMarginEffectWon": 118222852779258,
+        "averageAssetsGrowthBps": 26771,
+        "salesGrowthBps": 67238
+      },
+      "cohortFiveYearSuccess": true,
+      "bothAtLeast10PctCagr": true
+    },
+    {
+      "case": "kinx",
+      "code": "093320",
+      "corp": "00603348",
+      "year": 2019,
+      "scope": "CFS",
+      "base": {
+        "receipt": "20191114001256",
+        "scope": "CFS",
+        "periodEnd": "2019-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "842995d56cef8420eda84289d146fca6c69514cf5ca3ec6c9320e7655748abf7",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20191114001256",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 308,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 101351921674,
+              "comparative": 77159848302
+            },
+            "currentAssets": {
+              "block": 257,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 51381037112,
+              "comparative": 46422457850
+            },
+            "noncurrentAssets": {
+              "block": 274,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 49970884562,
+              "comparative": 30737390452
+            },
+            "liabilities": {
+              "block": 328,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 21648211069,
+              "comparative": 6718824499
+            },
+            "currentLiabilities": {
+              "block": 310,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 13239969954,
+              "comparative": 5704790065
+            },
+            "noncurrentLiabilities": {
+              "block": 323,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 8408241115,
+              "comparative": 1014034434
+            },
+            "equity": {
+              "block": 346,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 79703710605,
+              "comparative": 70441023803
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 347,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 101351921674,
+              "comparative": 77159848302
+            },
+            "cash": {
+              "block": 258,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 8514151143,
+              "comparative": 15701906283
+            },
+            "retained": {
+              "block": 341,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 66405780996,
+              "comparative": 57840299195
+            },
+            "tangible": {
+              "block": 280,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 33004431617,
+              "comparative": 12392185047
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 354,
+              "label": "\uc218\uc775(\ub9e4\ucd9c\uc561)",
+              "current": 47817412269,
+              "comparative": 41867558703
+            },
+            "operating": {
+              "block": 381,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+              "current": 12309101787,
+              "comparative": 10063988437
+            }
+          }
+        }
+      },
+      "exit": {
+        "receipt": "20241114001491",
+        "scope": "CFS",
+        "periodEnd": "2024-09-30",
+        "observedOn": "2026-12-23",
+        "documentSha256": "ea2e010169af8128414a9f8912c7266c5e87f4c81c01a7453f8093f44243849a",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114001491",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 520,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 327528504523,
+              "comparative": 254807359992
+            },
+            "currentAssets": {
+              "block": 468,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 80037386959,
+              "comparative": 121934408477
+            },
+            "noncurrentAssets": {
+              "block": 484,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 247491117564,
+              "comparative": 132872951515
+            },
+            "liabilities": {
+              "block": 546,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 105355889094,
+              "comparative": 70088521881
+            },
+            "currentLiabilities": {
+              "block": 522,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 47512148475,
+              "comparative": 40037468767
+            },
+            "noncurrentLiabilities": {
+              "block": 537,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 57843740619,
+              "comparative": 30051053114
+            },
+            "equity": {
+              "block": 565,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 222172615429,
+              "comparative": 184718838111
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 566,
+              "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+              "current": 327528504523,
+              "comparative": 254807359992
+            },
+            "cash": {
+              "block": 469,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+              "current": 30224493867,
+              "comparative": 31027471994
+            },
+            "retained": {
+              "block": 560,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+              "current": 151510543373,
+              "comparative": 142142140249
+            },
+            "tangible": {
+              "block": 493,
+              "label": "\uc720\ud615\uc790\uc0b0",
+              "current": 208435789260,
+              "comparative": 102705731460
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 574,
+              "label": "\uc218\uc775(\ub9e4\ucd9c\uc561)",
+              "current": 96922460812,
+              "comparative": 91373332955
+            },
+            "operating": {
+              "block": 607,
+              "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+              "current": 17833924181,
+              "comparative": 21097707197
+            }
+          }
+        }
+      },
+      "directPrior": null,
+      "baselineComparison": "priorOriginalPending",
+      "baselinePriorPeriod": null,
+      "basePeriod": {
+        "openingAssetsWon": 77159848302,
+        "closingAssetsWon": 101351921674,
+        "averageAssetsTwiceWon": 178511769976,
+        "salesWon": 47817412269,
+        "operatingWon": 12309101787,
+        "turnoverBps": 5357,
+        "operatingReturnOnAverageAssetsBps": 1379,
+        "operatingMarginBps": 2574
+      },
+      "exitPeriod": {
+        "openingAssetsWon": 254807359992,
+        "closingAssetsWon": 327528504523,
+        "averageAssetsTwiceWon": 582335864515,
+        "salesWon": 96922460812,
+        "operatingWon": 17833924181,
+        "turnoverBps": 3329,
+        "operatingReturnOnAverageAssetsBps": 612,
+        "operatingMarginBps": 1840
+      },
+      "fiveYearOperatingBridge": {
+        "operatingChangeWon": 5524822394,
+        "assetScaleEffectWon": 27845289330,
+        "assetTurnoverEffectWon": -15204725734,
+        "operatingMarginEffectWon": -7115741202,
+        "averageAssetsGrowthBps": 22622,
+        "salesGrowthBps": 10269
+      },
+      "cohortFiveYearSuccess": false,
+      "bothAtLeast10PctCagr": false
+    }
+  ]
+}

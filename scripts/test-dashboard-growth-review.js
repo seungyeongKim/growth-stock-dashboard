@@ -4,10 +4,22 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("asset efficiency reconciles actual asset use without promoting ROIC or valuation",()=>{
+  const originals=JSON.parse(fs.readFileSync(path.join(root,"research/growth-asset-efficiency-originals-2026-12-23.json"),"utf8"));
+  const lines=assetEfficiencyLines(originals["20261112000058"]);
+  assert.ok(lines.some(x=>/53.92%.*41.79%/.test(x)));
+  assert.ok(lines.some(x=>/회전율 저하/.test(x)));
+  assert.ok(lines.some(x=>/투하자본수익률.*미검증/.test(x)));
+  assert.ok(assetEfficiencyLines(originals["20261116001343"]).some(x=>/자본 내부 재분류 영향/.test(x)));
+  assert.ok(assetEfficiencyLines(originals["20261116001715"]).some(x=>/동기 자산 효율 비교 근거 미확보/.test(x)));
+  assert.deepEqual(assetEfficiencyLines({...originals["20261112000058"],usedForValuation:true}),[]);
+  assert.match(assetEfficiencyLines(null,"originalEvidencePending")[0],/원문 대조 대기/);
+});
 
 test("operating cash bridge distinguishes reported cash, unknown subtotal and customer advances",()=>{
   const originals=JSON.parse(fs.readFileSync(path.join(root,"research/growth-cash-drivers-originals-2026-12-23.json"),"utf8"));
