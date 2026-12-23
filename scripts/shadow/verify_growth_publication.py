@@ -15,6 +15,7 @@ import growth_fundamental_history as fundamental_history
 import growth_shareholder_growth as shareholder
 import growth_cash_drivers as cash_drivers
 import growth_asset_efficiency as asset_efficiency
+import growth_customer_exposure as customer_exposure
 import growth_value_scenarios as value_scenarios
 
 
@@ -194,6 +195,34 @@ def verify_asset_efficiency(row, as_of=None):
         raise ValueError("Unverified asset efficiency") from None
 
 
+def verify_customer_exposure(row, as_of=None):
+    thesis=row.get("thesisReview") or {}
+    r=thesis.get("customerExposure")
+    state=thesis.get("customerExposureStatus")
+    try:
+        if r is None:
+            if state not in (None,"originalEvidencePending","newerPeriodicReportPending"):
+                raise ValueError("Invalid pending customer evidence")
+            return
+        c,p=r["current"],r["prior"]
+        if state!="observed" or not customer_exposure.valid_report(c) or p is not None and not customer_exposure.valid_report(p):
+            raise ValueError("Unverified customer note")
+        if as_of and (c["observedOn"]>as_of or p and p["observedOn"]>as_of):
+            raise ValueError("Future customer disclosure")
+        if reported:=thesis.get("reportedGrowthDrivers"):
+            if (c["receipt"],c["scope"],c["periodEnd"])!=(reported["recentReceipt"],reported["scope"],reported["periodEnd"]) or p and p["receipt"]!=reported["priorReceipt"]:
+                raise ValueError("Mismatched reporting scope")
+            for column,key in (("current","currentSalesWon"),("comparative","priorSalesWon")):
+                if abs(customer_exposure.sales_amounts(c["income"],column)[1]-reported["operating"][key])*2>c["income"]["unitWon"]:
+                    raise ValueError("Mismatched reported revenue")
+            if p and abs(customer_exposure.sales_amounts(p["income"],"current")[1]-reported["operating"]["priorSalesWon"])*2>p["income"]["unitWon"]:
+                raise ValueError("Mismatched direct prior revenue")
+        if type(r["currentOriginalRechecked"]) is not bool or r!=customer_exposure.compare(c,p)|{"currentOriginalRechecked":r["currentOriginalRechecked"]}:
+            raise ValueError("Customer concentration or sensitivity mismatch")
+    except (KeyError,TypeError,ValueError):
+        raise ValueError("Unverified customer exposure") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -205,6 +234,7 @@ def verify_rows(section, label):
         verify_shareholder(row,section.get("asOf"))
         verify_cash_drivers(row,section.get("asOf"))
         verify_asset_efficiency(row,section.get("asOf"))
+        verify_customer_exposure(row,section.get("asOf"))
         audits = (((row.get("discovery") or {}).get("automaticReview") or {}),
                   (((row.get("filingEvidenceLedger") or {}).get("topics") or {}).get("cash") or {}))
         for audit in audits:
@@ -349,6 +379,7 @@ def verify_watch(feed, previous, warnings):
         verify_shareholder({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_cash_drivers({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_asset_efficiency({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
+        verify_customer_exposure({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
     return {"tracked": len(records), "states": watch["counts"]}
 
 

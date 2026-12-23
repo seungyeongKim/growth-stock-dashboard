@@ -4,10 +4,22 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("material customer exposure separates observed dependence from stress and anonymous identity",()=>{
+  const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-customer-originals-2026-12-23.json"),"utf8"));
+  const lines=customerExposureLines(s["20261116001322"]);
+  assert.ok(lines.some(x=>/82.70%.*31.98%/.test(x)));
+  assert.ok(lines.some(x=>/불일치.*증감 판단 보류/.test(x)));
+  assert.ok(customerExposureLines(s["20261113001605"]).some(x=>/5.97% 감소.*14.81% 증가.*전망 아님/.test(x)));
+  assert.ok(customerExposureLines(s["20261113000516"]).some(x=>/공개 금액 집합 대조 일치.*익명 고객 동일성 미검증/.test(x)));
+  assert.ok(customerExposureLines(s["20261113000882"]).some(x=>/공시상 10% 이상 고객 없음/.test(x)));
+  assert.deepEqual(customerExposureLines({...s["20261116001322"],customerIdentityVerified:true}),[]);
+  assert.match(customerExposureLines(null,"originalEvidencePending")[0],/원문 대조 대기/);
+});
 
 test("asset efficiency reconciles actual asset use without promoting ROIC or valuation",()=>{
   const originals=JSON.parse(fs.readFileSync(path.join(root,"research/growth-asset-efficiency-originals-2026-12-23.json"),"utf8"));

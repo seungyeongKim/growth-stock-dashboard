@@ -11,6 +11,7 @@ import growth_business_evidence as business
 import growth_shareholder_growth as shareholder
 import growth_cash_drivers as cash_drivers
 import growth_asset_efficiency as asset_efficiency
+import growth_customer_exposure as customer_exposure
 
 
 RECEIPT = re.compile(r"\d{14}")
@@ -47,7 +48,7 @@ def source_matches(record, when, receipt, engine):
                     for k in ("evidence", "counterpoint", "nextCheck", "section")))
 
 
-def build(result, facts, record, when, engine, *, raw=None, prior_business=None, prior_shareholder=None, prior_cash_drivers=None, prior_asset_efficiency=None):
+def build(result, facts, record, when, engine, *, raw=None, prior_business=None, prior_shareholder=None, prior_cash_drivers=None, prior_asset_efficiency=None, prior_customer_exposure=None):
     facts = facts or {}
     receipt = facts.get("recentReceipt")
     newer_report = any(
@@ -102,6 +103,11 @@ def build(result, facts, record, when, engine, *, raw=None, prior_business=None,
         thesis["assetEfficiencyStatus"] = "observed"
     elif facts.get("hasInterim") is True:
         thesis["assetEfficiencyStatus"] = "newerPeriodicReportPending" if newer_report else "originalEvidencePending"
+    if not newer_report and (exposure := customer_exposure.build(facts,raw,when,prior_customer_exposure)):
+        thesis["customerExposure"] = exposure
+        thesis["customerExposureStatus"] = "observed"
+    elif facts.get("hasInterim") is True:
+        thesis["customerExposureStatus"] = "newerPeriodicReportPending" if newer_report else "originalEvidencePending"
     if not newer_report and (requirement := drivers.requirements(result, facts, when, engine)):
         thesis["businessPriceRequirement"] = requirement
     if not newer_report and isinstance(facts.get("eventFlags"), list):

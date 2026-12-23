@@ -1,0 +1,1599 @@
+{
+  "20261116001715": {
+    "schema": 1,
+    "basis": "asFiledMaterialCustomerExposure",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "customerIdentityVerified": false,
+    "customerRetentionVerified": false,
+    "allCustomerSalesVerified": false,
+    "current": {
+      "receipt": "20261116001715",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+      "documentSha256": "c89e5010f480b1280f4ae1e0a7c67d4b2b812ac3f4ecf3e02d74e38014be6185",
+      "income": {
+        "block": 641,
+        "caption": "\ub9e4\ucd9c\uc561(\uc8fc4,21,28)",
+        "unitWon": 1000000,
+        "amounts": [
+          104615483,
+          236510516,
+          24448929,
+          64320022
+        ]
+      },
+      "evidence": {
+        "captionBlock": 782,
+        "caption": "\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uacf5\uc2dc",
+        "periods": {
+          "current": {
+            "unitWon": 1000000,
+            "rows": [
+              {
+                "label": "\uc8fc\uc694\uace0\uac1d(\uac00)",
+                "printed": "34,977,843",
+                "amount": 34977843,
+                "block": 785,
+                "printedRatio": "0.1479"
+              },
+              {
+                "label": "\uc8fc\uc694\uace0\uac1d(\ub098)",
+                "printed": "23,850,904",
+                "amount": 23850904,
+                "block": 785,
+                "printedRatio": "0.1008"
+              }
+            ],
+            "periodBlock": 783,
+            "periodLabel": "\ub2f9\ubd84\uae30",
+            "periodBasis": "reportedRatioMatchesCumulative"
+          },
+          "comparative": {
+            "unitWon": 1000000,
+            "rows": [
+              {
+                "label": "\uc8fc\uc694\uace0\uac1d(\uac00)",
+                "printed": "17,355,098",
+                "amount": 17355098,
+                "block": 789,
+                "printedRatio": "0.2698"
+              },
+              {
+                "label": "\uc8fc\uc694\uace0\uac1d(\ub098)",
+                "printed": "",
+                "amount": null,
+                "block": 789,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 787,
+            "periodLabel": "\uc804\ubd84\uae30",
+            "periodBasis": "reportedRatioMatchesCumulative"
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "prior": null,
+    "currentExposure": {
+      "salesWon": 236510516000000,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 2,
+      "materialAmountsWon": [
+        34977843000000,
+        23850904000000
+      ],
+      "materialShareBps": 2487,
+      "largestShareBps": 1479,
+      "largestCustomer10PctDeclineSalesEffectBps": 148,
+      "otherSalesGrowthToOffsetBps": 174
+    },
+    "comparativeExposure": {
+      "salesWon": 64320022000000,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 1,
+      "materialAmountsWon": [
+        17355098000000
+      ],
+      "materialShareBps": 2698,
+      "largestShareBps": 2698,
+      "largestCustomer10PctDeclineSalesEffectBps": 270,
+      "otherSalesGrowthToOffsetBps": 370
+    },
+    "directPriorExposure": null,
+    "comparisonState": "priorOriginalPending",
+    "followupChecks": [
+      "verifyRepeatOrdersAndAlternativeCustomers",
+      "reconcileDirectPriorCustomerDisclosure"
+    ]
+  },
+  "20261112000058": {
+    "schema": 1,
+    "basis": "asFiledMaterialCustomerExposure",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "customerIdentityVerified": false,
+    "customerRetentionVerified": false,
+    "allCustomerSalesVerified": false,
+    "current": {
+      "receipt": "20261112000058",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000058",
+      "documentSha256": "649fca250802bd56f0a9f6fba3d9ef2b09f40143f5c0f8add8b5f50956965682",
+      "income": {
+        "block": 518,
+        "caption": "\uc218\uc775",
+        "unitWon": 1,
+        "amounts": [
+          36966410316,
+          112638505767,
+          25647340058,
+          79439804567
+        ]
+      },
+      "evidence": {
+        "captionBlock": 1079,
+        "caption": "(2)\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uace0\uac1d\uc758\ub0b4\uc5ed\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+        "periods": {
+          "current": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "\uace0\uac1dA",
+                "printed": "42,363,390",
+                "amount": 42363390,
+                "block": 1082,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dB",
+                "printed": "24,578,456",
+                "amount": 24578456,
+                "block": 1083,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dC",
+                "printed": "-",
+                "amount": null,
+                "block": 1084,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dD",
+                "printed": "-",
+                "amount": null,
+                "block": 1085,
+                "printedRatio": null
+              }
+            ],
+            "periodBasis": "reportedCustomerSumExceedsStandalone"
+          },
+          "comparative": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "\uace0\uac1dA",
+                "printed": "30,634,649",
+                "amount": 30634649,
+                "block": 1082,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dB",
+                "printed": "8,872,436",
+                "amount": 8872436,
+                "block": 1083,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dC",
+                "printed": "9,924,401",
+                "amount": 9924401,
+                "block": 1084,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dD",
+                "printed": "9,681,514",
+                "amount": 9681514,
+                "block": 1085,
+                "printedRatio": null
+              }
+            ],
+            "periodBasis": "reportedCustomerSumExceedsStandalone"
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "prior": {
+      "receipt": "20251113000199",
+      "scope": "OFS",
+      "periodEnd": "2025-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000199",
+      "documentSha256": "602f4b578bb612db63a98e5c42206c5439d5ee9687c4816f83c3f6cc074d6dee",
+      "income": {
+        "block": 673,
+        "caption": "\uc218\uc775(\ub9e4\ucd9c\uc561)",
+        "unitWon": 1,
+        "amounts": [
+          25647340058,
+          79439804567,
+          14594585808,
+          43378483396
+        ]
+      },
+      "evidence": {
+        "captionBlock": 1113,
+        "caption": "(2)\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uace0\uac1d\uc758\ub0b4\uc5ed\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+        "periods": {
+          "current": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "\uace0\uac1dA",
+                "printed": "30,524,249",
+                "amount": 30524249,
+                "block": 1116,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dB",
+                "printed": "9,924,401",
+                "amount": 9924401,
+                "block": 1117,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dC",
+                "printed": "9,681,514",
+                "amount": 9681514,
+                "block": 1118,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dD",
+                "printed": "8,872,436",
+                "amount": 8872436,
+                "block": 1119,
+                "printedRatio": null
+              }
+            ],
+            "periodBasis": "reportedCustomerSumExceedsStandalone"
+          },
+          "comparative": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "\uace0\uac1dA",
+                "printed": "9,043,192",
+                "amount": 9043192,
+                "block": 1116,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dB",
+                "printed": "8,100,994",
+                "amount": 8100994,
+                "block": 1117,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dC",
+                "printed": "7,039,032",
+                "amount": 7039032,
+                "block": 1118,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1dD",
+                "printed": "4,895,320",
+                "amount": 4895320,
+                "block": 1119,
+                "printedRatio": null
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 941,
+              "caption": "\ud569\uacc4",
+              "printed": "43,378,483",
+              "unitWon": 1000,
+              "unitBlock": 934,
+              "periodBlock": 934,
+              "periodPrinted": [
+                "(\uc804\ubd84\uae30)"
+              ],
+              "column": 6
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "currentExposure": {
+      "salesWon": 112638505767,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 2,
+      "materialAmountsWon": [
+        42363390000,
+        24578456000
+      ],
+      "materialShareBps": 5943,
+      "largestShareBps": 3761,
+      "largestCustomer10PctDeclineSalesEffectBps": 376,
+      "otherSalesGrowthToOffsetBps": 603
+    },
+    "comparativeExposure": {
+      "salesWon": 79439804567,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 4,
+      "materialAmountsWon": [
+        30634649000,
+        9924401000,
+        9681514000,
+        8872436000
+      ],
+      "materialShareBps": 7441,
+      "largestShareBps": 3856,
+      "largestCustomer10PctDeclineSalesEffectBps": 386,
+      "otherSalesGrowthToOffsetBps": 628
+    },
+    "directPriorExposure": {
+      "salesWon": 79439804567,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 4,
+      "materialAmountsWon": [
+        30524249000,
+        9924401000,
+        9681514000,
+        8872436000
+      ],
+      "materialShareBps": 7427,
+      "largestShareBps": 3842,
+      "largestCustomer10PctDeclineSalesEffectBps": 384,
+      "otherSalesGrowthToOffsetBps": 624
+    },
+    "comparisonState": "directMismatch",
+    "followupChecks": [
+      "verifyRepeatOrdersAndAlternativeCustomers",
+      "reconcileDirectPriorCustomerDisclosure"
+    ]
+  },
+  "20261116001343": {
+    "schema": 1,
+    "basis": "asFiledMaterialCustomerExposure",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "customerIdentityVerified": false,
+    "customerRetentionVerified": false,
+    "allCustomerSalesVerified": false,
+    "current": {
+      "receipt": "20261116001343",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001343",
+      "documentSha256": "e8c6252054db8ab63e3a22fde91a18597b924ca856ae6b83c13b52b034134406",
+      "income": {
+        "block": 569,
+        "caption": "\ub9e4\ucd9c\uc561(\uc8fc4)",
+        "unitWon": 1000,
+        "amounts": [
+          211417135,
+          472997519,
+          109168868,
+          291420576
+        ]
+      },
+      "evidence": {
+        "captionBlock": 744,
+        "caption": "\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uacf5\uc2dc",
+        "periods": {
+          "current": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "87,296,015",
+                "amount": 87296015,
+                "block": 751,
+                "printedRatio": null
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "81,524,349",
+                "amount": 81524349,
+                "block": 751,
+                "printedRatio": null
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "80,255,747",
+                "amount": 80255747,
+                "block": 751,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 745,
+            "periodLabel": "\ub2f9\ubd84\uae30",
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 669,
+              "caption": "\ub9e4\ucd9c\uc561",
+              "printed": "472,997,519",
+              "unitWon": 1000,
+              "unitBlock": 665,
+              "periodBlock": 665,
+              "periodPrinted": [
+                "\ub2f9\ubd84\uae30"
+              ],
+              "column": 1
+            }
+          },
+          "comparative": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "6,430,411",
+                "amount": 6430411,
+                "block": 759,
+                "printedRatio": null
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "54,956,384",
+                "amount": 54956384,
+                "block": 759,
+                "printedRatio": null
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "91,370,216",
+                "amount": 91370216,
+                "block": 759,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 753,
+            "periodLabel": "\uc804\ubd84\uae30",
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 677,
+              "caption": "\ub9e4\ucd9c\uc561",
+              "printed": "291,420,576",
+              "unitWon": 1000,
+              "unitBlock": 673,
+              "periodBlock": 673,
+              "periodPrinted": [
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 1
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "prior": null,
+    "currentExposure": {
+      "salesWon": 472997519000,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 3,
+      "materialAmountsWon": [
+        87296015000,
+        81524349000,
+        80255747000
+      ],
+      "materialShareBps": 5266,
+      "largestShareBps": 1846,
+      "largestCustomer10PctDeclineSalesEffectBps": 185,
+      "otherSalesGrowthToOffsetBps": 226
+    },
+    "comparativeExposure": {
+      "salesWon": 291420576000,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 3,
+      "materialAmountsWon": [
+        91370216000,
+        54956384000
+      ],
+      "materialShareBps": 5021,
+      "largestShareBps": 3135,
+      "largestCustomer10PctDeclineSalesEffectBps": 314,
+      "otherSalesGrowthToOffsetBps": 457
+    },
+    "directPriorExposure": null,
+    "comparisonState": "priorOriginalPending",
+    "followupChecks": [
+      "verifyRepeatOrdersAndAlternativeCustomers",
+      "reconcileDirectPriorCustomerDisclosure"
+    ]
+  },
+  "20261113001605": {
+    "schema": 1,
+    "basis": "asFiledMaterialCustomerExposure",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "customerIdentityVerified": false,
+    "customerRetentionVerified": false,
+    "allCustomerSalesVerified": false,
+    "current": {
+      "receipt": "20261113001605",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001605",
+      "documentSha256": "7d0e8ae84e9b34d93d136b03155ff7324d4c0f4998e9d0f7ed345339378541d6",
+      "income": {
+        "block": 811,
+        "caption": "\ub9e4\ucd9c\uc561(\uc8fc5,31)",
+        "unitWon": 1,
+        "amounts": [
+          377416315908,
+          1237588991037,
+          362345363924,
+          1114570609987
+        ]
+      },
+      "evidence": {
+        "captionBlock": 1100,
+        "caption": "\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uacf5\uc2dc",
+        "periods": {
+          "current": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "738,780,466",
+                "amount": 738780466,
+                "block": 1103,
+                "printedRatio": null
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "0",
+                "amount": 0,
+                "block": 1103,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 1101,
+            "periodLabel": "\ub2f9\ubd84\uae30",
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 1014,
+              "caption": "\ub9e4\ucd9c\uc561",
+              "printed": "1,237,588,991",
+              "unitWon": 1000,
+              "unitBlock": 1008,
+              "periodBlock": 1008,
+              "periodPrinted": [
+                "\ub2f9\ubd84\uae30"
+              ],
+              "column": 9
+            }
+          },
+          "comparative": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "675,338,992",
+                "amount": 675338992,
+                "block": 1107,
+                "printedRatio": null
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "104,712,129",
+                "amount": 104712129,
+                "block": 1107,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 1105,
+            "periodLabel": "\uc804\ubd84\uae30",
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 1033,
+              "caption": "\ub9e4\ucd9c\uc561",
+              "printed": "1,114,570,610",
+              "unitWon": 1000,
+              "unitBlock": 1027,
+              "periodBlock": 1027,
+              "periodPrinted": [
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 9
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "prior": null,
+    "currentExposure": {
+      "salesWon": 1237588991037,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 1,
+      "materialAmountsWon": [
+        738780466000
+      ],
+      "materialShareBps": 5970,
+      "largestShareBps": 5970,
+      "largestCustomer10PctDeclineSalesEffectBps": 597,
+      "otherSalesGrowthToOffsetBps": 1481
+    },
+    "comparativeExposure": {
+      "salesWon": 1114570609987,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 2,
+      "materialAmountsWon": [
+        675338992000
+      ],
+      "materialShareBps": 6059,
+      "largestShareBps": 6059,
+      "largestCustomer10PctDeclineSalesEffectBps": 606,
+      "otherSalesGrowthToOffsetBps": 1538
+    },
+    "directPriorExposure": null,
+    "comparisonState": "priorOriginalPending",
+    "followupChecks": [
+      "verifyRepeatOrdersAndAlternativeCustomers",
+      "reconcileDirectPriorCustomerDisclosure"
+    ]
+  },
+  "20261113000516": {
+    "schema": 1,
+    "basis": "asFiledMaterialCustomerExposure",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "customerIdentityVerified": false,
+    "customerRetentionVerified": false,
+    "allCustomerSalesVerified": false,
+    "current": {
+      "receipt": "20261113000516",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000516",
+      "documentSha256": "488788762209255d8d90a0668a31ee54ea9dc594f1e0220af8685e27e72d6d9d",
+      "income": {
+        "block": 565,
+        "caption": "\ub9e4\ucd9c\uc561",
+        "unitWon": 1,
+        "amounts": [
+          32210906557,
+          90650952836,
+          20829504316,
+          55300503578
+        ]
+      },
+      "evidence": {
+        "captionBlock": 974,
+        "caption": "(3)\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uc815\ubcf4\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uc815\ubcf4\ub294\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+        "periods": {
+          "current": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "25,839,801",
+                "amount": 25839801,
+                "block": 978,
+                "printedRatio": "28.50%"
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "25,395,544",
+                "amount": 25395544,
+                "block": 979,
+                "printedRatio": "28.01%"
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "23,415,439",
+                "amount": 23415439,
+                "block": 980,
+                "printedRatio": "25.83%"
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 959,
+              "caption": "\uace0\uac1d\uacfc\uc758\uacc4\uc57d\uc5d0\uc11c\uc0dd\uae30\ub294\uc218\uc775",
+              "printed": "90,650,953",
+              "unitWon": 1000,
+              "unitBlock": 957,
+              "periodBlock": 958,
+              "periodPrinted": [
+                "\uad6c\ubd84",
+                "\ub2f9\ubd84\uae30",
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 1
+            }
+          },
+          "comparative": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "19,792,069",
+                "amount": 19792069,
+                "block": 978,
+                "printedRatio": "35.79%"
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "10,424,317",
+                "amount": 10424317,
+                "block": 979,
+                "printedRatio": "18.85%"
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "16,007,606",
+                "amount": 16007606,
+                "block": 980,
+                "printedRatio": "28.95%"
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 959,
+              "caption": "\uace0\uac1d\uacfc\uc758\uacc4\uc57d\uc5d0\uc11c\uc0dd\uae30\ub294\uc218\uc775",
+              "printed": "55,300,504",
+              "unitWon": 1000,
+              "unitBlock": 957,
+              "periodBlock": 958,
+              "periodPrinted": [
+                "\uad6c\ubd84",
+                "\ub2f9\ubd84\uae30",
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 2
+            }
+          }
+        }
+      },
+      "noteLayout": "nested"
+    },
+    "prior": {
+      "receipt": "20251114000749",
+      "scope": "OFS",
+      "periodEnd": "2025-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000749",
+      "documentSha256": "5823a23243f960c8cc24d9bb40ee9e19d9f319be7bff724f9f5d1875a0ed7789",
+      "income": {
+        "block": 552,
+        "caption": "\ub9e4\ucd9c\uc561",
+        "unitWon": 1,
+        "amounts": [
+          20829504316,
+          55300503578,
+          15740639458,
+          40173522819
+        ]
+      },
+      "evidence": {
+        "captionBlock": 937,
+        "caption": "(3)\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uc815\ubcf4\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uc815\ubcf4\ub294\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+        "periods": {
+          "current": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "19,792,069",
+                "amount": 19792069,
+                "block": 941,
+                "printedRatio": "35.79%"
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "16,007,606",
+                "amount": 16007606,
+                "block": 942,
+                "printedRatio": "28.95%"
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "10,424,317",
+                "amount": 10424317,
+                "block": 943,
+                "printedRatio": "18.85%"
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 922,
+              "caption": "\uace0\uac1d\uacfc\uc758\uacc4\uc57d\uc5d0\uc11c\uc0dd\uae30\ub294\uc218\uc775",
+              "printed": "55,300,504",
+              "unitWon": 1000,
+              "unitBlock": 920,
+              "periodBlock": 921,
+              "periodPrinted": [
+                "\uad6c\ubd84",
+                "\ub2f9\ubd84\uae30",
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 1
+            }
+          },
+          "comparative": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "15,107,858",
+                "amount": 15107858,
+                "block": 941,
+                "printedRatio": "37.61%"
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "12,940,288",
+                "amount": 12940288,
+                "block": 942,
+                "printedRatio": "32.21%"
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "4,966,036",
+                "amount": 4966036,
+                "block": 943,
+                "printedRatio": "12.36%"
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 922,
+              "caption": "\uace0\uac1d\uacfc\uc758\uacc4\uc57d\uc5d0\uc11c\uc0dd\uae30\ub294\uc218\uc775",
+              "printed": "40,173,523",
+              "unitWon": 1000,
+              "unitBlock": 920,
+              "periodBlock": 921,
+              "periodPrinted": [
+                "\uad6c\ubd84",
+                "\ub2f9\ubd84\uae30",
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 2
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "currentExposure": {
+      "salesWon": 90650952836,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 3,
+      "materialAmountsWon": [
+        25839801000,
+        25395544000,
+        23415439000
+      ],
+      "materialShareBps": 8235,
+      "largestShareBps": 2850,
+      "largestCustomer10PctDeclineSalesEffectBps": 285,
+      "otherSalesGrowthToOffsetBps": 399
+    },
+    "comparativeExposure": {
+      "salesWon": 55300503578,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 3,
+      "materialAmountsWon": [
+        19792069000,
+        16007606000,
+        10424317000
+      ],
+      "materialShareBps": 8359,
+      "largestShareBps": 3579,
+      "largestCustomer10PctDeclineSalesEffectBps": 358,
+      "otherSalesGrowthToOffsetBps": 557
+    },
+    "directPriorExposure": {
+      "salesWon": 55300503578,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 3,
+      "materialAmountsWon": [
+        19792069000,
+        16007606000,
+        10424317000
+      ],
+      "materialShareBps": 8359,
+      "largestShareBps": 3579,
+      "largestCustomer10PctDeclineSalesEffectBps": 358,
+      "otherSalesGrowthToOffsetBps": 557
+    },
+    "comparisonState": "directMatched",
+    "followupChecks": [
+      "verifyRepeatOrdersAndAlternativeCustomers"
+    ]
+  },
+  "20261116001322": {
+    "schema": 1,
+    "basis": "asFiledMaterialCustomerExposure",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "customerIdentityVerified": false,
+    "customerRetentionVerified": false,
+    "allCustomerSalesVerified": false,
+    "current": {
+      "receipt": "20261116001322",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001322",
+      "documentSha256": "92d6fe5f937c2e86ca0c48da8897ba222ee083ba79cd040432185a863cf9dbdf",
+      "income": {
+        "block": 662,
+        "caption": "\ub9e4\ucd9c\uc561(\uc8fc23,34)",
+        "unitWon": 1,
+        "amounts": [
+          146010278401,
+          460512057632,
+          132734594216,
+          359819062874
+        ]
+      },
+      "evidence": {
+        "captionBlock": 2025,
+        "caption": "\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uacf5\uc2dc",
+        "periods": {
+          "current": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "147,290,071",
+                "amount": 147290071,
+                "block": 2028,
+                "printedRatio": null
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "82,697,213",
+                "amount": 82697213,
+                "block": 2028,
+                "printedRatio": null
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "76,030,518",
+                "amount": 76030518,
+                "block": 2028,
+                "printedRatio": null
+              },
+              {
+                "label": "D\uc0ac",
+                "printed": "74,847,632",
+                "amount": 74847632,
+                "block": 2028,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 2026,
+            "periodLabel": "\ub2f9\ubd84\uae30",
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 2021,
+              "caption": "\uc218\uc775",
+              "printed": "460,512,058",
+              "unitWon": 1000,
+              "unitBlock": 2019,
+              "periodBlock": 2019,
+              "periodPrinted": [
+                "\ub2f9\ubd84\uae30"
+              ],
+              "column": 8
+            }
+          },
+          "comparative": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "78,121,929",
+                "amount": 78121929,
+                "block": 2032,
+                "printedRatio": null
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "26,460,750",
+                "amount": 26460750,
+                "block": 2032,
+                "printedRatio": null
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "59,263,532",
+                "amount": 59263532,
+                "block": 2032,
+                "printedRatio": null
+              },
+              {
+                "label": "D\uc0ac",
+                "printed": "117,547,277",
+                "amount": 117547277,
+                "block": 2032,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 2030,
+            "periodLabel": "\uc804\ubd84\uae30",
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 2024,
+              "caption": "\uc218\uc775",
+              "printed": "359,819,063",
+              "unitWon": 1000,
+              "unitBlock": 2022,
+              "periodBlock": 2022,
+              "periodPrinted": [
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 8
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "prior": {
+      "receipt": "20251121000329",
+      "scope": "CFS",
+      "periodEnd": "2025-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251121000329",
+      "documentSha256": "d7a5f77c89977e043c8adc1cb3f35a6678f6b505d50c92c33944fd4b555c5c88",
+      "income": {
+        "block": 735,
+        "caption": "\uc218\uc775(\ub9e4\ucd9c\uc561)",
+        "unitWon": 1,
+        "amounts": [
+          132734594216,
+          359819062874,
+          79735745632,
+          225611822945
+        ]
+      },
+      "evidence": {
+        "captionBlock": 1764,
+        "caption": "(3)\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uc8fc\uc694\uace0\uac1d\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+        "periods": {
+          "current": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "117,547,277",
+                "amount": 117547277,
+                "block": 1767,
+                "printedRatio": null
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "78,121,929",
+                "amount": 78121929,
+                "block": 1768,
+                "printedRatio": null
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "59,263,532",
+                "amount": 59263532,
+                "block": 1769,
+                "printedRatio": null
+              },
+              {
+                "label": "D\uc0ac",
+                "printed": "38,249,791",
+                "amount": 38249791,
+                "block": 1770,
+                "printedRatio": null
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 1763,
+              "caption": "\ud569\uacc4",
+              "printed": "359,819,063",
+              "unitWon": 1000,
+              "unitBlock": 1751,
+              "periodBlock": 1754,
+              "periodPrinted": [
+                "3\uac1c\uc6d4",
+                "\ub204\uc801",
+                "3\uac1c\uc6d4",
+                "\ub204\uc801"
+              ],
+              "column": 2
+            }
+          },
+          "comparative": {
+            "unitWon": 1000,
+            "rows": [
+              {
+                "label": "A\uc0ac",
+                "printed": "55,136,784",
+                "amount": 55136784,
+                "block": 1767,
+                "printedRatio": null
+              },
+              {
+                "label": "B\uc0ac",
+                "printed": "41,996,054",
+                "amount": 41996054,
+                "block": 1768,
+                "printedRatio": null
+              },
+              {
+                "label": "C\uc0ac",
+                "printed": "57,433,302",
+                "amount": 57433302,
+                "block": 1769,
+                "printedRatio": null
+              },
+              {
+                "label": "D\uc0ac",
+                "printed": "14,708,098",
+                "amount": 14708098,
+                "block": 1770,
+                "printedRatio": null
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 1763,
+              "caption": "\ud569\uacc4",
+              "printed": "225,611,823",
+              "unitWon": 1000,
+              "unitBlock": 1751,
+              "periodBlock": 1754,
+              "periodPrinted": [
+                "3\uac1c\uc6d4",
+                "\ub204\uc801",
+                "3\uac1c\uc6d4",
+                "\ub204\uc801"
+              ],
+              "column": 4
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "currentExposure": {
+      "salesWon": 460512057632,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 4,
+      "materialAmountsWon": [
+        147290071000,
+        82697213000,
+        76030518000,
+        74847632000
+      ],
+      "materialShareBps": 8270,
+      "largestShareBps": 3198,
+      "largestCustomer10PctDeclineSalesEffectBps": 320,
+      "otherSalesGrowthToOffsetBps": 470
+    },
+    "comparativeExposure": {
+      "salesWon": 359819062874,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 4,
+      "materialAmountsWon": [
+        117547277000,
+        78121929000,
+        59263532000
+      ],
+      "materialShareBps": 7085,
+      "largestShareBps": 3267,
+      "largestCustomer10PctDeclineSalesEffectBps": 327,
+      "otherSalesGrowthToOffsetBps": 485
+    },
+    "directPriorExposure": {
+      "salesWon": 359819062874,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 4,
+      "materialAmountsWon": [
+        117547277000,
+        78121929000,
+        59263532000,
+        38249791000
+      ],
+      "materialShareBps": 8148,
+      "largestShareBps": 3267,
+      "largestCustomer10PctDeclineSalesEffectBps": 327,
+      "otherSalesGrowthToOffsetBps": 485
+    },
+    "comparisonState": "directMismatch",
+    "followupChecks": [
+      "verifyRepeatOrdersAndAlternativeCustomers",
+      "reconcileDirectPriorCustomerDisclosure"
+    ]
+  },
+  "20261113000882": {
+    "schema": 1,
+    "basis": "asFiledMaterialCustomerExposure",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "customerIdentityVerified": false,
+    "customerRetentionVerified": false,
+    "allCustomerSalesVerified": false,
+    "current": {
+      "receipt": "20261113000882",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000882",
+      "documentSha256": "c7d02322d9c42e899bb2a573fbd43928f79f84d9a207c0f9353f7c4d6a0f0502",
+      "income": {
+        "block": 783,
+        "caption": "\ub9e4\ucd9c\uc561(\uc8fc4,28,35)",
+        "unitWon": 1,
+        "amounts": [
+          424362712228,
+          1173515955257,
+          299375144222,
+          810338213439
+        ]
+      },
+      "evidence": {
+        "captionBlock": 919,
+        "caption": "(2)\ub2f9\ubd84\uae30\uc640\uc804\ubd84\uae30\uc911\uc5f0\uacb0\uc2e4\uccb4\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uc678\ubd80\uace0\uac1d\uc740\uc5c6\uc2b5\ub2c8\ub2e4.",
+        "periods": {
+          "current": {
+            "unitWon": 1,
+            "rows": [],
+            "explicitNone": true,
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 912,
+              "caption": "\uc218\uc775",
+              "printed": "1,173,515,955,257",
+              "unitWon": 1,
+              "unitBlock": 908,
+              "periodBlock": 908,
+              "periodPrinted": [
+                "\ub2f9\ubd84\uae30"
+              ],
+              "column": 11
+            }
+          },
+          "comparative": {
+            "unitWon": 1,
+            "rows": [],
+            "explicitNone": true,
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 917,
+              "caption": "\uc218\uc775",
+              "printed": "810,338,213,439",
+              "unitWon": 1,
+              "unitBlock": 913,
+              "periodBlock": 913,
+              "periodPrinted": [
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 11
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "prior": {
+      "receipt": "20251113000448",
+      "scope": "CFS",
+      "periodEnd": "2025-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000448",
+      "documentSha256": "433bc65814be75f2e7d57151c0d31d032c443ae7c6e6d42891c40ac2560305ec",
+      "income": {
+        "block": 759,
+        "caption": "\ub9e4\ucd9c\uc561(\uc8fc4,28,35)",
+        "unitWon": 1,
+        "amounts": [
+          299375144222,
+          810338213439,
+          186674420221,
+          517962077636
+        ]
+      },
+      "evidence": {
+        "captionBlock": 1013,
+        "caption": "(2)\ub2f9\ubd84\uae30\ubc0f\uc804\ubd84\uae30\uc911\uc5f0\uacb0\uc2e4\uccb4\ub9e4\ucd9c\uc561\uc75810%\uc774\uc0c1\uc744\ucc28\uc9c0\ud558\ub294\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\ub9e4\ucd9c\uc561\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4.",
+        "periods": {
+          "current": {
+            "unitWon": 1,
+            "rows": [
+              {
+                "label": "\uace0\uac1d(A)",
+                "printed": "-",
+                "amount": null,
+                "block": 1016,
+                "printedRatio": null
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 1010,
+              "caption": "\ud569\uacc4",
+              "printed": "810,338,213,439",
+              "unitWon": 1,
+              "unitBlock": 998,
+              "periodBlock": 999,
+              "periodPrinted": [
+                "\uc9c0\uc5ed",
+                "\ub2f9\ubd84\uae30",
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 1
+            }
+          },
+          "comparative": {
+            "unitWon": 1,
+            "rows": [
+              {
+                "label": "\uace0\uac1d(A)",
+                "printed": "59,987,637,486",
+                "amount": 59987637486,
+                "block": 1016,
+                "printedRatio": null
+              }
+            ],
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 1010,
+              "caption": "\ud569\uacc4",
+              "printed": "517,962,077,636",
+              "unitWon": 1,
+              "unitBlock": 998,
+              "periodBlock": 999,
+              "periodPrinted": [
+                "\uc9c0\uc5ed",
+                "\ub2f9\ubd84\uae30",
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 2
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "currentExposure": {
+      "salesWon": 1173515955257,
+      "state": "explicitNoMaterialCustomer",
+      "disclosedPositiveCount": 0,
+      "materialAmountsWon": []
+    },
+    "comparativeExposure": {
+      "salesWon": 810338213439,
+      "state": "explicitNoMaterialCustomer",
+      "disclosedPositiveCount": 0,
+      "materialAmountsWon": []
+    },
+    "directPriorExposure": {
+      "salesWon": 810338213439,
+      "state": "noQuantifiedMaterialAmount",
+      "disclosedPositiveCount": 0,
+      "materialAmountsWon": []
+    },
+    "comparisonState": "priorNotComparable",
+    "followupChecks": [
+      "verifyCustomerMixBelowDisclosureThreshold",
+      "reconcileDirectPriorCustomerDisclosure"
+    ]
+  },
+  "20261116001659": {
+    "schema": 1,
+    "basis": "asFiledMaterialCustomerExposure",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "customerIdentityVerified": false,
+    "customerRetentionVerified": false,
+    "allCustomerSalesVerified": false,
+    "current": {
+      "receipt": "20261116001659",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001659",
+      "documentSha256": "4f3d3af6a5860fb94125ccc52cfedbd12884270f3c61675d48880066097db632",
+      "income": {
+        "block": 444,
+        "caption": "\ub9e4\ucd9c\uc561",
+        "unitWon": 1,
+        "amounts": [
+          1490325390188,
+          4068355446882,
+          1257483432534,
+          3271265917174
+        ]
+      },
+      "evidence": {
+        "captionBlock": 586,
+        "caption": "\uc8fc\uc694\uace0\uac1d\uc5d0\ub300\ud55c\uacf5\uc2dc",
+        "periods": {
+          "current": {
+            "unitWon": 1,
+            "rows": [
+              {
+                "label": "\uace0\uac1d\uc0acA",
+                "printed": "571,789,008,926",
+                "amount": 571789008926,
+                "block": 589,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acB",
+                "printed": "571,347,657,125",
+                "amount": 571347657125,
+                "block": 590,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acC",
+                "printed": "546,373,624,673",
+                "amount": 546373624673,
+                "block": 591,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acD",
+                "printed": "430,128,379,780",
+                "amount": 430128379780,
+                "block": 592,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acE",
+                "printed": "203,314,725,004",
+                "amount": 203314725004,
+                "block": 593,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acF",
+                "printed": "9,880,329,470",
+                "amount": 9880329470,
+                "block": 594,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 587,
+            "periodLabel": "\ub2f9\ubd84\uae30",
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 550,
+              "caption": "\ub9e4\ucd9c\uc561",
+              "printed": "4,068,355,446,882",
+              "unitWon": 1,
+              "unitBlock": 544,
+              "periodBlock": 544,
+              "periodPrinted": [
+                "\ub2f9\ubd84\uae30"
+              ],
+              "column": 3
+            }
+          },
+          "comparative": {
+            "unitWon": 1,
+            "rows": [
+              {
+                "label": "\uace0\uac1d\uc0acA",
+                "printed": "330,913,906,527",
+                "amount": 330913906527,
+                "block": 597,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acB",
+                "printed": "265,461,671,861",
+                "amount": 265461671861,
+                "block": 598,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acC",
+                "printed": "86,349,176,904",
+                "amount": 86349176904,
+                "block": 599,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acD",
+                "printed": "209,562,803,299",
+                "amount": 209562803299,
+                "block": 600,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acE",
+                "printed": "423,447,992,089",
+                "amount": 423447992089,
+                "block": 601,
+                "printedRatio": null
+              },
+              {
+                "label": "\uace0\uac1d\uc0acF",
+                "printed": "890,209,571,700",
+                "amount": 890209571700,
+                "block": 602,
+                "printedRatio": null
+              }
+            ],
+            "periodBlock": 595,
+            "periodLabel": "\uc804\ubd84\uae30",
+            "periodBasis": "matchedRevenueTotal",
+            "witness": {
+              "block": 560,
+              "caption": "\ub9e4\ucd9c\uc561",
+              "printed": "3,271,265,917,174",
+              "unitWon": 1,
+              "unitBlock": 554,
+              "periodBlock": 554,
+              "periodPrinted": [
+                "\uc804\ubd84\uae30"
+              ],
+              "column": 3
+            }
+          }
+        }
+      },
+      "noteLayout": "flat"
+    },
+    "prior": null,
+    "currentExposure": {
+      "salesWon": 4068355446882,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 6,
+      "materialAmountsWon": [
+        571789008926,
+        571347657125,
+        546373624673,
+        430128379780
+      ],
+      "materialShareBps": 5210,
+      "largestShareBps": 1405,
+      "largestCustomer10PctDeclineSalesEffectBps": 141,
+      "otherSalesGrowthToOffsetBps": 164
+    },
+    "comparativeExposure": {
+      "salesWon": 3271265917174,
+      "state": "reportedMaterialAmounts",
+      "disclosedPositiveCount": 6,
+      "materialAmountsWon": [
+        890209571700,
+        423447992089,
+        330913906527
+      ],
+      "materialShareBps": 5027,
+      "largestShareBps": 2721,
+      "largestCustomer10PctDeclineSalesEffectBps": 272,
+      "otherSalesGrowthToOffsetBps": 374
+    },
+    "directPriorExposure": null,
+    "comparisonState": "priorOriginalPending",
+    "followupChecks": [
+      "verifyRepeatOrdersAndAlternativeCustomers",
+      "reconcileDirectPriorCustomerDisclosure"
+    ]
+  }
+}

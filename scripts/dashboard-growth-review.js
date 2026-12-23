@@ -651,6 +651,63 @@
     group.append(list);target.append(group);
   }
 
+  function customerExposureLines(r,state) {
+    if(!r) return state==="originalEvidencePending"?["동일 기간·회계범위의 주요 고객 매출 원문 대조 대기"]:
+      state==="newerPeriodicReportPending"?["새 정기·정정 공시 확인 · 기존 고객 비중 판단 보류"]:[];
+    if(r.schema!==1||r.basis!=="asFiledMaterialCustomerExposure"||r.usedForValuation!==false||r.forecastVerified!==false||
+        r.customerIdentityVerified!==false||r.customerRetentionVerified!==false||r.allCustomerSalesVerified!==false||
+        !/^\d{14}$/.test(r.current?.receipt||"")||!/^\d{4}-\d{2}-\d{2}$/.test(r.current?.periodEnd||"")||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.current?.observedOn||"")) return [];
+    const a=r.currentExposure;
+    if(!Number.isSafeInteger(a?.salesWon)||a.salesWon<=0||!Array.isArray(a.materialAmountsWon)) return [];
+    const pct=v=>`${(v/100).toFixed(2)}%`;
+    const amount=v=>`${(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:2})}억원`;
+    const exposure=x=>{
+      if(x?.state==="explicitNoMaterialCustomer") return "공시상 10% 이상 고객 없음";
+      if(x?.state==="noQuantifiedMaterialAmount") return "10% 이상에 해당하는 확인 금액 없음 (명시적 무고객 공시와 다름)";
+      if(x?.state==="reportedMaterialAmounts"&&Array.isArray(x.materialAmountsWon)&&x.materialAmountsWon.length&&
+          x.materialAmountsWon.every(Number.isSafeInteger)&&Number.isSafeInteger(x.materialShareBps)&&Number.isSafeInteger(x.largestShareBps))
+        return `${x.materialAmountsWon.length}곳 합계 ${pct(x.materialShareBps)} · 가장 큰 공시 고객 ${pct(x.largestShareBps)}`;
+      return "같은 기간 금액 미확인";
+    };
+    const basis={matchedRevenueTotal:"별도 매출 합계 대조",reportedRatioMatchesCumulative:"공시 비율과 누적 매출 대조",reportedCustomerSumExceedsStandalone:"고객 매출 합계가 3개월 매출 초과 · 누적 기간 대조"}[r.current.evidence?.periods?.current?.periodBasis];
+    if(!basis) return [];
+    const lines=[`${r.current.periodEnd} 누적 · ${r.current.scope==="CFS"?"연결":"별도"} · ${basis} · ${r.currentOriginalRechecked?"당일 원문":"기존 원문 "+r.current.observedOn}`,
+      `전체 매출 ${amount(a.salesWon)} · 당기 공시된 10% 이상 고객: ${exposure(a)}`];
+    if(a.state==="reportedMaterialAmounts") lines.push("해당 고객별 매출(금액순): "+a.materialAmountsWon.map(amount).join(" / "));
+    if(r.comparativeExposure) lines.push("현재 보고서 전년 비교값: "+exposure(r.comparativeExposure));
+    if(r.directPriorExposure) lines.push("직접 전년 원문: "+exposure(r.directPriorExposure));
+    const summary={directMatched:"전년 원문의 공개 금액 집합 대조 일치 (익명 고객 동일성 미검증)",
+      directMismatch:"전년 직접 원문과 공개 금액 구성이 불일치 · 증감 판단 보류",
+      priorNotComparable:"전년 직접 원문과 공개 상태·금액을 동등하게 비교할 수 없음",
+      priorOriginalPending:"전년 직접 원문 미확보 · 당기 공시 비교값만 사용"}[r.comparisonState];
+    if(summary) lines.push(summary);
+    if(a.state==="reportedMaterialAmounts"&&Number.isSafeInteger(a.largestCustomer10PctDeclineSalesEffectBps)) {
+      lines.push(`가정: 가장 큰 공시 고객의 매출만 10% 감소하면 총매출 ${pct(a.largestCustomer10PctDeclineSalesEffectBps)} 감소${Number.isSafeInteger(a.otherSalesGrowthToOffsetBps)?" · 이를 상쇄하려면 나머지 고객 매출 "+pct(a.otherSalesGrowthToOffsetBps)+" 증가 필요":""} (조건부 산술, 전망 아님)`);
+      lines.push("추적: 고객별 반복 발주·장기계약 갱신·회수 및 대체 고객 매출 확인.");
+    } else {
+      lines.push("추적: 10% 미만 고객 분포와 국가·채널·전방산업 집중은 별도 확인.");
+    }
+    if(r.current.scope==="OFS") lines.push("별도 법인 매출 기준 · 연결회사 외부 고객의 비중으로 해석하지 않음.");
+    lines.push("공개 명단과 익명 표기는 전체 고객 분포·고객 동일성·미래 재계약·이익률·가격의 확정 근거가 아님.");
+    return lines;
+  }
+
+  function renderCustomerExposure(target,r,state) {
+    const lines=customerExposureLines(r,state);
+    if(!lines.length) return;
+    const group=el("details",null,"detail-group");
+    group.append(el("summary",r?"고객 집중도와 매출 지속성":"고객 집중도와 매출 지속성 · 근거 대기"));
+    const list=el("ul",null,"detail-group-body");
+    for(const line of lines) list.append(el("li",line));
+    for(const p of [r?.current,r?.prior]){
+      if(!/^\d{14}$/.test(p?.receipt||"")) continue;
+      const link=sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.receipt}`,"주요 고객 주석 원문");
+      if(link){const item=el("li");item.append(link);list.append(item);}
+    }
+    group.append(list);target.append(group);
+  }
+
   function businessFilingLines(t) {
     const d = t?.businessFilingEvidence, a = t?.growthFeasibility, lines = [];
     const amount = v => `${(v/1e8).toLocaleString("ko-KR", {maximumFractionDigits: 2})}억원`;
@@ -773,6 +830,7 @@
     renderShareholderGrowth(detail,t.shareholderGrowth);
     renderOperatingCashDrivers(detail,t.operatingCashDrivers);
     renderAssetEfficiency(detail,t.assetEfficiency,t.assetEfficiencyStatus);
+    renderCustomerExposure(detail,t.customerExposure,t.customerExposureStatus);
     renderFundamentalHistory(detail,t.fundamentalHistory,t.annualCashHistory);
     renderBusinessFiling(detail, t);
     const line = momentumEvidenceLine(t.quarterMomentum);
@@ -1348,6 +1406,8 @@
         renderOperatingCashDrivers(target,row.latestThesis.operatingCashDrivers);
       if (row.latestThesis.assetEfficiency?.current?.receipt===row.currentFinancials.recentReceipt)
         renderAssetEfficiency(target,row.latestThesis.assetEfficiency,row.latestThesis.assetEfficiencyStatus);
+      if (row.latestThesis.customerExposure?.current?.receipt===row.currentFinancials.recentReceipt)
+        renderCustomerExposure(target,row.latestThesis.customerExposure,row.latestThesis.customerExposureStatus);
       if (row.latestThesis.businessFilingEvidence?.receipt === row.currentFinancials.recentReceipt) {
         renderBusinessFiling(target, { businessFilingEvidence: row.latestThesis.businessFilingEvidence,
           growthFeasibility: summary.active && currentThesis.businessPriceRequirement ? row.latestThesis.growthFeasibility :
@@ -1714,7 +1774,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines,
   };
   else window.growthReview = { init, renderCompany };
 })();
