@@ -13,6 +13,7 @@ from growth_review_health import hold_summary
 import growth_joint_requirements as joint
 import growth_fundamental_history as fundamental_history
 import growth_shareholder_growth as shareholder
+import growth_cash_drivers as cash_drivers
 import growth_value_scenarios as value_scenarios
 
 
@@ -142,6 +143,26 @@ def verify_capital_sensitivity(row):
         raise ValueError("Unverified exit multiple and incremental share stress") from None
 
 
+def verify_cash_drivers(row, as_of=None):
+    thesis = row.get("thesisReview") or {}
+    r = thesis.get("operatingCashDrivers")
+    if r is None:
+        return
+    try:
+        c, p = r["current"], r["prior"]
+        if not cash_drivers.valid_report(c) or p is not None and not cash_drivers.valid_report(p):
+            raise ValueError("Unverified cash statement")
+        if as_of and (c["observedOn"] > as_of or p and p["observedOn"] > as_of):
+            raise ValueError("Future cash statement")
+        if (reported := thesis.get("reportedGrowthDrivers")) and (c["receipt"] != reported["recentReceipt"] or
+                c["scope"] != reported["scope"] or c["periodEnd"] != reported["periodEnd"] or p and p["receipt"] != reported["priorReceipt"]):
+            raise ValueError("Cash statement period mismatch")
+        if type(r["currentOriginalRechecked"]) is not bool or r != cash_drivers.compare(c,p) | {"currentOriginalRechecked":r["currentOriginalRechecked"]}:
+            raise ValueError("Cash bridge mismatch")
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("Unverified operating cash drivers") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -151,6 +172,7 @@ def verify_rows(section, label):
             raise ValueError(f"{label}: invalid company record")
         counts[row["status"]] += 1
         verify_shareholder(row,section.get("asOf"))
+        verify_cash_drivers(row,section.get("asOf"))
         audits = (((row.get("discovery") or {}).get("automaticReview") or {}),
                   (((row.get("filingEvidenceLedger") or {}).get("topics") or {}).get("cash") or {}))
         for audit in audits:
@@ -293,6 +315,7 @@ def verify_watch(feed, previous, warnings):
         elif any(k in r for k in ("currentReviewCeilingWon", "currentImprovementScenarioWon", "currentValuationScenarios")):
             raise ValueError(f"{code}: inactive watch retains a current price")
         verify_shareholder({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
+        verify_cash_drivers({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
     return {"tracked": len(records), "states": watch["counts"]}
 
 

@@ -536,6 +536,57 @@
     group.append(list);target.append(group);
   }
 
+  function operatingCashDriverLines(r) {
+    if (r?.schema!==1||r.basis!=="asFiledOperatingCashBridge"||r.usedForValuation!==false||
+        r.forecastVerified!==false||r.normalizedCashVerified!==false||
+        !/^\d{14}$/.test(r.current?.receipt||"")||!/^\d{4}-\d{2}-\d{2}$/.test(r.current?.periodEnd||"")||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.current?.observedOn||"")) return [];
+    const a=r.currentAmounts,b=r.comparativeAmounts,d=r.changeWon;
+    if (![a?.cfoWon,b?.cfoWon].every(Number.isSafeInteger)) return [];
+    const won100=v=>`${(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:2})}억원`;
+    const change=(key,label)=>Number.isSafeInteger(a[key])&&Number.isSafeInteger(b[key])?
+      `${label}: ${won100(b[key])} → ${won100(a[key])}${Number.isSafeInteger(d?.[key])?" (변화 "+won100(d[key])+")":""}`:null;
+    const state={directMatched:"핵심 합계 전년 직접 원문 일치",directMismatch:"전년 직접 원문 불일치 · 변화 해석 보류",priorOriginalPending:"현재 공시의 전년 비교값 · 전년 직접 원문 미확보"}[r.comparisonState];
+    if (!state) return [];
+    const lines=[`${r.current.periodEnd} 누적 · ${r.current.scope==="CFS"?"연결":"별도"} · ${state} · ${r.currentOriginalRechecked?"당일 원문 대조":r.current.observedOn+" 기존 원문 확인"}`,change("cfoWon","영업현금흐름")];
+    for(const [key,label] of [["assetLiabilityEffectWon","보고 영업자산·부채 변동의 현금 효과"],["cfoExcludingAssetLiabilityEffectWon","해당 변동만 제외한 산술 비교 (정상화 현금 아님)"],["generatedCashWon","영업에서 창출된 현금 (세금·이자 등 반영 전)"]]) {
+      const line=change(key,label);if(line) lines.push(line);
+    }
+    if (!Number.isSafeInteger(a.assetLiabilityEffectWon)) lines.push("전체 영업자산·부채 변동 합계 미확인 (0원으로 처리하지 않음)");
+    const named=a.namedOperatingCashEffectsWon||{}, previous=b.namedOperatingCashEffectsWon||{};
+    for(const [key,label] of [["receivables","매출채권"],["inventory","재고"],["payables","매입채무"],["customerAdvance","계약부채·선수금"]]) {
+      if (Number.isSafeInteger(named[key])) lines.push(`${label} 현금 효과: ${Number.isSafeInteger(previous[key])?won100(previous[key])+" → ":""}${won100(named[key])}`);
+    }
+    for(const [label,amount] of Object.entries(a.financialCashEffectsWon||{})) {
+      if (Number.isSafeInteger(amount)) lines.push(`${label}: ${Number.isSafeInteger(b.financialCashEffectsWon?.[label])?won100(b.financialCashEffectsWon[label])+" → ":""}${won100(amount)}`);
+    }
+    const checks=Array.isArray(r.followupChecks)?r.followupChecks:[];
+    if (checks.includes("greaterOperatingAssetLiabilityCashBurden"))
+      lines.push("추적: 영업자산·부채의 현금 부담이 확대됨. 매출 회수 및 재고 소진을 다음 동일 기간에 확인.");
+    if (checks.includes("cashDeclinedDespiteOtherCashImprovement"))
+      lines.push("추적: 해당 변동을 제외한 산술 비교는 개선됐지만 실제 영업현금흐름은 감소. 현금 회수 근거가 필요함.");
+    if (checks.includes("customerFundingAndOperatingAssetBurdenCoexist"))
+      lines.push("추적: 고객 계약부채·선수금의 양(+)의 효과와 매출채권·재고 부담이 공존. 납품·잔금 회수 및 선수금 지속 여부 확인.");
+    if (r.comparisonState==="priorOriginalPending") lines.push("다음 확인: 전년 동일 회계범위 원문과 비교값 대조.");
+    lines.push("공시상 과거 현금 효과만 표시. 미래 현금·정상화 이익·매수 검토 가격을 확정하지 않음.");
+    return lines;
+  }
+
+  function renderOperatingCashDrivers(target,r) {
+    const lines=operatingCashDriverLines(r);
+    if (!lines.length) return;
+    const group=el("details",null,"detail-group");
+    group.append(el("summary","성장에 필요한 운전자본과 현금의 원천"));
+    const list=el("ul",null,"detail-group-body");
+    for (const line of lines) list.append(el("li",line));
+    for (const p of [r.current,r.prior]) {
+      if (!/^\d{14}$/.test(p?.receipt||"")) continue;
+      const link=sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.receipt}`,"현금흐름표·주석 원문");
+      if (link) {const item=el("li");item.append(link);list.append(item);}
+    }
+    group.append(list);target.append(group);
+  }
+
   function businessFilingLines(t) {
     const d = t?.businessFilingEvidence, a = t?.growthFeasibility, lines = [];
     const amount = v => `${(v/1e8).toLocaleString("ko-KR", {maximumFractionDigits: 2})}억원`;
@@ -656,6 +707,7 @@
     }
     for (const line of businessGrowthLines(t)) detail.append(el("p", line));
     renderShareholderGrowth(detail,t.shareholderGrowth);
+    renderOperatingCashDrivers(detail,t.operatingCashDrivers);
     renderFundamentalHistory(detail,t.fundamentalHistory,t.annualCashHistory);
     renderBusinessFiling(detail, t);
     const line = momentumEvidenceLine(t.quarterMomentum);
@@ -1227,6 +1279,8 @@
       for (const line of businessGrowthLines(currentThesis)) target.append(el("p", line));
       if (row.latestThesis.shareholderGrowth?.current?.receipt===row.currentFinancials.recentReceipt)
         renderShareholderGrowth(target,row.latestThesis.shareholderGrowth);
+      if (row.latestThesis.operatingCashDrivers?.current?.receipt===row.currentFinancials.recentReceipt)
+        renderOperatingCashDrivers(target,row.latestThesis.operatingCashDrivers);
       if (row.latestThesis.businessFilingEvidence?.receipt === row.currentFinancials.recentReceipt) {
         renderBusinessFiling(target, { businessFilingEvidence: row.latestThesis.businessFilingEvidence,
           growthFeasibility: summary.active && currentThesis.businessPriceRequirement ? row.latestThesis.growthFeasibility :
@@ -1593,7 +1647,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

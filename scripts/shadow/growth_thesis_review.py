@@ -9,6 +9,7 @@ import growth_value_scenarios as value_scenarios
 import growth_business_drivers as drivers
 import growth_business_evidence as business
 import growth_shareholder_growth as shareholder
+import growth_cash_drivers as cash_drivers
 
 
 RECEIPT = re.compile(r"\d{14}")
@@ -45,7 +46,7 @@ def source_matches(record, when, receipt, engine):
                     for k in ("evidence", "counterpoint", "nextCheck", "section")))
 
 
-def build(result, facts, record, when, engine, *, raw=None, prior_business=None, prior_shareholder=None):
+def build(result, facts, record, when, engine, *, raw=None, prior_business=None, prior_shareholder=None, prior_cash_drivers=None):
     facts = facts or {}
     receipt = facts.get("recentReceipt")
     newer_report = any(
@@ -93,6 +94,8 @@ def build(result, facts, record, when, engine, *, raw=None, prior_business=None,
         thesis["reportedGrowthDrivers"] = growth
     if not newer_report and (eps := shareholder.build(facts,raw,when,thesis.get("reportedGrowthDrivers"),prior_shareholder)):
         thesis["shareholderGrowth"]=eps
+    if not newer_report and (cash := cash_drivers.build(facts, raw, when, prior_cash_drivers)):
+        thesis["operatingCashDrivers"] = cash
     if not newer_report and (requirement := drivers.requirements(result, facts, when, engine)):
         thesis["businessPriceRequirement"] = requirement
     if not newer_report and isinstance(facts.get("eventFlags"), list):

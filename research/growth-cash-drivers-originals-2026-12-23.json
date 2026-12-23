@@ -1,0 +1,1365 @@
+{
+  "20261116001715": {
+    "schema": 1,
+    "basis": "asFiledOperatingCashBridge",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedCashVerified": false,
+    "current": {
+      "receipt": "20261116001715",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+      "documentSha256": "c89e5010f480b1280f4ae1e0a7c67d4b2b812ac3f4ecf3e02d74e38014be6185",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "unitWon": 1000000,
+      "statement": {
+        "cfo": {
+          "block": 721,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\ud604\uae08\ud750\ub984",
+          "current": 145634314,
+          "comparative": 32511390
+        },
+        "financial": [
+          {
+            "block": 723,
+            "label": "\uc774\uc790\uc758\uc218\ucde8",
+            "current": 643429,
+            "comparative": 246445
+          },
+          {
+            "block": 724,
+            "label": "\uc774\uc790\uc758\uc9c0\uae09",
+            "current": -799856,
+            "comparative": -808963
+          },
+          {
+            "block": 725,
+            "label": "\ubc30\ub2f9\uae08\uc758\uc218\ucde8",
+            "current": 14017349,
+            "comparative": 30436
+          },
+          {
+            "block": 726,
+            "label": "\ubc95\uc778\uc138\uc758\ub0a9\ubd80",
+            "current": -24902334,
+            "comparative": -4567175
+          }
+        ],
+        "generated": {
+          "block": 722,
+          "label": "\uc601\uc5c5\uc73c\ub85c\ubd80\ud130\ucc3d\ucd9c\ub41c\ud604\uae08\ud750\ub984(\uc8fc30)",
+          "current": 156675726,
+          "comparative": 37610647
+        }
+      },
+      "noteDetail": {
+        "basis": "generatedCashSubtotal",
+        "current": {
+          "total": {
+            "block": 2104,
+            "label": "\uc601\uc5c5\uc73c\ub85c\ubd80\ud130\ucc3d\ucd9c\ub41c\ud604\uae08",
+            "amount": 156675726
+          },
+          "rows": [
+            {
+              "block": 2076,
+              "label": "\ubd84\uae30\uc21c\uc774\uc775",
+              "amount": 174044095
+            },
+            {
+              "block": 2077,
+              "label": "\ubc95\uc778\uc138\ube44\uc6a9",
+              "amount": 50989618
+            },
+            {
+              "block": 2078,
+              "label": "\uc774\uc790\ube44\uc6a9",
+              "amount": 431246
+            },
+            {
+              "block": 2079,
+              "label": "\uc774\uc790\uc218\uc775",
+              "amount": -1036968
+            },
+            {
+              "block": 2080,
+              "label": "\uac10\uac00\uc0c1\uac01\ube44",
+              "amount": 11476572
+            },
+            {
+              "block": 2081,
+              "label": "\ubb34\ud615\uc790\uc0b0\uc0c1\uac01\ube44",
+              "amount": 617852
+            },
+            {
+              "block": 2082,
+              "label": "\ud1f4\uc9c1\uae09\uc5ec",
+              "amount": 164085
+            },
+            {
+              "block": 2083,
+              "label": "\uc678\ud654\ud658\uc0b0\uc190\uc2e4",
+              "amount": 7650716
+            },
+            {
+              "block": 2084,
+              "label": "\uc678\ud654\ud658\uc0b0\uc774\uc775",
+              "amount": -923063
+            },
+            {
+              "block": 2085,
+              "label": "\uae08\uc735\uc0c1\ud488\ucc98\ubd84\uc774\uc775",
+              "amount": -472483
+            },
+            {
+              "block": 2086,
+              "label": "\uc720\ud615\uc790\uc0b0\ucc98\ubd84\uc774\uc775",
+              "amount": -19438
+            },
+            {
+              "block": 2087,
+              "label": "\uc9c0\ubd84\ubc95\uc190\uc775",
+              "amount": 20133
+            },
+            {
+              "block": 2088,
+              "label": "\uae08\uc735\uc0c1\ud488\ud3c9\uac00\uc774\uc775",
+              "amount": -40261061
+            },
+            {
+              "block": 2089,
+              "label": "\ud30c\uc0dd\uc0c1\ud488\uad00\ub828\uc190\uc775",
+              "amount": 2756398
+            },
+            {
+              "block": 2090,
+              "label": "\ubc30\ub2f9\uae08\uc218\uc775",
+              "amount": -13985795
+            },
+            {
+              "block": 2091,
+              "label": "\uc8fc\uc2dd\ubcf4\uc0c1\ube44\uc6a9",
+              "amount": 3648396
+            },
+            {
+              "block": 2092,
+              "label": "\uae30\ud0c0",
+              "amount": -108390
+            },
+            {
+              "block": 2093,
+              "label": "\ub9e4\ucd9c\ucc44\uad8c\uc758\uc99d\uac00",
+              "amount": -47437967
+            },
+            {
+              "block": 2094,
+              "label": "\uae30\ud0c0\uc218\ucde8\ucc44\uad8c\uc758\uac10\uc18c",
+              "amount": 342295
+            },
+            {
+              "block": 2095,
+              "label": "\uc7ac\uace0\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -5278657
+            },
+            {
+              "block": 2096,
+              "label": "\uae30\ud0c0\uc790\uc0b0\uc758\uc99d\uac00",
+              "amount": -829288
+            },
+            {
+              "block": 2097,
+              "label": "\ub9e4\uc785\ucc44\ubb34\uc758\uc99d\uac00",
+              "amount": 4361955
+            },
+            {
+              "block": 2098,
+              "label": "\ubbf8\uc9c0\uae09\uae08\uc758\uc99d\uac00",
+              "amount": 478446
+            },
+            {
+              "block": 2099,
+              "label": "\uae30\ud0c0\uc9c0\uae09\ucc44\ubb34\uc758\uc99d\uac00",
+              "amount": 10314856
+            },
+            {
+              "block": 2100,
+              "label": "\ucda9\ub2f9\ubd80\ucc44\uc758\uac10\uc18c",
+              "amount": -91829
+            },
+            {
+              "block": 2101,
+              "label": "\uae30\ud0c0\ubd80\ucc44\uc758\uc99d\uac00",
+              "amount": 247395
+            },
+            {
+              "block": 2102,
+              "label": "\ud1f4\uc9c1\uae08\uc758\uc9c0\uae09",
+              "amount": -554
+            },
+            {
+              "block": 2103,
+              "label": "\uc0ac\uc678\uc801\ub9bd\uc790\uc0b0\uc758\ub0a9\ubd80",
+              "amount": -422839
+            }
+          ]
+        },
+        "comparative": {
+          "total": {
+            "block": 2135,
+            "label": "\uc601\uc5c5\uc73c\ub85c\ubd80\ud130\ucc3d\ucd9c\ub41c\ud604\uae08",
+            "amount": 37610647
+          },
+          "rows": [
+            {
+              "block": 2107,
+              "label": "\ubd84\uae30\uc21c\uc774\uc775",
+              "amount": 27701949
+            },
+            {
+              "block": 2108,
+              "label": "\ubc95\uc778\uc138\ube44\uc6a9",
+              "amount": 5110291
+            },
+            {
+              "block": 2109,
+              "label": "\uc774\uc790\ube44\uc6a9",
+              "amount": 706721
+            },
+            {
+              "block": 2110,
+              "label": "\uc774\uc790\uc218\uc775",
+              "amount": -323367
+            },
+            {
+              "block": 2111,
+              "label": "\uac10\uac00\uc0c1\uac01\ube44",
+              "amount": 9733306
+            },
+            {
+              "block": 2112,
+              "label": "\ubb34\ud615\uc790\uc0b0\uc0c1\uac01\ube44",
+              "amount": 626234
+            },
+            {
+              "block": 2113,
+              "label": "\ud1f4\uc9c1\uae09\uc5ec",
+              "amount": 174353
+            },
+            {
+              "block": 2114,
+              "label": "\uc678\ud654\ud658\uc0b0\uc190\uc2e4",
+              "amount": 559787
+            },
+            {
+              "block": 2115,
+              "label": "\uc678\ud654\ud658\uc0b0\uc774\uc775",
+              "amount": -851306
+            },
+            {
+              "block": 2116,
+              "label": "\uae08\uc735\uc0c1\ud488\ucc98\ubd84\uc774\uc775",
+              "amount": -138580
+            },
+            {
+              "block": 2117,
+              "label": "\uc720\ud615\uc790\uc0b0\ucc98\ubd84\uc774\uc775",
+              "amount": -70056
+            },
+            {
+              "block": 2118,
+              "label": "\uc9c0\ubd84\ubc95\uc190\uc775",
+              "amount": 47018
+            },
+            {
+              "block": 2119,
+              "label": "\uae08\uc735\uc0c1\ud488\ud3c9\uac00\uc774\uc775",
+              "amount": -5384696
+            },
+            {
+              "block": 2120,
+              "label": "\ud30c\uc0dd\uc0c1\ud488\uad00\ub828\uc190\uc775",
+              "amount": 224
+            },
+            {
+              "block": 2121,
+              "label": "\ubc30\ub2f9\uae08\uc218\uc775",
+              "amount": -12033
+            },
+            {
+              "block": 2122,
+              "label": "\uc8fc\uc2dd\ubcf4\uc0c1\ube44\uc6a9",
+              "amount": 241980
+            },
+            {
+              "block": 2123,
+              "label": "\uae30\ud0c0",
+              "amount": -3394
+            },
+            {
+              "block": 2124,
+              "label": "\ub9e4\ucd9c\ucc44\uad8c\uc758\uc99d\uac00",
+              "amount": -1876556
+            },
+            {
+              "block": 2125,
+              "label": "\uae30\ud0c0\uc218\ucde8\ucc44\uad8c\uc758\uac10\uc18c",
+              "amount": 190236
+            },
+            {
+              "block": 2126,
+              "label": "\uc7ac\uace0\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": 213537
+            },
+            {
+              "block": 2127,
+              "label": "\uae30\ud0c0\uc790\uc0b0\uc758\uc99d\uac00",
+              "amount": -30201
+            },
+            {
+              "block": 2128,
+              "label": "\ub9e4\uc785\ucc44\ubb34\uc758\uc99d\uac00",
+              "amount": 200659
+            },
+            {
+              "block": 2129,
+              "label": "\ubbf8\uc9c0\uae09\uae08\uc758\uc99d\uac00",
+              "amount": 21163
+            },
+            {
+              "block": 2130,
+              "label": "\uae30\ud0c0\uc9c0\uae09\ucc44\ubb34\uc758\uc99d\uac00",
+              "amount": 542001
+            },
+            {
+              "block": 2131,
+              "label": "\ucda9\ub2f9\ubd80\ucc44\uc758\uac10\uc18c",
+              "amount": -14632
+            },
+            {
+              "block": 2132,
+              "label": "\uae30\ud0c0\ubd80\ucc44\uc758\uc99d\uac00",
+              "amount": 655817
+            },
+            {
+              "block": 2133,
+              "label": "\ud1f4\uc9c1\uae08\uc758\uc9c0\uae09",
+              "amount": 798
+            },
+            {
+              "block": 2134,
+              "label": "\uc0ac\uc678\uc801\ub9bd\uc790\uc0b0\uc758\ub0a9\ubd80",
+              "amount": -410606
+            }
+          ]
+        }
+      }
+    },
+    "prior": null,
+    "comparisonState": "priorOriginalPending",
+    "currentAmounts": {
+      "cfoWon": 145634314000000,
+      "generatedCashWon": 156675726000000,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc758\uc218\ucde8": 643429000000,
+        "\uc774\uc790\uc758\uc9c0\uae09": -799856000000,
+        "\ubc30\ub2f9\uae08\uc758\uc218\ucde8": 14017349000000,
+        "\ubc95\uc778\uc138\uc758\ub0a9\ubd80": -24902334000000
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -47437967000000,
+        "inventory": -5278657000000,
+        "payables": 4361955000000
+      }
+    },
+    "comparativeAmounts": {
+      "cfoWon": 32511390000000,
+      "generatedCashWon": 37610647000000,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc758\uc218\ucde8": 246445000000,
+        "\uc774\uc790\uc758\uc9c0\uae09": -808963000000,
+        "\ubc30\ub2f9\uae08\uc758\uc218\ucde8": 30436000000,
+        "\ubc95\uc778\uc138\uc758\ub0a9\ubd80": -4567175000000
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -1876556000000,
+        "inventory": 213537000000,
+        "payables": 200659000000
+      }
+    },
+    "changeWon": {
+      "cfoWon": 113122924000000,
+      "generatedCashWon": 119065079000000
+    },
+    "followupChecks": [
+      "reconcileDirectPrior",
+      "assetLiabilitySubtotalPending",
+      "verifyInventoryConversion",
+      "verifyReceivableCollection"
+    ]
+  },
+  "20261112000058": {
+    "schema": 1,
+    "basis": "asFiledOperatingCashBridge",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedCashVerified": false,
+    "current": {
+      "receipt": "20261112000058",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000058",
+      "documentSha256": "649fca250802bd56f0a9f6fba3d9ef2b09f40143f5c0f8add8b5f50956965682",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "unitWon": 1,
+      "statement": {
+        "cfo": {
+          "block": 562,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\ud604\uae08\ud750\ub984",
+          "current": 31485889614,
+          "comparative": 23784965167
+        },
+        "financial": [
+          {
+            "block": 566,
+            "label": "\uc774\uc790\uc218\ucde8",
+            "current": 820130264,
+            "comparative": 14261750
+          },
+          {
+            "block": 567,
+            "label": "\uc774\uc790\uc9c0\uae09",
+            "current": -267498529,
+            "comparative": -43204382
+          },
+          {
+            "block": 568,
+            "label": "\ubc95\uc778\uc138\ud658\uae09(\ub0a9\ubd80)",
+            "current": -90119670,
+            "comparative": -22898190
+          }
+        ],
+        "wc": {
+          "block": 565,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\uc790\uc0b0\ubd80\ucc44\uc758\ubcc0\ub3d9",
+          "current": -11675346120,
+          "comparative": -4427854132
+        },
+        "net": {
+          "block": 563,
+          "label": "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+          "current": 30372717888,
+          "comparative": 24616885686
+        },
+        "adjustment": [
+          {
+            "block": 564,
+            "label": "\ube44\ud604\uae08\ud56d\ubaa9\ub4f1\uc758\uc870\uc815",
+            "current": 12326005781,
+            "comparative": 3647774435
+          }
+        ]
+      }
+    },
+    "prior": {
+      "receipt": "20251113000199",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000199",
+      "documentSha256": "602f4b578bb612db63a98e5c42206c5439d5ee9687c4816f83c3f6cc074d6dee",
+      "scope": "OFS",
+      "periodEnd": "2025-09-30",
+      "observedOn": "2026-12-23",
+      "unitWon": 1,
+      "statement": {
+        "cfo": {
+          "block": 716,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\ud604\uae08\ud750\ub984",
+          "current": 23784965167,
+          "comparative": 3402832916
+        },
+        "financial": [
+          {
+            "block": 720,
+            "label": "\uc774\uc790\uc218\ucde8",
+            "current": 14261750,
+            "comparative": 35487229
+          },
+          {
+            "block": 721,
+            "label": "\uc774\uc790\uc9c0\uae09(\uc601\uc5c5)",
+            "current": -43204382,
+            "comparative": -31831413
+          },
+          {
+            "block": 722,
+            "label": "\ubc95\uc778\uc138\ud658\uae09(\ub0a9\ubd80)",
+            "current": -22898190,
+            "comparative": 38114730
+          }
+        ],
+        "wc": {
+          "block": 719,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\uc790\uc0b0\ubd80\ucc44\uc758\ubcc0\ub3d9",
+          "current": -4427854132,
+          "comparative": -1858574488
+        },
+        "net": {
+          "block": 717,
+          "label": "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+          "current": 24616885686,
+          "comparative": 2177233453
+        },
+        "adjustment": [
+          {
+            "block": 718,
+            "label": "\ub2f9\uae30\uc21c\uc774\uc775\uc870\uc815\uc744\uc704\ud55c\uac00\uac10",
+            "current": 3647774435,
+            "comparative": 3042403405
+          }
+        ]
+      }
+    },
+    "comparisonState": "directMatched",
+    "currentAmounts": {
+      "cfoWon": 31485889614,
+      "assetLiabilityEffectWon": -11675346120,
+      "cfoExcludingAssetLiabilityEffectWon": 43161235734,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc218\ucde8": 820130264,
+        "\uc774\uc790\uc9c0\uae09": -267498529,
+        "\ubc95\uc778\uc138\ud658\uae09(\ub0a9\ubd80)": -90119670
+      }
+    },
+    "comparativeAmounts": {
+      "cfoWon": 23784965167,
+      "assetLiabilityEffectWon": -4427854132,
+      "cfoExcludingAssetLiabilityEffectWon": 28212819299,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc218\ucde8": 14261750,
+        "\uc774\uc790\uc9c0\uae09": -43204382,
+        "\ubc95\uc778\uc138\ud658\uae09(\ub0a9\ubd80)": -22898190
+      }
+    },
+    "changeWon": {
+      "cfoWon": 7700924447,
+      "assetLiabilityEffectWon": -7247491988,
+      "cfoExcludingAssetLiabilityEffectWon": 14948416435
+    },
+    "followupChecks": [
+      "greaterOperatingAssetLiabilityCashBurden"
+    ]
+  },
+  "20261113000134": {
+    "schema": 1,
+    "basis": "asFiledOperatingCashBridge",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedCashVerified": false,
+    "current": {
+      "receipt": "20261113000134",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000134",
+      "documentSha256": "ff8fb8caec4a85fa4397178e649987d61a915b35ea69f01975d795b035ee9127",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "unitWon": 1,
+      "statement": {
+        "cfo": {
+          "block": 734,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\ud604\uae08\ud750\ub984",
+          "current": 13013052986,
+          "comparative": 17291694091
+        },
+        "financial": [
+          {
+            "block": 772,
+            "label": "\uc774\uc790\uc218\ucde8",
+            "current": 2453178609,
+            "comparative": 2501889140
+          },
+          {
+            "block": 773,
+            "label": "\ubc30\ub2f9\uae08\uc218\ucde8(\uc601\uc5c5)",
+            "current": 188824545,
+            "comparative": 142311000
+          },
+          {
+            "block": 774,
+            "label": "\uc774\uc790\uc9c0\uae09(\uc601\uc5c5)",
+            "current": -1114878054,
+            "comparative": -729887858
+          },
+          {
+            "block": 775,
+            "label": "\ubc95\uc778\uc138\ub0a9\ubd80",
+            "current": -17892199095,
+            "comparative": -9657934502
+          }
+        ],
+        "wc": {
+          "block": 760,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\uc790\uc0b0\ubd80\ucc44\uc758\ubcc0\ub3d9",
+          "current": -49817449210,
+          "comparative": -15921434222
+        },
+        "net": {
+          "block": 735,
+          "label": "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+          "current": 64439972038,
+          "comparative": 20492425500
+        },
+        "adjustment": [
+          {
+            "block": 736,
+            "label": "\ub2f9\uae30\uc21c\uc774\uc775\uc870\uc815\uc744\uc704\ud55c\uac00\uac10",
+            "current": 14755604153,
+            "comparative": 20464325033
+          }
+        ],
+        "detail": [
+          {
+            "block": 761,
+            "label": "\ub9e4\ucd9c\ucc44\uad8c\uc758\uac10\uc18c(\uc99d\uac00)",
+            "current": -27996037118,
+            "comparative": -6175980086
+          },
+          {
+            "block": 762,
+            "label": "\uae30\ud0c0\ucc44\uad8c\uc758\uac10\uc18c(\uc99d\uac00)",
+            "current": 59713845,
+            "comparative": -811731631
+          },
+          {
+            "block": 763,
+            "label": "\uae30\ud0c0\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)\uc870\uc815",
+            "current": -601035268,
+            "comparative": 3974383570
+          },
+          {
+            "block": 764,
+            "label": "\uc7ac\uace0\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+            "current": -22650146607,
+            "comparative": -20238786080
+          },
+          {
+            "block": 765,
+            "label": "\ub9e4\uc785\ucc44\ubb34\uc758\uc99d\uac00(\uac10\uc18c)",
+            "current": -696181133,
+            "comparative": 3075466388
+          },
+          {
+            "block": 766,
+            "label": "\uae30\ud0c0\ucc44\ubb34\uc758\uc99d\uac00(\uac10\uc18c)",
+            "current": -1744874519,
+            "comparative": 88510416
+          },
+          {
+            "block": 767,
+            "label": "\uae30\ud0c0\ubd80\ucc44\uc758\uc99d\uac00(\uac10\uc18c)",
+            "current": 290866280,
+            "comparative": -77256259
+          },
+          {
+            "block": 768,
+            "label": "\uc120\uc218\uae08\uc758\uc99d\uac00(\uac10\uc18c)",
+            "current": 6208742390,
+            "comparative": 6164616202
+          },
+          {
+            "block": 769,
+            "label": "\ucda9\ub2f9\ubd80\ucc44\uc758\uc99d\uac00(\uac10\uc18c)",
+            "current": -2257558224,
+            "comparative": -1882072589
+          },
+          {
+            "block": 770,
+            "label": "\uc815\ubd80\ubcf4\uc870\uae08\uc758\uc218\ucde8(\uc601\uc5c5)",
+            "current": 4999000,
+            "comparative": 10668000
+          },
+          {
+            "block": 771,
+            "label": "\uc0ac\uc678\uc801\ub9bd\uc790\uc0b0\uae30\uc5ec\uae08\ub0a9\uc785",
+            "current": -435937856,
+            "comparative": -49252153
+          }
+        ]
+      }
+    },
+    "prior": null,
+    "comparisonState": "priorOriginalPending",
+    "currentAmounts": {
+      "cfoWon": 13013052986,
+      "assetLiabilityEffectWon": -49817449210,
+      "cfoExcludingAssetLiabilityEffectWon": 62830502196,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc218\ucde8": 2453178609,
+        "\ubc30\ub2f9\uae08\uc218\ucde8(\uc601\uc5c5)": 188824545,
+        "\uc774\uc790\uc9c0\uae09(\uc601\uc5c5)": -1114878054,
+        "\ubc95\uc778\uc138\ub0a9\ubd80": -17892199095
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -27996037118,
+        "inventory": -22650146607,
+        "payables": -696181133,
+        "customerAdvance": 6208742390
+      }
+    },
+    "comparativeAmounts": {
+      "cfoWon": 17291694091,
+      "assetLiabilityEffectWon": -15921434222,
+      "cfoExcludingAssetLiabilityEffectWon": 33213128313,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc218\ucde8": 2501889140,
+        "\ubc30\ub2f9\uae08\uc218\ucde8(\uc601\uc5c5)": 142311000,
+        "\uc774\uc790\uc9c0\uae09(\uc601\uc5c5)": -729887858,
+        "\ubc95\uc778\uc138\ub0a9\ubd80": -9657934502
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -6175980086,
+        "inventory": -20238786080,
+        "payables": 3075466388,
+        "customerAdvance": 6164616202
+      }
+    },
+    "changeWon": {
+      "cfoWon": -4278641105,
+      "assetLiabilityEffectWon": -33896014988,
+      "cfoExcludingAssetLiabilityEffectWon": 29617373883
+    },
+    "followupChecks": [
+      "reconcileDirectPrior",
+      "greaterOperatingAssetLiabilityCashBurden",
+      "cashDeclinedDespiteOtherCashImprovement",
+      "customerFundingAndOperatingAssetBurdenCoexist",
+      "verifyInventoryConversion",
+      "verifyReceivableCollection"
+    ]
+  },
+  "20261116001343": {
+    "schema": 1,
+    "basis": "asFiledOperatingCashBridge",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedCashVerified": false,
+    "current": {
+      "receipt": "20261116001343",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001343",
+      "documentSha256": "e8c6252054db8ab63e3a22fde91a18597b924ca856ae6b83c13b52b034134406",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "unitWon": 1000,
+      "statement": {
+        "cfo": {
+          "block": 625,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\uc21c\ud604\uae08\ud750\ub984",
+          "current": 170366935,
+          "comparative": 77543789
+        },
+        "financial": [
+          {
+            "block": 630,
+            "label": "\uc774\uc790\uc758\uc218\ucde8",
+            "current": 9421229,
+            "comparative": 3907136
+          },
+          {
+            "block": 631,
+            "label": "\ubc95\uc778\uc138\uc758\ub0a9\ubd80",
+            "current": -5159435,
+            "comparative": -2921855
+          }
+        ],
+        "generated": {
+          "block": 626,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\uc5d0\uc11c\ucc3d\ucd9c\ub41c\ud604\uae08\ud750\ub984",
+          "current": 166105141,
+          "comparative": 76558508
+        },
+        "wc": {
+          "block": 629,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\uc790\uc0b0\ubd80\ucc44\uc758\ubcc0\ub3d9(\uc8fc30)",
+          "current": 35128346,
+          "comparative": 25497354
+        },
+        "net": {
+          "block": 627,
+          "label": "\ubd84\uae30\uc21c\uc774\uc775",
+          "current": 106536122,
+          "comparative": 53010258
+        },
+        "adjustment": [
+          {
+            "block": 628,
+            "label": "\ubd84\uae30\uc21c\uc774\uc775\uc870\uc815\uc744\uc704\ud55c\uac00\uac10(\uc8fc30)",
+            "current": 24440673,
+            "comparative": -1949104
+          }
+        ]
+      },
+      "noteDetail": {
+        "basis": "reportedAssetLiabilitySubtotal",
+        "current": {
+          "total": {
+            "block": 1785,
+            "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\uc790\uc0b0\ubd80\ucc44\uc758\ubcc0\ub3d9",
+            "amount": 35128346
+          },
+          "rows": [
+            {
+              "block": 1786,
+              "label": "\ub9e4\ucd9c\ucc44\uad8c\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -73371638
+            },
+            {
+              "block": 1787,
+              "label": "\ubbf8\uc218\uae08\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -3125323
+            },
+            {
+              "block": 1788,
+              "label": "\uc120\uae09\uae08\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": 15339
+            },
+            {
+              "block": 1789,
+              "label": "\uc120\uae09\ube44\uc6a9\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": 1683320
+            },
+            {
+              "block": 1790,
+              "label": "\uae30\ud0c0\uc720\ub3d9\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": 0
+            },
+            {
+              "block": 1791,
+              "label": "\ud30c\uc0dd\uc0c1\ud488\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": 129145
+            },
+            {
+              "block": 1792,
+              "label": "\uc7ac\uace0\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -53534876
+            },
+            {
+              "block": 1793,
+              "label": "\ub9e4\uc785\ucc44\ubb34\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 5707761
+            },
+            {
+              "block": 1794,
+              "label": "\uacc4\uc57d\ubd80\ucc44\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 159191252
+            },
+            {
+              "block": 1795,
+              "label": "\ubbf8\uc9c0\uae09\uae08\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 988630
+            },
+            {
+              "block": 1796,
+              "label": "\ubbf8\uc9c0\uae09\ube44\uc6a9\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": -2852173
+            },
+            {
+              "block": 1797,
+              "label": "\uc7a5\uae30\ubbf8\uc9c0\uae09\ube44\uc6a9\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 86548
+            },
+            {
+              "block": 1798,
+              "label": "\uc608\uc218\uae08\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": -151710
+            },
+            {
+              "block": 1799,
+              "label": "\ud30c\uc0dd\uc0c1\ud488\ubd80\ucc44\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 391848
+            },
+            {
+              "block": 1800,
+              "label": "\ucda9\ub2f9\ubd80\ucc44\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 1217
+            },
+            {
+              "block": 1801,
+              "label": "\uc7a5\uae30\ubbf8\uc9c0\uae09\uae08\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 0
+            },
+            {
+              "block": 1802,
+              "label": "\ud1f4\uc9c1\uae08\uc758\uc9c0\uae09",
+              "amount": -150000
+            },
+            {
+              "block": 1803,
+              "label": "\ud1f4\uc9c1\uc5f0\uae08\uc6b4\uc601\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -66081
+            },
+            {
+              "block": 1804,
+              "label": "\uad00\uacc4\uc0ac\uc804\uc785",
+              "amount": 185087
+            }
+          ]
+        },
+        "comparative": {
+          "total": {
+            "block": 1829,
+            "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\uc790\uc0b0\ubd80\ucc44\uc758\ubcc0\ub3d9",
+            "amount": 25497354
+          },
+          "rows": [
+            {
+              "block": 1830,
+              "label": "\ub9e4\ucd9c\ucc44\uad8c\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -83987941
+            },
+            {
+              "block": 1831,
+              "label": "\ubbf8\uc218\uae08\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -118292
+            },
+            {
+              "block": 1832,
+              "label": "\uc120\uae09\uae08\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -1114066
+            },
+            {
+              "block": 1833,
+              "label": "\uc120\uae09\ube44\uc6a9\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -168581
+            },
+            {
+              "block": 1834,
+              "label": "\uae30\ud0c0\uc720\ub3d9\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": 79821
+            },
+            {
+              "block": 1835,
+              "label": "\ud30c\uc0dd\uc0c1\ud488\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": 18893
+            },
+            {
+              "block": 1836,
+              "label": "\uc7ac\uace0\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -9350157
+            },
+            {
+              "block": 1837,
+              "label": "\ub9e4\uc785\ucc44\ubb34\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": -4390578
+            },
+            {
+              "block": 1838,
+              "label": "\uacc4\uc57d\ubd80\ucc44\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 125141883
+            },
+            {
+              "block": 1839,
+              "label": "\ubbf8\uc9c0\uae09\uae08\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": -1059333
+            },
+            {
+              "block": 1840,
+              "label": "\ubbf8\uc9c0\uae09\ube44\uc6a9\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 3054206
+            },
+            {
+              "block": 1841,
+              "label": "\uc7a5\uae30\ubbf8\uc9c0\uae09\ube44\uc6a9\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 22567
+            },
+            {
+              "block": 1842,
+              "label": "\uc608\uc218\uae08\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": -284852
+            },
+            {
+              "block": 1843,
+              "label": "\ud30c\uc0dd\uc0c1\ud488\ubd80\ucc44\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 0
+            },
+            {
+              "block": 1844,
+              "label": "\ucda9\ub2f9\ubd80\ucc44\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": -10470
+            },
+            {
+              "block": 1845,
+              "label": "\uc7a5\uae30\ubbf8\uc9c0\uae09\uae08\uc758\uc99d\uac00(\uac10\uc18c)",
+              "amount": 1291
+            },
+            {
+              "block": 1846,
+              "label": "\ud1f4\uc9c1\uae08\uc758\uc9c0\uae09",
+              "amount": -358497
+            },
+            {
+              "block": 1847,
+              "label": "\ud1f4\uc9c1\uc5f0\uae08\uc6b4\uc601\uc790\uc0b0\uc758\uac10\uc18c(\uc99d\uac00)",
+              "amount": -1978540
+            },
+            {
+              "block": 1848,
+              "label": "\uad00\uacc4\uc0ac\uc804\uc785",
+              "amount": 0
+            }
+          ]
+        }
+      }
+    },
+    "prior": null,
+    "comparisonState": "priorOriginalPending",
+    "currentAmounts": {
+      "cfoWon": 170366935000,
+      "assetLiabilityEffectWon": 35128346000,
+      "cfoExcludingAssetLiabilityEffectWon": 135238589000,
+      "generatedCashWon": 166105141000,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc758\uc218\ucde8": 9421229000,
+        "\ubc95\uc778\uc138\uc758\ub0a9\ubd80": -5159435000
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -73371638000,
+        "inventory": -53534876000,
+        "payables": 5707761000,
+        "customerAdvance": 159191252000
+      }
+    },
+    "comparativeAmounts": {
+      "cfoWon": 77543789000,
+      "assetLiabilityEffectWon": 25497354000,
+      "cfoExcludingAssetLiabilityEffectWon": 52046435000,
+      "generatedCashWon": 76558508000,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc758\uc218\ucde8": 3907136000,
+        "\ubc95\uc778\uc138\uc758\ub0a9\ubd80": -2921855000
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -83987941000,
+        "inventory": -9350157000,
+        "payables": -4390578000,
+        "customerAdvance": 125141883000
+      }
+    },
+    "changeWon": {
+      "cfoWon": 92823146000,
+      "assetLiabilityEffectWon": 9630992000,
+      "generatedCashWon": 89546633000,
+      "cfoExcludingAssetLiabilityEffectWon": 83192154000
+    },
+    "followupChecks": [
+      "reconcileDirectPrior",
+      "customerFundingAndOperatingAssetBurdenCoexist",
+      "verifyInventoryConversion",
+      "verifyReceivableCollection"
+    ]
+  },
+  "20261113001605": {
+    "schema": 1,
+    "basis": "asFiledOperatingCashBridge",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedCashVerified": false,
+    "current": {
+      "receipt": "20261113001605",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001605",
+      "documentSha256": "7d0e8ae84e9b34d93d136b03155ff7324d4c0f4998e9d0f7ed345339378541d6",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "unitWon": 1,
+      "statement": {
+        "cfo": {
+          "block": 882,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\ud604\uae08\ud750\ub984",
+          "current": 217757770084,
+          "comparative": 158563235005
+        },
+        "financial": [
+          {
+            "block": 922,
+            "label": "\uc774\uc790\uc758\uc218\ucde8",
+            "current": 4723330573,
+            "comparative": 759661300
+          },
+          {
+            "block": 923,
+            "label": "\ubc30\ub2f9\uae08\uc758\uc218\ucde8",
+            "current": 137079600,
+            "comparative": 132273200
+          },
+          {
+            "block": 924,
+            "label": "\uc774\uc790\uc758\uc9c0\uae09",
+            "current": -10873607375,
+            "comparative": -13745542722
+          },
+          {
+            "block": 925,
+            "label": "\ubc95\uc778\uc138\uc758\ub0a9\ubd80",
+            "current": -53930084819,
+            "comparative": -38902992392
+          }
+        ],
+        "wc": {
+          "block": 910,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\uc790\uc0b0\ubd80\ucc44\uc758\ubcc0\ub3d9",
+          "current": -30097454634,
+          "comparative": -50052991124
+        },
+        "net": {
+          "block": 883,
+          "label": "\ubd84\uae30\uc21c\uc774\uc775",
+          "current": 149177105116,
+          "comparative": 133081796036
+        },
+        "adjustment": [
+          {
+            "block": 884,
+            "label": "\ud604\uae08\uc758\uc720\ucd9c\uc774\uc5c6\ub294\ube44\uc6a9\ub4f1\uc758\uac00\uc0b0",
+            "current": 171669937147,
+            "comparative": 135579075047
+          },
+          {
+            "block": 902,
+            "label": "\ud604\uae08\uc758\uc720\uc785\uc774\uc5c6\ub294\uc218\uc775\ub4f1\uc758\ucc28\uac10",
+            "current": -13048535524,
+            "comparative": -8288044340
+          }
+        ],
+        "detail": [
+          {
+            "block": 911,
+            "label": "\ub9e4\ucd9c\ucc44\uad8c",
+            "current": 66216973333,
+            "comparative": -16135390132
+          },
+          {
+            "block": 912,
+            "label": "\uae30\ud0c0\ucc44\uad8c",
+            "current": -1312412931,
+            "comparative": 3376699
+          },
+          {
+            "block": 913,
+            "label": "\uc7ac\uace0\uc790\uc0b0",
+            "current": -92753672141,
+            "comparative": -23748503926
+          },
+          {
+            "block": 914,
+            "label": "\uae30\ud0c0\uc790\uc0b0",
+            "current": -4706382333,
+            "comparative": -5360504751
+          },
+          {
+            "block": 915,
+            "label": "\ub9e4\uc785\ucc44\ubb34",
+            "current": -2251965075,
+            "comparative": 1393299824
+          },
+          {
+            "block": 916,
+            "label": "\uae30\ud0c0\ucc44\ubb34",
+            "current": 7866846323,
+            "comparative": -13311544090
+          },
+          {
+            "block": 917,
+            "label": "\ucda9\ub2f9\ubd80\ucc44",
+            "current": -77240800,
+            "comparative": -69125160
+          },
+          {
+            "block": 918,
+            "label": "\uae30\ud0c0\uae08\uc735\ubd80\ucc44",
+            "current": 0,
+            "comparative": -723697486
+          },
+          {
+            "block": 919,
+            "label": "\uc21c\ud655\uc815\uae09\uc5ec\uc790\uc0b0",
+            "current": -444487101,
+            "comparative": -527698855
+          },
+          {
+            "block": 920,
+            "label": "\uacc4\uc57d\ubd80\ucc44\ubc0f\ud658\ubd88\ubd80\ucc44",
+            "current": -11141821290,
+            "comparative": 12961794254
+          },
+          {
+            "block": 921,
+            "label": "\uae30\ud0c0\ubd80\ucc44",
+            "current": 8506707381,
+            "comparative": -4534997501
+          }
+        ]
+      }
+    },
+    "prior": null,
+    "comparisonState": "priorOriginalPending",
+    "currentAmounts": {
+      "cfoWon": 217757770084,
+      "assetLiabilityEffectWon": -30097454634,
+      "cfoExcludingAssetLiabilityEffectWon": 247855224718,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc758\uc218\ucde8": 4723330573,
+        "\ubc30\ub2f9\uae08\uc758\uc218\ucde8": 137079600,
+        "\uc774\uc790\uc758\uc9c0\uae09": -10873607375,
+        "\ubc95\uc778\uc138\uc758\ub0a9\ubd80": -53930084819
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": 66216973333,
+        "inventory": -92753672141,
+        "payables": -2251965075
+      }
+    },
+    "comparativeAmounts": {
+      "cfoWon": 158563235005,
+      "assetLiabilityEffectWon": -50052991124,
+      "cfoExcludingAssetLiabilityEffectWon": 208616226129,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc758\uc218\ucde8": 759661300,
+        "\ubc30\ub2f9\uae08\uc758\uc218\ucde8": 132273200,
+        "\uc774\uc790\uc758\uc9c0\uae09": -13745542722,
+        "\ubc95\uc778\uc138\uc758\ub0a9\ubd80": -38902992392
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -16135390132,
+        "inventory": -23748503926,
+        "payables": 1393299824
+      }
+    },
+    "changeWon": {
+      "cfoWon": 59194535079,
+      "assetLiabilityEffectWon": 19955536490,
+      "cfoExcludingAssetLiabilityEffectWon": 39238998589
+    },
+    "followupChecks": [
+      "reconcileDirectPrior",
+      "verifyInventoryConversion"
+    ]
+  },
+  "20261113000516": {
+    "schema": 1,
+    "basis": "asFiledOperatingCashBridge",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedCashVerified": false,
+    "current": {
+      "receipt": "20261113000516",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000516",
+      "documentSha256": "488788762209255d8d90a0668a31ee54ea9dc594f1e0220af8685e27e72d6d9d",
+      "scope": "OFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-23",
+      "unitWon": 1,
+      "statement": {
+        "cfo": {
+          "block": 608,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\ud604\uae08\ud750\ub984",
+          "current": 30175237043,
+          "comparative": 12721904100
+        },
+        "financial": [
+          {
+            "block": 610,
+            "label": "\uc774\uc790\uc758\uc218\ucde8",
+            "current": 1809015850,
+            "comparative": 1176759938
+          },
+          {
+            "block": 611,
+            "label": "\uc774\uc790\uc758\uc9c0\uae09",
+            "current": -1717665509,
+            "comparative": -1736265795
+          },
+          {
+            "block": 612,
+            "label": "\ubc95\uc778\uc138\ud658\uae09(\ub0a9\ubd80)",
+            "current": 1189244870,
+            "comparative": -828577530
+          }
+        ],
+        "generated": {
+          "block": 609,
+          "label": "\uc601\uc5c5\uc5d0\uc11c\ucc3d\ucd9c\ub41c\ud604\uae08\ud750\ub984",
+          "current": 28894641832,
+          "comparative": 14109987487
+        }
+      }
+    },
+    "prior": {
+      "receipt": "20251114000749",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000749",
+      "documentSha256": "5823a23243f960c8cc24d9bb40ee9e19d9f319be7bff724f9f5d1875a0ed7789",
+      "scope": "OFS",
+      "periodEnd": "2025-09-30",
+      "observedOn": "2026-12-23",
+      "unitWon": 1,
+      "statement": {
+        "cfo": {
+          "block": 594,
+          "label": "\uc601\uc5c5\ud65c\ub3d9\ud604\uae08\ud750\ub984",
+          "current": 12721904100,
+          "comparative": 4332731033
+        },
+        "financial": [
+          {
+            "block": 596,
+            "label": "\uc774\uc790\uc218\ucde8",
+            "current": 1176759938,
+            "comparative": 670721429
+          },
+          {
+            "block": 597,
+            "label": "\uc774\uc790\uc9c0\uae09",
+            "current": -1736265795,
+            "comparative": -1404061623
+          },
+          {
+            "block": 598,
+            "label": "\ubc95\uc778\uc138\ud658\uae09",
+            "current": -828577530,
+            "comparative": -767433540
+          }
+        ],
+        "generated": {
+          "block": 595,
+          "label": "\uc601\uc5c5\uc5d0\uc11c\ucc3d\ucd9c\ub41c\ud604\uae08\ud750\ub984",
+          "current": 14109987487,
+          "comparative": 5833504767
+        }
+      }
+    },
+    "comparisonState": "directMatched",
+    "currentAmounts": {
+      "cfoWon": 30175237043,
+      "generatedCashWon": 28894641832,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc758\uc218\ucde8": 1809015850,
+        "\uc774\uc790\uc758\uc9c0\uae09": -1717665509,
+        "\ubc95\uc778\uc138\ud658\uae09(\ub0a9\ubd80)": 1189244870
+      }
+    },
+    "comparativeAmounts": {
+      "cfoWon": 12721904100,
+      "generatedCashWon": 14109987487,
+      "financialCashEffectsWon": {
+        "\uc774\uc790\uc758\uc218\ucde8": 1176759938,
+        "\uc774\uc790\uc758\uc9c0\uae09": -1736265795,
+        "\ubc95\uc778\uc138\ud658\uae09(\ub0a9\ubd80)": -828577530
+      }
+    },
+    "changeWon": {
+      "cfoWon": 17453332943,
+      "generatedCashWon": 14784654345
+    },
+    "followupChecks": [
+      "assetLiabilitySubtotalPending"
+    ]
+  }
+}

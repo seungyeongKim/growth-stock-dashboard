@@ -4,10 +4,20 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("operating cash bridge distinguishes reported cash, unknown subtotal and customer advances",()=>{
+  const originals=JSON.parse(fs.readFileSync(path.join(root,"research/growth-cash-drivers-originals-2026-12-23.json"),"utf8"));
+  const p=originals["20261112000058"];
+  assert.ok(operatingCashDriverLines(p).some(x=>/현금 부담이 확대/.test(x)));
+  assert.ok(operatingCashDriverLines(p).some(x=>/정상화 현금 아님/.test(x)));
+  assert.ok(operatingCashDriverLines(originals["20261116001343"]).some(x=>/선수금의 양/.test(x)));
+  assert.ok(operatingCashDriverLines(originals["20261116001715"]).some(x=>/합계 미확인/.test(x)));
+  assert.deepEqual(operatingCashDriverLines({...p,usedForValuation:true}),[]);
+});
 
 test("original reported EPS distinguishes quarter declines and missing direct originals",()=>{
   const originals=JSON.parse(fs.readFileSync(path.join(root,"research/growth-shareholder-originals-2026-12-23.json"),"utf8"));
