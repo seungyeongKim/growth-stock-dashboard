@@ -401,6 +401,22 @@
           r.growthVsReviewedRange !== relation || r.aboveModelGrowthLimit !== (r.annualGrowthBps > report.modelGrowthLimitBps)) return [];
       lines.push(`종가 ${amount(report.closeWon)}를 정당화하려면 종료 ${r.multiple}배에서 ${report.years}년 뒤 기준이익 ${eok(r.terminalBaseEarningsWon)}, 연 ${r.annualGrowthBps/100}% 성장 필요${relation === "aboveReviewedGrowth" ? " · 검토 가정 초과" : ""}${r.aboveModelGrowthLimit ? ` · 현 모델 성장 한도(${report.modelGrowthLimitBps/100}%) 초과` : ""}`);
     }
+    const cap=report.capitalSensitivity;
+    if (cap?.schema===1&&cap.basis==="reviewedExitMultipleAndIncrementalShareStress"&&cap.usedForValuation===false&&
+        cap.forecastVerified===false&&cap.futureIssuanceVerified===false&&cap.changesValuation===false&&
+        cap.newProceedsOrEarningsIncluded===false&&cap.closeWon===report.closeWon&&
+        Array.isArray(cap.minimumExitMultiples)&&Array.isArray(cap.shareCapacityScenarios)) {
+      for (const m of cap.minimumExitMultiples.slice(0,2)) {
+        if (![low,high].includes(m.growthBps)||!positive(m.minimumExitMultipleHundredths)) continue;
+        lines.push(`검토 성장률 연 ${m.growthBps/100}% 유지 시 현재 가격에 필요한 최소 종료 배수 ${(m.minimumExitMultipleHundredths/100).toFixed(2)}배${m.minimumExitMultipleHundredths>Math.max(...exits)*100?" · 검토 배수 초과":""} (적정 배수 미검증)`);
+      }
+      for (const s of cap.shareCapacityScenarios.slice(0,4)) {
+        if (![low,high].includes(s.growthBps)||!exits.has(s.exitMultiple)||!positive(s.modeledShares)||
+            !valueOk(s.maximumTotalSharesAtClose)||!Number.isSafeInteger(s.additionalShareHeadroom)||
+            s.maximumTotalSharesAtClose-s.modeledShares!==s.additionalShareHeadroom) continue;
+        lines.push(`성장 ${s.growthBps/100}% · 종료 ${s.exitMultiple}배: ${s.additionalShareHeadroom>=0?`추가 주식 조건부 여력 ${won.format(s.additionalShareHeadroom)}주`:`기존 검토 주식 수부터 가격 조건 미충족 (허용 주식 수 ${won.format(s.maximumTotalSharesAtClose)}주)`} · 신규 자금 유입·추가 이익 미가정, 발행 예측 아님`);
+      }
+    }
     if (Array.isArray(report.unapprovedDownsideStress)) {
       for (const s of report.unapprovedDownsideStress.slice(0, 2)) {
         if (!s || s.usedForValuation !== false || ![-2000, -1000].includes(s.growthBps) || s.growthBps >= low ||
@@ -482,6 +498,42 @@
       }
     }
     return lines;
+  }
+
+  function shareholderGrowthLines(r) {
+    if (r?.schema!==1||r.basis!=="asFiledBasicAndDilutedEps"||r.usedForValuation!==false||
+        r.forecastVerified!==false||r.normalizedEpsVerified!==false||r.shareCountAttributionVerified!==false||
+        !/^\d{14}$/.test(r.current?.receipt||"")||!/^\d{4}-\d{2}-\d{2}$/.test(r.current?.periodEnd||"")||
+        !/^\d{4}-\d{2}-\d{2}$/.test(r.current?.observedOn||"")) return [];
+    const lines=[`주당이익 공시 ${r.current.periodEnd} · ${r.currentOriginalRechecked===true?"당일 원문 대조":r.current.observedOn+" 기존 원문 확인"} (보고 EPS, 정상화 EPS 아님)`];
+    const pct=v=>`${(v/100).toFixed(2)}%`;
+    for (const [key,label] of [["basic","기본 EPS"],["diluted","희석 EPS"]]) {
+      const a=r.current.rows?.[key], s=r.comparison?.[key];
+      if (!a||![a.ytdWon,a.quarterWon,a.comparisonYtdWon,a.comparisonQuarterWon].every(Number.isSafeInteger)||!s) continue;
+      const compare=(state,old,now,rate)=>state==="directMatched"?
+        `${won.format(old)}→${won.format(now)}원${Number.isSafeInteger(rate)?" ("+pct(rate)+")":" (증가율 분모 비양수)"}`:
+        `${won.format(now)}원 (보고 비교 ${won.format(old)}원 · ${state==="directMismatch"?"전년 원문과 불일치":"전년 직접 원문 미확보"})`;
+      lines.push(`${label} 누적 ${compare(s.ytdState,a.comparisonYtdWon,a.ytdWon,s.ytdGrowthBps)} · 최신 3개월 ${compare(s.quarterState,a.comparisonQuarterWon,a.quarterWon,s.quarterGrowthBps)}`);
+    }
+    if (Number.isSafeInteger(r.reportedOwnerGrowthBps)||Number.isSafeInteger(r.reportedOperatingGrowthBps)) {
+      lines.push(`동일 누적 기간 ${Number.isSafeInteger(r.reportedOperatingGrowthBps)?"영업이익 "+pct(r.reportedOperatingGrowthBps):""}${Number.isSafeInteger(r.reportedOwnerGrowthBps)?" · 보고 주주이익 "+pct(r.reportedOwnerGrowthBps):""} · 주식 수·귀속 손익 영향 미분리`);
+    }
+    return lines;
+  }
+
+  function renderShareholderGrowth(target,r) {
+    const lines=shareholderGrowthLines(r);
+    if (!lines.length) return;
+    const group=el("details",null,"detail-group");
+    group.append(el("summary","주당 이익 성장과 희석"));
+    const list=el("ul",null,"detail-group-body");
+    for (const line of lines) list.append(el("li",line));
+    for (const p of [r.current,r.prior]) {
+      if (!/^\d{14}$/.test(p?.receipt||"")) continue;
+      const link=sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.receipt}`,"손익계산서 원문");
+      if (link) {const item=el("li");item.append(link);list.append(item);}
+    }
+    group.append(list);target.append(group);
   }
 
   function businessFilingLines(t) {
@@ -603,6 +655,7 @@
       detail.append(el("p", `전년 동기 대비 매출 ${f.format(t.reportedTrend.salesGrowthPct)}% · 영업이익률 ${f.format(t.reportedTrend.operatingMarginChangePp)}%p`));
     }
     for (const line of businessGrowthLines(t)) detail.append(el("p", line));
+    renderShareholderGrowth(detail,t.shareholderGrowth);
     renderFundamentalHistory(detail,t.fundamentalHistory,t.annualCashHistory);
     renderBusinessFiling(detail, t);
     const line = momentumEvidenceLine(t.quarterMomentum);
@@ -1172,6 +1225,8 @@
         businessPriceRequirement: summary.active && requirement?.recentReceipt === row.currentFinancials.recentReceipt &&
           requirement?.closeWon === row.currentCloseWon && requirement?.reviewedBaseWon === row.currentValuationScenarios?.valuationBaseWon ? requirement : null };
       for (const line of businessGrowthLines(currentThesis)) target.append(el("p", line));
+      if (row.latestThesis.shareholderGrowth?.current?.receipt===row.currentFinancials.recentReceipt)
+        renderShareholderGrowth(target,row.latestThesis.shareholderGrowth);
       if (row.latestThesis.businessFilingEvidence?.receipt === row.currentFinancials.recentReceipt) {
         renderBusinessFiling(target, { businessFilingEvidence: row.latestThesis.businessFilingEvidence,
           growthFeasibility: summary.active && currentThesis.businessPriceRequirement ? row.latestThesis.growthFeasibility :
@@ -1538,7 +1593,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

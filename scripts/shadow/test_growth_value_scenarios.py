@@ -1,4 +1,5 @@
 from copy import deepcopy
+from fractions import Fraction
 import unittest
 
 import growth_value_scenarios as scenarios
@@ -6,6 +7,7 @@ import growth_review_prices as prices
 import growth_value_adjustments as value
 import growth_thesis_review as thesis
 import replay_growth_value_scenarios as replay
+import verify_growth_publication as verify
 from test_growth_review_prices import fixture
 from test_build_growth_paper_evidence import engine, OBSERVED
 from test_run_growth_paper import POLICY
@@ -59,6 +61,26 @@ class ConditionalValue(unittest.TestCase):
         separately = [scenarios.required_at_multiple(10000, base, 10, 3, 1200, 25, [b])["terminalBaseEarningsWon"] for b in branches]
         self.assertEqual(report["requiredGrowthAtClose"][0]["terminalBaseEarningsWon"], max(separately))
         self.assertIsNone(scenarios.build(result | {"scenarioBranches": branches[:1]}))
+        cap=report["capitalSensitivity"]
+        self.assertFalse(cap["newProceedsOrEarningsIncluded"])
+        self.assertFalse(cap["changesValuation"])
+        hurdle=Fraction(112,100)**3; fee=Fraction(9975,10025)
+        for m in cap["minimumExitMultiples"]:
+            earnings=base*Fraction(10000+m["growthBps"],10000)**3
+            required=max((Fraction(10000*b["shares"],1)/fee+b["grossCashStressWon"])*hurdle/earnings for b in branches)
+            self.assertGreaterEqual(Fraction(m["minimumExitMultipleHundredths"],100),required)
+            self.assertLess(Fraction(m["minimumExitMultipleHundredths"]-1,100),required)
+        for s in cap["shareCapacityScenarios"]:
+            earnings=base*Fraction(10000+s["growthBps"],10000)**3
+            expected=min(max(0,int((earnings*s["exitMultiple"]/hurdle-b["grossCashStressWon"])*fee/10000))-b["shares"] for b in branches)
+            self.assertEqual(s["additionalShareHeadroom"],expected)
+        verify.verify_capital_sensitivity(result|{"valuationScenarios":report})
+        broken=deepcopy(report)
+        broken["capitalSensitivity"]["shareCapacityScenarios"][0]["additionalShareHeadroom"]+=1
+        with self.assertRaisesRegex(ValueError,"Unverified exit multiple"):
+            verify.verify_capital_sensitivity(result|{"valuationScenarios":broken})
+        lower=scenarios.build(result|{"closeWon":1000})
+        self.assertGreater(lower["capitalSensitivity"]["shareCapacityScenarios"][0]["additionalShareHeadroom"],0)
 
     def test_archived_math_only_accepts_exact_same_share_only_basis(self):
         _, _, facts, review = fixture()

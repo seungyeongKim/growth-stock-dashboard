@@ -2,6 +2,7 @@
 
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from itertools import product
+from fractions import Fraction
 
 import growth_value_adjustments as value
 import growth_assumption_reference as reference
@@ -96,6 +97,46 @@ def required_at_multiple(close, base, multiple, years, return_bps, fee_bps, bran
         return None
 
 
+def capital_sensitivity(result, branches):
+    """Invert the verified model for the exit multiple and extra share capacity."""
+    try:
+        a=result["assumptions"]; close=result["closeWon"]; base=result["valuationBaseWon"]
+        if not parameters(a) or not integer(close,1) or not integer(base,1) or not branches:
+            return None
+        years=a["valueYears"]
+        hurdle=Fraction(10000+a["valueReturnBps"],10000)**years
+        net_fee=Fraction(10000-a["assumedFeeBpsPerSide"],10000+a["assumedFeeBpsPerSide"])
+        rows=[]
+        minimum=[]
+        for growth in dict.fromkeys((a["lowGrowthBps"],a["highGrowthBps"])):
+            earnings=base*Fraction(10000+growth,10000)**years
+            if earnings<=0:
+                return None
+            required=max((Fraction(close*b["shares"],1)/net_fee+b["grossCashStressWon"])*hurdle/earnings for b in branches)
+            hundredths=-(-(required*100).numerator//(required*100).denominator)
+            if not integer(hundredths,1):
+                return None
+            minimum.append({"growthBps":growth,"minimumExitMultipleHundredths":hundredths})
+            for multiple in dict.fromkeys((a["lowPER"],a["highPER"])):
+                capacities=[]
+                for b in branches:
+                    allowed=(earnings*multiple/hurdle-b["grossCashStressWon"])*net_fee/close
+                    cap=max(0,allowed.numerator//allowed.denominator)
+                    capacities.append((cap-b["shares"],b["name"],cap,b["shares"]))
+                headroom,name,allowed,modeled=min(capacities)
+                if not integer(allowed) or abs(headroom)>MAX_SAFE:
+                    return None
+                rows.append({"growthBps":growth,"exitMultiple":multiple,"limitingBranch":name,
+                             "modeledShares":modeled,"maximumTotalSharesAtClose":allowed,
+                             "additionalShareHeadroom":headroom})
+        return {"schema":1,"basis":"reviewedExitMultipleAndIncrementalShareStress","usedForValuation":False,
+                "forecastVerified":False,"futureIssuanceVerified":False,"changesValuation":False,
+                "newProceedsOrEarningsIncluded":False,"closeWon":close,"issuedShares":result["issuedShares"],
+                "branches":branches,"minimumExitMultiples":minimum,"shareCapacityScenarios":rows}
+    except (KeyError,TypeError,ValueError,ArithmeticError):
+        return None
+
+
 def build(result, *, as_of=None):
     branches = verified_branches(result)
     close = result.get("closeWon")
@@ -145,7 +186,7 @@ def build(result, *, as_of=None):
                                   "aboveModelGrowthLimit": growth > value.MAX_GROWTH_BPS})
     except (ArithmeticError, KeyError, ValueError, TypeError, value.InputGap):
         return None
-    return {"schema": 1, "basis": "reviewedConditionalValueOnly", "executionEnabled": False, "changesValuation": False,
+    output = {"schema": 1, "basis": "reviewedConditionalValueOnly", "executionEnabled": False, "changesValuation": False,
             "closeWon": close, "valuationBaseWon": base, "reviewCeilingWon": result["reviewCeilingWon"],
             "reviewedUpperPresentValueWon": result["improvementScenarioWon"], "years": years,
             "returnBps": a["valueReturnBps"], "reviewedGrowthRangeBps": [a["lowGrowthBps"], a["highGrowthBps"]],
@@ -154,3 +195,6 @@ def build(result, *, as_of=None):
             "pricePosition": "withinReviewCeiling" if close <= result["reviewCeilingWon"] else
                              "aboveReviewedUpperPresentValue" if close > result["improvementScenarioWon"] else "betweenReviewedPresentValues",
             "scenarios": rows, "requiredGrowthAtClose": inverse, "unapprovedDownsideStress": downside}
+    if capital := capital_sensitivity(result,branches):
+        output["capitalSensitivity"]=capital
+    return output

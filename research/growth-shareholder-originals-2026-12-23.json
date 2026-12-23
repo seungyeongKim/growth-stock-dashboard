@@ -1,0 +1,330 @@
+{
+  "20261116001715": {
+    "schema": 1,
+    "basis": "asFiledBasicAndDilutedEps",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedEpsVerified": false,
+    "shareCountAttributionVerified": false,
+    "current": {
+      "receipt": "20261116001715",
+      "documentSha256": "c89e5010f480b1280f4ae1e0a7c67d4b2b812ac3f4ecf3e02d74e38014be6185",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+      "periodEnd": "2026-09-30",
+      "scope": "CFS",
+      "observedOn": "2026-12-23",
+      "rows": {
+        "basic": {
+          "sourceBlock": 669,
+          "caption": "\uae30\ubcf8\uc8fc\ub2f9\ubd84\uae30\uc21c\uc774\uc775(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 54773,
+          "ytdWon": 243776,
+          "comparisonQuarterWon": 18242,
+          "comparisonYtdWon": 40135
+        },
+        "diluted": {
+          "sourceBlock": 670,
+          "caption": "\ud76c\uc11d\uc8fc\ub2f9\ubd84\uae30\uc21c\uc774\uc775(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 54454,
+          "ytdWon": 242279,
+          "comparisonQuarterWon": 17850,
+          "comparisonYtdWon": 38850
+        }
+      }
+    },
+    "prior": null,
+    "comparison": {
+      "basic": {
+        "ytdState": "priorOriginalPending",
+        "quarterState": "priorOriginalPending"
+      },
+      "diluted": {
+        "ytdState": "priorOriginalPending",
+        "quarterState": "priorOriginalPending"
+      }
+    }
+  },
+  "20261112000058": {
+    "schema": 1,
+    "basis": "asFiledBasicAndDilutedEps",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedEpsVerified": false,
+    "shareCountAttributionVerified": false,
+    "current": {
+      "receipt": "20261112000058",
+      "documentSha256": "649fca250802bd56f0a9f6fba3d9ef2b09f40143f5c0f8add8b5f50956965682",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000058",
+      "periodEnd": "2026-09-30",
+      "scope": "OFS",
+      "observedOn": "2026-12-23",
+      "rows": {
+        "basic": {
+          "sourceBlock": 533,
+          "caption": "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 138,
+          "ytdWon": 506,
+          "comparisonQuarterWon": 146,
+          "comparisonYtdWon": 410
+        },
+        "diluted": {
+          "sourceBlock": 534,
+          "caption": "\ud76c\uc11d\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 138,
+          "ytdWon": 506,
+          "comparisonQuarterWon": 146,
+          "comparisonYtdWon": 410
+        }
+      }
+    },
+    "prior": {
+      "receipt": "20251113000199",
+      "documentSha256": "602f4b578bb612db63a98e5c42206c5439d5ee9687c4816f83c3f6cc074d6dee",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000199",
+      "periodEnd": "2025-09-30",
+      "scope": "OFS",
+      "observedOn": "2026-12-23",
+      "rows": {
+        "basic": {
+          "sourceBlock": 689,
+          "caption": "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 146,
+          "ytdWon": 410,
+          "comparisonQuarterWon": 12,
+          "comparisonYtdWon": 36
+        },
+        "diluted": {
+          "sourceBlock": 690,
+          "caption": "\ud76c\uc11d\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 146,
+          "ytdWon": 410,
+          "comparisonQuarterWon": 12,
+          "comparisonYtdWon": 36
+        }
+      }
+    },
+    "comparison": {
+      "basic": {
+        "ytdState": "directMatched",
+        "quarterState": "directMatched",
+        "ytdGrowthBps": 2341,
+        "quarterGrowthBps": -548
+      },
+      "diluted": {
+        "ytdState": "directMatched",
+        "quarterState": "directMatched",
+        "ytdGrowthBps": 2341,
+        "quarterGrowthBps": -548
+      }
+    }
+  },
+  "20261113000134": {
+    "schema": 1,
+    "basis": "asFiledBasicAndDilutedEps",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedEpsVerified": false,
+    "shareCountAttributionVerified": false,
+    "current": {
+      "receipt": "20261113000134",
+      "documentSha256": "ff8fb8caec4a85fa4397178e649987d61a915b35ea69f01975d795b035ee9127",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000134",
+      "periodEnd": "2026-09-30",
+      "scope": "CFS",
+      "observedOn": "2026-12-23",
+      "rows": {
+        "basic": {
+          "sourceBlock": 698,
+          "caption": "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 1614,
+          "ytdWon": 7180,
+          "comparisonQuarterWon": 1524,
+          "comparisonYtdWon": 3051
+        },
+        "diluted": {
+          "sourceBlock": 699,
+          "caption": "\ud76c\uc11d\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 1614,
+          "ytdWon": 7180,
+          "comparisonQuarterWon": 1524,
+          "comparisonYtdWon": 3051
+        }
+      }
+    },
+    "prior": null,
+    "comparison": {
+      "basic": {
+        "ytdState": "priorOriginalPending",
+        "quarterState": "priorOriginalPending"
+      },
+      "diluted": {
+        "ytdState": "priorOriginalPending",
+        "quarterState": "priorOriginalPending"
+      }
+    }
+  },
+  "20261116001343": {
+    "schema": 1,
+    "basis": "asFiledBasicAndDilutedEps",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedEpsVerified": false,
+    "shareCountAttributionVerified": false,
+    "current": {
+      "receipt": "20261116001343",
+      "documentSha256": "e8c6252054db8ab63e3a22fde91a18597b924ca856ae6b83c13b52b034134406",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001343",
+      "periodEnd": "2026-09-30",
+      "scope": "CFS",
+      "observedOn": "2026-12-23",
+      "rows": {
+        "basic": {
+          "sourceBlock": 593,
+          "caption": "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\ub2e8\uc704:\uc6d0)(\uc8fc29)",
+          "quarterWon": 1371,
+          "ytdWon": 3141,
+          "comparisonQuarterWon": 666,
+          "comparisonYtdWon": 1563
+        },
+        "diluted": {
+          "sourceBlock": 594,
+          "caption": "\ud76c\uc11d\uc8fc\ub2f9\uc774\uc775(\ub2e8\uc704:\uc6d0)(\uc8fc29)",
+          "quarterWon": 1371,
+          "ytdWon": 3141,
+          "comparisonQuarterWon": 666,
+          "comparisonYtdWon": 1563
+        }
+      }
+    },
+    "prior": null,
+    "comparison": {
+      "basic": {
+        "ytdState": "priorOriginalPending",
+        "quarterState": "priorOriginalPending"
+      },
+      "diluted": {
+        "ytdState": "priorOriginalPending",
+        "quarterState": "priorOriginalPending"
+      }
+    }
+  },
+  "20261113001605": {
+    "schema": 1,
+    "basis": "asFiledBasicAndDilutedEps",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedEpsVerified": false,
+    "shareCountAttributionVerified": false,
+    "current": {
+      "receipt": "20261113001605",
+      "documentSha256": "7d0e8ae84e9b34d93d136b03155ff7324d4c0f4998e9d0f7ed345339378541d6",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001605",
+      "periodEnd": "2026-09-30",
+      "scope": "CFS",
+      "observedOn": "2026-12-23",
+      "rows": {
+        "basic": {
+          "sourceBlock": 847,
+          "caption": "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\ub2e8\uc704:\uc6d0)(\uc8fc29)",
+          "quarterWon": 964,
+          "ytdWon": 11113,
+          "comparisonQuarterWon": 3165,
+          "comparisonYtdWon": 9577
+        },
+        "diluted": {
+          "sourceBlock": 848,
+          "caption": "\ud76c\uc11d\uc8fc\ub2f9\uc774\uc775(\ub2e8\uc704:\uc6d0)(\uc8fc29)",
+          "quarterWon": 964,
+          "ytdWon": 11113,
+          "comparisonQuarterWon": 3165,
+          "comparisonYtdWon": 9577
+        }
+      }
+    },
+    "prior": null,
+    "comparison": {
+      "basic": {
+        "ytdState": "priorOriginalPending",
+        "quarterState": "priorOriginalPending"
+      },
+      "diluted": {
+        "ytdState": "priorOriginalPending",
+        "quarterState": "priorOriginalPending"
+      }
+    }
+  },
+  "20261113000516": {
+    "schema": 1,
+    "basis": "asFiledBasicAndDilutedEps",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedEpsVerified": false,
+    "shareCountAttributionVerified": false,
+    "current": {
+      "receipt": "20261113000516",
+      "documentSha256": "488788762209255d8d90a0668a31ee54ea9dc594f1e0220af8685e27e72d6d9d",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000516",
+      "periodEnd": "2026-09-30",
+      "scope": "OFS",
+      "observedOn": "2026-12-23",
+      "rows": {
+        "basic": {
+          "sourceBlock": 581,
+          "caption": "\uae30\ubcf8\uc8fc\ub2f9\uc190\uc775(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 173,
+          "ytdWon": 493,
+          "comparisonQuarterWon": 94,
+          "comparisonYtdWon": 171
+        },
+        "diluted": {
+          "sourceBlock": 582,
+          "caption": "\ud76c\uc11d\uc8fc\ub2f9\uc190\uc775(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 173,
+          "ytdWon": 491,
+          "comparisonQuarterWon": 92,
+          "comparisonYtdWon": 169
+        }
+      }
+    },
+    "prior": {
+      "receipt": "20251114000749",
+      "documentSha256": "5823a23243f960c8cc24d9bb40ee9e19d9f319be7bff724f9f5d1875a0ed7789",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000749",
+      "periodEnd": "2025-09-30",
+      "scope": "OFS",
+      "observedOn": "2026-12-23",
+      "rows": {
+        "basic": {
+          "sourceBlock": 567,
+          "caption": "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 94,
+          "ytdWon": 171,
+          "comparisonQuarterWon": 44,
+          "comparisonYtdWon": 100
+        },
+        "diluted": {
+          "sourceBlock": 568,
+          "caption": "\ud76c\uc11d\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+          "quarterWon": 92,
+          "ytdWon": 169,
+          "comparisonQuarterWon": 44,
+          "comparisonYtdWon": 95
+        }
+      }
+    },
+    "comparison": {
+      "basic": {
+        "ytdState": "directMatched",
+        "quarterState": "directMatched",
+        "ytdGrowthBps": 18830,
+        "quarterGrowthBps": 8404
+      },
+      "diluted": {
+        "ytdState": "directMatched",
+        "quarterState": "directMatched",
+        "ytdGrowthBps": 19053,
+        "quarterGrowthBps": 8804
+      }
+    }
+  }
+}

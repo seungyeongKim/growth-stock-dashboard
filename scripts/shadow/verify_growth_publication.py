@@ -12,6 +12,8 @@ import growth_first_entry_ledger as ledger
 from growth_review_health import hold_summary
 import growth_joint_requirements as joint
 import growth_fundamental_history as fundamental_history
+import growth_shareholder_growth as shareholder
+import growth_value_scenarios as value_scenarios
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -103,6 +105,43 @@ def verify_business_feasibility(row):
         raise ValueError("Unverified business feasibility evidence") from None
 
 
+def verify_shareholder(row,as_of=None):
+    thesis=row.get("thesisReview") or {}
+    record=thesis.get("shareholderGrowth")
+    if record is None:
+        return
+    try:
+        reported=thesis.get("reportedGrowthDrivers")
+        c,p=record["current"],record["prior"]
+        if not shareholder.valid_report(c) or (p is not None and not shareholder.valid_report(p)):
+            raise ValueError("Unverified original EPS")
+        if as_of and (c["observedOn"]>as_of or p and p["observedOn"]>as_of):
+            raise ValueError("Original observation after publication")
+        if reported and (c["receipt"]!=reported["recentReceipt"] or c["scope"]!=reported["scope"] or
+                         c["periodEnd"]!=reported["periodEnd"] or p and p["receipt"]!=reported["priorReceipt"]):
+            raise ValueError("Unmatched statement receipt")
+        expected=shareholder.compare(c,p,reported)
+        flags={k:record[k] for k in ("currentOriginalRechecked","priorOriginalRechecked")}
+        if not all(type(v) is bool for v in flags.values()) or flags["priorOriginalRechecked"] and not p or record!=expected|flags:
+            raise ValueError("Inconsistent reported EPS comparison")
+    except (KeyError,TypeError,ValueError):
+        raise ValueError("Unverified shareholder growth comparison") from None
+
+
+def verify_capital_sensitivity(row):
+    s=row.get("valuationScenarios") or {}
+    capital=s.get("capitalSensitivity")
+    if capital is None:
+        return
+    try:
+        result=row|{"issuedShares":capital["issuedShares"],"scenarioBranches":capital["branches"],"executionEligible":False}
+        branches=value_scenarios.verified_branches(result)
+        if not branches or value_scenarios.capital_sensitivity(result,branches)!=capital:
+            raise ValueError("Capital assumptions do not reconcile")
+    except (KeyError,TypeError,ValueError):
+        raise ValueError("Unverified exit multiple and incremental share stress") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -111,6 +150,7 @@ def verify_rows(section, label):
         if not entry.CODE.fullmatch(code) or not isinstance(row, dict) or row.get("status") not in {"held", "calculated"}:
             raise ValueError(f"{label}: invalid company record")
         counts[row["status"]] += 1
+        verify_shareholder(row,section.get("asOf"))
         audits = (((row.get("discovery") or {}).get("automaticReview") or {}),
                   (((row.get("filingEvidenceLedger") or {}).get("topics") or {}).get("cash") or {}))
         for audit in audits:
@@ -136,6 +176,7 @@ def verify_rows(section, label):
                               s.get("reviewCeilingWon") != row["reviewCeilingWon"] or s.get("closeWon") != row["closeWon"]):
             raise ValueError(f"{label}: conditional scenario differs from published price")
         verify_business_requirement(row)
+        verify_capital_sensitivity(row)
         verify_business_feasibility(row)
     declared = section.get("counts")
     if (not isinstance(declared, dict) or any(k not in ("held", "calculated") or type(v) is not int or v < 0 for k,v in declared.items()) or
@@ -243,8 +284,15 @@ def verify_watch(feed, previous, warnings):
                     not entry.positive(r.get("currentReviewCeilingWon")) or r.get("currentReviewCeilingWon") != approval.get("reviewCeilingWon") or
                     r.get("currentImprovementScenarioWon") != approval.get("improvementScenarioWon")):
                 raise ValueError(f"{code}: active watch price differs from its approval")
+            current_scenario=r.get("currentValuationScenarios") or {}
+            if capital:=current_scenario.get("capitalSensitivity"):
+                if approval.get("priceScenarioBranches") is not None and capital.get("branches")!=approval["priceScenarioBranches"]:
+                    raise ValueError(f"{code}: watch capital branches differ from approval")
+                verify_capital_sensitivity(approval|{"status":"calculated","closeWon":r["currentCloseWon"],
+                                                     "valuationScenarios":current_scenario})
         elif any(k in r for k in ("currentReviewCeilingWon", "currentImprovementScenarioWon", "currentValuationScenarios")):
             raise ValueError(f"{code}: inactive watch retains a current price")
+        verify_shareholder({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
     return {"tracked": len(records), "states": watch["counts"]}
 
 

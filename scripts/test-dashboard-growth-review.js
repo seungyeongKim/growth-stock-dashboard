@@ -4,10 +4,20 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("original reported EPS distinguishes quarter declines and missing direct originals",()=>{
+  const originals=JSON.parse(fs.readFileSync(path.join(root,"research/growth-shareholder-originals-2026-12-23.json"),"utf8"));
+  const p=originals["20261112000058"];
+  const lines=shareholderGrowthLines({...p,currentOriginalRechecked:false});
+  assert.match(lines[0],/정상화 EPS 아님/);
+  assert.match(lines[1],/410→506원.*23.41%.*146→138원.*-5.48%/);
+  assert.match(shareholderGrowthLines(originals["20261116001715"])[2],/전년 직접 원문 미확보/);
+  assert.deepEqual(shareholderGrowthLines({...p,normalizedEpsVerified:true}),[]);
+});
 
 test("fundamental history shows signed cash and insufficient longitudinal evidence without activating a price", () => {
   const h={basis:"reviewedSignedFundamentalPeriods",usedForValuation:false,normalizedFutureEarningsVerified:false,projectPaybackVerified:false,
@@ -175,6 +185,14 @@ test("conditional value shows terminal and present values separately and flags u
   ref.bothAssumptionsObserved = 34;
   assert.doesNotMatch(scenarioEvidenceLines(report)[1], /동시 달성/);
   assert.equal(scenarioEvidenceLines({...report, terminalMultipleVerified: true}).length, 0);
+  report.capitalSensitivity={schema:1,basis:"reviewedExitMultipleAndIncrementalShareStress",usedForValuation:false,
+    forecastVerified:false,futureIssuanceVerified:false,changesValuation:false,newProceedsOrEarningsIncluded:false,closeWon:9430,
+    minimumExitMultiples:[{growthBps:0,minimumExitMultipleHundredths:4641}],
+    shareCapacityScenarios:[{growthBps:0,exitMultiple:12,modeledShares:60354014,maximumTotalSharesAtClose:15604300,additionalShareHeadroom:-44749714}]};
+  const capitalLines=scenarioEvidenceLines(report);
+  assert.ok(capitalLines.some(l=>/최소 종료 배수 46.41배.*검토 배수 초과/.test(l)));
+  assert.ok(capitalLines.some(l=>/기존 검토 주식 수부터 가격 조건 미충족.*발행 예측 아님/.test(l)));
+  assert.ok(!scenarioEvidenceLines({...report,capitalSensitivity:{...report.capitalSensitivity,futureIssuanceVerified:true}}).some(l=>/최소 종료 배수/.test(l)));
 });
 
 test("own observed diluted trailing multiple never certifies terminal value", () => {
