@@ -3,6 +3,7 @@ from copy import deepcopy
 
 import growth_accounting_review as accounting
 import growth_normalization_bridge as bridge
+import growth_earnings_cash_quality as quality
 
 
 class AccountingEvidenceTests(unittest.TestCase):
@@ -108,6 +109,95 @@ class AccountingEvidenceTests(unittest.TestCase):
         r = self.fixture("000660", "20261116001715")
         self.assertEqual(r["summary"]["cash"]["recent"]["matchedPostInvestmentWon"], 113251145000000)
         self.assertIsNone(r["summary"]["historicalAdjustment"])
+
+    def test_reconciled_statement_needs_same_scope_same_document_and_exact_api_amount(self):
+        for code, receipt, expected in [("214450", "20261113001686", 45556314782), ("071970", "20261116001343", 156373334000)]:
+            row = deepcopy(self.fixture(code, receipt))
+            original = row["cashDrivers"]["value"]
+            cash = accounting.summarize(row, {})["cash"]["recent"]
+            self.assertTrue(cash["cfoStatementReconciled"])
+            self.assertEqual(cash["matchedPostInvestmentWon"], expected)
+            for k, value in (("documentSha256", "0"*64), ("scope", "OFS"), ("receipt","20261115000001"), ("periodEnd","2026-06-30")):
+                bad = deepcopy(row)
+                bad["cashDrivers"]["value"][k] = value
+                self.assertIsNone(accounting.summarize(bad, {})["cash"]["recent"]["matchedPostInvestmentWon"])
+            original["currentAmounts"]["cfoWon"] += 1
+            self.assertIsNone(accounting.summarize(row, {})["cash"]["recent"]["matchedPostInvestmentWon"])
+        pharma = self.fixture("214450", "20261113001686")["summary"]
+        self.assertTrue(pharma["directCashComparison"])
+        self.assertEqual(pharma["matchedCashChangeWon"], -46374616878)
+        self.assertIsNone(pharma["matchedTrailingCashWon"])
+        engine = self.fixture("071970", "20261116001343")["summary"]
+        self.assertFalse(engine["directCashComparison"])
+        self.assertEqual(engine["earningsCashQuality"]["comparison"], "reconcilePrior")
+        self.assertNotIn("changeWon", engine["earningsCashQuality"])
+
+    def test_conflicting_tax_direction_withholds_gap_not_cash_or_tax_expense(self):
+        r = self.fixture("483650", "20261116000110")
+        s = r["summary"]
+        self.assertTrue(s["taxPaymentConflict"])
+        self.assertIsNone(s["taxCashDifference"])
+        self.assertEqual(s["earningsCashQuality"]["afterTax"]["taxExpenseWon"], 29047628608)
+        self.assertEqual(s["cash"]["recent"]["matchedPostInvestmentWon"], 98063948195)
+
+    def test_total_cash_conversion_uses_matching_group_denominator_and_signed_minority(self):
+        r = self.fixture("053610", "20261113000134")
+        q = r["summary"]["earningsCashQuality"]
+        self.assertEqual(q["afterTax"]["wholeNetWon"], 64439972038)
+        self.assertEqual(q["afterTax"]["minorityWon"], -181296557)
+        self.assertEqual(q["operatingCashToNetBps"], 2019)
+        self.assertEqual(sum(q["ownerChangeDriversWon"].values()), q["ownerChangeWon"])
+        self.assertTrue(q["operatingUpCashDown"])
+        self.assertFalse(q["normalizedVerified"])
+        self.assertFalse(q["usedForValuation"])
+        self.assertIsNone(quality.attribution(q["afterTax"], "OFS"))
+        self.assertIsNone(quality.attribution(q["afterTax"] | {"taxExpenseWon": 1}, "CFS"))
+        self.assertIsNone(quality.attribution(q["afterTax"] | {"minorityWon": None}, "CFS"))
+        self.assertIsNone(quality.attribution(q["afterTax"] | {"minorityWon": False}, "CFS"))
+        altered = deepcopy(r)
+        altered["kindReview"]["value"]["periods"]["recent"]["cfoWon"] += 1
+        self.assertIsNone(accounting.summarize(altered, {})["earningsCashQuality"])
+
+    def test_incomplete_outflows_and_nonpositive_net_have_no_conversion_multiple(self):
+        r = self.fixture("098120", "20261116002180")
+        q = r["summary"]["earningsCashQuality"]
+        self.assertTrue(q["operatingUpCashDown"])
+        self.assertNotIn("postCashToNetBps", q)
+        c = deepcopy(r["kindReview"]["value"])
+        c["periods"]["recent"].update(pretaxWon=0, taxExpenseWon=0, ownerWon=0, minorityWon=0)
+        sample = {k:r[k] for k in ("code", "scope", "recentReceipt", "kindReview")}
+        sample["kindReview"] = {"value": c}
+        s = accounting.summarize(sample,{})["earningsCashQuality"]
+        self.assertEqual(s["afterTax"]["wholeNetWon"], 0)
+        self.assertNotIn("operatingCashToNetBps", s)
+        self.assertNotIn("postCashToNetBps", s)
+
+    def test_new_daily_packet_works_without_local_backfill_and_needs_direct_comparative(self):
+        r = self.fixture("000660", "20261116001715")
+        row = {k:deepcopy(r[k]) for k in ("code", "scope", "periodEnd", "recentReceipt", "reportedApi", "profitBridge")}
+        s = accounting.summarize(row, {})["earningsCashQuality"]
+        self.assertEqual(s["basis"], "reportedDartRows")
+        self.assertEqual(s["comparison"], "directPriorApi")
+        self.assertEqual(s["afterTax"]["wholeNetWon"], 174044095000000)
+        self.assertNotIn("ownerChangeDriversWon", s)
+        row["reportedApi"]["value"]["directPriorMatchedFields"].remove("cfoWon")
+        s = accounting.summarize(row, {})["earningsCashQuality"]
+        self.assertEqual(s["comparison"], "reconcilePrior")
+        self.assertNotIn("operatingUpCashDown", s)
+        row["profitBridge"]["value"]["periods"]["current"]["totalNetWon"] += 1
+        self.assertNotIn("afterTax", accounting.summarize(row, {})["earningsCashQuality"])
+        row["reportedApi"]["value"]["scope"] = "OFS"
+        self.assertIsNone(accounting.summarize(row, {})["earningsCashQuality"])
+
+    def test_decline_drivers_require_original_direct_match_and_signed_roll_forward(self):
+        r = deepcopy(self.fixture("214450", "20261113001686"))
+        s = r["summary"]["earningsCashQuality"]
+        self.assertEqual(s["operatingCashDriversWon"]["assetLiabilityEffectWon"], -35393308141)
+        self.assertEqual(sum(s["operatingCashDriversWon"].values()), s["changeWon"]["cfoWon"])
+        r["cashDrivers"]["value"]["changeWon"]["assetLiabilityEffectWon"] += 1
+        self.assertNotIn("operatingCashDriversWon", accounting.summarize(r,{})["earningsCashQuality"])
+        r["cashDrivers"]["value"]["comparisonState"] = "directMismatch"
+        self.assertFalse(accounting.summarize(r,{})["directCashComparison"])
 
 
 if __name__ == "__main__":

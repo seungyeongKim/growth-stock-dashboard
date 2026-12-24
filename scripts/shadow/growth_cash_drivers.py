@@ -12,6 +12,7 @@ from growth_shareholder_growth import expected_dates, number, PERIOD
 
 
 SEED = Path(__file__).resolve().parents[2] / "research/growth-cash-drivers-originals-2026-12-23.json"
+SUPPLEMENT = SEED.with_name("growth-cash-drivers-originals-2026-12-24.json")
 HEADING = re.compile(r"(?:2|4)-[0-9]+\.(연결)?현금흐름표")
 NOTE = re.compile(r"\d+\.(?:분기|반기)?(?:연결)?현금흐름표\((연결|별도)\)")
 UNITS = {"원": 1, "천원": 1000, "백만원": 1000000}
@@ -306,9 +307,15 @@ def compare(current, prior):
 @lru_cache(maxsize=1)
 def seeds():
     try:
-        return json.loads(SEED.read_bytes())
+        originals = json.loads(SEED.read_bytes())
     except (OSError, ValueError):
         return {}
+    if SUPPLEMENT.is_file():
+        extra = json.loads(SUPPLEMENT.read_bytes())
+        if originals.keys() & extra.keys():
+            raise ValueError("Duplicate original cash packet")
+        originals.update(extra)
+    return originals
 
 
 def build(facts, raw, when, previous=None):

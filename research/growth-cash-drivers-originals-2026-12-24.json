@@ -1,0 +1,600 @@
+{
+  "20261113001686": {
+    "schema": 1,
+    "basis": "asFiledOperatingCashBridge",
+    "usedForValuation": false,
+    "forecastVerified": false,
+    "normalizedCashVerified": false,
+    "current": {
+      "receipt": "20261113001686",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001686",
+      "documentSha256": "43802958014132ff518e624b913f2a4cabe61ad02e1e95630b2390f3790d246f",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-24",
+      "unitWon": 1,
+      "statement": {
+        "cfo": {
+          "block": 683,
+          "label": "영업활동현금흐름(주33)",
+          "current": 92047603354,
+          "comparative": 121634698705
+        },
+        "financial": [
+          {
+            "block": 687,
+            "label": "이자수취",
+            "current": 12645183789,
+            "comparative": 9470343119
+          },
+          {
+            "block": 688,
+            "label": "이자지급",
+            "current": -2659113746,
+            "comparative": -2131866063
+          },
+          {
+            "block": 689,
+            "label": "법인세납부",
+            "current": -64819734092,
+            "comparative": -38698205722
+          }
+        ],
+        "wc": {
+          "block": 686,
+          "label": "영업활동으로인한자산부채의변동",
+          "current": -56726604717,
+          "comparative": -21333296576
+        },
+        "net": {
+          "block": 684,
+          "label": "분기순이익",
+          "current": 135210012408,
+          "comparative": 128924593683
+        },
+        "adjustment": [
+          {
+            "block": 685,
+            "label": "분기순이익조정을위한가감",
+            "current": 68397859712,
+            "comparative": 45403130264
+          }
+        ]
+      },
+      "noteDetail": {
+        "basis": "reportedAssetLiabilitySubtotal",
+        "current": {
+          "total": {
+            "block": 2329,
+            "label": "영업활동으로인한자산부채의변동",
+            "amount": -56726604717
+          },
+          "rows": [
+            {
+              "block": 2330,
+              "label": "매출채권의감소(증가)",
+              "amount": -20974132158
+            },
+            {
+              "block": 2331,
+              "label": "미수금의감소(증가)",
+              "amount": 1795515759
+            },
+            {
+              "block": 2332,
+              "label": "재고자산의감소(증가)",
+              "amount": -33238926775
+            },
+            {
+              "block": 2333,
+              "label": "반품회수권자산의감소(증가)",
+              "amount": 0
+            },
+            {
+              "block": 2334,
+              "label": "선급금의감소(증가)",
+              "amount": -3131960485
+            },
+            {
+              "block": 2335,
+              "label": "선급비용의감소(증가)",
+              "amount": -1114938631
+            },
+            {
+              "block": 2336,
+              "label": "장기선급비용의감소(증가)",
+              "amount": 166733
+            },
+            {
+              "block": 2337,
+              "label": "당기법인세자산의감소(증가)",
+              "amount": 6832224
+            },
+            {
+              "block": 2338,
+              "label": "부가가치세예수금의증가(감소)",
+              "amount": -17705381
+            },
+            {
+              "block": 2339,
+              "label": "매입채무의증가(감소)",
+              "amount": 12119281733
+            },
+            {
+              "block": 2340,
+              "label": "단기미지급금의증가(감소)",
+              "amount": -12039294338
+            },
+            {
+              "block": 2341,
+              "label": "미지급비용의증가(감소)",
+              "amount": -833479170
+            },
+            {
+              "block": 2342,
+              "label": "예수금의증가(감소)",
+              "amount": 14301017
+            },
+            {
+              "block": 2343,
+              "label": "선수금의증가(감소)",
+              "amount": 888197991
+            },
+            {
+              "block": 2344,
+              "label": "선수수익의증가(감소)",
+              "amount": 0
+            },
+            {
+              "block": 2345,
+              "label": "환불부채의증가(감소)",
+              "amount": -268821879
+            },
+            {
+              "block": 2346,
+              "label": "계약부채의증가(감소)조정",
+              "amount": 402348855
+            },
+            {
+              "block": 2347,
+              "label": "장기미지급금의증가(감소)",
+              "amount": -68578003
+            },
+            {
+              "block": 2348,
+              "label": "퇴직금의지급",
+              "amount": -315684995
+            },
+            {
+              "block": 2349,
+              "label": "부가가치세선급금의감소(증가)",
+              "amount": 50272786
+            }
+          ]
+        },
+        "comparative": {
+          "total": {
+            "block": 2352,
+            "label": "영업활동으로인한자산부채의변동",
+            "amount": -21333296576
+          },
+          "rows": [
+            {
+              "block": 2353,
+              "label": "매출채권의감소(증가)",
+              "amount": -10015826363
+            },
+            {
+              "block": 2354,
+              "label": "미수금의감소(증가)",
+              "amount": -6217844794
+            },
+            {
+              "block": 2355,
+              "label": "재고자산의감소(증가)",
+              "amount": -14568385521
+            },
+            {
+              "block": 2356,
+              "label": "반품회수권자산의감소(증가)",
+              "amount": -41326221
+            },
+            {
+              "block": 2357,
+              "label": "선급금의감소(증가)",
+              "amount": -4415348230
+            },
+            {
+              "block": 2358,
+              "label": "선급비용의감소(증가)",
+              "amount": -591455765
+            },
+            {
+              "block": 2359,
+              "label": "장기선급비용의감소(증가)",
+              "amount": 241742308
+            },
+            {
+              "block": 2360,
+              "label": "당기법인세자산의감소(증가)",
+              "amount": 0
+            },
+            {
+              "block": 2361,
+              "label": "부가가치세예수금의증가(감소)",
+              "amount": 2133957376
+            },
+            {
+              "block": 2362,
+              "label": "매입채무의증가(감소)",
+              "amount": 1093046521
+            },
+            {
+              "block": 2363,
+              "label": "단기미지급금의증가(감소)",
+              "amount": 9898298357
+            },
+            {
+              "block": 2364,
+              "label": "미지급비용의증가(감소)",
+              "amount": 428193892
+            },
+            {
+              "block": 2365,
+              "label": "예수금의증가(감소)",
+              "amount": 97726810
+            },
+            {
+              "block": 2366,
+              "label": "선수금의증가(감소)",
+              "amount": 2875227427
+            },
+            {
+              "block": 2367,
+              "label": "선수수익의증가(감소)",
+              "amount": -9171225
+            },
+            {
+              "block": 2368,
+              "label": "환불부채의증가(감소)",
+              "amount": 156969487
+            },
+            {
+              "block": 2369,
+              "label": "계약부채의증가(감소)조정",
+              "amount": 0
+            },
+            {
+              "block": 2370,
+              "label": "장기미지급금의증가(감소)",
+              "amount": 0
+            },
+            {
+              "block": 2371,
+              "label": "퇴직금의지급",
+              "amount": -102846839
+            },
+            {
+              "block": 2372,
+              "label": "부가가치세선급금의감소(증가)",
+              "amount": -2296253796
+            }
+          ]
+        }
+      }
+    },
+    "prior": {
+      "receipt": "20251114000932",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000932",
+      "documentSha256": "95dd11bf618a65f606cccd0c82840f1b759bb2bc6aa4985119a5a2af72e8e10c",
+      "scope": "CFS",
+      "periodEnd": "2025-09-30",
+      "observedOn": "2026-12-24",
+      "unitWon": 1,
+      "statement": {
+        "cfo": {
+          "block": 709,
+          "label": "영업활동현금흐름(주32)",
+          "current": 121634698705,
+          "comparative": 98662223221
+        },
+        "financial": [
+          {
+            "block": 713,
+            "label": "이자수취",
+            "current": 9470343119,
+            "comparative": 6155723393
+          },
+          {
+            "block": 714,
+            "label": "이자지급",
+            "current": -2131866063,
+            "comparative": -269052245
+          },
+          {
+            "block": 715,
+            "label": "법인세납부",
+            "current": -38698205722,
+            "comparative": -19514586379
+          }
+        ],
+        "wc": {
+          "block": 712,
+          "label": "영업활동으로인한자산부채의변동",
+          "current": -21333296576,
+          "comparative": 6513821630
+        },
+        "net": {
+          "block": 710,
+          "label": "분기순이익",
+          "current": 128924593683,
+          "comparative": 72535959945
+        },
+        "adjustment": [
+          {
+            "block": 711,
+            "label": "분기순이익조정을위한가감",
+            "current": 45403130264,
+            "comparative": 33240356877
+          }
+        ]
+      },
+      "noteDetail": {
+        "basis": "reportedAssetLiabilitySubtotal",
+        "current": {
+          "total": {
+            "block": 2251,
+            "label": "영업활동으로인한자산부채의변동",
+            "amount": -21333296576
+          },
+          "rows": [
+            {
+              "block": 2252,
+              "label": "매출채권의감소(증가)",
+              "amount": -10015826363
+            },
+            {
+              "block": 2253,
+              "label": "미수금의감소(증가)",
+              "amount": -6217844794
+            },
+            {
+              "block": 2254,
+              "label": "재고자산의감소(증가)",
+              "amount": -14568385521
+            },
+            {
+              "block": 2255,
+              "label": "반품회수권자산의감소(증가)",
+              "amount": -41326221
+            },
+            {
+              "block": 2256,
+              "label": "선급금의감소(증가)",
+              "amount": -4415348230
+            },
+            {
+              "block": 2257,
+              "label": "선급비용의감소(증가)",
+              "amount": -591455765
+            },
+            {
+              "block": 2258,
+              "label": "장기선급비용의감소(증가)",
+              "amount": 241742308
+            },
+            {
+              "block": 2259,
+              "label": "당기법인세자산의감소(증가)",
+              "amount": 0
+            },
+            {
+              "block": 2260,
+              "label": "부가가치세예수금의증가(감소)",
+              "amount": 2133957376
+            },
+            {
+              "block": 2261,
+              "label": "매입채무의증가(감소)",
+              "amount": 1093046521
+            },
+            {
+              "block": 2262,
+              "label": "단기미지급금의증가(감소)",
+              "amount": 9898298357
+            },
+            {
+              "block": 2263,
+              "label": "미지급비용의증가(감소)",
+              "amount": 428193892
+            },
+            {
+              "block": 2264,
+              "label": "예수금의증가(감소)",
+              "amount": 97726810
+            },
+            {
+              "block": 2265,
+              "label": "선수금의증가(감소)",
+              "amount": 2875227427
+            },
+            {
+              "block": 2266,
+              "label": "선수수익의증가(감소)",
+              "amount": -9171225
+            },
+            {
+              "block": 2267,
+              "label": "환불부채의증가(감소)",
+              "amount": 156969487
+            },
+            {
+              "block": 2268,
+              "label": "장기미지급금의증가(감소)",
+              "amount": 0
+            },
+            {
+              "block": 2269,
+              "label": "퇴직금의지급",
+              "amount": -102846839
+            },
+            {
+              "block": 2270,
+              "label": "부가가치세선급금의감소(증가)",
+              "amount": -2296253796
+            }
+          ]
+        },
+        "comparative": {
+          "total": {
+            "block": 2273,
+            "label": "영업활동으로인한자산부채의변동",
+            "amount": 6513821630
+          },
+          "rows": [
+            {
+              "block": 2274,
+              "label": "매출채권의감소(증가)",
+              "amount": -1722360639
+            },
+            {
+              "block": 2275,
+              "label": "미수금의감소(증가)",
+              "amount": -1571477747
+            },
+            {
+              "block": 2276,
+              "label": "재고자산의감소(증가)",
+              "amount": -5720308586
+            },
+            {
+              "block": 2277,
+              "label": "반품회수권자산의감소(증가)",
+              "amount": 67346293
+            },
+            {
+              "block": 2278,
+              "label": "선급금의감소(증가)",
+              "amount": -533849597
+            },
+            {
+              "block": 2279,
+              "label": "선급비용의감소(증가)",
+              "amount": 465119072
+            },
+            {
+              "block": 2280,
+              "label": "장기선급비용의감소(증가)",
+              "amount": 0
+            },
+            {
+              "block": 2281,
+              "label": "당기법인세자산의감소(증가)",
+              "amount": -3926550
+            },
+            {
+              "block": 2282,
+              "label": "부가가치세예수금의증가(감소)",
+              "amount": -16571676
+            },
+            {
+              "block": 2283,
+              "label": "매입채무의증가(감소)",
+              "amount": 6066694665
+            },
+            {
+              "block": 2284,
+              "label": "단기미지급금의증가(감소)",
+              "amount": 9748154485
+            },
+            {
+              "block": 2285,
+              "label": "미지급비용의증가(감소)",
+              "amount": 490577426
+            },
+            {
+              "block": 2286,
+              "label": "예수금의증가(감소)",
+              "amount": -268470106
+            },
+            {
+              "block": 2287,
+              "label": "선수금의증가(감소)",
+              "amount": -85853625
+            },
+            {
+              "block": 2288,
+              "label": "선수수익의증가(감소)",
+              "amount": -27684932
+            },
+            {
+              "block": 2289,
+              "label": "환불부채의증가(감소)",
+              "amount": -303402555
+            },
+            {
+              "block": 2290,
+              "label": "장기미지급금의증가(감소)",
+              "amount": -27489791
+            },
+            {
+              "block": 2291,
+              "label": "퇴직금의지급",
+              "amount": -25176979
+            },
+            {
+              "block": 2292,
+              "label": "부가가치세선급금의감소(증가)",
+              "amount": -17497528
+            }
+          ]
+        }
+      }
+    },
+    "comparisonState": "directMatched",
+    "currentAmounts": {
+      "cfoWon": 92047603354,
+      "assetLiabilityEffectWon": -56726604717,
+      "cfoExcludingAssetLiabilityEffectWon": 148774208071,
+      "financialCashEffectsWon": {
+        "이자수취": 12645183789,
+        "이자지급": -2659113746,
+        "법인세납부": -64819734092
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -20974132158,
+        "inventory": -33238926775,
+        "payables": 12119281733,
+        "customerAdvance": 888197991
+      }
+    },
+    "comparativeAmounts": {
+      "cfoWon": 121634698705,
+      "assetLiabilityEffectWon": -21333296576,
+      "cfoExcludingAssetLiabilityEffectWon": 142967995281,
+      "financialCashEffectsWon": {
+        "이자수취": 9470343119,
+        "이자지급": -2131866063,
+        "법인세납부": -38698205722
+      },
+      "namedOperatingCashEffectsWon": {
+        "receivables": -10015826363,
+        "inventory": -14568385521,
+        "payables": 1093046521,
+        "customerAdvance": 2875227427
+      }
+    },
+    "changeWon": {
+      "cfoWon": -29587095351,
+      "assetLiabilityEffectWon": -35393308141,
+      "cfoExcludingAssetLiabilityEffectWon": 5806212790
+    },
+    "followupChecks": [
+      "greaterOperatingAssetLiabilityCashBurden",
+      "cashDeclinedDespiteOtherCashImprovement",
+      "customerFundingAndOperatingAssetBurdenCoexist",
+      "verifyInventoryConversion",
+      "verifyReceivableCollection"
+    ]
+  }
+}

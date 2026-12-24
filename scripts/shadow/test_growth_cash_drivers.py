@@ -42,12 +42,17 @@ class CashDrivers(unittest.TestCase):
 
     def test_verified_archives_and_cash_drivers(self):
         s = cash.seeds()
-        self.assertEqual(len(s), 6)
+        self.assertEqual(len(s), 7)
         for r in s.values():
             self.assertTrue(cash.valid_report(r["current"]))
             self.assertEqual(cash.compare(r["current"], r["prior"]), r)
-        self.assertEqual(sum(r["comparisonState"]=="directMatched" for r in s.values()), 2)
-        self.assertEqual(sum("assetLiabilityEffectWon" in r["currentAmounts"] for r in s.values()), 4)
+        self.assertEqual(sum(r["comparisonState"]=="directMatched" for r in s.values()), 3)
+        self.assertEqual(sum("assetLiabilityEffectWon" in r["currentAmounts"] for r in s.values()), 5)
+        pharma = s["20261113001686"]
+        self.assertEqual(pharma["comparisonState"], "directMatched")
+        self.assertEqual(pharma["changeWon"]["cfoWon"], -29587095351)
+        self.assertEqual(pharma["changeWon"]["assetLiabilityEffectWon"], -35393308141)
+        self.assertEqual(pharma["changeWon"]["cfoExcludingAssetLiabilityEffectWon"], 5806212790)
         p = s["20261112000058"]
         self.assertEqual(p["changeWon"]["cfoWon"], 7700924447)
         self.assertEqual(p["changeWon"]["assetLiabilityEffectWon"], -7247491988)

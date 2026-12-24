@@ -789,7 +789,7 @@
   "records": {
     "000660:CFS:20261116001715": {
       "cashDrivers": {
-        "quality": 1,
+        "quality": 3,
         "source": {
           "file": "research/growth-cash-drivers-originals-2026-12-23.json",
           "observedOn": "2026-12-23"
@@ -837,7 +837,11 @@
             "verifyInventoryConversion",
             "verifyReceivableCollection"
           ],
-          "priorReceipt": null
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": null,
+          "priorReceipt": null,
+          "receipt": "20261116001715",
+          "scope": "CFS"
         }
       },
       "cashOriginalReplay": {
@@ -1026,7 +1030,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -1051,6 +1055,8 @@
           "periods": {
             "annual": {
               "cfoWon": 53373126000000,
+              "discontinuedWon": 0,
+              "minorityWon": 28615000000,
               "operatingWon": 47206319000000,
               "ownerWon": 42919287000000,
               "postTangibleWon": 25854202000000,
@@ -1061,6 +1067,8 @@
             },
             "priorFiled": {
               "cfoWon": 32511390000000,
+              "discontinuedWon": 0,
+              "minorityWon": 2445000000,
               "operatingWon": 28036745000000,
               "ownerWon": 27699504000000,
               "postTangibleWon": 16863040000000,
@@ -1071,6 +1079,8 @@
             },
             "recent": {
               "cfoWon": 145634314000000,
+              "discontinuedWon": 0,
+              "minorityWon": 359291000000,
               "operatingWon": 181486709000000,
               "ownerWon": 173684804000000,
               "postTangibleWon": 114635672000000,
@@ -1469,6 +1479,7 @@
             },
             "apiPostInvestmentWon": 24197318000000,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 53373126000000,
             "kindTangibleOnlyWon": 25854202000000,
             "kindTangibleSpendWon": 27518924000000,
@@ -1528,6 +1539,7 @@
             },
             "apiPostInvestmentWon": 15730848000000,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 32511390000000,
             "kindTangibleOnlyWon": 16863040000000,
             "kindTangibleSpendWon": 15648350000000,
@@ -1587,6 +1599,7 @@
             },
             "apiPostInvestmentWon": 113251145000000,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 145634314000000,
             "kindTangibleOnlyWon": 114635672000000,
             "kindTangibleSpendWon": 30998642000000,
@@ -1647,6 +1660,44 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 359291000000,
+            "nonOperatingNetWon": 43547004000000,
+            "operatingWon": 181486709000000,
+            "ownerLessOperatingWon": -7801905000000,
+            "ownerWon": 173684804000000,
+            "pretaxWon": 225033713000000,
+            "taxExpenseWon": 50989618000000,
+            "wholeNetWon": 174044095000000
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -35852395000000,
+          "cfoWon": 145634314000000,
+          "changeWon": {
+            "cfoWon": 113122924000000,
+            "operatingWon": 153449964000000,
+            "salesWon": 172190494000000
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 8368,
+          "operatingUpCashDown": false,
+          "operatingWon": 181486709000000,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": -356846000000,
+            "nonOperatingNetWon": 38771509000000,
+            "operatingWon": 153449964000000,
+            "taxExpenseWon": -45879327000000
+          },
+          "ownerChangeWon": 145985300000000,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 6507,
+          "salesWon": 236510516000000,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -1723,6 +1774,7 @@
           "paidNetRefundWon": 24902334000000,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -2084,6 +2136,7 @@
             },
             "apiPostInvestmentWon": -14966235283,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -2130,6 +2183,7 @@
             },
             "apiPostInvestmentWon": 6139702540,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -2170,6 +2224,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -2203,6 +2258,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -2229,16 +2285,17 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
     },
     "005690:OFS:20261112000058": {
       "cashDrivers": {
-        "quality": 2,
+        "quality": 4,
         "source": {
-          "observedOn": "2026-12-23",
-          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-23"
         },
         "value": {
           "changeWon": {
@@ -2271,7 +2328,11 @@
           "followupChecks": [
             "greaterOperatingAssetLiabilityCashBurden"
           ],
-          "priorReceipt": "20251113000199"
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "602f4b578bb612db63a98e5c42206c5439d5ee9687c4816f83c3f6cc074d6dee",
+          "priorReceipt": "20251113000199",
+          "receipt": "20261112000058",
+          "scope": "OFS"
         }
       },
       "code": "005690",
@@ -2404,7 +2465,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -2429,6 +2490,8 @@
           "periods": {
             "annual": {
               "cfoWon": 41054698193,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 34304034471,
               "ownerWon": 40288986397,
               "postTangibleWon": 33601600265,
@@ -2439,6 +2502,8 @@
             },
             "priorFiled": {
               "cfoWon": 23784965167,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 24686210906,
               "ownerWon": 24616885686,
               "postTangibleWon": 22824367239,
@@ -2449,6 +2514,8 @@
             },
             "recent": {
               "cfoWon": 31485889614,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 38240072341,
               "ownerWon": 30372717888,
               "postTangibleWon": 17340900546,
@@ -2698,6 +2765,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 41054698193,
             "kindTangibleOnlyWon": 33601600265,
             "kindTangibleSpendWon": 7453097928,
@@ -2721,8 +2789,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "historicalAdjustment": {
                 "observedOn": "2026-12-10",
@@ -2759,6 +2827,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 23784965167,
             "kindTangibleOnlyWon": 22824367239,
             "kindTangibleSpendWon": 960597928,
@@ -2778,8 +2847,8 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "historicalAdjustment": {
                 "observedOn": "2026-12-10",
@@ -2816,6 +2885,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 31485889614,
             "kindTangibleOnlyWon": 17340900546,
             "kindTangibleSpendWon": 14144989068,
@@ -2835,8 +2905,8 @@
             "reportedOriginalCfoWon": 31485889614,
             "sources": {
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "historicalAdjustment": {
                 "observedOn": "2026-12-10",
@@ -2867,6 +2937,48 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 30072672,
+            "operatingWon": 38240072341,
+            "ownerLessOperatingWon": -7867354453,
+            "ownerWon": 30372717888,
+            "pretaxWon": 38270145013,
+            "taxExpenseWon": 7897427125,
+            "wholeNetWon": 30372717888
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -6754182727,
+          "cfoWon": 31485889614,
+          "changeWon": {
+            "cfoWon": 7700924447,
+            "operatingWon": 13553861435,
+            "salesWon": 33198701200
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashDriversWon": {
+            "assetLiabilityEffectWon": -7247491988,
+            "remainingCashChangeWon": 14948416435
+          },
+          "operatingCashToNetBps": 10367,
+          "operatingUpCashDown": false,
+          "operatingWon": 38240072341,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 99397892,
+            "operatingWon": 13553861435,
+            "taxExpenseWon": -7897427125
+          },
+          "ownerChangeWon": 5755832202,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 5642,
+          "salesWon": 112638505767,
+          "usedForValuation": false
+        },
         "historicalAdjustment": {
           "annualReceipt": "20260318000243",
           "cashTaxStressBps": 2200,
@@ -2970,6 +3082,7 @@
           "paidNetRefundWon": 90119670,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -3276,6 +3389,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -3312,6 +3426,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -3347,6 +3462,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -3375,6 +3491,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -3387,6 +3504,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -3586,6 +3704,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": -5177006720,
             "kindTangibleOnlyWon": -5592743842,
             "kindTangibleSpendWon": 415737122,
@@ -3636,6 +3755,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 6735436707,
             "kindTangibleOnlyWon": 6369759585,
             "kindTangibleSpendWon": 365677122,
@@ -3686,6 +3806,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": -1995833352,
             "kindTangibleOnlyWon": -19133258561,
             "kindTangibleSpendWon": 17137425209,
@@ -3731,6 +3852,22 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -24688802274,
+          "cfoWon": -1995833352,
+          "changeWon": {
+            "cfoWon": -8731270059,
+            "operatingWon": 15361730826,
+            "salesWon": 59163280718
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingUpCashDown": true,
+          "operatingWon": 22692968922,
+          "salesWon": 93346176738,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -3780,6 +3917,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -4260,6 +4398,7 @@
             },
             "apiPostInvestmentWon": 102308316653,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -4302,6 +4441,7 @@
             },
             "apiPostInvestmentWon": 61542022189,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -4344,6 +4484,7 @@
             },
             "apiPostInvestmentWon": 58849251973,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -4377,6 +4518,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -4413,6 +4555,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -4820,6 +4963,7 @@
             },
             "apiPostInvestmentWon": -118193000000,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -4869,6 +5013,7 @@
             },
             "apiPostInvestmentWon": 117691000000,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -4914,6 +5059,7 @@
             },
             "apiPostInvestmentWon": 977262000000,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -4950,6 +5096,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": 859571000000,
         "matchedTrailingCashWon": 741378000000,
@@ -4962,6 +5109,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -5414,6 +5562,7 @@
             },
             "apiPostInvestmentWon": 6431302388,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -5456,6 +5605,7 @@
             },
             "apiPostInvestmentWon": 5160266221,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -5498,6 +5648,7 @@
             },
             "apiPostInvestmentWon": 3096876540,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -5531,6 +5682,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -5543,6 +5695,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -5590,10 +5743,10 @@
         }
       },
       "cashDrivers": {
-        "quality": 2,
+        "quality": 4,
         "source": {
-          "observedOn": "2026-12-23",
-          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-23"
         },
         "value": {
           "changeWon": {
@@ -5626,7 +5779,11 @@
           "followupChecks": [
             "greaterOperatingAssetLiabilityCashBurden"
           ],
-          "priorReceipt": "20251113000261"
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "9aa949dec919530f81f21266499f341617ee9f99ffcb5344cc02e11fbde9799c",
+          "priorReceipt": "20251113000261",
+          "receipt": "20261113001095",
+          "scope": "CFS"
         }
       },
       "cashGaps": {
@@ -6106,6 +6263,7 @@
             },
             "apiPostInvestmentWon": -2791594349,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -6133,8 +6291,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -6159,6 +6317,7 @@
             },
             "apiPostInvestmentWon": -783552903,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -6182,8 +6341,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -6208,6 +6367,7 @@
             },
             "apiPostInvestmentWon": -3119613867,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -6231,8 +6391,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -6248,6 +6408,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -2336060964,
         "matchedTrailingCashWon": -5127655313,
@@ -6284,6 +6445,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -6638,6 +6800,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -6679,6 +6842,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -6720,6 +6884,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -6753,6 +6918,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -6765,6 +6931,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -6940,6 +7107,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 8302368829,
             "kindTangibleOnlyWon": 7601758489,
             "kindTangibleSpendWon": 700610340,
@@ -6990,6 +7158,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 7652064993,
             "kindTangibleOnlyWon": 6938714753,
             "kindTangibleSpendWon": 713350240,
@@ -7040,6 +7209,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 87298746475,
             "kindTangibleOnlyWon": 85880992902,
             "kindTangibleSpendWon": 1417753573,
@@ -7085,6 +7255,22 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": 65303152842,
+          "cfoWon": 87298746475,
+          "changeWon": {
+            "cfoWon": 79646681482,
+            "operatingWon": 31323220783,
+            "salesWon": 41967112336
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 21995593633,
+          "salesWon": 62865768623,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -7134,6 +7320,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -7223,6 +7410,7 @@
             },
             "apiPostInvestmentWon": -16362156868,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -7259,6 +7447,7 @@
             },
             "apiPostInvestmentWon": -9503914215,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -7295,6 +7484,7 @@
             },
             "apiPostInvestmentWon": -8939523880,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -7324,6 +7514,22 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": -10621647447,
+          "cfoWon": -658586377,
+          "changeWon": {
+            "cfoWon": 361516655,
+            "operatingWon": 11663782354,
+            "salesWon": 24685081865
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 9963061070,
+          "salesWon": 49872586557,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -7354,6 +7560,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -7670,6 +7877,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -7704,6 +7912,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -7738,6 +7947,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -7766,6 +7976,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -7778,6 +7989,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -8178,6 +8390,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -8220,6 +8433,7 @@
             },
             "apiPostInvestmentWon": 3393741399,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -8261,6 +8475,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -8294,6 +8509,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -8330,6 +8546,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -8679,6 +8896,7 @@
             },
             "apiPostInvestmentWon": 12250342097,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -8721,6 +8939,7 @@
             },
             "apiPostInvestmentWon": 19168377229,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -8763,6 +8982,7 @@
             },
             "apiPostInvestmentWon": 27075776278,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -8796,6 +9016,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -8808,13 +9029,14 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
     },
     "053610:CFS:20261113000134": {
       "cashDrivers": {
-        "quality": 1,
+        "quality": 3,
         "source": {
           "file": "research/growth-cash-drivers-originals-2026-12-23.json",
           "observedOn": "2026-12-23"
@@ -8869,7 +9091,11 @@
             "verifyInventoryConversion",
             "verifyReceivableCollection"
           ],
-          "priorReceipt": null
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": null,
+          "priorReceipt": null,
+          "receipt": "20261113000134",
+          "scope": "CFS"
         }
       },
       "cashOriginalReplay": {
@@ -8953,7 +9179,7 @@
       },
       "code": "053610",
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -8978,6 +9204,8 @@
           "periods": {
             "annual": {
               "cfoWon": 29622029288,
+              "discontinuedWon": 0,
+              "minorityWon": -12259883793,
               "operatingWon": 46306851990,
               "ownerWon": 47636504129,
               "postTangibleWon": -6311353712,
@@ -8988,6 +9216,8 @@
             },
             "priorFiled": {
               "cfoWon": 17291694091,
+              "discontinuedWon": 0,
+              "minorityWon": -6969002604,
               "operatingWon": 28298578701,
               "ownerWon": 27461428104,
               "postTangibleWon": -21437970219,
@@ -8998,6 +9228,8 @@
             },
             "recent": {
               "cfoWon": 13013052986,
+              "discontinuedWon": 0,
+              "minorityWon": -181296557,
               "operatingWon": 62960255422,
               "ownerWon": 64621268595,
               "postTangibleWon": 2686078934,
@@ -9258,6 +9490,7 @@
             },
             "apiPostInvestmentWon": -7105609561,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 29622029288,
             "kindTangibleOnlyWon": -6311353712,
             "kindTangibleSpendWon": 35933383000,
@@ -9316,6 +9549,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 17291694091,
             "kindTangibleOnlyWon": -21437970219,
             "kindTangibleSpendWon": 38729664310,
@@ -9374,6 +9608,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 13013052986,
             "kindTangibleOnlyWon": 2686078934,
             "kindTangibleSpendWon": 10326974052,
@@ -9434,6 +9669,44 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": -181296557,
+            "nonOperatingNetWon": 20584678252,
+            "operatingWon": 62960255422,
+            "ownerLessOperatingWon": 1661013173,
+            "ownerWon": 64621268595,
+            "pretaxWon": 83544933674,
+            "taxExpenseWon": 19104961636,
+            "wholeNetWon": 64439972038
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -49947202436,
+          "cfoWon": 13013052986,
+          "changeWon": {
+            "cfoWon": -4278641105,
+            "operatingWon": 34661676721,
+            "salesWon": 71980636814
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 2019,
+          "operatingUpCashDown": true,
+          "operatingWon": 62960255422,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": -6787706047,
+            "nonOperatingNetWon": 18293233088,
+            "operatingWon": 34661676721,
+            "taxExpenseWon": -9007363271
+          },
+          "ownerChangeWon": 37159840491,
+          "postCashBasis": "original",
+          "postCashToNetBps": 275,
+          "salesWon": 217882582893,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -9500,6 +9773,7 @@
           "paidNetRefundWon": 17892199095,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -9858,6 +10132,7 @@
             },
             "apiPostInvestmentWon": 24826233559,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -9900,6 +10175,7 @@
             },
             "apiPostInvestmentWon": 20969673590,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -9942,6 +10218,7 @@
             },
             "apiPostInvestmentWon": 26517998255,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -9975,6 +10252,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -9987,6 +10265,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -10335,6 +10614,7 @@
             },
             "apiPostInvestmentWon": 21829352735,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -10376,6 +10656,7 @@
             },
             "apiPostInvestmentWon": -18159659814,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -10418,6 +10699,7 @@
             },
             "apiPostInvestmentWon": 86485700907,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -10450,6 +10732,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -10462,6 +10745,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -10555,7 +10839,7 @@
         }
       },
       "cashDrivers": {
-        "quality": 1,
+        "quality": 3,
         "source": {
           "file": "research/growth-cash-drivers-originals-2026-12-23.json",
           "observedOn": "2026-12-23"
@@ -10607,7 +10891,11 @@
             "verifyInventoryConversion",
             "verifyReceivableCollection"
           ],
-          "priorReceipt": null
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": null,
+          "priorReceipt": null,
+          "receipt": "20261116001343",
+          "scope": "CFS"
         }
       },
       "cashGaps": {
@@ -10837,7 +11125,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -10862,6 +11150,8 @@
           "periods": {
             "annual": {
               "cfoWon": 180601821406,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 75911594792,
               "ownerWon": 165101642055,
               "postTangibleWon": 167509137738,
@@ -10872,6 +11162,8 @@
             },
             "priorFiled": {
               "cfoWon": 77543789000,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 48022696000,
               "ownerWon": 53010258000,
               "postTangibleWon": 70592711000,
@@ -10882,6 +11174,8 @@
             },
             "recent": {
               "cfoWon": 170366935000,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 124138839000,
               "ownerWon": 106536122000,
               "postTangibleWon": 158237106000,
@@ -11307,6 +11601,7 @@
             },
             "apiPostInvestmentWon": 165859565232,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 180601821406,
             "kindTangibleOnlyWon": 167509137738,
             "kindTangibleSpendWon": 13092683668,
@@ -11367,6 +11662,7 @@
             },
             "apiPostInvestmentWon": 69473655000,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 77543789000,
             "kindTangibleOnlyWon": 70592711000,
             "kindTangibleSpendWon": 6951078000,
@@ -11427,20 +11723,20 @@
             },
             "apiPostInvestmentWon": 156373334000,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": true,
             "kindCfoWon": 170366935000,
             "kindTangibleOnlyWon": 158237106000,
             "kindTangibleSpendWon": 12129829000,
             "matchedAmounts": {
               "cashTaxPaidWon": 5159435000,
+              "cfoWon": 170366935000,
               "intangibleSpendWon": 1383200000,
               "leaseSpendWon": 480572000,
               "pretaxWon": 127036824000,
               "tangibleSpendWon": 12129829000
             },
-            "matchedPostInvestmentWon": null,
-            "missingMatchedFields": [
-              "cfoWon"
-            ],
+            "matchedPostInvestmentWon": 156373334000,
+            "missingMatchedFields": [],
             "originalReplayAmounts": {},
             "originalReplayPostInvestmentWon": null,
             "receipt": "20261116001343",
@@ -11473,11 +11769,35 @@
                 "revision": "4bd2c7fb3e5e508b63d1b0b5b3b7155611edbb9b"
               }
             },
-            "upperBoundBasis": "apiOnly",
+            "upperBoundBasis": "originalAndApi",
             "upperBoundWon": null
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 2897985000,
+            "operatingWon": 124138839000,
+            "ownerLessOperatingWon": -17602717000,
+            "ownerWon": 106536122000,
+            "pretaxWon": 127036824000,
+            "taxExpenseWon": 20500702000,
+            "wholeNetWon": 106536122000
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": 46228096000,
+          "cfoWon": 170366935000,
+          "comparison": "reconcilePrior",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 15991,
+          "operatingWon": 124138839000,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 14678,
+          "salesWon": 472997519000,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -11531,6 +11851,7 @@
           "paidNetRefundWon": 5159435000,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -11716,7 +12037,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
           "inputHashes": {
@@ -11743,6 +12064,8 @@
           "periods": {
             "annual": {
               "cfoWon": 25554903161,
+              "discontinuedWon": 0,
+              "minorityWon": -8895417,
               "operatingWon": 35873972312,
               "ownerWon": 39507984361,
               "postTangibleWon": 23030145551,
@@ -11753,6 +12076,8 @@
             },
             "priorFiled": {
               "cfoWon": 14293995829,
+              "discontinuedWon": 0,
+              "minorityWon": -31326297,
               "operatingWon": 21939153135,
               "ownerWon": 24427289625,
               "postTangibleWon": 12501270706,
@@ -11763,6 +12088,8 @@
             },
             "recent": {
               "cfoWon": -98167294769,
+              "discontinuedWon": 0,
+              "minorityWon": 4906575,
               "operatingWon": 348867044018,
               "ownerWon": 260160506520,
               "postTangibleWon": -102346414842,
@@ -12066,6 +12393,7 @@
             },
             "apiPostInvestmentWon": 22245278082,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 25554903161,
             "kindTangibleOnlyWon": 23030145551,
             "kindTangibleSpendWon": 2524757610,
@@ -12127,6 +12455,7 @@
             },
             "apiPostInvestmentWon": 11869755137,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 14293995829,
             "kindTangibleOnlyWon": 12501270706,
             "kindTangibleSpendWon": 1792725123,
@@ -12188,6 +12517,7 @@
             },
             "apiPostInvestmentWon": -105303262130,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": -98167294769,
             "kindTangibleOnlyWon": -102346414842,
             "kindTangibleSpendWon": 4179120073,
@@ -12240,6 +12570,44 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 4906575,
+            "nonOperatingNetWon": -1398249662,
+            "operatingWon": 348867044018,
+            "ownerLessOperatingWon": -88706537498,
+            "ownerWon": 260160506520,
+            "pretaxWon": 347468794356,
+            "taxExpenseWon": 87303381261,
+            "wholeNetWon": 260165413095
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -447034338787,
+          "cfoWon": -98167294769,
+          "changeWon": {
+            "cfoWon": -112461290598,
+            "operatingWon": 326927890883,
+            "salesWon": 606082333946
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": -3773,
+          "operatingUpCashDown": true,
+          "operatingWon": 348867044018,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": -36232872,
+            "nonOperatingNetWon": -802524111,
+            "operatingWon": 326927890883,
+            "taxExpenseWon": -90355917005
+          },
+          "ownerChangeWon": 235733216895,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": -4048,
+          "salesWon": 816540661494,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": -117173017267,
         "matchedTrailingCashWon": -94927739185,
@@ -12291,6 +12659,7 @@
           "paidNetRefundWon": 9809345681,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -12650,6 +13019,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -12690,6 +13060,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -12730,6 +13101,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -12763,6 +13135,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -12775,6 +13148,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -13176,6 +13550,7 @@
             },
             "apiPostInvestmentWon": 92902456622,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -13225,6 +13600,7 @@
             },
             "apiPostInvestmentWon": 114626182603,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -13270,6 +13646,7 @@
             },
             "apiPostInvestmentWon": 103874109437,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -13306,6 +13683,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -10752073166,
         "matchedTrailingCashWon": 82150383456,
@@ -13318,6 +13696,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -13514,7 +13893,7 @@
       },
       "code": "089970",
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -13539,6 +13918,8 @@
           "periods": {
             "annual": {
               "cfoWon": 18311472375,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 24673087730,
               "ownerWon": 26131635359,
               "postTangibleWon": 10143454704,
@@ -13549,6 +13930,8 @@
             },
             "priorFiled": {
               "cfoWon": 19206719890,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 15346003645,
               "ownerWon": 14970745514,
               "postTangibleWon": 14921531746,
@@ -13559,6 +13942,8 @@
             },
             "recent": {
               "cfoWon": 86347274192,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 80091969132,
               "ownerWon": 61250737244,
               "postTangibleWon": 86053335472,
@@ -13865,6 +14250,7 @@
             },
             "apiPostInvestmentWon": 8768761876,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 18311472375,
             "kindTangibleOnlyWon": 10143454704,
             "kindTangibleSpendWon": 8168017671,
@@ -13929,6 +14315,7 @@
             },
             "apiPostInvestmentWon": 13929918328,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 19206719890,
             "kindTangibleOnlyWon": 14921531746,
             "kindTangibleSpendWon": 4285188144,
@@ -13988,6 +14375,7 @@
             },
             "apiPostInvestmentWon": 85482068090,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 86347274192,
             "kindTangibleOnlyWon": 86053335472,
             "kindTangibleSpendWon": 293938720,
@@ -14038,6 +14426,44 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 1181756163,
+            "operatingWon": 80091969132,
+            "ownerLessOperatingWon": -18841231888,
+            "ownerWon": 61250737244,
+            "pretaxWon": 81273725295,
+            "taxExpenseWon": 20022988051,
+            "wholeNetWon": 61250737244
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": 6255305060,
+          "cfoWon": 86347274192,
+          "changeWon": {
+            "cfoWon": 67140554302,
+            "operatingWon": 64745965487,
+            "salesWon": 152518963907
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 14097,
+          "operatingUpCashDown": false,
+          "operatingWon": 80091969132,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 1501162269,
+            "operatingWon": 64745965487,
+            "taxExpenseWon": -19967136026
+          },
+          "ownerChangeWon": 46279991730,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 13956,
+          "salesWon": 246086250578,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": 71552149762,
         "matchedTrailingCashWon": 80320911638,
@@ -14087,6 +14513,7 @@
           "paidNetRefundWon": 4313863495,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -14122,7 +14549,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -14147,6 +14574,8 @@
           "periods": {
             "annual": {
               "cfoWon": 18636932711,
+              "discontinuedWon": 0,
+              "minorityWon": 83426278,
               "operatingWon": 17744519813,
               "ownerWon": 16885913358,
               "postTangibleWon": 9097448697,
@@ -14157,6 +14586,8 @@
             },
             "priorFiled": {
               "cfoWon": 11317587006,
+              "discontinuedWon": 0,
+              "minorityWon": 49146555,
               "operatingWon": 12577298986,
               "ownerWon": 10570134187,
               "postTangibleWon": 5074364779,
@@ -14167,6 +14598,8 @@
             },
             "recent": {
               "cfoWon": 4968755622,
+              "discontinuedWon": 0,
+              "minorityWon": 137291645,
               "operatingWon": 31133078436,
               "ownerWon": 23322627915,
               "postTangibleWon": 337018104,
@@ -14274,6 +14707,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 18636932711,
             "kindTangibleOnlyWon": 9097448697,
             "kindTangibleSpendWon": 9539484014,
@@ -14323,6 +14757,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 11317587006,
             "kindTangibleOnlyWon": 5074364779,
             "kindTangibleSpendWon": 6243222227,
@@ -14372,6 +14807,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 4968755622,
             "kindTangibleOnlyWon": 337018104,
             "kindTangibleSpendWon": 4631737518,
@@ -14415,6 +14851,42 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 137291645,
+            "nonOperatingNetWon": -1441211919,
+            "operatingWon": 31133078436,
+            "ownerLessOperatingWon": -7810450521,
+            "ownerWon": 23322627915,
+            "pretaxWon": 29691866517,
+            "taxExpenseWon": 6231946957,
+            "wholeNetWon": 23459919560
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -26164322814,
+          "cfoWon": 4968755622,
+          "changeWon": {
+            "cfoWon": -6348831384,
+            "operatingWon": 18555779450,
+            "salesWon": 44141809401
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 2118,
+          "operatingUpCashDown": true,
+          "operatingWon": 31133078436,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": -88145090,
+            "nonOperatingNetWon": -976744863,
+            "operatingWon": 18555779450,
+            "taxExpenseWon": -4738395769
+          },
+          "ownerChangeWon": 12752493728,
+          "salesWon": 117220825882,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -14470,6 +14942,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -14933,6 +15406,7 @@
             },
             "apiPostInvestmentWon": -977157424,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -14982,6 +15456,7 @@
             },
             "apiPostInvestmentWon": -702994524,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -15027,6 +15502,7 @@
             },
             "apiPostInvestmentWon": -2162963363,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -15063,6 +15539,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -1459968839,
         "matchedTrailingCashWon": -2437126263,
@@ -15089,6 +15566,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -15438,6 +15916,7 @@
             },
             "apiPostInvestmentWon": -624126464,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -15483,6 +15962,7 @@
             },
             "apiPostInvestmentWon": 389963571,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -15523,6 +16003,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -15556,6 +16037,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -15568,6 +16050,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -15996,6 +16479,7 @@
             },
             "apiPostInvestmentWon": 93028461617,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -16038,6 +16522,7 @@
             },
             "apiPostInvestmentWon": 107150896887,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -16080,6 +16565,7 @@
             },
             "apiPostInvestmentWon": 147324237429,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -16113,6 +16599,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -16139,6 +16626,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -16550,6 +17038,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -16592,6 +17081,7 @@
             },
             "apiPostInvestmentWon": 10651861956,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -16634,6 +17124,7 @@
             },
             "apiPostInvestmentWon": 9165975117,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -16667,6 +17158,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -16697,6 +17189,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -17098,6 +17591,7 @@
             },
             "apiPostInvestmentWon": -3011014447,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -17147,6 +17641,7 @@
             },
             "apiPostInvestmentWon": -13401161545,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -17192,6 +17687,7 @@
             },
             "apiPostInvestmentWon": -23033828278,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -17228,6 +17724,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -9632666733,
         "matchedTrailingCashWon": -12643681180,
@@ -17240,6 +17737,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -17656,6 +18154,7 @@
             },
             "apiPostInvestmentWon": -17055930455,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -17700,6 +18199,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -17741,6 +18241,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -17774,6 +18275,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -17800,6 +18302,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -18199,6 +18702,7 @@
             },
             "apiPostInvestmentWon": -2067755718,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -18241,6 +18745,7 @@
             },
             "apiPostInvestmentWon": 4181419296,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -18283,6 +18788,7 @@
             },
             "apiPostInvestmentWon": 18713308789,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -18316,6 +18822,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -18342,6 +18849,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -18747,6 +19255,7 @@
             },
             "apiPostInvestmentWon": 46565558056,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -18796,6 +19305,7 @@
             },
             "apiPostInvestmentWon": 23526833777,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -18841,6 +19351,7 @@
             },
             "apiPostInvestmentWon": 41404101483,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -18877,6 +19388,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": 17877267706,
         "matchedTrailingCashWon": 64442825762,
@@ -18889,6 +19401,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -19463,6 +19976,7 @@
             },
             "apiPostInvestmentWon": 13515255470,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -19512,6 +20026,7 @@
             },
             "apiPostInvestmentWon": 8879246400,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -19557,6 +20072,7 @@
             },
             "apiPostInvestmentWon": 58898630279,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -19594,6 +20110,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": 50019383879,
         "matchedTrailingCashWon": 63534639349,
@@ -19630,6 +20147,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -20364,6 +20882,7 @@
             },
             "apiPostInvestmentWon": 90295308225,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 124127150186,
             "kindTangibleOnlyWon": 101120549519,
             "kindTangibleSpendWon": 23006600667,
@@ -20429,6 +20948,7 @@
             },
             "apiPostInvestmentWon": 41310411134,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 59103817296,
             "kindTangibleOnlyWon": 50988377638,
             "kindTangibleSpendWon": 8115439658,
@@ -20490,6 +21010,7 @@
             },
             "apiPostInvestmentWon": 64806855584,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 87092609022,
             "kindTangibleOnlyWon": 65823096171,
             "kindTangibleSpendWon": 21269512851,
@@ -20542,6 +21063,22 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": {
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -65283607387,
+          "cfoWon": 87092609022,
+          "changeWon": {
+            "cfoWon": 27988791726,
+            "operatingWon": 65114101923,
+            "salesWon": 108932356072
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 152376216409,
+          "salesWon": 260284430969,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": 23496444450,
         "matchedTrailingCashWon": 113791752675,
@@ -20599,6 +21136,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -20643,6 +21181,66 @@
             "prior": "20251114000932",
             "recent": "20261113001686"
           }
+        }
+      },
+      "cashDrivers": {
+        "quality": 4,
+        "source": {
+          "file": "research/growth-cash-drivers-originals-2026-12-24.json",
+          "observedOn": "2026-12-24"
+        },
+        "value": {
+          "changeWon": {
+            "assetLiabilityEffectWon": -35393308141,
+            "cfoExcludingAssetLiabilityEffectWon": 5806212790,
+            "cfoWon": -29587095351
+          },
+          "comparativeAmounts": {
+            "assetLiabilityEffectWon": -21333296576,
+            "cfoExcludingAssetLiabilityEffectWon": 142967995281,
+            "cfoWon": 121634698705,
+            "financialCashEffectsWon": {
+              "법인세납부": -38698205722,
+              "이자수취": 9470343119,
+              "이자지급": -2131866063
+            },
+            "namedOperatingCashEffectsWon": {
+              "customerAdvance": 2875227427,
+              "inventory": -14568385521,
+              "payables": 1093046521,
+              "receivables": -10015826363
+            }
+          },
+          "comparisonState": "directMatched",
+          "currentAmounts": {
+            "assetLiabilityEffectWon": -56726604717,
+            "cfoExcludingAssetLiabilityEffectWon": 148774208071,
+            "cfoWon": 92047603354,
+            "financialCashEffectsWon": {
+              "법인세납부": -64819734092,
+              "이자수취": 12645183789,
+              "이자지급": -2659113746
+            },
+            "namedOperatingCashEffectsWon": {
+              "customerAdvance": 888197991,
+              "inventory": -33238926775,
+              "payables": 12119281733,
+              "receivables": -20974132158
+            }
+          },
+          "documentSha256": "43802958014132ff518e624b913f2a4cabe61ad02e1e95630b2390f3790d246f",
+          "followupChecks": [
+            "greaterOperatingAssetLiabilityCashBurden",
+            "cashDeclinedDespiteOtherCashImprovement",
+            "customerFundingAndOperatingAssetBurdenCoexist",
+            "verifyInventoryConversion",
+            "verifyReceivableCollection"
+          ],
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "95dd11bf618a65f606cccd0c82840f1b759bb2bc6aa4985119a5a2af72e8e10c",
+          "priorReceipt": "20251114000932",
+          "receipt": "20261113001686",
+          "scope": "CFS"
         }
       },
       "cashGaps": {
@@ -20715,7 +21313,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -20740,6 +21338,8 @@
           "periods": {
             "annual": {
               "cfoWon": 183162279104,
+              "discontinuedWon": 0,
+              "minorityWon": 3134478415,
               "operatingWon": 214395758571,
               "ownerWon": 165120956459,
               "postTangibleWon": 153435120598,
@@ -20750,6 +21350,8 @@
             },
             "priorFiled": {
               "cfoWon": 121634698705,
+              "discontinuedWon": 0,
+              "minorityWon": -3625441844,
               "operatingWon": 162481833161,
               "ownerWon": 132550035527,
               "postTangibleWon": 99596005309,
@@ -20760,6 +21362,8 @@
             },
             "recent": {
               "cfoWon": 92047603354,
+              "discontinuedWon": 0,
+              "minorityWon": 1110928533,
               "operatingWon": 186389299055,
               "ownerWon": 134099083875,
               "postTangibleWon": 50463777496,
@@ -21115,6 +21719,7 @@
             },
             "apiPostInvestmentWon": 144991375580,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 183162279104,
             "kindTangibleOnlyWon": 153435120598,
             "kindTangibleSpendWon": 29727158506,
@@ -21137,6 +21742,10 @@
               "auditApiCash": {
                 "observedOn": "2026-12-17",
                 "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+              },
+              "cashDrivers": {
+                "file": "research/growth-cash-drivers-originals-2026-12-24.json",
+                "observedOn": "2026-12-24"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -21171,20 +21780,20 @@
             },
             "apiPostInvestmentWon": 91930931660,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": true,
             "kindCfoWon": 121634698705,
             "kindTangibleOnlyWon": 99596005309,
             "kindTangibleSpendWon": 22038693396,
             "matchedAmounts": {
               "cashTaxPaidWon": 38698205722,
+              "cfoWon": 121634698705,
               "intangibleSpendWon": 5956271275,
               "leaseSpendWon": 1708802374,
               "pretaxWon": 166599244513,
               "tangibleSpendWon": 22038693396
             },
-            "matchedPostInvestmentWon": null,
-            "missingMatchedFields": [
-              "cfoWon"
-            ],
+            "matchedPostInvestmentWon": 91930931660,
+            "missingMatchedFields": [],
             "originalReplayAmounts": {},
             "originalReplayPostInvestmentWon": null,
             "receipt": "20251114000932",
@@ -21193,6 +21802,10 @@
               "auditApiCash": {
                 "observedOn": "2026-12-17",
                 "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+              },
+              "cashDrivers": {
+                "file": "research/growth-cash-drivers-originals-2026-12-24.json",
+                "observedOn": "2026-12-24"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -21213,7 +21826,7 @@
                 "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
               }
             },
-            "upperBoundBasis": "apiOnly",
+            "upperBoundBasis": "originalAndApi",
             "upperBoundWon": null
           },
           "recent": {
@@ -21227,28 +21840,32 @@
             },
             "apiPostInvestmentWon": 45556314782,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": true,
             "kindCfoWon": 92047603354,
             "kindTangibleOnlyWon": 50463777496,
             "kindTangibleSpendWon": 41583825858,
             "matchedAmounts": {
               "cashTaxPaidWon": 64819734092,
+              "cfoWon": 92047603354,
               "intangibleSpendWon": 2945581727,
               "leaseSpendWon": 1961880987,
               "pretaxWon": 186220697659,
               "tangibleSpendWon": 41583825858
             },
-            "matchedPostInvestmentWon": null,
-            "missingMatchedFields": [
-              "cfoWon"
-            ],
+            "matchedPostInvestmentWon": 45556314782,
+            "missingMatchedFields": [],
             "originalReplayAmounts": {},
             "originalReplayPostInvestmentWon": null,
             "receipt": "20261113001686",
-            "reportedOriginalCfoWon": null,
+            "reportedOriginalCfoWon": 92047603354,
             "sources": {
               "auditApiCash": {
                 "observedOn": "2026-12-17",
                 "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+              },
+              "cashDrivers": {
+                "file": "research/growth-cash-drivers-originals-2026-12-24.json",
+                "observedOn": "2026-12-24"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -21269,13 +21886,55 @@
                 "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
               }
             },
-            "upperBoundBasis": "apiOnly",
+            "upperBoundBasis": "originalAndApi",
             "upperBoundWon": null
           }
         },
-        "directCashComparison": false,
+        "directCashComparison": true,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 1110928533,
+            "nonOperatingNetWon": -168601396,
+            "operatingWon": 186389299055,
+            "ownerLessOperatingWon": -52290215180,
+            "ownerWon": 134099083875,
+            "pretaxWon": 186220697659,
+            "taxExpenseWon": 51010685251,
+            "wholeNetWon": 135210012408
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -94341695701,
+          "cfoWon": 92047603354,
+          "changeWon": {
+            "cfoWon": -29587095351,
+            "operatingWon": 23907465894,
+            "salesWon": 103403326058
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashDriversWon": {
+            "assetLiabilityEffectWon": -35393308141,
+            "remainingCashChangeWon": 5806212790
+          },
+          "operatingCashToNetBps": 6808,
+          "operatingUpCashDown": true,
+          "operatingWon": 186389299055,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": -4736370377,
+            "nonOperatingNetWon": -4286012748,
+            "operatingWon": 23907465894,
+            "taxExpenseWon": -13336034421
+          },
+          "ownerChangeWon": 1549048348,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 3369,
+          "salesWon": 496347154830,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
-        "matchedCashChangeWon": null,
+        "matchedCashChangeWon": -46374616878,
         "matchedTrailingCashWon": null,
         "normalizationNextCheck": "사업결합·영업부문·법인세 주석에서 인수 효과와 기존 제품 수익을 분리하고 인수 관련 손익의 법인별 세후 지배주주 귀속 확인.",
         "reported": {
@@ -21336,6 +21995,7 @@
           "paidNetRefundWon": 64819734092,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -21849,6 +22509,7 @@
             },
             "apiPostInvestmentWon": 24725852850,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -21898,6 +22559,7 @@
             },
             "apiPostInvestmentWon": 21439969964,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -21943,6 +22605,7 @@
             },
             "apiPostInvestmentWon": 20891704153,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -21979,6 +22642,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -548265811,
         "matchedTrailingCashWon": 24177587039,
@@ -22009,6 +22673,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -22217,6 +22882,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -22251,6 +22917,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -22285,6 +22952,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -22314,6 +22982,22 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": -2166959546,
+          "cfoWon": 16752672457,
+          "changeWon": {
+            "cfoWon": 17667615008,
+            "operatingWon": 13983501065,
+            "salesWon": 38413628661
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 18919632003,
+          "salesWon": 95039927525,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -22355,6 +23039,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -22825,6 +23510,7 @@
             },
             "apiPostInvestmentWon": -14722239323,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -22869,6 +23555,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -22911,6 +23598,7 @@
             },
             "apiPostInvestmentWon": 9063935781,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -22943,6 +23631,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -22979,6 +23668,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -23365,6 +24055,7 @@
             },
             "apiPostInvestmentWon": 3749532654,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 4379468178,
             "kindTangibleOnlyWon": 4000390140,
             "kindTangibleSpendWon": 379078038,
@@ -23417,6 +24108,7 @@
             },
             "apiPostInvestmentWon": 2977762983,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 3404441208,
             "kindTangibleOnlyWon": 3158930670,
             "kindTangibleSpendWon": 245510538,
@@ -23469,6 +24161,7 @@
             },
             "apiPostInvestmentWon": 6743507077,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 7465545774,
             "kindTangibleOnlyWon": 6896046655,
             "kindTangibleSpendWon": 569499119,
@@ -23514,6 +24207,22 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -16939330944,
+          "cfoWon": 7465545774,
+          "changeWon": {
+            "cfoWon": 4061104566,
+            "operatingWon": 17294307476,
+            "salesWon": 28070160908
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 24404876718,
+          "salesWon": 49544866754,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -23570,6 +24279,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -23660,7 +24370,7 @@
         }
       },
       "cashDrivers": {
-        "quality": 2,
+        "quality": 4,
         "source": {
           "file": "research/growth-cash-drivers-originals-2026-12-23.json",
           "observedOn": "2026-12-23"
@@ -23693,7 +24403,11 @@
           "followupChecks": [
             "assetLiabilitySubtotalPending"
           ],
-          "priorReceipt": "20251114000749"
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "5823a23243f960c8cc24d9bb40ee9e19d9f319be7bff724f9f5d1875a0ed7789",
+          "priorReceipt": "20251114000749",
+          "receipt": "20261113000516",
+          "scope": "OFS"
         }
       },
       "cashGaps": {
@@ -23776,7 +24490,7 @@
       },
       "code": "252990",
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -23801,6 +24515,8 @@
           "periods": {
             "annual": {
               "cfoWon": 19243268598,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 14666259843,
               "ownerWon": 15062962124,
               "postTangibleWon": 10510942848,
@@ -23811,6 +24527,8 @@
             },
             "priorFiled": {
               "cfoWon": 12721904100,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 10311576515,
               "ownerWon": 9738461449,
               "postTangibleWon": 5812167980,
@@ -23821,6 +24539,8 @@
             },
             "recent": {
               "cfoWon": 30175237043,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 28381078511,
               "ownerWon": 29482329505,
               "postTangibleWon": 17284491819,
@@ -24245,6 +24965,7 @@
             },
             "apiPostInvestmentWon": 9651223338,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 19243268598,
             "kindTangibleOnlyWon": 10510942848,
             "kindTangibleSpendWon": 8732325750,
@@ -24312,6 +25033,7 @@
             },
             "apiPostInvestmentWon": 5045143709,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 12721904100,
             "kindTangibleOnlyWon": 5812167980,
             "kindTangibleSpendWon": 6909736120,
@@ -24376,6 +25098,7 @@
             },
             "apiPostInvestmentWon": 16329276265,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 30175237043,
             "kindTangibleOnlyWon": 17284491819,
             "kindTangibleSpendWon": 12890745224,
@@ -24430,6 +25153,44 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": -404828066,
+            "operatingWon": 28381078511,
+            "ownerLessOperatingWon": 1101250994,
+            "ownerWon": 29482329505,
+            "pretaxWon": 27976250445,
+            "taxExpenseWon": -1506079060,
+            "wholeNetWon": 29482329505
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": 1794158532,
+          "cfoWon": 30175237043,
+          "changeWon": {
+            "cfoWon": 17453332943,
+            "operatingWon": 18069501996,
+            "salesWon": 35350449258
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 10235,
+          "operatingUpCashDown": false,
+          "operatingWon": 28381078511,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 93900341,
+            "operatingWon": 18069501996,
+            "taxExpenseWon": 1580465719
+          },
+          "ownerChangeWon": 19743868056,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 5539,
+          "salesWon": 90650952836,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": 11284132556,
         "matchedTrailingCashWon": 20935355894,
@@ -24492,6 +25253,7 @@
           "paidNetRefundWon": -1189244870,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -24966,6 +25728,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -25006,6 +25769,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -25046,6 +25810,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -25079,6 +25844,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -25115,6 +25881,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -25383,7 +26150,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -25408,6 +26175,8 @@
           "periods": {
             "annual": {
               "cfoWon": 1140985003,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 205361951857,
               "ownerWon": 168584659656,
               "postTangibleWon": -5739478534,
@@ -25418,6 +26187,8 @@
             },
             "priorFiled": {
               "cfoWon": -2601847305,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 162984159667,
               "ownerWon": 132788013778,
               "postTangibleWon": -8006993396,
@@ -25428,6 +26199,8 @@
             },
             "recent": {
               "cfoWon": 109714084645,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 217126977519,
               "ownerWon": 135478015587,
               "postTangibleWon": 65588764272,
@@ -25983,6 +26756,7 @@
             },
             "apiPostInvestmentWon": -11744314642,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 1140985003,
             "kindTangibleOnlyWon": -5739478534,
             "kindTangibleSpendWon": 6880463537,
@@ -26046,6 +26820,7 @@
             },
             "apiPostInvestmentWon": -12080353621,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": -2601847305,
             "kindTangibleOnlyWon": -8006993396,
             "kindTangibleSpendWon": 5405146091,
@@ -26105,6 +26880,7 @@
             },
             "apiPostInvestmentWon": 48863171376,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 109714084645,
             "kindTangibleOnlyWon": 65588764272,
             "kindTangibleSpendWon": 44125320373,
@@ -26155,6 +26931,44 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": -31327530250,
+            "operatingWon": 217126977519,
+            "ownerLessOperatingWon": -81648961932,
+            "ownerWon": 135478015587,
+            "pretaxWon": 185799447269,
+            "taxExpenseWon": 50321431682,
+            "wholeNetWon": 135478015587
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -107412892874,
+          "cfoWon": 109714084645,
+          "changeWon": {
+            "cfoWon": 112315931950,
+            "operatingWon": 54142817852,
+            "salesWon": 363177741818
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 8098,
+          "operatingUpCashDown": false,
+          "operatingWon": 217126977519,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": -31157890137,
+            "operatingWon": 54142817852,
+            "taxExpenseWon": -20294925906
+          },
+          "ownerChangeWon": 2690001809,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 3607,
+          "salesWon": 1173515955257,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": 60943524997,
         "matchedTrailingCashWon": 49199210355,
@@ -26226,6 +27040,7 @@
           "paidNetRefundWon": 56859173156,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -26629,6 +27444,7 @@
             },
             "apiPostInvestmentWon": 15320971712,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -26678,6 +27494,7 @@
             },
             "apiPostInvestmentWon": 12742306302,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -26723,6 +27540,7 @@
             },
             "apiPostInvestmentWon": -14496597422,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -26759,6 +27577,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -27238903724,
         "matchedTrailingCashWon": -11917932012,
@@ -26771,6 +27590,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -26982,7 +27802,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
           "inputHashes": {
@@ -27009,6 +27829,8 @@
           "periods": {
             "annual": {
               "cfoWon": 5629086513,
+              "discontinuedWon": 0,
+              "minorityWon": -496053486,
               "operatingWon": 6538943174,
               "ownerWon": 4965253042,
               "postTangibleWon": 3833003927,
@@ -27019,6 +27841,8 @@
             },
             "priorFiled": {
               "cfoWon": 4142171463,
+              "discontinuedWon": 0,
+              "minorityWon": -236803095,
               "operatingWon": 4335465104,
               "ownerWon": 3629105424,
               "postTangibleWon": 4130481926,
@@ -27029,6 +27853,8 @@
             },
             "recent": {
               "cfoWon": -5062579543,
+              "discontinuedWon": 0,
+              "minorityWon": 1125796957,
               "operatingWon": 10607707049,
               "ownerWon": 7030873345,
               "postTangibleWon": -5387829787,
@@ -27255,6 +28081,7 @@
             },
             "apiPostInvestmentWon": 2915874476,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 5629086513,
             "kindTangibleOnlyWon": 3833003927,
             "kindTangibleSpendWon": 1796082586,
@@ -27313,6 +28140,7 @@
             },
             "apiPostInvestmentWon": 3793700559,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 4142171463,
             "kindTangibleOnlyWon": 4130481926,
             "kindTangibleSpendWon": 11689537,
@@ -27371,6 +28199,7 @@
             },
             "apiPostInvestmentWon": -6354011834,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": -5062579543,
             "kindTangibleOnlyWon": -5387829787,
             "kindTangibleSpendWon": 325250244,
@@ -27420,6 +28249,44 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 1125796957,
+            "nonOperatingNetWon": -1363401758,
+            "operatingWon": 10607707049,
+            "ownerLessOperatingWon": -3576833704,
+            "ownerWon": 7030873345,
+            "pretaxWon": 9244305291,
+            "taxExpenseWon": 1087634989,
+            "wholeNetWon": 8156670302
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -15670286592,
+          "cfoWon": -5062579543,
+          "changeWon": {
+            "cfoWon": -9204751006,
+            "operatingWon": 6272241945,
+            "salesWon": 26223759842
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": -6207,
+          "operatingUpCashDown": true,
+          "operatingWon": 10607707049,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": -1362600052,
+            "nonOperatingNetWon": -1407298075,
+            "operatingWon": 6272241945,
+            "taxExpenseWon": -100575897
+          },
+          "ownerChangeWon": 3401767921,
+          "postCashBasis": "apiOnly",
+          "postCashToNetBps": -7790,
+          "salesWon": 53798056068,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -27478,6 +28345,7 @@
           "paidNetRefundWon": 964621935,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -27631,7 +28499,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
           "inputHashes": {
@@ -27658,6 +28526,8 @@
           "periods": {
             "annual": {
               "cfoWon": 3004132508,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 3721214679,
               "ownerWon": 4471384227,
               "postTangibleWon": 1889838650,
@@ -27668,6 +28538,8 @@
             },
             "priorFiled": {
               "cfoWon": 2587768484,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 2630676300,
               "ownerWon": 2789915314,
               "postTangibleWon": 2394038124,
@@ -27678,6 +28550,8 @@
             },
             "recent": {
               "cfoWon": 1808208183,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 3533317181,
               "ownerWon": 2970295483,
               "postTangibleWon": 1602611365,
@@ -27946,6 +28820,7 @@
             },
             "apiPostInvestmentWon": 1726145054,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 3004132508,
             "kindTangibleOnlyWon": 1889838650,
             "kindTangibleSpendWon": 1114293858,
@@ -28004,6 +28879,7 @@
             },
             "apiPostInvestmentWon": 2269725409,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 2587768484,
             "kindTangibleOnlyWon": 2394038124,
             "kindTangibleSpendWon": 193730360,
@@ -28062,6 +28938,7 @@
             },
             "apiPostInvestmentWon": 1447684273,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 1808208183,
             "kindTangibleOnlyWon": 1602611365,
             "kindTangibleSpendWon": 205596818,
@@ -28111,6 +28988,44 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": -76901727,
+            "operatingWon": 3533317181,
+            "ownerLessOperatingWon": -563021698,
+            "ownerWon": 2970295483,
+            "pretaxWon": 3456415454,
+            "taxExpenseWon": 486119971,
+            "wholeNetWon": 2970295483
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -1725108998,
+          "cfoWon": 1808208183,
+          "changeWon": {
+            "cfoWon": -779560301,
+            "operatingWon": 902640881,
+            "salesWon": 3270482920
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 6088,
+          "operatingUpCashDown": true,
+          "operatingWon": 3533317181,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": -304736747,
+            "operatingWon": 902640881,
+            "taxExpenseWon": -417523965
+          },
+          "ownerChangeWon": 180380169,
+          "postCashBasis": "apiOnly",
+          "postCashToNetBps": 4874,
+          "salesWon": 13844654131,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -28162,6 +29077,7 @@
           "paidNetRefundWon": 13158634,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -28579,6 +29495,7 @@
             },
             "apiPostInvestmentWon": 45244518821,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -28628,6 +29545,7 @@
             },
             "apiPostInvestmentWon": 32243423564,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -28674,6 +29592,7 @@
             },
             "apiPostInvestmentWon": 12960043731,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -28710,6 +29629,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -19283379833,
         "matchedTrailingCashWon": 25961138988,
@@ -28722,6 +29642,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -28963,7 +29884,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -28988,6 +29909,8 @@
           "periods": {
             "annual": {
               "cfoWon": 176333532013,
+              "discontinuedWon": 0,
+              "minorityWon": -13696650184,
               "operatingWon": 203938471064,
               "ownerWon": 266950497803,
               "postTangibleWon": 169441963075,
@@ -28998,6 +29921,8 @@
             },
             "priorFiled": {
               "cfoWon": 89329851935,
+              "discontinuedWon": 0,
+              "minorityWon": -9843645391,
               "operatingWon": 157660286835,
               "ownerWon": 130357567893,
               "postTangibleWon": 86779897770,
@@ -29008,6 +29933,8 @@
             },
             "recent": {
               "cfoWon": 191081809592,
+              "discontinuedWon": 0,
+              "minorityWon": -2427530392,
               "operatingWon": 303115207716,
               "ownerWon": 244567763944,
               "postTangibleWon": 187351377222,
@@ -29422,6 +30349,7 @@
             },
             "apiPostInvestmentWon": 140860654648,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 176333532013,
             "kindTangibleOnlyWon": 169441963075,
             "kindTangibleSpendWon": 6891568938,
@@ -29485,6 +30413,7 @@
             },
             "apiPostInvestmentWon": 82157872461,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 89329851935,
             "kindTangibleOnlyWon": 86779897770,
             "kindTangibleSpendWon": 2549954165,
@@ -29544,6 +30473,7 @@
             },
             "apiPostInvestmentWon": 179260673860,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 191081809592,
             "kindTangibleOnlyWon": 187351377222,
             "kindTangibleSpendWon": 3730432370,
@@ -29594,6 +30524,44 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": -2427530392,
+            "nonOperatingNetWon": -14407380048,
+            "operatingWon": 303115207716,
+            "ownerLessOperatingWon": -58547443772,
+            "ownerWon": 244567763944,
+            "pretaxWon": 288707827668,
+            "taxExpenseWon": 46567594116,
+            "wholeNetWon": 242140233552
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -112033398124,
+          "cfoWon": 191081809592,
+          "changeWon": {
+            "cfoWon": 101751957657,
+            "operatingWon": 145454920881,
+            "salesWon": 221289712364
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 7891,
+          "operatingUpCashDown": false,
+          "operatingWon": 303115207716,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": -7416114999,
+            "nonOperatingNetWon": 26128287538,
+            "operatingWon": 145454920881,
+            "taxExpenseWon": -49956897369
+          },
+          "ownerChangeWon": 114210196051,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 7403,
+          "salesWon": 733670711124,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": 97102801399,
         "matchedTrailingCashWon": 237963456047,
@@ -29654,6 +30622,7 @@
           "paidNetRefundWon": 8346980364,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -29744,10 +30713,10 @@
         }
       },
       "cashDrivers": {
-        "quality": 2,
+        "quality": 4,
         "source": {
-          "observedOn": "2026-12-23",
-          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-23"
         },
         "value": {
           "changeWon": {
@@ -29779,7 +30748,11 @@
           "followupChecks": [
             "assetLiabilitySubtotalPending"
           ],
-          "priorReceipt": "20251114000838"
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "d3ef39e6a2ab8839859e187cd0ea513fedc9aaa285b5a6f99103868a18e6c0d3",
+          "priorReceipt": "20251114000838",
+          "receipt": "20261113000833",
+          "scope": "CFS"
         }
       },
       "code": "389260",
@@ -29807,7 +30780,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
           "inputHashes": {
@@ -29834,6 +30807,8 @@
           "periods": {
             "annual": {
               "cfoWon": 1398381111,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 16798712496,
               "ownerWon": 14143966250,
               "postTangibleWon": -1218442776,
@@ -29844,6 +30819,8 @@
             },
             "priorFiled": {
               "cfoWon": -21817301092,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 8910880036,
               "ownerWon": 3263139889,
               "postTangibleWon": -23292027679,
@@ -29854,6 +30831,8 @@
             },
             "recent": {
               "cfoWon": 54634552354,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 26441752481,
               "ownerWon": 23366272136,
               "postTangibleWon": 48581816623,
@@ -30108,6 +31087,7 @@
             },
             "apiPostInvestmentWon": -4559277392,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 1398381111,
             "kindTangibleOnlyWon": -1218442776,
             "kindTangibleSpendWon": 2616823887,
@@ -30132,8 +31112,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "kindReview": {
                 "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
@@ -30169,6 +31149,7 @@
             },
             "apiPostInvestmentWon": -24253842178,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": -21817301092,
             "kindTangibleOnlyWon": -23292027679,
             "kindTangibleSpendWon": 1474726587,
@@ -30188,8 +31169,8 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "kindReview": {
                 "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
@@ -30225,6 +31206,7 @@
             },
             "apiPostInvestmentWon": 48028095727,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 54634552354,
             "kindTangibleOnlyWon": 48581816623,
             "kindTangibleSpendWon": 6052735731,
@@ -30244,8 +31226,8 @@
             "reportedOriginalCfoWon": 54634552354,
             "sources": {
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "kindReview": {
                 "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
@@ -30274,6 +31256,44 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 4335646887,
+            "operatingWon": 26441752481,
+            "ownerLessOperatingWon": -3075480345,
+            "ownerWon": 23366272136,
+            "pretaxWon": 30777399368,
+            "taxExpenseWon": 7411127232,
+            "wholeNetWon": 23366272136
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": 28192799873,
+          "cfoWon": 54634552354,
+          "changeWon": {
+            "cfoWon": 76451853446,
+            "operatingWon": 17530872445,
+            "salesWon": 31960789286
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 23382,
+          "operatingUpCashDown": false,
+          "operatingWon": 26441752481,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 8001904003,
+            "operatingWon": 17530872445,
+            "taxExpenseWon": -5429644201
+          },
+          "ownerChangeWon": 20103132247,
+          "postCashBasis": "apiOnly",
+          "postCashToNetBps": 20554,
+          "salesWon": 110139584634,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -30336,6 +31356,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -30848,6 +31869,7 @@
             },
             "apiPostInvestmentWon": 1842713180,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -30897,6 +31919,7 @@
             },
             "apiPostInvestmentWon": 1648455017,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -30942,6 +31965,7 @@
             },
             "apiPostInvestmentWon": 5254696985,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -30978,6 +32002,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": 3606241968,
         "matchedTrailingCashWon": 5448955148,
@@ -31008,6 +32033,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -31531,6 +32557,7 @@
             },
             "apiPostInvestmentWon": -881328172,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -31580,6 +32607,7 @@
             },
             "apiPostInvestmentWon": -5840733647,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -31625,6 +32653,7 @@
             },
             "apiPostInvestmentWon": -11689137186,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -31661,6 +32690,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -5848403539,
         "matchedTrailingCashWon": -6729731711,
@@ -31697,6 +32727,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -31744,10 +32775,10 @@
         }
       },
       "cashDrivers": {
-        "quality": 2,
+        "quality": 4,
         "source": {
-          "observedOn": "2026-12-23",
-          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-23"
         },
         "value": {
           "changeWon": {
@@ -31777,7 +32808,11 @@
           "followupChecks": [
             "assetLiabilitySubtotalPending"
           ],
-          "priorReceipt": "20251113000043"
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "f104e3292dbe393a83299204e6d246ff8810398e628b5a4bb13aa5b5b31e7c2c",
+          "priorReceipt": "20251113000043",
+          "receipt": "20261112000039",
+          "scope": "CFS"
         }
       },
       "cashGaps": {
@@ -32298,6 +33333,7 @@
             },
             "apiPostInvestmentWon": 5086514198,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -32325,8 +33361,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -32351,6 +33387,7 @@
             },
             "apiPostInvestmentWon": 3771830387,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -32374,8 +33411,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -32400,6 +33437,7 @@
             },
             "apiPostInvestmentWon": 4867577463,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -32423,8 +33461,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -32440,6 +33478,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": 1095747076,
         "matchedTrailingCashWon": 6182261274,
@@ -32470,6 +33509,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -32559,6 +33599,7 @@
             },
             "apiPostInvestmentWon": -5533374524,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -32595,6 +33636,7 @@
             },
             "apiPostInvestmentWon": -2911749055,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -32631,6 +33673,7 @@
             },
             "apiPostInvestmentWon": -6224270880,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -32660,6 +33703,22 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": -7057921191,
+          "cfoWon": -3848017666,
+          "changeWon": {
+            "cfoWon": -2817884413,
+            "operatingWon": 4586219400,
+            "salesWon": 13032474230
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": true,
+          "operatingWon": 3209903525,
+          "salesWon": 30707090688,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -32690,6 +33749,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -32736,10 +33796,10 @@
         }
       },
       "cashDrivers": {
-        "quality": 2,
+        "quality": 4,
         "source": {
-          "observedOn": "2026-12-23",
-          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-23"
         },
         "value": {
           "changeWon": {
@@ -32769,7 +33829,11 @@
           "followupChecks": [
             "assetLiabilitySubtotalPending"
           ],
-          "priorReceipt": "20251113000164"
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "9d8d95af8270a45ec4a586f2e521a447b96fda65b2c8983aeeda6e15cce62826",
+          "priorReceipt": "20251113000164",
+          "receipt": "20261112000051",
+          "scope": "OFS"
         }
       },
       "cashGaps": {
@@ -33252,6 +34316,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -33276,8 +34341,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -33302,6 +34367,7 @@
             },
             "apiPostInvestmentWon": -4325120084,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -33325,8 +34391,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -33351,6 +34417,7 @@
             },
             "apiPostInvestmentWon": -7562128457,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -33374,8 +34441,8 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "cashDrivers": {
-                "observedOn": "2026-12-23",
-                "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-23"
               },
               "cashTrend": {
                 "observedOn": "2026-12-23",
@@ -33391,6 +34458,7 @@
           }
         },
         "directCashComparison": true,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": -3237008373,
         "matchedTrailingCashWon": null,
@@ -33427,6 +34495,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -33591,7 +34660,7 @@
         }
       },
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
           "inputHashes": {
@@ -33618,6 +34687,8 @@
           "periods": {
             "annual": {
               "cfoWon": 2086101326,
+              "discontinuedWon": 0,
+              "minorityWon": -43363214,
               "operatingWon": 16327166470,
               "ownerWon": 16088941757,
               "postTangibleWon": 610499976,
@@ -33628,6 +34699,8 @@
             },
             "priorFiled": {
               "cfoWon": -678257936,
+              "discontinuedWon": 0,
+              "minorityWon": -12048166,
               "operatingWon": 7623876715,
               "ownerWon": 7645498006,
               "postTangibleWon": -1345626952,
@@ -33638,6 +34711,8 @@
             },
             "recent": {
               "cfoWon": 10991609371,
+              "discontinuedWon": 0,
+              "minorityWon": -49609654,
               "operatingWon": 24904425610,
               "ownerWon": 24853433916,
               "postTangibleWon": 8989881655,
@@ -33905,6 +34980,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 2086101326,
             "kindTangibleOnlyWon": 610499976,
             "kindTangibleSpendWon": 1475601350,
@@ -33962,6 +35038,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": -678257936,
             "kindTangibleOnlyWon": -1345626952,
             "kindTangibleSpendWon": 667369016,
@@ -34019,6 +35096,7 @@
             },
             "apiPostInvestmentWon": null,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 10991609371,
             "kindTangibleOnlyWon": 8989881655,
             "kindTangibleSpendWon": 2001727716,
@@ -34068,6 +35146,42 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": -49609654,
+            "nonOperatingNetWon": -100601348,
+            "operatingWon": 24904425610,
+            "ownerLessOperatingWon": -50991694,
+            "ownerWon": 24853433916,
+            "pretaxWon": 24803824262,
+            "taxExpenseWon": 0,
+            "wholeNetWon": 24803824262
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -13912816239,
+          "cfoWon": 10991609371,
+          "changeWon": {
+            "cfoWon": 11669867307,
+            "operatingWon": 17280548895,
+            "salesWon": 42918465835
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 4431,
+          "operatingUpCashDown": false,
+          "operatingWon": 24904425610,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": 37561488,
+            "nonOperatingNetWon": -110174473,
+            "operatingWon": 17280548895,
+            "taxExpenseWon": 0
+          },
+          "ownerChangeWon": 17207935910,
+          "salesWon": 70677536824,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -34119,6 +35233,7 @@
           "paidNetRefundWon": 7392460,
           "usedForValuation": false
         },
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -34460,6 +35575,7 @@
             },
             "apiPostInvestmentWon": -10301714597,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -34502,6 +35618,7 @@
             },
             "apiPostInvestmentWon": -11638991557,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -34544,6 +35661,7 @@
             },
             "apiPostInvestmentWon": 398906504,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -34577,6 +35695,7 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": null,
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -34589,6 +35708,7 @@
           "sources": {}
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -34743,7 +35863,7 @@
       },
       "code": "483650",
       "kindReview": {
-        "quality": 8,
+        "quality": 10,
         "source": {
           "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
           "inputHashes": {
@@ -34768,6 +35888,8 @@
           "periods": {
             "annual": {
               "cfoWon": 68482449044,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 101469415203,
               "ownerWon": 79053534113,
               "postTangibleWon": 68180958296,
@@ -34778,6 +35900,8 @@
             },
             "priorFiled": {
               "cfoWon": 53237648882,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 75933601257,
               "ownerWon": 58566686099,
               "postTangibleWon": 53237648882,
@@ -34788,6 +35912,8 @@
             },
             "recent": {
               "cfoWon": 100034194736,
+              "discontinuedWon": 0,
+              "minorityWon": 0,
               "operatingWon": 125755821827,
               "ownerWon": 89179769002,
               "postTangibleWon": 98851085392,
@@ -35095,6 +36221,7 @@
             },
             "apiPostInvestmentWon": 67240705770,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 68482449044,
             "kindTangibleOnlyWon": 68180958296,
             "kindTangibleSpendWon": 301490748,
@@ -35151,6 +36278,7 @@
             },
             "apiPostInvestmentWon": 52553237902,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 53237648882,
             "kindTangibleOnlyWon": 53237648882,
             "kindTangibleSpendWon": 0,
@@ -35207,6 +36335,7 @@
             },
             "apiPostInvestmentWon": 98063948195,
             "apiSource": "auditApiCash",
+            "cfoStatementReconciled": false,
             "kindCfoWon": 100034194736,
             "kindTangibleOnlyWon": 98851085392,
             "kindTangibleSpendWon": 1183109344,
@@ -35254,6 +36383,44 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": -7528424217,
+            "operatingWon": 125755821827,
+            "ownerLessOperatingWon": -36576052825,
+            "ownerWon": 89179769002,
+            "pretaxWon": 118227397610,
+            "taxExpenseWon": 29047628608,
+            "wholeNetWon": 89179769002
+          },
+          "basis": "asFiledCumulativeKind",
+          "cfoLessOperatingWon": -25721627091,
+          "cfoWon": 100034194736,
+          "changeWon": {
+            "cfoWon": 46796545854,
+            "operatingWon": 49822220570,
+            "salesWon": 157395851266
+          },
+          "comparison": "currentFilingComparative",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 11217,
+          "operatingUpCashDown": false,
+          "operatingWon": 125755821827,
+          "ownerChangeDriversWon": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": -8591560377,
+            "operatingWon": 49822220570,
+            "taxExpenseWon": -10617577290
+          },
+          "ownerChangeWon": 30613082903,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 10996,
+          "salesWon": 513694175286,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -35306,14 +36473,8 @@
             }
           }
         },
-        "taxCashDifference": {
-          "expenseBasis": "kindStatementReconciliation",
-          "expenseLessPaidWon": 53533326349,
-          "expenseWon": 29047628608,
-          "paidBasis": "reportedApi",
-          "paidNetRefundWon": -24485697741,
-          "usedForValuation": false
-        },
+        "taxCashDifference": null,
+        "taxPaymentConflict": true,
         "usedForValuation": false
       },
       "usedForValuation": false
@@ -35401,6 +36562,7 @@
             },
             "apiPostInvestmentWon": 1560203564,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -35437,6 +36599,7 @@
             },
             "apiPostInvestmentWon": 237635352,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -35473,6 +36636,7 @@
             },
             "apiPostInvestmentWon": 8055006025,
             "apiSource": "reportedApi",
+            "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
@@ -35502,6 +36666,22 @@
           }
         },
         "directCashComparison": false,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": 1719197575,
+          "cfoWon": 10366232498,
+          "changeWon": {
+            "cfoWon": 9752358205,
+            "operatingWon": 5196843787,
+            "salesWon": 24632875635
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 8647034923,
+          "salesWon": 51664286243,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
@@ -35532,6 +36712,7 @@
           }
         },
         "taxCashDifference": null,
+        "taxPaymentConflict": false,
         "usedForValuation": false
       },
       "usedForValuation": false

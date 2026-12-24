@@ -12,6 +12,7 @@ import subprocess
 import growth_auto_review as auto
 import growth_cash_drivers as cash_drivers
 import growth_fundamental_history as history
+import growth_earnings_cash_quality as quality
 import growth_normalization_bridge as normalization
 import growth_profit_bridge as profit
 
@@ -151,9 +152,12 @@ def put_cash_driver(book, code, bridge, source):
         return
     f = b["current"]
     row = record(book, code, f["scope"], f["receipt"], f["periodEnd"], f["observedOn"])
+    prior = b.get("prior") or {}
     keep(row, "cashDrivers", {k: b[k] for k in ("comparisonState", "currentAmounts", "comparativeAmounts", "changeWon", "followupChecks")} |
-         {"documentSha256": f["documentSha256"], "priorReceipt": (b.get("prior") or {}).get("receipt")},
-         source | {"observedOn": f["observedOn"]}, quality=2 if b["comparisonState"] == "directMatched" else 1)
+         {"documentSha256": f["documentSha256"], "priorReceipt": prior.get("receipt"),
+          "priorDocumentSha256": prior.get("documentSha256"), "receipt": f["receipt"],
+          "scope": f["scope"], "periodEnd": f["periodEnd"]},
+         source | {"observedOn": f["observedOn"]}, quality=4 if b["comparisonState"] == "directMatched" else 3)
 
 
 def put_audit(book, code, audit, source):
@@ -281,9 +285,11 @@ def seeds(book, market):
     for receipt, s in profit.seeds().items():
         if receipt in items:
             put_profit(book, items[receipt]["code"], s, {"file": str(profit.SEED.relative_to(ROOT)).replace("\\", "/")})
+    supplemental = read(cash_drivers.SUPPLEMENT) if cash_drivers.SUPPLEMENT.is_file() else {}
     for receipt, s in cash_drivers.seeds().items():
         if receipt in items:
-            put_cash_driver(book, items[receipt]["code"], s, {"file": str(cash_drivers.SEED.relative_to(ROOT)).replace("\\", "/")})
+            seed = cash_drivers.SUPPLEMENT if receipt in supplemental else cash_drivers.SEED
+            put_cash_driver(book, items[receipt]["code"], s, {"file": seed.relative_to(ROOT).as_posix()})
     for seed, field in ((normalization.SEED, "priorTaxNote"), (normalization.CASH_SEED, "cashOriginalReplay")):
         if not seed.is_file():
             continue
@@ -370,6 +376,7 @@ def local_research(book, market, folder):
                 continue
             periods = {}
             fields = {"salesWon": "salesWon", "opWon": "operatingWon", "parentOrSeparateNetWon": "ownerWon", "pretaxWon": "pretaxWon",
+                      "nonControllingNetWon": "minorityWon", "discontinuedNetWon": "discontinuedWon",
                       "taxExpenseWon": "taxExpenseWon", "operatingCashWon": "cfoWon", "tangibleCashWon": "tangibleSpendWon"}
             for p, label in (("annual", "FY25"), ("recent", "2026NineMonths"), ("priorFiled", "2025NineMonths")):
                 a = metrics.get(label) or {}
@@ -414,6 +421,26 @@ def local_research(book, market, folder):
     if (row and n2.get("code") == row["code"] and n2.get("orderAuthorized") is False and source and n2["filings"]["Q326"] == source and
             all(history.signed(a.get(k)) for k in cash_fields) and a[cash_fields[0]]-a[cash_fields[1]] == a[cash_fields[2]]):
         keep(row, "reportedSecuritiesCash", {k: a[k] for k in cash_fields} | {"source": source, "usedForValuation": False}, src)
+
+
+def reconcile_cfo(row, period, matched, api, vals):
+    """The independent CFO parser verifies both period columns and statement subtotals."""
+    proof = row.get("cashDrivers", {}).get("value", {})
+    if (not proof or not valid_date(row.get("periodEnd")) or period not in {"recent", "prior"} or
+            "cfoWon" in vals or not history.signed(api.get("cfoWon")) or
+            (proof.get("receipt"), proof.get("scope"), proof.get("periodEnd")) !=
+            (row["recentReceipt"], row["scope"], row["periodEnd"])):
+        return None
+    is_prior = period == "prior"
+    if is_prior and proof.get("comparisonState") != "directMatched":
+        return None
+    digest = proof.get("priorDocumentSha256" if is_prior else "documentSha256")
+    receipt = proof.get("priorReceipt" if is_prior else "receipt")
+    amount = proof.get("comparativeAmounts" if is_prior else "currentAmounts", {}).get("cfoWon")
+    if (not history.SHA.fullmatch(digest or "") or digest != matched.get("documentSha256") or
+            receipt != matched.get("receipt") or not history.signed(amount) or api["cfoWon"] != amount):
+        return None
+    return amount
 
 
 def summarize(row, annual_book, annual_hint=None):
@@ -499,6 +526,9 @@ def summarize(row, annual_book, annual_hint=None):
         # Do not transfer API figures between corrected or different reports.
         if ref != get(api_source).get("receipts", {}).get(period):
             api_period = {}
+        reconciled_cfo = reconcile_cfo(row, period, matched, api_period, vals)
+        if reconciled_cfo is not None:
+            vals["cfoWon"] = reconciled_cfo
         raw_cash = get("cashOriginalReplay") if period == "recent" else {}
         original = normalization.validate_cash_original(row["recentReceipt"], raw_cash) if raw_cash else None
         # Only independently agreeing fields are upgraded to an original/API match.
@@ -533,6 +563,7 @@ def summarize(row, annual_book, annual_hint=None):
         if amount is None and api_amount is None and history.signed(kind_bound) and (upper is None or kind_bound < upper):
             upper, upper_basis = kind_bound, "kindTangibleOnly"
         cash[period] = {"receipt": ref, "matchedAmounts": vals, "matchedPostInvestmentWon": amount,
+                        "cfoStatementReconciled": reconciled_cfo is not None,
                         "apiAmounts": {k: api_period[k] for k in (*CASH, "cashTaxPaidWon", "pretaxWon") if k in api_period},
                         "apiPostInvestmentWon": api_amount, "reportedOriginalCfoWon": driver.get("cfoWon"),
                         "originalReplayAmounts": original or {}, "originalReplayPostInvestmentWon": post(original) if original else None,
@@ -548,6 +579,15 @@ def summarize(row, annual_book, annual_hint=None):
                       trend["periods"][p]["cashAfterInvestmentAndFinancingLeaseWon"] == cash[p]["matchedPostInvestmentWon"] for p in ("recent", "prior")) or adjusted and all(
                       adjusted["periods"][p]["receipt"] == cash[p]["receipt"] and adjusted["periods"][p]["reportedPostInvestmentWon"] == cash[p]["matchedPostInvestmentWon"] for p in ("recent", "prior")))
     annual_ref = cash["annual"]["receipt"]
+    driver_packet = get("cashDrivers")
+    # An independently reconciled original can supply an unparsed CFO row.
+    # Prior statement checks for the other outflows remain mandatory.
+    if (old["cfoStatementReconciled"] and driver_packet.get("comparisonState") == "directMatched"
+            and get("auditApiCash").get("directCashMatched") is True and
+            all(get("auditApiCash").get("receipts", {}).get(k) == cash[k]["receipt"]
+                and all(cash[k]["matchedAmounts"].get(f) == get("auditApiCash").get("periods", {}).get(k, {}).get(f)
+                        and history.signed(cash[k]["matchedAmounts"].get(f)) for f in CASH) for k in ("recent","prior"))):
+        comparable = True
     ttm = None
     if comparable and all(history.signed(cash[p]["matchedPostInvestmentWon"]) for p in ("annual", "recent", "prior")):
         ttm = cash["annual"]["matchedPostInvestmentWon"] + current["matchedPostInvestmentWon"] - old["matchedPostInvestmentWon"]
@@ -571,8 +611,15 @@ def summarize(row, annual_book, annual_hint=None):
         paid, paid_basis = current["originalReplayAmounts"].get("cashTaxPaidWon"), "archivedOriginal"
     if not history.signed(paid):
         paid, paid_basis = current["apiAmounts"].get("cashTaxPaidWon"), "reportedApi"
+    tax_conflict = paid_basis == "reportedApi" and any(
+        g.get("receipt") == row["recentReceipt"] and g.get("period") == "recent" and
+        g.get("field") == "cashTaxPaidWon" and g.get("state") == "amountMismatch"
+        for g in get("cashGaps").get("cash", []))
+    if tax_conflict:
+        paid = None
     followup = normalization.FOLLOWUP.get(row["recentReceipt"])
     return {"usedForValuation": False, "reported": reported, "cash": cash, "directCashComparison": comparable,
+            "earningsCashQuality": quality.cash_check(row, reported, cash), "taxPaymentConflict": tax_conflict,
             "matchedCashChangeWon": current["matchedPostInvestmentWon"]-old["matchedPostInvestmentWon"] if comparable else None,
             "apiCashChangeWon": current["apiPostInvestmentWon"]-old["apiPostInvestmentWon"] if api_comparable else None,
             "matchedTrailingCashWon": ttm, "annualReceipt": annual_ref, "historicalAdjustment": normal,

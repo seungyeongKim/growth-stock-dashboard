@@ -9,6 +9,28 @@ const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, not
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
 
+test("profit conversion uses same-scope net income and withholds conflicting cash tax", () => {
+  const {earningsCashLines,normalizationLines,accountingStatus}=require("./dashboard-growth-review.js");
+  const b=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  const dalba=b.records["483650:CFS:20261116000110"];
+  assert.ok(normalizationLines(dalba).some(line=>line.includes("보류")));
+  assert.ok(!normalizationLines(dalba).some(line=>line.includes("순환급")));
+  const prot=b.records["053610:CFS:20261113000134"];
+  const q=earningsCashLines(prot);
+  assert.ok(q.some(l=>l.includes("연결 순이익 644.4억원") && l.includes("646.21억원")));
+  assert.ok(q.some(l=>l.includes("20.19%") && l.includes("2.75%")));
+  assert.ok(accountingStatus(prot,{}).checks[0].includes("영업현금 감소"));
+  const hd=b.records["071970:CFS:20261116001343"];
+  assert.ok(earningsCashLines(hd).some(l=>l.includes("증감 계산을 보류")));
+  const pharma=b.records["214450:CFS:20261113001686"];
+  assert.ok(earningsCashLines(pharma).some(l=>l.includes("-353.93억원")&&l.includes("58.06억원")&&l.includes("-295.87억원")));
+  const semi=b.records["080220:CFS:20261113000183"];
+  assert.ok(earningsCashLines(semi).some(l=>l.includes("-37.73%")&&l.includes("-40.48%")));
+  const micro=b.records["098120:CFS:20261116002180"];
+  assert.ok(earningsCashLines(micro).some(l=>l.includes("투자 후 현금 비율은 지출 확인 전까지 보류")));
+  assert.deepEqual(earningsCashLines({summary:{earningsCashQuality:{...prot.summary.earningsCashQuality,usedForValuation:true}}}),[]);
+});
+
 test("receipt-bound accounting book keeps historical adjustments and partial cash distinct", () => {
   const {accountingRecord, accountingStatus, accountingInterpretationLines}=require("./dashboard-growth-review.js");
   const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
