@@ -372,7 +372,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                                   prior_segment_profit=prior_thesis_field(c,"segmentProfit"),
                                                   prior_research_investment=prior_thesis_field(c,"researchInvestment"),
                                                   prior_acquisition=prior_thesis_field(c,"acquisitionEvidence"),
-                                                  prior_scope_roster=prior_thesis_field(c,"scopeRoster"))
+                                                  prior_scope_roster=prior_thesis_field(c,"scopeRoster"),
+                                                  prior_profit_bridge=prior_thesis_field(c,"profitBridge"))
         audit = None
         continuation = False
         if c in pinned_due and results[c]["status"] == "held":
@@ -426,7 +427,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                                   prior_segment_profit=prior_thesis_field(c,"segmentProfit"),
                                                   prior_research_investment=prior_thesis_field(c,"researchInvestment"),
                                                   prior_acquisition=prior_thesis_field(c,"acquisitionEvidence"),
-                                                  prior_scope_roster=prior_thesis_field(c,"scopeRoster"))
+                                                  prior_scope_roster=prior_thesis_field(c,"scopeRoster"),
+                                                  prior_profit_bridge=prior_thesis_field(c,"profitBridge"))
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, new_raw.get(c), automatic.get(c))
         continuation = results[c]["status"] == "held" and (continuation or bool(draft["deferredOriginalReceipts"]))
         describe_evidence(c, new_raw.get(c), facts, automatic.get(c))
@@ -466,7 +468,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                               prior_segment_profit=prior_thesis_field(c,"segmentProfit"),
                                               prior_research_investment=prior_thesis_field(c,"researchInvestment"),
                                               prior_acquisition=prior_thesis_field(c,"acquisitionEvidence"),
-                                              prior_scope_roster=prior_thesis_field(c,"scopeRoster"))
+                                              prior_scope_roster=prior_thesis_field(c,"scopeRoster"),
+                                              prior_profit_bridge=prior_thesis_field(c,"profitBridge"))
         result["holdDiagnostics"] = holds.categorize(result, facts, capture, audit)
         valuation_facts[c], valuation_proofs[c] = facts, proof
         full_hashes[c] = draft["documentHashes"]
@@ -524,7 +527,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                                  prior_segment_profit=prior_thesis_field(c,"segmentProfit"),
                                                  prior_research_investment=prior_thesis_field(c,"researchInvestment"),
                                                  prior_acquisition=prior_thesis_field(c,"acquisitionEvidence"),
-                                                 prior_scope_roster=prior_thesis_field(c,"scopeRoster"))
+                                                 prior_scope_roster=prior_thesis_field(c,"scopeRoster"),
+                                                 prior_profit_bridge=prior_thesis_field(c,"profitBridge"))
             held["holdDiagnostics"] = holds.categorize(held, valuation_facts.get(c), new_raw.get(c), automatic.get(c))
             results[c] = held
             if c in automatic:

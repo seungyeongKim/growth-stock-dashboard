@@ -455,8 +455,9 @@
       const o = d.ownerBridge;
       if (o?.normalizedOwnerGrowthVerified === false && [o.ownerChangeWon, o.ownerLessOperatingChangeWon].every(safe) &&
           o.ownerChangeWon === op.operatingChangeWon + o.ownerLessOperatingChangeWon) {
-        lines.push(`${d.scope === "CFS" ? "지배주주" : "별도"} 순이익 증감 ${amount(o.ownerChangeWon)} · 영업이익 이후 잔차 ${amount(o.ownerLessOperatingChangeWon)} (일회성·세금·귀속 미분리)`);
-        if ([o.pretaxChangeWon, o.pretaxLessOperatingChangeWon, o.ownerLessPretaxChangeWon].every(safe) &&
+        const detailed=t?.profitBridge?.usedForValuation===false&&t.profitBridge.current?.financial?.receipt===d.recentReceipt&&t.profitBridge.changes?.cumulative;
+        lines.push(`${d.scope === "CFS" ? "지배주주" : "별도"} 순이익 증감 ${amount(o.ownerChangeWon)} · 영업이익 이후 잔차 ${amount(o.ownerLessOperatingChangeWon)} (${detailed?"세부 손익 대조는 아래":"일회성·세금·귀속 미분리"})`);
+        if (!detailed&&[o.pretaxChangeWon, o.pretaxLessOperatingChangeWon, o.ownerLessPretaxChangeWon].every(safe) &&
             o.pretaxChangeWon === op.operatingChangeWon + o.pretaxLessOperatingChangeWon &&
             o.ownerChangeWon === o.pretaxChangeWon + o.ownerLessPretaxChangeWon) {
           lines.push(`세전이익과 영업이익 간 증감 차이 ${amount(o.pretaxLessOperatingChangeWon)} · 세전이익 이후 귀속 차이 ${amount(o.ownerLessPretaxChangeWon)}`);
@@ -911,6 +912,59 @@
     group.append(list);target.append(group);
   }
 
+  function profitBridgeLines(r) {
+    if(r?.schema!==1||r.basis!=="reportedProfitBridge"||r.usedForValuation!==false||r.normalizedProfitVerified!==false||r.futureProfitVerified!==false||
+      !/^\d{14}$/.test(r.current?.financial?.receipt||"")||!/^\d{4}-\d{2}-\d{2}$/.test(r.current?.financial?.periodEnd||""))return [];
+    const scope=r.current.financial.scope,periods=r.periods;
+    const status={directMatched:"전년 직접 원문 대조 일치",directPartial:"전년 직접 원문 일부 항목 미표기 · 확인된 금액 대조 일치",directMismatch:"전년 직접 원문과 손익 구성 불일치 · 증감 보류",currentReportComparativeOnly:"현재 보고서 전년 비교값 · 직접 원문 미확보"}[r.comparisonState];
+    if(!status||!periods?.current||!periods.quarter)return [];
+    const won=v=>Number.isSafeInteger(v)?(v!==0&&Math.abs(v)<1e6?`${v.toLocaleString("ko-KR")}원`:`${(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:2,signDisplay:"exceptZero"})}억원`):"미확인";
+    const rate=v=>Number.isSafeInteger(v)?`${(v/100).toFixed(2)}%`:"미확인";
+    const lines=[`${r.current.financial.periodEnd} · ${scope==="CFS"?"연결":"별도"} · ${status} · ${r.currentOriginalRechecked?"당일 원문":"보관 원문"}`];
+    const fieldNames={taxExpenseWon:"법인세비용",attributableNetWon:"지배주주 순이익",discontinuedNetWon:"중단영업 손익",netFinanceWon:"금융손익",otherNetWon:"기타손익",equityMethodNetWon:"지분법손익",operatingWon:"영업이익",pretaxWon:"세전이익",continuingNetWon:"계속영업 손익",totalNetWon:"순이익"};
+    if(r.directUnprintedFields?.length)lines.push("직접 비교 미표기: "+[...new Set(r.directUnprintedFields.map(x=>fieldNames[x.field]||x.field))].join(" · ")+" (미표기 값은 0으로 간주하지 않음)");
+    if(r.directMismatches?.length)lines.push("직접 원문 불일치: "+[...new Set(r.directMismatches.map(x=>fieldNames[x.field]||x.field))].join(" · "));
+    for(const [name,key,prior] of [["누적","current","comparative"],["최근 3개월","quarter","priorQuarter"]]){
+      const a=periods[key],b=r.comparisonState==="directMismatch"?null:periods[prior];
+      if(![a.operatingWon,a.pretaxWon,a.totalNetWon,a.netFinanceWon,a.otherNetWon].every(Number.isSafeInteger))continue;
+      const val=f=>`${Number.isSafeInteger(b?.[f])?won(b[f])+" → ":""}${won(a[f])}`;
+      lines.push(`${name}: 영업이익 ${val("operatingWon")} · 세전이익 ${val("pretaxWon")} · 순이익 ${val("totalNetWon")}${Number.isSafeInteger(a.attributableNetWon)&&scope==="CFS"?" · 지배주주 순이익 "+val("attributableNetWon"):""}`);
+      lines.push(`${name} 영업외: 금융손익 ${val("netFinanceWon")} · 기타손익 ${val("otherNetWon")} · 지분법 ${val("equityMethodNetWon")} · 법인세비용 ${Number.isSafeInteger(a.taxExpenseWon)?val("taxExpenseWon"):"원문 미표기"}${Number.isSafeInteger(a.reportedEffectiveTaxBps)?" (보고 유효세율 "+rate(a.reportedEffectiveTaxBps)+")":""}`);
+      if(Number.isSafeInteger(a.discontinuedNetWon))lines.push(`${name} 계속영업 순이익 ${val("continuingNetWon")} · 중단영업 순이익 ${val("discontinuedNetWon")} (장래 반복 여부 미확정)`);
+      if(Number.isSafeInteger(a.minorityNetWon))lines.push(`${name} 비지배지분 순손익 ${val("minorityNetWon")}`);
+    }
+    const names={financialAssetValuation:"금융상품 평가",reportedFairValueAssetSource:"당기손익-공정가치 금융자산 원천",dividends:"배당",foreignExchange:"외환·환산",derivatives:"파생상품",interestOrFunding:"이자·자금",financialAssetDisposal:"금융자산 처분",otherReportedFinance:"기타 금융"};
+    const current=r.financeDetails?.current,previous=r.comparisonState==="directMismatch"?null:r.financeDetails?.comparative;
+    if(current?.hedgeAttributionVerified===false&&current.netGroupsWon&&Number.isSafeInteger(current.statementFinanceWon)){
+      lines.push("금융손익 주석 합계와 손익계산서 대조 (보고 세전 금액 · 주석 전년은 현재 공시 비교값)");
+      for(const [k,v] of Object.entries(current.netGroupsWon).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))){
+        if(!names[k]||!Number.isSafeInteger(v))continue;
+        const old=previous?.netGroupsWon?.[k];
+        const q=r.financeDetails?.quarter?.netGroupsWon?.[k];
+        lines.push(`${names[k]}: ${Number.isSafeInteger(old)?won(old)+" → ":""}${won(v)}${Number.isSafeInteger(q)?" · 최근 3개월 "+won(q):""}`);
+      }
+      if(Number.isSafeInteger(current.roundingResidualWon)&&current.roundingResidualWon)lines.push(`표시 단위 잔차 ${won(current.roundingResidualWon)}`);
+    }
+    lines.push("금융·기타 손익과 세금은 보고된 항목별 증감이며 반복성, 헤지의 대응 관계, 정상화 세후 주주이익 또는 적정 가격을 확정하지 않음.");
+    return lines;
+  }
+
+  function renderProfitBridge(target,r) {
+    const lines=profitBridgeLines(r);
+    if(!lines.length)return;
+    const group=el("details",null,"detail-group");
+    group.append(el("summary","영업이익에서 순이익까지 · 실제 손익 구성"));
+    const list=el("ul",null,"detail-group-body");
+    for(const line of lines)list.append(el("li",line));
+    for(const p of [r.current,r.prior]){
+      const receipt=p?.financial?.receipt;
+      if(!/^\d{14}$/.test(receipt||""))continue;
+      const link=sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${receipt}`,"손익계산서·금융손익 주석 원문");
+      if(link){const item=el("li");item.append(link);list.append(item);}
+    }
+    group.append(list);target.append(group);
+  }
+
   function businessFilingLines(t) {
     const d = t?.businessFilingEvidence, a = t?.growthFeasibility, lines = [];
     const amount = v => `${(v/1e8).toLocaleString("ko-KR", {maximumFractionDigits: 2})}억원`;
@@ -1030,6 +1084,7 @@
       detail.append(el("p", `전년 동기 대비 매출 ${f.format(t.reportedTrend.salesGrowthPct)}% · 영업이익률 ${f.format(t.reportedTrend.operatingMarginChangePp)}%p`));
     }
     for (const line of businessGrowthLines(t)) detail.append(el("p", line));
+    renderProfitBridge(detail,t.profitBridge);
     renderShareholderGrowth(detail,t.shareholderGrowth);
     renderOperatingCashDrivers(detail,t.operatingCashDrivers);
     renderAssetEfficiency(detail,t.assetEfficiency,t.assetEfficiencyStatus);
@@ -1602,10 +1657,12 @@
     }
     if (row.lastMonitoredOn === session && includeOwnHistory && row.latestThesis && row.currentFinancials?.recentReceipt) {
       const driver = row.latestThesis.reportedGrowthDrivers, requirement = row.latestThesis.businessPriceRequirement;
-      const currentThesis = { reportedGrowthDrivers: driver?.recentReceipt === row.currentFinancials.recentReceipt ? driver : null,
+      const profitCurrent=row.latestThesis.profitBridge?.current?.financial?.receipt===row.currentFinancials.recentReceipt?row.latestThesis.profitBridge:null;
+      const currentThesis = { reportedGrowthDrivers: driver?.recentReceipt === row.currentFinancials.recentReceipt ? driver : null, profitBridge:profitCurrent,
         businessPriceRequirement: summary.active && requirement?.recentReceipt === row.currentFinancials.recentReceipt &&
           requirement?.closeWon === row.currentCloseWon && requirement?.reviewedBaseWon === row.currentValuationScenarios?.valuationBaseWon ? requirement : null };
       for (const line of businessGrowthLines(currentThesis)) target.append(el("p", line));
+      renderProfitBridge(target,profitCurrent);
       if (row.latestThesis.shareholderGrowth?.current?.receipt===row.currentFinancials.recentReceipt)
         renderShareholderGrowth(target,row.latestThesis.shareholderGrowth);
       if (row.latestThesis.operatingCashDrivers?.current?.receipt===row.currentFinancials.recentReceipt)
@@ -1989,7 +2046,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

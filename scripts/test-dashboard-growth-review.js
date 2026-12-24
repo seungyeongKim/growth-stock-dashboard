@@ -4,10 +4,25 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("profit bridge displays volatile finance and direct partial comparisons without price approval",()=>{
+  const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-profit-bridge-originals-2026-12-24.json"),"utf8"));
+  const sk=profitBridgeLines(s["20261116001715"]);
+  assert.ok(sk.some(x=>/금융상품 평가.*402,561.53억원.*최근 3개월 -229,181.21억원/.test(x)));
+  const silicon=profitBridgeLines(s["20261113000882"]);
+  assert.ok(silicon.some(x=>/외환·환산.*-355.93억원/.test(x)));
+  assert.ok(silicon.some(x=>/파생상품.*-60.88억원/.test(x)));
+  assert.ok(silicon.some(x=>/전년 직접 원문 대조 일치/.test(x)));
+  const p=profitBridgeLines(s["20261112000058"]);
+  assert.ok(p.some(x=>/직접 원문 일부 항목 미표기/.test(x)));
+  assert.ok(p.some(x=>/직접 비교 미표기: 법인세비용/.test(x)));
+  assert.ok(profitBridgeLines(s["20261116001659"]).some(x=>/계속영업 순이익.*중단영업 순이익.*1,131.19억원/.test(x)));
+  assert.deepEqual(profitBridgeLines({...s["20261116001715"],usedForValuation:true}),[]);
+});
 
 test("business acquisitions and roster summaries are not organic growth or price approval",()=>{
   const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-acquisition-originals-2026-12-24.json"),"utf8"));

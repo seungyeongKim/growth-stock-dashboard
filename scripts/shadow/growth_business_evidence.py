@@ -420,14 +420,32 @@ def assess(thesis, evidence):
         next_checks.append("재무 매출과 대조된 주력 제품·사업 부문의 동일 기간 판매량, 단가 및 반복 수요를 확인.")
     if evidence.get("recentBusinessNotices"):
         next_checks.append("최근 사업 관련 공시의 원문 금액·대상 기간·조건 확인(제목만으로 승인하지 않음).")
+    scope_priority_count = 0
     deal = thesis.get("acquisitionEvidence") or {}
     if deal.get("organicGrowthVerified") is False and deal.get("acquiredProfitContributionVerified") is False:
         target = (deal.get("transaction") or {}).get("target")
         if isinstance(target,str) and target:
             next_checks.insert(0, f"{target} 인수 후 연결 매출·손익 기여액, 내부거래 및 기존 사업 동일 범위 실적을 대조하고 실제 투자 후 현금 회수 확인.")
+            scope_priority_count += 1
     roster = thesis.get("scopeRoster") or {}
     if roster.get("organicGrowthVerified") is False and (roster.get("newReportedNames") or roster.get("removedReportedNames") or roster.get("sameNameStakeChanges")):
         next_checks.insert(0, "연결 대상 명칭·지분율이 전년 원문과 달라진 법인의 편입일 및 사업별 연결 손익·내부거래를 확인. 종속기업 요약 손익은 연결 기여액이 아님.")
+        scope_priority_count += 1
+    bridge = thesis.get("profitBridge") or {}
+    if bridge.get("normalizedProfitVerified") is False:
+        finance = (bridge.get("financeDetails",{}).get("current") or {}).get("netGroupsWon") or {}
+        if finance.get("financialAssetValuation") or finance.get("reportedFairValueAssetSource"):
+            next_checks.insert(scope_priority_count, "금융자산 평가·처분·배당의 발생 원천과 실제 현금 실현, 반복 가능성 및 세후 귀속액을 대조.")
+        elif finance.get("foreignExchange") or finance.get("derivatives"):
+            next_checks.insert(scope_priority_count, "외환·파생상품 손익과 실제 수출입·결제·헤지 대응 및 세후 귀속액을 각각 대조.")
+        periods = bridge.get("periods") or {}
+        movement = (bridge.get("changes") or {}).get("cumulative") or {}
+        tax = (periods.get("current") or {}).get("taxExpenseWon")
+        tax_effect=movement.get("taxEffectChangeWon")
+        if type(tax) is int and (tax<0 or type(tax_effect) is int and abs(tax_effect)>max(abs(movement.get(k,0)) for k in ("netFinanceChangeWon","otherChangeWon","equityMethodChangeWon"))):
+            next_checks.insert(scope_priority_count, "보고 법인세 비용·수익 변동의 당기·이연세금 원인, 공제 및 반복 가능성을 확인. 보고 유효세율을 장래 정상 세율로 사용하지 않음.")
+        if (periods.get("current") or {}).get("discontinuedNetWon") or (periods.get("comparative") or {}).get("discontinuedNetWon"):
+            next_checks.insert(scope_priority_count, "계속·중단사업의 비교 손익과 귀속 정상 이익을 분리하여 동일 사업 범위 확인.")
     base = {"usedForValuation": False, "forecastVerified": False, "orderEvidenceState": order_state,
             "capacityEvidenceCount": len(capacity), "annualSalesCoverageVerified": False, "nextEvidence": next_checks}
     if req.get("basis") != "reviewedBaseToTrailingSalesConditional":

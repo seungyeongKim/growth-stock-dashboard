@@ -1,0 +1,3708 @@
+{
+  "asOf": "2026-12-24",
+  "usedForValuation": false,
+  "independentSample": false,
+  "coverage": [
+    {
+      "receipt": "20261116001715",
+      "scope": "CFS",
+      "currentBridge": true,
+      "directState": "currentReportComparativeOnly",
+      "financeDetails": [
+        "quarter",
+        "current",
+        "priorQuarter",
+        "comparative"
+      ]
+    },
+    {
+      "receipt": "20261112000058",
+      "scope": "OFS",
+      "currentBridge": true,
+      "directState": "directPartial",
+      "financeDetails": []
+    },
+    {
+      "receipt": "20261113000134",
+      "scope": "CFS",
+      "currentBridge": true,
+      "directState": "currentReportComparativeOnly",
+      "financeDetails": [
+        "quarter",
+        "current",
+        "priorQuarter",
+        "comparative"
+      ]
+    },
+    {
+      "receipt": "20261116001343",
+      "scope": "CFS",
+      "currentBridge": true,
+      "directState": "currentReportComparativeOnly",
+      "financeDetails": [
+        "quarter",
+        "current",
+        "priorQuarter",
+        "comparative"
+      ]
+    },
+    {
+      "receipt": "20261113001605",
+      "scope": "CFS",
+      "currentBridge": true,
+      "directState": "currentReportComparativeOnly",
+      "financeDetails": []
+    },
+    {
+      "receipt": "20261113000516",
+      "scope": "OFS",
+      "currentBridge": true,
+      "directState": "directMatched",
+      "financeDetails": []
+    },
+    {
+      "receipt": "20261113001686",
+      "scope": "CFS",
+      "currentBridge": true,
+      "directState": "directMatched",
+      "financeDetails": []
+    },
+    {
+      "receipt": "20261116001322",
+      "scope": "CFS",
+      "currentBridge": true,
+      "directState": "directPartial",
+      "financeDetails": [
+        "quarter",
+        "current",
+        "priorQuarter",
+        "comparative"
+      ]
+    },
+    {
+      "receipt": "20261113000882",
+      "scope": "CFS",
+      "currentBridge": true,
+      "directState": "directMatched",
+      "financeDetails": [
+        "quarter",
+        "current",
+        "priorQuarter",
+        "comparative"
+      ]
+    },
+    {
+      "receipt": "20261116001659",
+      "scope": "CFS",
+      "currentBridge": true,
+      "directState": "currentReportComparativeOnly",
+      "financeDetails": []
+    }
+  ],
+  "historicalCases": [
+    {
+      "case": "soop",
+      "code": "067160",
+      "fiveYearGrowthSuccess": true,
+      "base": {
+        "schema": 1,
+        "basis": "reportedProfitBridge",
+        "usedForValuation": false,
+        "normalizedProfitVerified": false,
+        "futureProfitVerified": false,
+        "current": {
+          "financial": {
+            "receipt": "20191113000456",
+            "scope": "CFS",
+            "periodEnd": "2019-09-30",
+            "observedOn": "2026-12-24",
+            "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20191113000456",
+            "documentSha256": "0e59028b960efca39e66c0eda5bffee18210da3aa167835d53538077cf654579",
+            "balance": {
+              "unitWon": 1,
+              "rows": {
+                "assets": {
+                  "block": 466,
+                  "label": "\uc790\uc0b0\ucd1d\uacc4",
+                  "current": 215114005937,
+                  "comparative": 157544019482
+                },
+                "currentAssets": {
+                  "block": 448,
+                  "label": "\uc720\ub3d9\uc790\uc0b0",
+                  "current": 132653608951,
+                  "comparative": 95822126520
+                },
+                "noncurrentAssets": {
+                  "block": 455,
+                  "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+                  "current": 82460396986,
+                  "comparative": 61721892962
+                },
+                "liabilities": {
+                  "block": 479,
+                  "label": "\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 98698651711,
+                  "comparative": 64650995009
+                },
+                "currentLiabilities": {
+                  "block": 468,
+                  "label": "\uc720\ub3d9\ubd80\ucc44",
+                  "current": 84463446769,
+                  "comparative": 64344158682
+                },
+                "noncurrentLiabilities": {
+                  "block": 474,
+                  "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+                  "current": 14235204942,
+                  "comparative": 306836327
+                },
+                "equity": {
+                  "block": 488,
+                  "label": "\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 116415354226,
+                  "comparative": 92893024473
+                },
+                "totalLiabilitiesAndEquity": {
+                  "block": 489,
+                  "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 215114005937,
+                  "comparative": 157544019482
+                },
+                "cash": {
+                  "block": 449,
+                  "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+                  "current": 52233435518,
+                  "comparative": 35720958925
+                },
+                "retained": {
+                  "block": 486,
+                  "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+                  "current": 68925960205,
+                  "comparative": 46890838592
+                },
+                "tangible": {
+                  "block": 458,
+                  "label": "\uc720\ud615\uc790\uc0b0",
+                  "current": 27877121120,
+                  "comparative": 25084592721
+                }
+              }
+            },
+            "income": {
+              "unitWon": 1,
+              "rows": {
+                "sales": {
+                  "block": 496,
+                  "label": "\uc601\uc5c5\uc218\uc775",
+                  "current": 124512718189,
+                  "comparative": 89319590392
+                },
+                "operating": {
+                  "block": 498,
+                  "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+                  "current": 29434996399,
+                  "comparative": 19607845187
+                }
+              }
+            }
+          },
+          "statementProof": [
+            {
+              "block": 498,
+              "cells": [
+                "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+                "10,765,295,206",
+                "29,434,996,399",
+                "7,437,233,357",
+                "19,607,845,187"
+              ]
+            },
+            {
+              "block": 499,
+              "cells": [
+                "\uae08\uc735\uc218\uc775",
+                "882,118,260",
+                "6,416,038,890",
+                "724,921,987",
+                "1,260,923,094"
+              ]
+            },
+            {
+              "block": 500,
+              "cells": [
+                "\uae08\uc735\uc6d0\uac00",
+                "171,464,301",
+                "354,853,163",
+                "(64,275,343)",
+                "63,518,125"
+              ]
+            },
+            {
+              "block": 501,
+              "cells": [
+                "\uae30\ud0c0\uc774\uc775",
+                "223,704,574",
+                "672,946,231",
+                "124,079,087",
+                "271,312,132"
+              ]
+            },
+            {
+              "block": 502,
+              "cells": [
+                "\uae30\ud0c0\uc190\uc2e4",
+                "120,814,521",
+                "491,904,615",
+                "50,188,716",
+                "241,953,122"
+              ]
+            },
+            {
+              "block": 503,
+              "cells": [
+                "\uad00\uacc4\uae30\uc5c5\uc190\uc775",
+                "218,338,986",
+                "(684,581,005)",
+                "(8,319,085)",
+                "(9,453,807)"
+              ]
+            },
+            {
+              "block": 504,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9\ucc28\uac10\uc804\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "11,797,178,204",
+                "34,992,642,737",
+                "8,292,001,973",
+                "20,825,155,359"
+              ]
+            },
+            {
+              "block": 505,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9",
+                "2,724,655,219",
+                "8,022,578,103",
+                "1,680,193,218",
+                "3,856,963,343"
+              ]
+            },
+            {
+              "block": 506,
+              "cells": [
+                "\uacc4\uc18d\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+                "9,072,522,985",
+                "26,970,064,634",
+                "6,611,808,755",
+                "16,968,192,016"
+              ]
+            },
+            {
+              "block": 507,
+              "cells": [
+                "\uc911\ub2e8\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "block": 508,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "9,072,522,985",
+                "26,970,064,634",
+                "6,611,808,755",
+                "16,968,192,016"
+              ]
+            },
+            {
+              "block": 509,
+              "cells": [
+                "\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+                "(20,705,862)",
+                "(38,011,115)",
+                "4,067,231",
+                "(29,254,565)"
+              ]
+            },
+            {
+              "block": 510,
+              "cells": [
+                "\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub420\uc218\uc788\ub294\ud56d\ubaa9(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "(20,705,862)",
+                "(38,011,115)",
+                "4,067,231",
+                "(29,254,565)"
+              ]
+            },
+            {
+              "block": 511,
+              "cells": [
+                "\ud574\uc678\uc0ac\uc5c5\uc7a5\ud658\uc0b0\uc678\ud658\ucc28\uc774(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "(20,705,862)",
+                "(38,011,115)",
+                "4,067,231",
+                "(29,254,565)"
+              ]
+            },
+            {
+              "block": 512,
+              "cells": [
+                "\ub9e4\ub3c4\uac00\ub2a5\uae08\uc735\uc790\uc0b0\ud3c9\uac00\uc190\uc775(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "block": 513,
+              "cells": [
+                "\ub9e4\ub3c4\uac00\ub2a5\uae08\uc735\uc790\uc0b0\ud3c9\uac00\uc190\uc775\uc758\uc138\ud6c4\uc7ac\ubd84\ub958\uc870\uc815",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            },
+            {
+              "block": 514,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775",
+                "9,051,817,123",
+                "26,932,053,519",
+                "6,615,875,986",
+                "16,938,937,451"
+              ]
+            },
+            {
+              "block": 515,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 516,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc5d0\uac8c\uadc0\uc18d\ub418\ub294\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "9,146,776,776",
+                "27,117,907,943",
+                "6,664,275,567",
+                "17,094,895,849"
+              ]
+            },
+            {
+              "block": 517,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84\uc5d0\uadc0\uc18d\ub418\ub294\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "(74,253,791)",
+                "(147,843,309)",
+                "(52,466,812)",
+                "(126,703,833)"
+              ]
+            },
+            {
+              "block": 518,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 519,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775,\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc5d0\uac8c\uadc0\uc18d\ub418\ub294\uc9c0\ubd84",
+                "9,126,070,914",
+                "27,079,896,828",
+                "6,668,342,798",
+                "17,065,641,284"
+              ]
+            },
+            {
+              "block": 520,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775,\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "(74,253,791)",
+                "(147,843,309)",
+                "(52,466,812)",
+                "(126,703,833)"
+              ]
+            },
+            {
+              "block": 521,
+              "cells": [
+                "\uc8fc\ub2f9\uc774\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 522,
+              "cells": [
+                "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+                "831",
+                "2,502",
+                "620",
+                "1,605"
+              ]
+            },
+            {
+              "block": 523,
+              "cells": [
+                "\ud76c\uc11d\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+                "806",
+                "2,440",
+                "603",
+                "1,573"
+              ]
+            }
+          ]
+        },
+        "prior": null,
+        "periods": {
+          "quarter": {
+            "operatingWon": 10765295206,
+            "financeIncomeWon": 882118260,
+            "financeCostEffectWon": -171464301,
+            "netFinanceWon": 710653959,
+            "otherNetWon": 102890053,
+            "equityMethodNetWon": 218338986,
+            "pretaxWon": 11797178204,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 9072522985,
+            "totalNetWon": 9072522985,
+            "taxExpenseWon": 2724655219,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2310,
+            "discontinuedNetWon": 0,
+            "attributableNetWon": 9146776776,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": -74253791
+          },
+          "current": {
+            "operatingWon": 29434996399,
+            "financeIncomeWon": 6416038890,
+            "financeCostEffectWon": -354853163,
+            "netFinanceWon": 6061185727,
+            "otherNetWon": 181041616,
+            "equityMethodNetWon": -684581005,
+            "pretaxWon": 34992642737,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 26970064634,
+            "totalNetWon": 26970064634,
+            "taxExpenseWon": 8022578103,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2293,
+            "discontinuedNetWon": 0,
+            "attributableNetWon": 27117907943,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": -147843309
+          },
+          "priorQuarter": {
+            "operatingWon": 7437233357,
+            "financeIncomeWon": 724921987,
+            "financeCostEffectWon": 64275343,
+            "netFinanceWon": 789197330,
+            "otherNetWon": 73890371,
+            "equityMethodNetWon": -8319085,
+            "pretaxWon": 8292001973,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 6611808755,
+            "totalNetWon": 6611808755,
+            "taxExpenseWon": 1680193218,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2026,
+            "discontinuedNetWon": 0,
+            "attributableNetWon": 6664275567,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": -52466812
+          },
+          "comparative": {
+            "operatingWon": 19607845187,
+            "financeIncomeWon": 1260923094,
+            "financeCostEffectWon": -63518125,
+            "netFinanceWon": 1197404969,
+            "otherNetWon": 29359010,
+            "equityMethodNetWon": -9453807,
+            "pretaxWon": 20825155359,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 16968192016,
+            "totalNetWon": 16968192016,
+            "taxExpenseWon": 3856963343,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1852,
+            "discontinuedNetWon": 0,
+            "attributableNetWon": 17094895849,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": -126703833
+          }
+        },
+        "comparisonState": "currentReportComparativeOnly",
+        "changes": {
+          "cumulative": {
+            "operatingChangeWon": 9827151212,
+            "netFinanceChangeWon": 4863780758,
+            "otherChangeWon": 151682606,
+            "equityMethodChangeWon": -675127198,
+            "pretaxChangeWon": 14167487378,
+            "continuingNetChangeWon": 10001872618,
+            "totalNetChangeWon": 10001872618,
+            "taxEffectChangeWon": -4165614760,
+            "discontinuedChangeWon": 0,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": 10023012094,
+            "attributionEffectChangeWon": 21139476
+          },
+          "quarter": {
+            "operatingChangeWon": 3328061849,
+            "netFinanceChangeWon": -78543371,
+            "otherChangeWon": 28999682,
+            "equityMethodChangeWon": 226658071,
+            "pretaxChangeWon": 3505176231,
+            "continuingNetChangeWon": 2460714230,
+            "totalNetChangeWon": 2460714230,
+            "taxEffectChangeWon": -1044462001,
+            "discontinuedChangeWon": 0,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": 2482501209,
+            "attributionEffectChangeWon": 21786979
+          }
+        }
+      },
+      "exit": null
+    },
+    {
+      "case": "me2on",
+      "code": "201490",
+      "fiveYearGrowthSuccess": false,
+      "base": null,
+      "exit": {
+        "schema": 1,
+        "basis": "reportedProfitBridge",
+        "usedForValuation": false,
+        "normalizedProfitVerified": false,
+        "futureProfitVerified": false,
+        "current": {
+          "financial": {
+            "receipt": "20241114002937",
+            "scope": "CFS",
+            "periodEnd": "2024-09-30",
+            "observedOn": "2026-12-24",
+            "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002937",
+            "documentSha256": "be84c4cb9a4ec64c109538211759fa7f7bf693effcc69d9b136f0b9fca2a66da",
+            "balance": {
+              "unitWon": 1,
+              "rows": {
+                "assets": {
+                  "block": 741,
+                  "label": "\uc790\uc0b0\ucd1d\uacc4",
+                  "current": 271294767953,
+                  "comparative": 260840916648
+                },
+                "currentAssets": {
+                  "block": 725,
+                  "label": "\uc720\ub3d9\uc790\uc0b0",
+                  "current": 92890371075,
+                  "comparative": 91254016733
+                },
+                "noncurrentAssets": {
+                  "block": 733,
+                  "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+                  "current": 178404396878,
+                  "comparative": 169586899915
+                },
+                "liabilities": {
+                  "block": 757,
+                  "label": "\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 40546168985,
+                  "comparative": 35082469734
+                },
+                "currentLiabilities": {
+                  "block": 743,
+                  "label": "\uc720\ub3d9\ubd80\ucc44",
+                  "current": 33046535184,
+                  "comparative": 31698576998
+                },
+                "noncurrentLiabilities": {
+                  "block": 752,
+                  "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+                  "current": 7499633801,
+                  "comparative": 3383892736
+                },
+                "equity": {
+                  "block": 765,
+                  "label": "\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 230748598968,
+                  "comparative": 225758446914
+                },
+                "totalLiabilitiesAndEquity": {
+                  "block": 766,
+                  "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 271294767953,
+                  "comparative": 260840916648
+                },
+                "cash": {
+                  "block": 726,
+                  "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+                  "current": 73099066492,
+                  "comparative": 39071583293
+                },
+                "retained": {
+                  "block": 763,
+                  "label": "\uc774\uc775\uc789\uc5ec\uae08",
+                  "current": 68194493656,
+                  "comparative": 63518598798
+                },
+                "tangible": {
+                  "block": 735,
+                  "label": "\uc720\ud615\uc790\uc0b0",
+                  "current": 5130816978,
+                  "comparative": 4479347582
+                }
+              }
+            },
+            "income": {
+              "unitWon": 1,
+              "rows": {
+                "sales": {
+                  "block": 774,
+                  "label": "\ub9e4\ucd9c\uc561",
+                  "current": 72129705254,
+                  "comparative": 81311256240
+                },
+                "operating": {
+                  "block": 778,
+                  "label": "\uc601\uc5c5\uc774\uc775",
+                  "current": 11376557659,
+                  "comparative": 18766931867
+                }
+              }
+            }
+          },
+          "statementProof": [
+            {
+              "block": 778,
+              "cells": [
+                "\uc601\uc5c5\uc774\uc775",
+                "2,240,195,720",
+                "11,376,557,659",
+                "7,585,171,287",
+                "18,766,931,867"
+              ]
+            },
+            {
+              "block": 779,
+              "cells": [
+                "\uae30\ud0c0\uc218\uc775",
+                "98,687,896",
+                "305,343,847",
+                "25,965,452",
+                "221,936,614"
+              ]
+            },
+            {
+              "block": 780,
+              "cells": [
+                "\uae30\ud0c0\ube44\uc6a9",
+                "9,053,822",
+                "42,182,218",
+                "206,045",
+                "41,590,799"
+              ]
+            },
+            {
+              "block": 781,
+              "cells": [
+                "\uae08\uc735\uc218\uc775",
+                "1,198,396,219",
+                "3,402,877,115",
+                "302,712,538",
+                "2,139,294,777"
+              ]
+            },
+            {
+              "block": 782,
+              "cells": [
+                "\uae08\uc735\ube44\uc6a9",
+                "254,394,094",
+                "836,684,421",
+                "332,430,435",
+                "966,626,881"
+              ]
+            },
+            {
+              "block": 783,
+              "cells": [
+                "\ubc95\uc778\uc138\ucc28\uac10\uc804\uc21c\uc774\uc775",
+                "3,273,831,919",
+                "14,205,911,982",
+                "7,581,212,797",
+                "20,119,945,578"
+              ]
+            },
+            {
+              "block": 784,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9",
+                "597,044,912",
+                "2,186,173,961",
+                "1,449,990,523",
+                "3,550,906,826"
+              ]
+            },
+            {
+              "block": 785,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775",
+                "2,676,787,007",
+                "12,019,738,021",
+                "6,131,222,274",
+                "16,569,038,752"
+              ]
+            },
+            {
+              "block": 786,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 787,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc18c\uc720\uc8fc\uc9c0\ubd84",
+                "1,059,788,701",
+                "4,675,894,858",
+                "2,940,186,803",
+                "8,022,474,332"
+              ]
+            },
+            {
+              "block": 788,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "1,616,998,306",
+                "7,343,843,163",
+                "3,191,035,471",
+                "8,546,564,420"
+              ]
+            },
+            {
+              "block": 789,
+              "cells": [
+                "\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+                "(9,695,336,719)",
+                "3,813,653,171",
+                "4,488,238,963",
+                "10,528,785,286"
+              ]
+            },
+            {
+              "block": 790,
+              "cells": [
+                "\ud6c4\uc18d\uc801\uc73c\ub85c\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub420\uc218\uc788\ub294\ud56d\ubaa9",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 791,
+              "cells": [
+                "\ud574\uc678\uc0ac\uc5c5\ud658\uc0b0\uc190\uc775",
+                "(9,695,336,719)",
+                "3,813,653,171",
+                "4,488,238,963",
+                "10,528,785,286"
+              ]
+            },
+            {
+              "block": 792,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775",
+                "(7,018,549,712)",
+                "15,833,391,192",
+                "10,619,461,237",
+                "27,097,824,038"
+              ]
+            },
+            {
+              "block": 793,
+              "cells": [
+                "\ud3ec\uad04\uc190\uc775\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 794,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc18c\uc720\uc8fc\uc9c0\ubd84",
+                "(5,663,949,273)",
+                "7,543,261,825",
+                "6,165,901,528",
+                "15,668,871,427"
+              ]
+            },
+            {
+              "block": 795,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "(1,354,600,439)",
+                "8,290,129,367",
+                "4,453,559,709",
+                "11,428,952,611"
+              ]
+            },
+            {
+              "block": 796,
+              "cells": [
+                "\uc8fc\ub2f9\uc774\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 797,
+              "cells": [
+                "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+                "34",
+                "150",
+                "94",
+                "257"
+              ]
+            },
+            {
+              "block": 798,
+              "cells": [
+                "\ud76c\uc11d\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+                "33",
+                "143",
+                "87",
+                "238"
+              ]
+            }
+          ]
+        },
+        "prior": null,
+        "periods": {
+          "quarter": {
+            "operatingWon": 2240195720,
+            "financeIncomeWon": 1198396219,
+            "financeCostEffectWon": -254394094,
+            "netFinanceWon": 944002125,
+            "otherNetWon": 89634074,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 3273831919,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 2676787007,
+            "totalNetWon": 2676787007,
+            "taxExpenseWon": 597044912,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1824,
+            "attributableNetWon": 1059788701,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 1616998306
+          },
+          "current": {
+            "operatingWon": 11376557659,
+            "financeIncomeWon": 3402877115,
+            "financeCostEffectWon": -836684421,
+            "netFinanceWon": 2566192694,
+            "otherNetWon": 263161629,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 14205911982,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 12019738021,
+            "totalNetWon": 12019738021,
+            "taxExpenseWon": 2186173961,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1539,
+            "attributableNetWon": 4675894858,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 7343843163
+          },
+          "priorQuarter": {
+            "operatingWon": 7585171287,
+            "financeIncomeWon": 302712538,
+            "financeCostEffectWon": -332430435,
+            "netFinanceWon": -29717897,
+            "otherNetWon": 25759407,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 7581212797,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 6131222274,
+            "totalNetWon": 6131222274,
+            "taxExpenseWon": 1449990523,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1913,
+            "attributableNetWon": 2940186803,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 3191035471
+          },
+          "comparative": {
+            "operatingWon": 18766931867,
+            "financeIncomeWon": 2139294777,
+            "financeCostEffectWon": -966626881,
+            "netFinanceWon": 1172667896,
+            "otherNetWon": 180345815,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 20119945578,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 16569038752,
+            "totalNetWon": 16569038752,
+            "taxExpenseWon": 3550906826,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1765,
+            "attributableNetWon": 8022474332,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 8546564420
+          }
+        },
+        "comparisonState": "currentReportComparativeOnly",
+        "changes": {
+          "cumulative": {
+            "operatingChangeWon": -7390374208,
+            "netFinanceChangeWon": 1393524798,
+            "otherChangeWon": 82815814,
+            "equityMethodChangeWon": 0,
+            "pretaxChangeWon": -5914033596,
+            "continuingNetChangeWon": -4549300731,
+            "totalNetChangeWon": -4549300731,
+            "taxEffectChangeWon": 1364732865,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": -3346579474,
+            "attributionEffectChangeWon": 1202721257
+          },
+          "quarter": {
+            "operatingChangeWon": -5344975567,
+            "netFinanceChangeWon": 973720022,
+            "otherChangeWon": 63874667,
+            "equityMethodChangeWon": 0,
+            "pretaxChangeWon": -4307380878,
+            "continuingNetChangeWon": -3454435267,
+            "totalNetChangeWon": -3454435267,
+            "taxEffectChangeWon": 852945611,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": -1880398102,
+            "attributionEffectChangeWon": 1574037165
+          }
+        }
+      }
+    },
+    {
+      "case": "neooto",
+      "code": "212560",
+      "fiveYearGrowthSuccess": true,
+      "base": {
+        "schema": 1,
+        "basis": "reportedProfitBridge",
+        "usedForValuation": false,
+        "normalizedProfitVerified": false,
+        "futureProfitVerified": false,
+        "current": {
+          "financial": {
+            "receipt": "20211112001142",
+            "scope": "OFS",
+            "periodEnd": "2021-09-30",
+            "observedOn": "2026-12-24",
+            "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211112001142",
+            "documentSha256": "e7e0370b9d4a8015d2a3f03e53670bffcfb060d471f6e6f26a9715bd1722fb54",
+            "balance": {
+              "unitWon": 1,
+              "rows": {
+                "assets": {
+                  "block": 594,
+                  "label": "\uc790\uc0b0\ucd1d\uacc4",
+                  "current": 135559872694,
+                  "comparative": 144432892509
+                },
+                "currentAssets": {
+                  "block": 582,
+                  "label": "\uc720\ub3d9\uc790\uc0b0",
+                  "current": 42945734888,
+                  "comparative": 50306736408
+                },
+                "noncurrentAssets": {
+                  "block": 588,
+                  "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+                  "current": 92614137806,
+                  "comparative": 94126156101
+                },
+                "liabilities": {
+                  "block": 608,
+                  "label": "\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 47864396748,
+                  "comparative": 61730200683
+                },
+                "currentLiabilities": {
+                  "block": 596,
+                  "label": "\uc720\ub3d9\ubd80\ucc44",
+                  "current": 29246824419,
+                  "comparative": 47360683404
+                },
+                "noncurrentLiabilities": {
+                  "block": 603,
+                  "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+                  "current": 18617572329,
+                  "comparative": 14369517279
+                },
+                "equity": {
+                  "block": 614,
+                  "label": "\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 87695475946,
+                  "comparative": 82702691826
+                },
+                "totalLiabilitiesAndEquity": {
+                  "block": 615,
+                  "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 135559872694,
+                  "comparative": 144432892509
+                },
+                "cash": {
+                  "block": 583,
+                  "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+                  "current": 12399369801,
+                  "comparative": 21442435844
+                },
+                "retained": {
+                  "block": 613,
+                  "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+                  "current": 71220658886,
+                  "comparative": 66227874766
+                },
+                "tangible": {
+                  "block": 590,
+                  "label": "\uc720\ud615\uc790\uc0b0",
+                  "current": 89311201430,
+                  "comparative": 90923460090
+                }
+              }
+            },
+            "income": {
+              "unitWon": 1,
+              "rows": {
+                "sales": {
+                  "block": 622,
+                  "label": "\ub9e4\ucd9c\uc561",
+                  "current": 104449958125,
+                  "comparative": 83382621473
+                },
+                "operating": {
+                  "block": 626,
+                  "label": "\uc601\uc5c5\uc774\uc775",
+                  "current": 3966955784,
+                  "comparative": 1479881882
+                }
+              }
+            }
+          },
+          "statementProof": [
+            {
+              "block": 626,
+              "cells": [
+                "\uc601\uc5c5\uc774\uc775",
+                "28,362,939",
+                "3,966,955,784",
+                "1,313,288,747",
+                "1,479,881,882"
+              ]
+            },
+            {
+              "block": 627,
+              "cells": [
+                "\uae08\uc735\uc218\uc775",
+                "179,665,661",
+                "409,925,224",
+                "85,490,831",
+                "231,395,686"
+              ]
+            },
+            {
+              "block": 628,
+              "cells": [
+                "\uae08\uc735\uc6d0\uac00",
+                "169,390,216",
+                "607,739,850",
+                "211,111,013",
+                "686,867,289"
+              ]
+            },
+            {
+              "block": 629,
+              "cells": [
+                "\uae30\ud0c0\uc218\uc775",
+                "631,009,926",
+                "1,872,291,539",
+                "928,732,980",
+                "2,318,309,611"
+              ]
+            },
+            {
+              "block": 630,
+              "cells": [
+                "\uae30\ud0c0\ube44\uc6a9",
+                "28,081,650",
+                "72,312,369",
+                "(1,761,562)",
+                "38,568,860"
+              ]
+            },
+            {
+              "block": 631,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9\ucc28\uac10\uc804\uc21c\uc774\uc775",
+                "641,566,660",
+                "5,569,120,328",
+                "2,118,163,107",
+                "3,304,151,030"
+              ]
+            },
+            {
+              "block": 632,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9",
+                "141,144,665",
+                "174,646,874",
+                "482,205,187",
+                "636,881,164"
+              ]
+            },
+            {
+              "block": 633,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775",
+                "500,421,995",
+                "5,394,473,454",
+                "1,635,957,920",
+                "2,667,269,866"
+              ]
+            },
+            {
+              "block": 634,
+              "cells": [
+                "\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+                "",
+                "(7,961,484)",
+                "",
+                "(6,892,980)"
+              ]
+            },
+            {
+              "block": 635,
+              "cells": [
+                "\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub418\uc9c0\uc54a\ub294\ud56d\ubaa9(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 636,
+              "cells": [
+                "\ud655\uc815\uae09\uc5ec\uc81c\ub3c4\uc758\uc7ac\uce21\uc815\uc190\uc775(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "",
+                "(7,961,484)",
+                "",
+                "(6,892,980)"
+              ]
+            },
+            {
+              "block": 637,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775",
+                "500,421,995",
+                "5,386,511,970",
+                "1,635,957,920",
+                "2,660,376,886"
+              ]
+            },
+            {
+              "block": 638,
+              "cells": [
+                "\uc8fc\ub2f9\uc774\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 639,
+              "cells": [
+                "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+                "64",
+                "685",
+                "208",
+                "339"
+              ]
+            }
+          ]
+        },
+        "prior": {
+          "financial": {
+            "receipt": "20201113000204",
+            "scope": "OFS",
+            "periodEnd": "2020-09-30",
+            "observedOn": "2026-12-24",
+            "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201113000204",
+            "documentSha256": "241ff920389fc6a07a5d78f201a164b0afbc150e275445fefe476cc10abd018a",
+            "balance": {
+              "unitWon": 1,
+              "rows": {
+                "assets": {
+                  "block": 548,
+                  "label": "\uc790\uc0b0\ucd1d\uacc4",
+                  "current": 146133129378,
+                  "comparative": 141061457890
+                },
+                "currentAssets": {
+                  "block": 536,
+                  "label": "\uc720\ub3d9\uc790\uc0b0",
+                  "current": 51505072633,
+                  "comparative": 39651205562
+                },
+                "noncurrentAssets": {
+                  "block": 542,
+                  "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+                  "current": 94628056745,
+                  "comparative": 101410252328
+                },
+                "liabilities": {
+                  "block": 562,
+                  "label": "\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 64507988067,
+                  "comparative": 61702965615
+                },
+                "currentLiabilities": {
+                  "block": 550,
+                  "label": "\uc720\ub3d9\ubd80\ucc44",
+                  "current": 47783042369,
+                  "comparative": 34354800840
+                },
+                "noncurrentLiabilities": {
+                  "block": 557,
+                  "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+                  "current": 16724945698,
+                  "comparative": 27348164775
+                },
+                "equity": {
+                  "block": 568,
+                  "label": "\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 81625141311,
+                  "comparative": 79358492275
+                },
+                "totalLiabilitiesAndEquity": {
+                  "block": 569,
+                  "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 146133129378,
+                  "comparative": 141061457890
+                },
+                "cash": {
+                  "block": 537,
+                  "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+                  "current": 23468476976,
+                  "comparative": 13521546822
+                },
+                "retained": {
+                  "block": 567,
+                  "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+                  "current": 65150324251,
+                  "comparative": 62883675215
+                },
+                "tangible": {
+                  "block": 544,
+                  "label": "\uc720\ud615\uc790\uc0b0",
+                  "current": 91355335572,
+                  "comparative": 96759498199
+                }
+              }
+            },
+            "income": {
+              "unitWon": 1,
+              "rows": {
+                "sales": {
+                  "block": 576,
+                  "label": "\ub9e4\ucd9c\uc561",
+                  "current": 83382621473,
+                  "comparative": 87040916368
+                },
+                "operating": {
+                  "block": 580,
+                  "label": "\uc601\uc5c5\uc774\uc775",
+                  "current": 1479881882,
+                  "comparative": 615859677
+                }
+              }
+            }
+          },
+          "statementProof": [
+            {
+              "block": 580,
+              "cells": [
+                "\uc601\uc5c5\uc774\uc775",
+                "1,313,288,747",
+                "1,479,881,882",
+                "78,527,454",
+                "615,859,677"
+              ]
+            },
+            {
+              "block": 581,
+              "cells": [
+                "\uae08\uc735\uc218\uc775",
+                "85,490,831",
+                "231,395,686",
+                "78,732,706",
+                "162,415,337"
+              ]
+            },
+            {
+              "block": 582,
+              "cells": [
+                "\uae08\uc735\uc6d0\uac00",
+                "211,111,013",
+                "686,867,289",
+                "303,407,138",
+                "865,116,020"
+              ]
+            },
+            {
+              "block": 583,
+              "cells": [
+                "\uae30\ud0c0\uc218\uc775",
+                "928,732,980",
+                "2,318,309,611",
+                "829,471,344",
+                "2,228,861,870"
+              ]
+            },
+            {
+              "block": 584,
+              "cells": [
+                "\uae30\ud0c0\ube44\uc6a9",
+                "(1,761,562)",
+                "38,568,860",
+                "3,581,344",
+                "14,361,614"
+              ]
+            },
+            {
+              "block": 585,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9\ucc28\uac10\uc804\uc21c\uc774\uc775",
+                "2,118,163,107",
+                "3,304,151,030",
+                "679,743,022",
+                "2,127,659,250"
+              ]
+            },
+            {
+              "block": 586,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9",
+                "482,205,187",
+                "636,881,164",
+                "283,817,227",
+                "446,085,035"
+              ]
+            },
+            {
+              "block": 587,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775",
+                "1,635,957,920",
+                "2,667,269,866",
+                "395,925,795",
+                "1,681,574,215"
+              ]
+            },
+            {
+              "block": 588,
+              "cells": [
+                "\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+                "",
+                "(6,892,980)",
+                "",
+                "(269,667,878)"
+              ]
+            },
+            {
+              "block": 589,
+              "cells": [
+                "\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub418\uc9c0\uc54a\ub294\ud56d\ubaa9(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "",
+                "(6,892,980)",
+                "",
+                "(269,667,878)"
+              ]
+            },
+            {
+              "block": 590,
+              "cells": [
+                "\ud655\uc815\uae09\uc5ec\uc81c\ub3c4\uc758\uc7ac\uce21\uc815\uc190\uc775(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 591,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775",
+                "1,635,957,920",
+                "2,660,376,886",
+                "395,925,795",
+                "1,411,906,337"
+              ]
+            },
+            {
+              "block": 592,
+              "cells": [
+                "\uc8fc\ub2f9\uc774\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 593,
+              "cells": [
+                "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+                "208",
+                "339",
+                "50",
+                "214"
+              ]
+            }
+          ]
+        },
+        "periods": {
+          "quarter": {
+            "operatingWon": 28362939,
+            "financeIncomeWon": 179665661,
+            "financeCostEffectWon": -169390216,
+            "netFinanceWon": 10275445,
+            "otherNetWon": 602928276,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 641566660,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 500421995,
+            "totalNetWon": 500421995,
+            "taxExpenseWon": 141144665,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2200,
+            "attributableNetWon": 500421995,
+            "attributionBasis": "standaloneNet"
+          },
+          "current": {
+            "operatingWon": 3966955784,
+            "financeIncomeWon": 409925224,
+            "financeCostEffectWon": -607739850,
+            "netFinanceWon": -197814626,
+            "otherNetWon": 1799979170,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 5569120328,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 5394473454,
+            "totalNetWon": 5394473454,
+            "taxExpenseWon": 174646874,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 314,
+            "attributableNetWon": 5394473454,
+            "attributionBasis": "standaloneNet"
+          },
+          "priorQuarter": {
+            "operatingWon": 1313288747,
+            "financeIncomeWon": 85490831,
+            "financeCostEffectWon": -211111013,
+            "netFinanceWon": -125620182,
+            "otherNetWon": 930494542,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 2118163107,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 1635957920,
+            "totalNetWon": 1635957920,
+            "taxExpenseWon": 482205187,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2277,
+            "attributableNetWon": 1635957920,
+            "attributionBasis": "standaloneNet"
+          },
+          "comparative": {
+            "operatingWon": 1479881882,
+            "financeIncomeWon": 231395686,
+            "financeCostEffectWon": -686867289,
+            "netFinanceWon": -455471603,
+            "otherNetWon": 2279740751,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 3304151030,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 2667269866,
+            "totalNetWon": 2667269866,
+            "taxExpenseWon": 636881164,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1928,
+            "attributableNetWon": 2667269866,
+            "attributionBasis": "standaloneNet"
+          }
+        },
+        "comparisonState": "directMatched",
+        "changes": {
+          "cumulative": {
+            "operatingChangeWon": 2487073902,
+            "netFinanceChangeWon": 257656977,
+            "otherChangeWon": -479761581,
+            "equityMethodChangeWon": 0,
+            "pretaxChangeWon": 2264969298,
+            "continuingNetChangeWon": 2727203588,
+            "totalNetChangeWon": 2727203588,
+            "taxEffectChangeWon": 462234290,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": 2727203588,
+            "attributionEffectChangeWon": 0
+          },
+          "quarter": {
+            "operatingChangeWon": -1284925808,
+            "netFinanceChangeWon": 135895627,
+            "otherChangeWon": -327566266,
+            "equityMethodChangeWon": 0,
+            "pretaxChangeWon": -1476596447,
+            "continuingNetChangeWon": -1135535925,
+            "totalNetChangeWon": -1135535925,
+            "taxEffectChangeWon": 341060522,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": -1135535925,
+            "attributionEffectChangeWon": 0
+          }
+        }
+      },
+      "exit": null
+    },
+    {
+      "case": "nara",
+      "code": "051490",
+      "fiveYearGrowthSuccess": false,
+      "base": {
+        "schema": 1,
+        "basis": "reportedProfitBridge",
+        "usedForValuation": false,
+        "normalizedProfitVerified": false,
+        "futureProfitVerified": false,
+        "current": {
+          "financial": {
+            "receipt": "20211115001222",
+            "scope": "CFS",
+            "periodEnd": "2021-09-30",
+            "observedOn": "2026-12-24",
+            "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211115001222",
+            "documentSha256": "e0705e8b69177bef64d81fc32b52da35a6547b70a00ce32b66250541d17bb313",
+            "balance": {
+              "unitWon": 1,
+              "rows": {
+                "assets": {
+                  "block": 601,
+                  "label": "\uc790\uc0b0\ucd1d\uacc4",
+                  "current": 222861177919,
+                  "comparative": 217893205762
+                },
+                "currentAssets": {
+                  "block": 588,
+                  "label": "\uc720\ub3d9\uc790\uc0b0",
+                  "current": 130989858518,
+                  "comparative": 122349305010
+                },
+                "noncurrentAssets": {
+                  "block": 594,
+                  "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+                  "current": 91871319401,
+                  "comparative": 95543900752
+                },
+                "liabilities": {
+                  "block": 615,
+                  "label": "\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 134093668018,
+                  "comparative": 136698862709
+                },
+                "currentLiabilities": {
+                  "block": 603,
+                  "label": "\uc720\ub3d9\ubd80\ucc44",
+                  "current": 120652452771,
+                  "comparative": 125264497717
+                },
+                "noncurrentLiabilities": {
+                  "block": 610,
+                  "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+                  "current": 13441215247,
+                  "comparative": 11434364992
+                },
+                "equity": {
+                  "block": 623,
+                  "label": "\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 88767509901,
+                  "comparative": 81194343053
+                },
+                "totalLiabilitiesAndEquity": {
+                  "block": 624,
+                  "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 222861177919,
+                  "comparative": 217893205762
+                },
+                "cash": {
+                  "block": 589,
+                  "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0(\uc8fc3,7,8)",
+                  "current": 12348584661,
+                  "comparative": 9926593868
+                },
+                "retained": {
+                  "block": 621,
+                  "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)(\uc8fc27)",
+                  "current": 64042852049,
+                  "comparative": 60192367924
+                },
+                "tangible": {
+                  "block": 597,
+                  "label": "\uc720\ud615\uc790\uc0b0(\uc8fc5,15,37)",
+                  "current": 81215687506,
+                  "comparative": 84480381957
+                }
+              }
+            },
+            "income": {
+              "unitWon": 1,
+              "rows": {
+                "sales": {
+                  "block": 631,
+                  "label": "\uc218\uc775(\ub9e4\ucd9c\uc561)(\uc8fc5)",
+                  "current": 140003247695,
+                  "comparative": 119425454922
+                },
+                "operating": {
+                  "block": 635,
+                  "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)(\uc8fc5)",
+                  "current": 3853517859,
+                  "comparative": 1612317386
+                }
+              }
+            }
+          },
+          "statementProof": [
+            {
+              "block": 635,
+              "cells": [
+                "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)(\uc8fc5)",
+                "957,827,783",
+                "3,853,517,859",
+                "(316,778,151)",
+                "1,612,317,386"
+              ]
+            },
+            {
+              "block": 636,
+              "cells": [
+                "\uae30\ud0c0\uc774\uc775(\uc8fc29)",
+                "1,219,336,898",
+                "3,418,890,950",
+                "559,917,477",
+                "3,164,883,225"
+              ]
+            },
+            {
+              "block": 637,
+              "cells": [
+                "\uae30\ud0c0\uc190\uc2e4(\uc8fc30)",
+                "239,448,185",
+                "1,307,483,754",
+                "776,617,400",
+                "2,302,236,464"
+              ]
+            },
+            {
+              "block": 638,
+              "cells": [
+                "\uae08\uc735\uc218\uc775(\uc8fc9,31)",
+                "(233,030,371)",
+                "110,445,851",
+                "1,154,768,167",
+                "1,737,766,922"
+              ]
+            },
+            {
+              "block": 639,
+              "cells": [
+                "\uae08\uc735\uc6d0\uac00(\uc8fc18,32)",
+                "662,424,321",
+                "1,338,851,498",
+                "181,896,768",
+                "1,284,034,724"
+              ]
+            },
+            {
+              "block": 640,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9\ucc28\uac10\uc804\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "1,042,261,804",
+                "4,736,519,408",
+                "439,393,325",
+                "2,928,696,345"
+              ]
+            },
+            {
+              "block": 641,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9(\uc8fc33)",
+                "(47,326,144)",
+                "521,853,667",
+                "164,043,530",
+                "644,416,732"
+              ]
+            },
+            {
+              "block": 642,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "1,089,587,948",
+                "4,214,665,741",
+                "275,349,795",
+                "2,284,279,613"
+              ]
+            },
+            {
+              "block": 643,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 644,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc5d0\uac8c\uadc0\uc18d\ub418\ub294\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "1,058,121,624",
+                "4,133,754,878",
+                "335,417,665",
+                "2,219,240,591"
+              ]
+            },
+            {
+              "block": 645,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84\uc5d0\uadc0\uc18d\ub418\ub294\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "31,466,325",
+                "80,910,864",
+                "(60,067,870)",
+                "65,039,022"
+              ]
+            },
+            {
+              "block": 646,
+              "cells": [
+                "\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+                "1,410,884,040",
+                "2,054,669,097",
+                "(321,299,858)",
+                "328,757,796"
+              ]
+            },
+            {
+              "block": 647,
+              "cells": [
+                "\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub418\uc9c0\uc54a\ub294\ud56d\ubaa9(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "383,459,118",
+                "413,343,493",
+                "(139,943,132)",
+                "269,250,522"
+              ]
+            },
+            {
+              "block": 648,
+              "cells": [
+                "\ud655\uc815\uae09\uc5ec\uc81c\ub3c4\uc758\uc7ac\uce21\uc815\uc190\uc775(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "383,459,118",
+                "413,343,493",
+                "(139,943,132)",
+                "269,250,522"
+              ]
+            },
+            {
+              "block": 649,
+              "cells": [
+                "\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub420\uc218\uc788\ub294\ud56d\ubaa9(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "1,027,424,922",
+                "1,641,325,604",
+                "(181,356,726)",
+                "59,507,274"
+              ]
+            },
+            {
+              "block": 650,
+              "cells": [
+                "\ud574\uc678\uc0ac\uc5c5\uc7a5\ud658\uc0b0\uc678\ud658\ucc28\uc774(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "1,027,424,922",
+                "1,641,325,604",
+                "(181,356,726)",
+                "59,507,274"
+              ]
+            },
+            {
+              "block": 651,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775",
+                "2,500,471,988",
+                "6,269,334,838",
+                "(45,950,063)",
+                "2,613,037,409"
+              ]
+            },
+            {
+              "block": 652,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 653,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775,\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc5d0\uac8c\uadc0\uc18d\ub418\ub294\uc9c0\ubd84",
+                "2,466,923,498",
+                "6,182,177,479",
+                "8,013,571",
+                "2,529,685,677"
+              ]
+            },
+            {
+              "block": 654,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775,\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "33,548,490",
+                "87,157,359",
+                "(53,963,634)",
+                "83,351,732"
+              ]
+            },
+            {
+              "block": 655,
+              "cells": [
+                "\uc8fc\ub2f9\uc774\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 656,
+              "cells": [
+                "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)(\uc8fc35)",
+                "77",
+                "299",
+                "24",
+                "161"
+              ]
+            }
+          ]
+        },
+        "prior": {
+          "financial": {
+            "receipt": "20201116000960",
+            "scope": "CFS",
+            "periodEnd": "2020-09-30",
+            "observedOn": "2026-12-24",
+            "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201116000960",
+            "documentSha256": "e3665d5739949931c112b66d9198caea88ac85eb9a72ff232a0b40b498dc66be",
+            "balance": {
+              "unitWon": 1,
+              "rows": {
+                "assets": {
+                  "block": 659,
+                  "label": "\uc790\uc0b0\ucd1d\uacc4",
+                  "current": 225987637871,
+                  "comparative": 217201627721
+                },
+                "currentAssets": {
+                  "block": 646,
+                  "label": "\uc720\ub3d9\uc790\uc0b0",
+                  "current": 129391511356,
+                  "comparative": 123096395759
+                },
+                "noncurrentAssets": {
+                  "block": 652,
+                  "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+                  "current": 96596126515,
+                  "comparative": 94105231962
+                },
+                "liabilities": {
+                  "block": 673,
+                  "label": "\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 143462004360,
+                  "comparative": 136460590379
+                },
+                "currentLiabilities": {
+                  "block": 661,
+                  "label": "\uc720\ub3d9\ubd80\ucc44",
+                  "current": 129490963566,
+                  "comparative": 120734329258
+                },
+                "noncurrentLiabilities": {
+                  "block": 668,
+                  "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+                  "current": 13971040794,
+                  "comparative": 15726261121
+                },
+                "equity": {
+                  "block": 681,
+                  "label": "\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 82525633511,
+                  "comparative": 80741037342
+                },
+                "totalLiabilitiesAndEquity": {
+                  "block": 682,
+                  "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 225987637871,
+                  "comparative": 217201627721
+                },
+                "cash": {
+                  "block": 647,
+                  "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+                  "current": 13120169136,
+                  "comparative": 8988807360
+                },
+                "retained": {
+                  "block": 679,
+                  "label": "\uc774\uc775\uc789\uc5ec\uae08(\uacb0\uc190\uae08)",
+                  "current": 60531050971,
+                  "comparative": 58889313808
+                },
+                "tangible": {
+                  "block": 655,
+                  "label": "\uc720\ud615\uc790\uc0b0",
+                  "current": 84340302619,
+                  "comparative": 83326762234
+                }
+              }
+            },
+            "income": {
+              "unitWon": 1,
+              "rows": {
+                "sales": {
+                  "block": 689,
+                  "label": "\uc218\uc775(\ub9e4\ucd9c\uc561)",
+                  "current": 119425454922,
+                  "comparative": 107660061298
+                },
+                "operating": {
+                  "block": 693,
+                  "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+                  "current": 1612317386,
+                  "comparative": 1372449087
+                }
+              }
+            }
+          },
+          "statementProof": [
+            {
+              "block": 693,
+              "cells": [
+                "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+                "(316,778,151)",
+                "1,612,317,386",
+                "2,175,990,008",
+                "1,372,449,087"
+              ]
+            },
+            {
+              "block": 694,
+              "cells": [
+                "\uae30\ud0c0\uc774\uc775",
+                "559,917,477",
+                "3,164,883,225",
+                "728,160,680",
+                "2,105,098,041"
+              ]
+            },
+            {
+              "block": 695,
+              "cells": [
+                "\uae30\ud0c0\uc190\uc2e4",
+                "776,617,400",
+                "2,302,236,464",
+                "280,642,887",
+                "571,940,798"
+              ]
+            },
+            {
+              "block": 696,
+              "cells": [
+                "\uae08\uc735\uc218\uc775",
+                "1,154,768,167",
+                "1,737,766,922",
+                "41,562,212",
+                "177,880,487"
+              ]
+            },
+            {
+              "block": 697,
+              "cells": [
+                "\uae08\uc735\uc6d0\uac00",
+                "181,896,768",
+                "1,284,034,724",
+                "560,984,524",
+                "1,603,547,546"
+              ]
+            },
+            {
+              "block": 698,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9\ucc28\uac10\uc804\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "439,393,325",
+                "2,928,696,345",
+                "2,104,085,489",
+                "1,479,939,271"
+              ]
+            },
+            {
+              "block": 699,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9",
+                "164,043,530",
+                "644,416,732",
+                "235,825,651",
+                "295,572,757"
+              ]
+            },
+            {
+              "block": 700,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "275,349,795",
+                "2,284,279,613",
+                "1,868,259,838",
+                "1,184,366,514"
+              ]
+            },
+            {
+              "block": 701,
+              "cells": [
+                "\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 702,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc5d0\uac8c\uadc0\uc18d\ub418\ub294\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "335,417,665",
+                "2,219,240,591",
+                "1,771,351,510",
+                "1,234,314,545"
+              ]
+            },
+            {
+              "block": 703,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84\uc5d0\uadc0\uc18d\ub418\ub294\ub2f9\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+                "(60,067,870)",
+                "65,039,022",
+                "96,908,328",
+                "(49,948,031)"
+              ]
+            },
+            {
+              "block": 704,
+              "cells": [
+                "\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+                "(321,299,858)",
+                "328,757,796",
+                "240,855,356",
+                "919,733,824"
+              ]
+            },
+            {
+              "block": 705,
+              "cells": [
+                "\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub418\uc9c0\uc54a\ub294\ud56d\ubaa9(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "(139,943,132)",
+                "269,250,522",
+                "105,583,897",
+                "316,751,693"
+              ]
+            },
+            {
+              "block": 706,
+              "cells": [
+                "\ud655\uc815\uae09\uc5ec\uc81c\ub3c4\uc758\uc7ac\uce21\uc815\uc190\uc775(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "(139,943,132)",
+                "269,250,522",
+                "105,583,897",
+                "316,751,693"
+              ]
+            },
+            {
+              "block": 707,
+              "cells": [
+                "\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub420\uc218\uc788\ub294\ud56d\ubaa9(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "(181,356,726)",
+                "59,507,274",
+                "135,271,459",
+                "602,982,131"
+              ]
+            },
+            {
+              "block": 708,
+              "cells": [
+                "\ud574\uc678\uc0ac\uc5c5\uc7a5\ud658\uc0b0\uc678\ud658\ucc28\uc774(\uc138\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775)",
+                "(181,356,726)",
+                "59,507,274",
+                "135,271,459",
+                "602,982,131"
+              ]
+            },
+            {
+              "block": 709,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775",
+                "(45,950,063)",
+                "2,613,037,409",
+                "2,109,115,194",
+                "2,104,100,338"
+              ]
+            },
+            {
+              "block": 710,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 711,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775,\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc5d0\uac8c\uadc0\uc18d\ub418\ub294\uc9c0\ubd84",
+                "8,013,571",
+                "2,529,685,677",
+                "2,012,204,441",
+                "2,154,041,096"
+              ]
+            },
+            {
+              "block": 712,
+              "cells": [
+                "\ucd1d\ud3ec\uad04\uc190\uc775,\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "(53,963,634)",
+                "83,351,732",
+                "96,910,753",
+                "(49,940,758)"
+              ]
+            },
+            {
+              "block": 713,
+              "cells": [
+                "\uc8fc\ub2f9\uc774\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 714,
+              "cells": [
+                "\uae30\ubcf8\uc8fc\ub2f9\uc774\uc775(\uc190\uc2e4)(\ub2e8\uc704:\uc6d0)",
+                "24",
+                "161",
+                "128",
+                "89"
+              ]
+            }
+          ]
+        },
+        "periods": {
+          "quarter": {
+            "operatingWon": 957827783,
+            "financeIncomeWon": -233030371,
+            "financeCostEffectWon": -662424321,
+            "netFinanceWon": -895454692,
+            "otherNetWon": 979888713,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 1042261804,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 1089587948,
+            "totalNetWon": 1089587948,
+            "taxExpenseWon": -47326144,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": -454
+          },
+          "current": {
+            "operatingWon": 3853517859,
+            "financeIncomeWon": 110445851,
+            "financeCostEffectWon": -1338851498,
+            "netFinanceWon": -1228405647,
+            "otherNetWon": 2111407196,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 4736519408,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 4214665741,
+            "totalNetWon": 4214665741,
+            "taxExpenseWon": 521853667,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1102
+          },
+          "priorQuarter": {
+            "operatingWon": -316778151,
+            "financeIncomeWon": 1154768167,
+            "financeCostEffectWon": -181896768,
+            "netFinanceWon": 972871399,
+            "otherNetWon": -216699923,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 439393325,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 275349795,
+            "totalNetWon": 275349795,
+            "taxExpenseWon": 164043530,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 3733
+          },
+          "comparative": {
+            "operatingWon": 1612317386,
+            "financeIncomeWon": 1737766922,
+            "financeCostEffectWon": -1284034724,
+            "netFinanceWon": 453732198,
+            "otherNetWon": 862646761,
+            "equityMethodNetWon": 0,
+            "pretaxWon": 2928696345,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 2284279613,
+            "totalNetWon": 2284279613,
+            "taxExpenseWon": 644416732,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2200
+          }
+        },
+        "comparisonState": "directPartial",
+        "changes": {
+          "cumulative": {
+            "operatingChangeWon": 2241200473,
+            "netFinanceChangeWon": -1682137845,
+            "otherChangeWon": 1248760435,
+            "equityMethodChangeWon": 0,
+            "pretaxChangeWon": 1807823063,
+            "continuingNetChangeWon": 1930386128,
+            "totalNetChangeWon": 1930386128,
+            "taxEffectChangeWon": 122563065,
+            "pretaxBridgeResidualWon": 0
+          },
+          "quarter": {
+            "operatingChangeWon": 1274605934,
+            "netFinanceChangeWon": -1868326091,
+            "otherChangeWon": 1196588636,
+            "equityMethodChangeWon": 0,
+            "pretaxChangeWon": 602868479,
+            "continuingNetChangeWon": 814238153,
+            "totalNetChangeWon": 814238153,
+            "taxEffectChangeWon": 211369674,
+            "pretaxBridgeResidualWon": 0
+          }
+        },
+        "directUnprintedFields": [
+          {
+            "period": "cumulative",
+            "field": "attributableNetWon",
+            "missing": "currentComparative"
+          },
+          {
+            "period": "quarter",
+            "field": "attributableNetWon",
+            "missing": "currentComparative"
+          }
+        ]
+      },
+      "exit": null
+    },
+    {
+      "case": "skhynix",
+      "code": "000660",
+      "fiveYearGrowthSuccess": true,
+      "base": {
+        "schema": 1,
+        "basis": "reportedProfitBridge",
+        "usedForValuation": false,
+        "normalizedProfitVerified": false,
+        "futureProfitVerified": false,
+        "current": {
+          "financial": {
+            "receipt": "20211115001474",
+            "scope": "CFS",
+            "periodEnd": "2021-09-30",
+            "observedOn": "2026-12-24",
+            "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211115001474",
+            "documentSha256": "3ceaa09acab582489d267c9ec0a6724beadd358f75e546ba8ee431254f7d7f2b",
+            "balance": {
+              "unitWon": 1000000,
+              "rows": {
+                "assets": {
+                  "block": 777,
+                  "label": "\uc790\uc0b0\ucd1d\uacc4",
+                  "current": 83269048,
+                  "comparative": 71173853
+                },
+                "currentAssets": {
+                  "block": 755,
+                  "label": "\uc720\ub3d9\uc790\uc0b0",
+                  "current": 24910504,
+                  "comparative": 16570953
+                },
+                "noncurrentAssets": {
+                  "block": 765,
+                  "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+                  "current": 58358544,
+                  "comparative": 54602900
+                },
+                "liabilities": {
+                  "block": 798,
+                  "label": "\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 24554602,
+                  "comparative": 19264756
+                },
+                "currentLiabilities": {
+                  "block": 779,
+                  "label": "\uc720\ub3d9\ubd80\ucc44",
+                  "current": 10545603,
+                  "comparative": 9072360
+                },
+                "noncurrentLiabilities": {
+                  "block": 789,
+                  "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+                  "current": 14008999,
+                  "comparative": 10192396
+                },
+                "equity": {
+                  "block": 807,
+                  "label": "\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 58714446,
+                  "comparative": 51909097
+                },
+                "totalLiabilitiesAndEquity": {
+                  "block": 808,
+                  "label": "\ubd80\ucc44\ubc0f\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 83269048,
+                  "comparative": 71173853
+                },
+                "cash": {
+                  "block": 756,
+                  "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+                  "current": 2761977,
+                  "comparative": 2975989
+                },
+                "retained": {
+                  "block": 805,
+                  "label": "\uc774\uc775\uc789\uc5ec\uae08",
+                  "current": 52460405,
+                  "comparative": 46995728
+                },
+                "tangible": {
+                  "block": 770,
+                  "label": "\uc720\ud615\uc790\uc0b0",
+                  "current": 44307734,
+                  "comparative": 41230562
+                }
+              }
+            },
+            "income": {
+              "unitWon": 1000000,
+              "rows": {
+                "sales": {
+                  "block": 816,
+                  "label": "\ub9e4\ucd9c\uc561",
+                  "current": 30621183,
+                  "comparative": 23934193
+                },
+                "operating": {
+                  "block": 820,
+                  "label": "\uc601\uc5c5\uc774\uc775",
+                  "current": 8190816,
+                  "comparative": 4053727
+                }
+              }
+            }
+          },
+          "statementProof": [
+            {
+              "block": 820,
+              "cells": [
+                "\uc601\uc5c5\uc774\uc775",
+                "4,171,821",
+                "8,190,816",
+                "1,301,912",
+                "4,053,727"
+              ]
+            },
+            {
+              "block": 821,
+              "cells": [
+                "\uae08\uc735\uc218\uc775",
+                "649,820",
+                "1,463,758",
+                "346,708",
+                "1,139,390"
+              ]
+            },
+            {
+              "block": 822,
+              "cells": [
+                "\uae08\uc735\ube44\uc6a9",
+                "274,108",
+                "1,080,315",
+                "294,671",
+                "1,140,902"
+              ]
+            },
+            {
+              "block": 823,
+              "cells": [
+                "\uc9c0\ubd84\ubc95\ud22c\uc790\uad00\ub828\uc190\uc775",
+                "41,493",
+                "184,431",
+                "(3,459)",
+                "12,719"
+              ]
+            },
+            {
+              "block": 824,
+              "cells": [
+                "\uae30\ud0c0\uc601\uc5c5\uc678\uc218\uc775",
+                "29,869",
+                "78,622",
+                "23,568",
+                "61,631"
+              ]
+            },
+            {
+              "block": 825,
+              "cells": [
+                "\uae30\ud0c0\uc601\uc5c5\uc678\ube44\uc6a9",
+                "20,260",
+                "86,978",
+                "16,262",
+                "125,954"
+              ]
+            },
+            {
+              "block": 826,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9\ucc28\uac10\uc804\uc21c\uc774\uc775",
+                "4,598,635",
+                "8,750,334",
+                "1,357,796",
+                "4,000,611"
+              ]
+            },
+            {
+              "block": 827,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9",
+                "1,283,383",
+                "2,454,019",
+                "273,345",
+                "1,012,057"
+              ]
+            },
+            {
+              "block": 828,
+              "cells": [
+                "\ubd84\uae30\uc21c\uc774\uc775",
+                "3,315,252",
+                "6,296,315",
+                "1,084,451",
+                "2,988,554"
+              ]
+            },
+            {
+              "block": 829,
+              "cells": [
+                "\ubc95\uc778\uc138\ucc28\uac10\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+                "520,540",
+                "910,489",
+                "17,917",
+                "245,453"
+              ]
+            },
+            {
+              "block": 830,
+              "cells": [
+                "\ud6c4\uc18d\uc801\uc73c\ub85c\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub418\uc9c0\uc54a\ub294\ud3ec\uad04\uc190\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 831,
+              "cells": [
+                "\ud655\uc815\uae09\uc5ec\uc81c\ub3c4\uc758\uc7ac\uce21\uc815\uc694\uc18c",
+                "(6,838)",
+                "(20,825)",
+                "(4,504)",
+                "(13,688)"
+              ]
+            },
+            {
+              "block": 832,
+              "cells": [
+                "\ud6c4\uc18d\uc801\uc73c\ub85c\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub418\ub294\ud3ec\uad04\uc190\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 833,
+              "cells": [
+                "\ud574\uc678\uc0ac\uc5c5\uc7a5\ud658\uc0b0\uc678\ud658\ucc28\uc774",
+                "475,308",
+                "823,918",
+                "36,078",
+                "263,338"
+              ]
+            },
+            {
+              "block": 834,
+              "cells": [
+                "\ud30c\uc0dd\uc0c1\ud488\ud3c9\uac00\uc190\uc775",
+                "513",
+                "10,264",
+                "(524)",
+                "(13,332)"
+              ]
+            },
+            {
+              "block": 835,
+              "cells": [
+                "\uad00\uacc4\uae30\uc5c5\uc758\uae30\ud0c0\ud3ec\uad04\uc190\uc775\uc5d0\ub300\ud55c\uc9c0\ubd84",
+                "51,557",
+                "97,132",
+                "(13,133)",
+                "9,135"
+              ]
+            },
+            {
+              "block": 836,
+              "cells": [
+                "\ubd84\uae30\ucd1d\ud3ec\uad04\uc774\uc775",
+                "3,835,792",
+                "7,206,804",
+                "1,102,368",
+                "3,234,007"
+              ]
+            },
+            {
+              "block": 837,
+              "cells": [
+                "\ubd84\uae30\uc21c\uc774\uc775\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 838,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc9c0\ubd84",
+                "3,310,823",
+                "6,285,784",
+                "1,083,851",
+                "2,985,688"
+              ]
+            },
+            {
+              "block": 839,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "4,429",
+                "10,531",
+                "600",
+                "2,866"
+              ]
+            },
+            {
+              "block": 840,
+              "cells": [
+                "\ubd84\uae30\ucd1d\ud3ec\uad04\uc774\uc775\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 841,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc9c0\ubd84",
+                "3,829,176",
+                "7,193,099",
+                "1,102,395",
+                "3,230,855"
+              ]
+            },
+            {
+              "block": 842,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "6,616",
+                "13,705",
+                "(27)",
+                "3,152"
+              ]
+            },
+            {
+              "block": 843,
+              "cells": [
+                "\uc8fc\ub2f9\uc190\uc775",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 844,
+              "cells": [
+                "\uae30\ubcf8\uc8fc\ub2f9\ubd84\uae30\uc21c\uc774\uc775(\ub2e8\uc704:\uc6d0)",
+                "4,815",
+                "9,163",
+                "1,585",
+                "4,365"
+              ]
+            },
+            {
+              "block": 845,
+              "cells": [
+                "\ud76c\uc11d\uc8fc\ub2f9\ubd84\uae30\uc21c\uc774\uc775(\ub2e8\uc704:\uc6d0)",
+                "4,813",
+                "9,159",
+                "1,584",
+                "4,364"
+              ]
+            }
+          ]
+        },
+        "prior": null,
+        "periods": {
+          "quarter": {
+            "operatingWon": 4171821000000,
+            "financeIncomeWon": 649820000000,
+            "financeCostEffectWon": -274108000000,
+            "netFinanceWon": 375712000000,
+            "otherNetWon": 9609000000,
+            "equityMethodNetWon": 41493000000,
+            "pretaxWon": 4598635000000,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 3315252000000,
+            "totalNetWon": 3315252000000,
+            "taxExpenseWon": 1283383000000,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2791,
+            "attributableNetWon": 3310823000000,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 4429000000
+          },
+          "current": {
+            "operatingWon": 8190816000000,
+            "financeIncomeWon": 1463758000000,
+            "financeCostEffectWon": -1080315000000,
+            "netFinanceWon": 383443000000,
+            "otherNetWon": -8356000000,
+            "equityMethodNetWon": 184431000000,
+            "pretaxWon": 8750334000000,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 6296315000000,
+            "totalNetWon": 6296315000000,
+            "taxExpenseWon": 2454019000000,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2804,
+            "attributableNetWon": 6285784000000,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 10531000000
+          },
+          "priorQuarter": {
+            "operatingWon": 1301912000000,
+            "financeIncomeWon": 346708000000,
+            "financeCostEffectWon": -294671000000,
+            "netFinanceWon": 52037000000,
+            "otherNetWon": 7306000000,
+            "equityMethodNetWon": -3459000000,
+            "pretaxWon": 1357796000000,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 1084451000000,
+            "totalNetWon": 1084451000000,
+            "taxExpenseWon": 273345000000,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2013,
+            "attributableNetWon": 1083851000000,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 600000000
+          },
+          "comparative": {
+            "operatingWon": 4053727000000,
+            "financeIncomeWon": 1139390000000,
+            "financeCostEffectWon": -1140902000000,
+            "netFinanceWon": -1512000000,
+            "otherNetWon": -64323000000,
+            "equityMethodNetWon": 12719000000,
+            "pretaxWon": 4000611000000,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 2988554000000,
+            "totalNetWon": 2988554000000,
+            "taxExpenseWon": 1012057000000,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2530,
+            "attributableNetWon": 2985688000000,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 2866000000
+          }
+        },
+        "comparisonState": "currentReportComparativeOnly",
+        "changes": {
+          "cumulative": {
+            "operatingChangeWon": 4137089000000,
+            "netFinanceChangeWon": 384955000000,
+            "otherChangeWon": 55967000000,
+            "equityMethodChangeWon": 171712000000,
+            "pretaxChangeWon": 4749723000000,
+            "continuingNetChangeWon": 3307761000000,
+            "totalNetChangeWon": 3307761000000,
+            "taxEffectChangeWon": -1441962000000,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": 3300096000000,
+            "attributionEffectChangeWon": -7665000000
+          },
+          "quarter": {
+            "operatingChangeWon": 2869909000000,
+            "netFinanceChangeWon": 323675000000,
+            "otherChangeWon": 2303000000,
+            "equityMethodChangeWon": 44952000000,
+            "pretaxChangeWon": 3240839000000,
+            "continuingNetChangeWon": 2230801000000,
+            "totalNetChangeWon": 2230801000000,
+            "taxEffectChangeWon": -1010038000000,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": 2226972000000,
+            "attributionEffectChangeWon": -3829000000
+          }
+        }
+      },
+      "exit": {
+        "schema": 1,
+        "basis": "reportedProfitBridge",
+        "usedForValuation": false,
+        "normalizedProfitVerified": false,
+        "futureProfitVerified": false,
+        "current": {
+          "financial": {
+            "receipt": "20261116001715",
+            "scope": "CFS",
+            "periodEnd": "2026-09-30",
+            "observedOn": "2026-12-24",
+            "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+            "documentSha256": "c89e5010f480b1280f4ae1e0a7c67d4b2b812ac3f4ecf3e02d74e38014be6185",
+            "balance": {
+              "unitWon": 1000000,
+              "rows": {
+                "assets": {
+                  "block": 602,
+                  "label": "\uc790\uc0b0\ucd1d\uacc4",
+                  "current": 391800038,
+                  "comparative": 176107659
+                },
+                "currentAssets": {
+                  "block": 580,
+                  "label": "\uc720\ub3d9\uc790\uc0b0",
+                  "current": 195941926,
+                  "comparative": 69458073
+                },
+                "noncurrentAssets": {
+                  "block": 590,
+                  "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+                  "current": 195858112,
+                  "comparative": 106649586
+                },
+                "liabilities": {
+                  "block": 623,
+                  "label": "\ubd80\ucc44\ucd1d\uacc4",
+                  "current": 82712457,
+                  "comparative": 55440908
+                },
+                "currentLiabilities": {
+                  "block": 604,
+                  "label": "\uc720\ub3d9\ubd80\ucc44",
+                  "current": 62903474,
+                  "comparative": 37378999
+                },
+                "noncurrentLiabilities": {
+                  "block": 614,
+                  "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+                  "current": 19808983,
+                  "comparative": 18061909
+                },
+                "equity": {
+                  "block": 632,
+                  "label": "\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 309087581,
+                  "comparative": 120666751
+                },
+                "totalLiabilitiesAndEquity": {
+                  "block": 633,
+                  "label": "\ubd80\ucc44\ubc0f\uc790\ubcf8\ucd1d\uacc4",
+                  "current": 391800038,
+                  "comparative": 176107659
+                },
+                "cash": {
+                  "block": 581,
+                  "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0(\uc8fc5,6)",
+                  "current": 38324414,
+                  "comparative": 14923766
+                },
+                "retained": {
+                  "block": 630,
+                  "label": "\uc774\uc775\uc789\uc5ec\uae08(\uc8fc20)",
+                  "current": 281506662,
+                  "comparative": 106576548
+                },
+                "tangible": {
+                  "block": 595,
+                  "label": "\uc720\ud615\uc790\uc0b0(\uc8fc11,29)",
+                  "current": 97211093,
+                  "comparative": 77502704
+                }
+              }
+            },
+            "income": {
+              "unitWon": 1000000,
+              "rows": {
+                "sales": {
+                  "block": 641,
+                  "label": "\ub9e4\ucd9c\uc561(\uc8fc4,21,28)",
+                  "current": 236510516,
+                  "comparative": 64320022
+                },
+                "operating": {
+                  "block": 645,
+                  "label": "\uc601\uc5c5\uc774\uc775",
+                  "current": 181486709,
+                  "comparative": 28036745
+                }
+              }
+            }
+          },
+          "statementProof": [
+            {
+              "block": 645,
+              "cells": [
+                "\uc601\uc5c5\uc774\uc775",
+                "83,333,818",
+                "181,486,709",
+                "11,383,390",
+                "28,036,745"
+              ]
+            },
+            {
+              "block": 646,
+              "cells": [
+                "\uae08\uc735\uc218\uc775(\uc8fc24)",
+                "(20,429,273)",
+                "62,485,891",
+                "4,490,315",
+                "7,833,235"
+              ]
+            },
+            {
+              "block": 647,
+              "cells": [
+                "\uae08\uc735\ube44\uc6a9(\uc8fc24)",
+                "12,170,116",
+                "18,834,502",
+                "1,092,286",
+                "2,965,339"
+              ]
+            },
+            {
+              "block": 648,
+              "cells": [
+                "\uc9c0\ubd84\ubc95\ud22c\uc790\uad00\ub828\uc190\uc775(\uc8fc10)",
+                "26,767",
+                "(20,133)",
+                "(23,221)",
+                "(47,018)"
+              ]
+            },
+            {
+              "block": 649,
+              "cells": [
+                "\uae30\ud0c0\uc601\uc5c5\uc678\uc218\uc775(\uc8fc25,28)",
+                "18,565",
+                "47,426",
+                "54,827",
+                "163,649"
+              ]
+            },
+            {
+              "block": 650,
+              "cells": [
+                "\uae30\ud0c0\uc601\uc5c5\uc678\ube44\uc6a9(\uc8fc25,28)",
+                "71,261",
+                "131,678",
+                "22,597",
+                "209,032"
+              ]
+            },
+            {
+              "block": 651,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9\ucc28\uac10\uc804\uc21c\uc774\uc775",
+                "50,708,500",
+                "225,033,713",
+                "14,790,428",
+                "32,812,240"
+              ]
+            },
+            {
+              "block": 652,
+              "cells": [
+                "\ubc95\uc778\uc138\ube44\uc6a9(\uc8fc26)",
+                "10,932,907",
+                "50,989,618",
+                "2,192,890",
+                "5,110,291"
+              ]
+            },
+            {
+              "block": 653,
+              "cells": [
+                "\ubd84\uae30\uc21c\uc774\uc775",
+                "39,775,593",
+                "174,044,095",
+                "12,597,538",
+                "27,701,949"
+              ]
+            },
+            {
+              "block": 654,
+              "cells": [
+                "\ubc95\uc778\uc138\ucc28\uac10\ud6c4\uae30\ud0c0\ud3ec\uad04\uc190\uc775",
+                "(5,388,461)",
+                "(3,304,998)",
+                "486,817",
+                "(559,198)"
+              ]
+            },
+            {
+              "block": 655,
+              "cells": [
+                "\ud6c4\uc18d\uc801\uc73c\ub85c\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub418\uc9c0\uc54a\ub294\ud3ec\uad04\uc190\uc775",
+                "(25,593)",
+                "(99,863)",
+                "(3,456)",
+                "(8,806)"
+              ]
+            },
+            {
+              "block": 656,
+              "cells": [
+                "\ud655\uc815\uae09\uc5ec\uc81c\ub3c4\uc758\uc7ac\uce21\uc815\uc694\uc18c(\uc8fc17)",
+                "(25,593)",
+                "(99,863)",
+                "(3,456)",
+                "(8,806)"
+              ]
+            },
+            {
+              "block": 657,
+              "cells": [
+                "\ud6c4\uc18d\uc801\uc73c\ub85c\ub2f9\uae30\uc190\uc775\uc73c\ub85c\uc7ac\ubd84\ub958\ub418\ub294\ud3ec\uad04\uc190\uc775",
+                "(5,362,868)",
+                "(3,205,135)",
+                "490,273",
+                "(550,392)"
+              ]
+            },
+            {
+              "block": 658,
+              "cells": [
+                "\ud574\uc678\uc0ac\uc5c5\uc7a5\ud658\uc0b0\uc678\ud658\ucc28\uc774",
+                "(5,234,778)",
+                "(3,151,312)",
+                "453,830",
+                "(479,788)"
+              ]
+            },
+            {
+              "block": 659,
+              "cells": [
+                "\ud30c\uc0dd\uc0c1\ud488\ud3c9\uac00\uc190\uc775(\uc8fc18)",
+                "(165)",
+                "(8,507)",
+                "654",
+                "(4,132)"
+              ]
+            },
+            {
+              "block": 660,
+              "cells": [
+                "\uad00\uacc4\uae30\uc5c5\uc758\uae30\ud0c0\ud3ec\uad04\uc190\uc775\uc5d0\ub300\ud55c\uc9c0\ubd84(\uc8fc10)",
+                "(127,925)",
+                "(45,316)",
+                "35,789",
+                "(66,472)"
+              ]
+            },
+            {
+              "block": 661,
+              "cells": [
+                "\ubd84\uae30\ucd1d\ud3ec\uad04\uc774\uc775",
+                "34,387,132",
+                "170,739,097",
+                "13,084,355",
+                "27,142,751"
+              ]
+            },
+            {
+              "block": 662,
+              "cells": [
+                "\ubd84\uae30\uc21c\uc774\uc775\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 663,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc9c0\ubd84",
+                "39,534,392",
+                "173,684,804",
+                "12,595,195",
+                "27,699,504"
+              ]
+            },
+            {
+              "block": 664,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "241,201",
+                "359,291",
+                "2,343",
+                "2,445"
+              ]
+            },
+            {
+              "block": 665,
+              "cells": [
+                "\ubd84\uae30\ucd1d\ud3ec\uad04\uc774\uc775\uc758\uadc0\uc18d",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 666,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc9c0\ubd84",
+                "34,196,323",
+                "170,415,302",
+                "13,080,382",
+                "27,137,470"
+              ]
+            },
+            {
+              "block": 667,
+              "cells": [
+                "\ube44\uc9c0\ubc30\uc9c0\ubd84",
+                "190,809",
+                "323,795",
+                "3,973",
+                "5,281"
+              ]
+            },
+            {
+              "block": 668,
+              "cells": [
+                "\uc9c0\ubc30\uae30\uc5c5\uc758\uc18c\uc720\uc8fc\uc9c0\ubd84\uc5d0\ub300\ud55c\uc8fc\ub2f9\uc774\uc775(\uc8fc27)",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "block": 669,
+              "cells": [
+                "\uae30\ubcf8\uc8fc\ub2f9\ubd84\uae30\uc21c\uc774\uc775(\ub2e8\uc704:\uc6d0)",
+                "54,773",
+                "243,776",
+                "18,242",
+                "40,135"
+              ]
+            },
+            {
+              "block": 670,
+              "cells": [
+                "\ud76c\uc11d\uc8fc\ub2f9\ubd84\uae30\uc21c\uc774\uc775(\ub2e8\uc704:\uc6d0)",
+                "54,454",
+                "242,279",
+                "17,850",
+                "38,850"
+              ]
+            }
+          ],
+          "financeProofs": [
+            {
+              "heading": {
+                "block": 1880,
+                "cells": [
+                  "24.\uae08\uc735\uc218\uc775\ubc0f\uae08\uc735\ube44\uc6a9(\uc5f0\uacb0)"
+                ]
+              },
+              "unit": {
+                "block": 1882,
+                "cells": [
+                  "\ub2f9\ubd84\uae30",
+                  "(\ub2e8\uc704:\ubc31\ub9cc\uc6d0)"
+                ]
+              },
+              "rows": [
+                {
+                  "block": 1883,
+                  "cells": [
+                    "",
+                    "\uc7a5\ubd80\uae08\uc561"
+                  ]
+                },
+                {
+                  "block": 1884,
+                  "cells": [
+                    "",
+                    "\uacf5\uc2dc\uae08\uc561"
+                  ]
+                },
+                {
+                  "block": 1885,
+                  "cells": [
+                    "",
+                    "3\uac1c\uc6d4",
+                    "\ub204\uc801"
+                  ]
+                },
+                {
+                  "block": 1886,
+                  "cells": [
+                    "\uc774\uc790\uc218\uc775",
+                    "543,711",
+                    "1,036,968"
+                  ]
+                },
+                {
+                  "block": 1887,
+                  "cells": [
+                    "\ubc30\ub2f9\uae08\uc218\uc775",
+                    "6,228",
+                    "13,985,795"
+                  ]
+                },
+                {
+                  "block": 1888,
+                  "cells": [
+                    "\uc678\ud658\ucc28\uc774",
+                    "425,557",
+                    "5,506,018"
+                  ]
+                },
+                {
+                  "block": 1889,
+                  "cells": [
+                    "\ud30c\uc0dd\uc0c1\ud488\uad00\ub828\uc774\uc775",
+                    "1,222,986",
+                    "1,223,438"
+                  ]
+                },
+                {
+                  "block": 1890,
+                  "cells": [
+                    "\uae08\uc735\uc0c1\ud488\ud3c9\uac00\uc774\uc775",
+                    "(22,917,913)",
+                    "40,261,061"
+                  ]
+                },
+                {
+                  "block": 1891,
+                  "cells": [
+                    "\uae08\uc735\uc790\uc0b0\ucc98\ubd84\uc774\uc775",
+                    "290,158",
+                    "472,483"
+                  ]
+                },
+                {
+                  "block": 1892,
+                  "cells": [
+                    "\uae30\ud0c0",
+                    "0",
+                    "128"
+                  ]
+                },
+                {
+                  "block": 1893,
+                  "cells": [
+                    "\uae08\uc735\uc218\uc775\uc18c\uacc4",
+                    "(20,429,273)",
+                    "62,485,891"
+                  ]
+                },
+                {
+                  "block": 1894,
+                  "cells": [
+                    "\uc774\uc790\ube44\uc6a9",
+                    "109,969",
+                    "431,246"
+                  ]
+                },
+                {
+                  "block": 1895,
+                  "cells": [
+                    "\uc678\ud658\ucc28\uc774",
+                    "12,058,895",
+                    "14,418,776"
+                  ]
+                },
+                {
+                  "block": 1896,
+                  "cells": [
+                    "\ud30c\uc0dd\uc0c1\ud488\uad00\ub828\uc190\uc2e4",
+                    "962",
+                    "3,979,490"
+                  ]
+                },
+                {
+                  "block": 1897,
+                  "cells": [
+                    "\uae08\uc735\uc0c1\ud488\ud3c9\uac00\uc190\uc2e4",
+                    "208",
+                    "4,908"
+                  ]
+                },
+                {
+                  "block": 1898,
+                  "cells": [
+                    "\uae30\ud0c0",
+                    "82",
+                    "82"
+                  ]
+                },
+                {
+                  "block": 1899,
+                  "cells": [
+                    "\uae08\uc735\ube44\uc6a9\uc18c\uacc4",
+                    "12,170,116",
+                    "18,834,502"
+                  ]
+                },
+                {
+                  "block": 1900,
+                  "cells": [
+                    "\uc21c\uae08\uc735\uc218\uc775(\ube44\uc6a9)",
+                    "(32,599,389)",
+                    "43,651,389"
+                  ]
+                },
+                {
+                  "block": 1901,
+                  "cells": [
+                    "\uc7a5\uae30\ud22c\uc790\uc790\uc0b0\ud658\uc728\ubcc0\ub3d9\ud6a8\uacfc",
+                    "",
+                    "(5,669,112)"
+                  ]
+                }
+              ],
+              "kind": "trailingSubtotals"
+            },
+            {
+              "heading": {
+                "block": 1880,
+                "cells": [
+                  "24.\uae08\uc735\uc218\uc775\ubc0f\uae08\uc735\ube44\uc6a9(\uc5f0\uacb0)"
+                ]
+              },
+              "unit": {
+                "block": 1902,
+                "cells": [
+                  "\uc804\ubd84\uae30",
+                  "(\ub2e8\uc704:\ubc31\ub9cc\uc6d0)"
+                ]
+              },
+              "rows": [
+                {
+                  "block": 1903,
+                  "cells": [
+                    "",
+                    "\uc7a5\ubd80\uae08\uc561"
+                  ]
+                },
+                {
+                  "block": 1904,
+                  "cells": [
+                    "",
+                    "\uacf5\uc2dc\uae08\uc561"
+                  ]
+                },
+                {
+                  "block": 1905,
+                  "cells": [
+                    "",
+                    "3\uac1c\uc6d4",
+                    "\ub204\uc801"
+                  ]
+                },
+                {
+                  "block": 1906,
+                  "cells": [
+                    "\uc774\uc790\uc218\uc775",
+                    "126,041",
+                    "323,367"
+                  ]
+                },
+                {
+                  "block": 1907,
+                  "cells": [
+                    "\ubc30\ub2f9\uae08\uc218\uc775",
+                    "4,486",
+                    "12,033"
+                  ]
+                },
+                {
+                  "block": 1908,
+                  "cells": [
+                    "\uc678\ud658\ucc28\uc774",
+                    "1,071,839",
+                    "1,974,525"
+                  ]
+                },
+                {
+                  "block": 1909,
+                  "cells": [
+                    "\ud30c\uc0dd\uc0c1\ud488\uad00\ub828\uc774\uc775",
+                    "34",
+                    "34"
+                  ]
+                },
+                {
+                  "block": 1910,
+                  "cells": [
+                    "\uae08\uc735\uc0c1\ud488\ud3c9\uac00\uc774\uc775",
+                    "3,252,835",
+                    "5,384,696"
+                  ]
+                },
+                {
+                  "block": 1911,
+                  "cells": [
+                    "\uae08\uc735\uc790\uc0b0\ucc98\ubd84\uc774\uc775",
+                    "35,080",
+                    "138,580"
+                  ]
+                },
+                {
+                  "block": 1912,
+                  "cells": [
+                    "\uae30\ud0c0",
+                    "0",
+                    "0"
+                  ]
+                },
+                {
+                  "block": 1913,
+                  "cells": [
+                    "\uae08\uc735\uc218\uc775\uc18c\uacc4",
+                    "4,490,315",
+                    "7,833,235"
+                  ]
+                },
+                {
+                  "block": 1914,
+                  "cells": [
+                    "\uc774\uc790\ube44\uc6a9",
+                    "228,759",
+                    "706,721"
+                  ]
+                },
+                {
+                  "block": 1915,
+                  "cells": [
+                    "\uc678\ud658\ucc28\uc774",
+                    "863,082",
+                    "2,257,179"
+                  ]
+                },
+                {
+                  "block": 1916,
+                  "cells": [
+                    "\ud30c\uc0dd\uc0c1\ud488\uad00\ub828\uc190\uc2e4",
+                    "397",
+                    "397"
+                  ]
+                },
+                {
+                  "block": 1917,
+                  "cells": [
+                    "\uae08\uc735\uc0c1\ud488\ud3c9\uac00\uc190\uc2e4",
+                    "197",
+                    "310"
+                  ]
+                },
+                {
+                  "block": 1918,
+                  "cells": [
+                    "\uae30\ud0c0",
+                    "(149)",
+                    "732"
+                  ]
+                },
+                {
+                  "block": 1919,
+                  "cells": [
+                    "\uae08\uc735\ube44\uc6a9\uc18c\uacc4",
+                    "1,092,286",
+                    "2,965,339"
+                  ]
+                },
+                {
+                  "block": 1920,
+                  "cells": [
+                    "\uc21c\uae08\uc735\uc218\uc775(\ube44\uc6a9)",
+                    "3,398,029",
+                    "4,867,896"
+                  ]
+                },
+                {
+                  "block": 1921,
+                  "cells": [
+                    "\uc7a5\uae30\ud22c\uc790\uc790\uc0b0\ud658\uc728\ubcc0\ub3d9\ud6a8\uacfc",
+                    "",
+                    "(39,924)"
+                  ]
+                }
+              ],
+              "kind": "trailingSubtotals"
+            }
+          ]
+        },
+        "prior": null,
+        "periods": {
+          "quarter": {
+            "operatingWon": 83333818000000,
+            "financeIncomeWon": -20429273000000,
+            "financeCostEffectWon": -12170116000000,
+            "netFinanceWon": -32599389000000,
+            "otherNetWon": -52696000000,
+            "equityMethodNetWon": 26767000000,
+            "pretaxWon": 50708500000000,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 39775593000000,
+            "totalNetWon": 39775593000000,
+            "taxExpenseWon": 10932907000000,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2156,
+            "attributableNetWon": 39534392000000,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 241201000000
+          },
+          "current": {
+            "operatingWon": 181486709000000,
+            "financeIncomeWon": 62485891000000,
+            "financeCostEffectWon": -18834502000000,
+            "netFinanceWon": 43651389000000,
+            "otherNetWon": -84252000000,
+            "equityMethodNetWon": -20133000000,
+            "pretaxWon": 225033713000000,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 174044095000000,
+            "totalNetWon": 174044095000000,
+            "taxExpenseWon": 50989618000000,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 2266,
+            "attributableNetWon": 173684804000000,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 359291000000
+          },
+          "priorQuarter": {
+            "operatingWon": 11383390000000,
+            "financeIncomeWon": 4490315000000,
+            "financeCostEffectWon": -1092286000000,
+            "netFinanceWon": 3398029000000,
+            "otherNetWon": 32230000000,
+            "equityMethodNetWon": -23221000000,
+            "pretaxWon": 14790428000000,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 12597538000000,
+            "totalNetWon": 12597538000000,
+            "taxExpenseWon": 2192890000000,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1483,
+            "attributableNetWon": 12595195000000,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 2343000000
+          },
+          "comparative": {
+            "operatingWon": 28036745000000,
+            "financeIncomeWon": 7833235000000,
+            "financeCostEffectWon": -2965339000000,
+            "netFinanceWon": 4867896000000,
+            "otherNetWon": -45383000000,
+            "equityMethodNetWon": -47018000000,
+            "pretaxWon": 32812240000000,
+            "pretaxRoundingResidualWon": 0,
+            "continuingNetWon": 27701949000000,
+            "totalNetWon": 27701949000000,
+            "taxExpenseWon": 5110291000000,
+            "afterTaxRoundingResidualWon": 0,
+            "reportedEffectiveTaxBps": 1557,
+            "attributableNetWon": 27699504000000,
+            "attributionBasis": "explicitOwnerAndMinority",
+            "minorityNetWon": 2445000000
+          }
+        },
+        "comparisonState": "currentReportComparativeOnly",
+        "changes": {
+          "cumulative": {
+            "operatingChangeWon": 153449964000000,
+            "netFinanceChangeWon": 38783493000000,
+            "otherChangeWon": -38869000000,
+            "equityMethodChangeWon": 26885000000,
+            "pretaxChangeWon": 192221473000000,
+            "continuingNetChangeWon": 146342146000000,
+            "totalNetChangeWon": 146342146000000,
+            "taxEffectChangeWon": -45879327000000,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": 145985300000000,
+            "attributionEffectChangeWon": -356846000000
+          },
+          "quarter": {
+            "operatingChangeWon": 71950428000000,
+            "netFinanceChangeWon": -35997418000000,
+            "otherChangeWon": -84926000000,
+            "equityMethodChangeWon": 49988000000,
+            "pretaxChangeWon": 35918072000000,
+            "continuingNetChangeWon": 27178055000000,
+            "totalNetChangeWon": 27178055000000,
+            "taxEffectChangeWon": -8740017000000,
+            "pretaxBridgeResidualWon": 0,
+            "attributableNetChangeWon": 26939197000000,
+            "attributionEffectChangeWon": -238858000000
+          }
+        },
+        "financeDetails": {
+          "quarter": {
+            "netGroupsWon": {
+              "interestOrFunding": 433742000000,
+              "dividends": 6228000000,
+              "foreignExchange": -11633338000000,
+              "derivatives": 1222024000000,
+              "financialAssetValuation": -22918121000000,
+              "financialAssetDisposal": 290158000000,
+              "otherReportedFinance": -82000000
+            },
+            "statementFinanceWon": -32599389000000,
+            "roundingResidualWon": 0,
+            "hedgeAttributionVerified": false
+          },
+          "current": {
+            "netGroupsWon": {
+              "interestOrFunding": 605722000000,
+              "dividends": 13985795000000,
+              "foreignExchange": -8912758000000,
+              "derivatives": -2756052000000,
+              "financialAssetValuation": 40256153000000,
+              "financialAssetDisposal": 472483000000,
+              "otherReportedFinance": 46000000
+            },
+            "statementFinanceWon": 43651389000000,
+            "roundingResidualWon": 0,
+            "hedgeAttributionVerified": false
+          },
+          "priorQuarter": {
+            "netGroupsWon": {
+              "interestOrFunding": -102718000000,
+              "dividends": 4486000000,
+              "foreignExchange": 208757000000,
+              "derivatives": -363000000,
+              "financialAssetValuation": 3252638000000,
+              "financialAssetDisposal": 35080000000,
+              "otherReportedFinance": 149000000
+            },
+            "statementFinanceWon": 3398029000000,
+            "roundingResidualWon": 0,
+            "hedgeAttributionVerified": false
+          },
+          "comparative": {
+            "netGroupsWon": {
+              "interestOrFunding": -383354000000,
+              "dividends": 12033000000,
+              "foreignExchange": -282654000000,
+              "derivatives": -363000000,
+              "financialAssetValuation": 5384386000000,
+              "financialAssetDisposal": 138580000000,
+              "otherReportedFinance": -732000000
+            },
+            "statementFinanceWon": 4867896000000,
+            "roundingResidualWon": 0,
+            "hedgeAttributionVerified": false
+          }
+        }
+      }
+    },
+    {
+      "case": "kinx",
+      "code": "093320",
+      "fiveYearGrowthSuccess": false,
+      "base": null,
+      "exit": null
+    }
+  ]
+}

@@ -20,6 +20,7 @@ import growth_segment_profit as segment_profit
 import growth_research_investment as research_investment
 import growth_acquisition_evidence as acquisition
 import growth_scope_roster as scope_roster
+import growth_profit_bridge as profit_bridge
 import growth_value_scenarios as value_scenarios
 
 
@@ -324,6 +325,31 @@ def verify_scope_roster(row,as_of=None):
         raise ValueError("Unverified consolidation roster") from None
 
 
+def verify_profit_bridge(row,as_of=None):
+    thesis=row.get("thesisReview") or {};r=thesis.get("profitBridge");state=thesis.get("profitBridgeStatus")
+    try:
+        if r is None:
+            if state not in (None,"originalEvidencePending","newerPeriodicReportPending"):raise ValueError("Invalid earnings bridge state")
+            return
+        c=r["current"]["financial"];p=r["prior"]["financial"] if r["prior"] else None
+        if state!="observed" or type(r["currentOriginalRechecked"]) is not bool or r!=profit_bridge.compare(r["current"],r["prior"])|{"currentOriginalRechecked":r["currentOriginalRechecked"]}:
+            raise ValueError("Unmatched reported profit")
+        if as_of and (c["observedOn"]>as_of or p and p["observedOn"]>as_of):raise ValueError("Future original")
+        if g:=thesis.get("reportedGrowthDrivers"):
+            if (c["receipt"],c["scope"],c["periodEnd"])!=(g["recentReceipt"],g["scope"],g["periodEnd"]) or p and p["receipt"]!=g["priorReceipt"]:
+                raise ValueError("Unmatched receipts")
+            o=g["operating"];f={"recent":{"salesWon":o["currentSalesWon"],"operatingWon":o["currentOperatingWon"]},
+                                "prior":{"salesWon":o["priorSalesWon"],"operatingWon":o["priorOperatingWon"]}}
+            if not asset_efficiency.matches_facts(c,f,"current","recent") or not asset_efficiency.matches_facts(c,f,"comparative","prior") or p and not asset_efficiency.matches_facts(p,f,"current","prior"):raise ValueError("Unmatched corporate income")
+            owner=g.get("ownerBridge") or {}
+            for period,prefix in (("current","current"),("comparative","prior")):
+                d=r["periods"][period]
+                for key,field in (("pretaxWon","PretaxWon"),("attributableNetWon","OwnerWon")):
+                    if key in d and prefix+field in owner and not profit_bridge.close(d[key],owner[prefix+field],c["income"]["unitWon"],1):raise ValueError("Unmatched owner basis")
+    except (KeyError,ValueError,TypeError,AttributeError):
+        raise ValueError("Unverified profit bridge") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -340,6 +366,7 @@ def verify_rows(section, label):
         verify_research_investment(row,section.get("asOf"))
         verify_acquisition(row,section.get("asOf"))
         verify_scope_roster(row,section.get("asOf"))
+        verify_profit_bridge(row,section.get("asOf"))
         audits = (((row.get("discovery") or {}).get("automaticReview") or {}),
                   (((row.get("filingEvidenceLedger") or {}).get("topics") or {}).get("cash") or {}))
         for audit in audits:
@@ -489,6 +516,7 @@ def verify_watch(feed, previous, warnings):
         verify_research_investment({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_acquisition({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_scope_roster({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
+        verify_profit_bridge({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
     return {"tracked": len(records), "states": watch["counts"]}
 
 
