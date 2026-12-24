@@ -27,6 +27,7 @@ import growth_assumption_reference as assumption_reference
 import growth_issuer_sector_reference as issuer_sector_reference
 import growth_review_health as review_health
 import growth_fundamental_history as fundamental_history
+import growth_accounting_review as accounting_review
 
 
 paper = importlib.import_module("run-growth-paper")
@@ -756,6 +757,19 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
                                                 roster, verified, when, datetime.now(scan.KST))
         out.update(result)
         print(json.dumps({"stage": "entryTimingHealth", **result["entryTimingHealth"]}), flush=True)
+    # Retain the source statement observations even when valuation is held.
+    # These fields are display/research only; they never enter review.evaluate.
+    for code, row in out["companies"].items():
+        packet = accounting_review.fact_packet(valuation_facts.get(code), session_date)
+        if packet:
+            row["accountingFacts"] = packet
+        audit = (note_audits | watch_audits).get(code)
+        if audit and not (row.get("discovery") or {}).get("automaticReview"):
+            row["accountingAudit"] = {"receiptBasis": {period: {k: doc[k] for k in
+                ("receipt", "source", "documentSha256", "cashMatch", "cashRows") if k in doc}
+                for period, doc in (audit.get("receiptBasis") or {}).items()},
+                "comparisonGaps": {k: v for k, v in (audit.get("comparisonGaps") or {}).items()
+                    if k in ("scope", "periodEnd", "clearanceImplied", "cashRowsNeedingReview", "priorComparisonsNeedingReview")}}
     if follow_scan:
         completed = datetime.now(scan.KST)
         if not scan_followup.before_next_open(completed, target.date()):

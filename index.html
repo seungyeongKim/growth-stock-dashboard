@@ -866,6 +866,9 @@
     .review-control label { font-weight: 700; }
     .review-control select { background: white; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
     .review-list { display: grid; }
+    .review-detail-toggle { border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; text-align: left; padding: 2px 0; }
+    .review-detail-toggle:hover, .review-detail-toggle:focus-visible { text-decoration: underline; }
+    #growthAccountingCandidates tr[hidden] { display: none; }
     .review-row { border-top: 1px solid var(--line); padding: 4px 0; }
     .review-row summary { cursor: pointer; padding: 9px 0; overflow-wrap: anywhere; }
     .review-row summary::marker { color: var(--muted); }
@@ -16063,6 +16066,10 @@ const marketGrowthScan = {
             <div class="detail-group-body">${renderMarketGrowthScan()}</div>
           </details>
           <details class="detail-group" open>
+            <summary>현재 시장 후보 20개 · 정상화 이익과 투자 후 현금</summary>
+            <div class="detail-group-body" id="growthAccountingCandidates"></div>
+          </details>
+          <details class="detail-group" open>
             <summary>20개 종목 매수 판단 비교</summary>
             <div class="detail-group-body">${renderPurchaseComparison()}</div>
           </details>
@@ -16254,6 +16261,7 @@ const marketGrowthScan = {
       const target = document.getElementById("commonDashboardBody");
       if (!target) return;
       target.innerHTML = renderCommonDashboard();
+      window.growthReview?.renderAccountingCandidates(marketGrowthScan.items || []);
       const marketRoute = document.getElementById("marketGrowthRoute");
       if (marketRoute) {
         const marketResults = document.getElementById("marketGrowthResults");

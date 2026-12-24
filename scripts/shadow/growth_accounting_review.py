@@ -1,0 +1,526 @@
+"""Receipt-bound accounting observations, never a valuation clearance or order input."""
+
+import argparse
+from datetime import date
+from hashlib import sha256
+import importlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+import growth_auto_review as auto
+import growth_cash_drivers as cash_drivers
+import growth_fundamental_history as history
+import growth_profit_bridge as profit
+
+
+ROOT = Path(__file__).resolve().parents[2]
+BOOK = ROOT / "data/growth-accounting-evidence.json"
+FEED = ROOT / "data/daily-valuation-review.json"
+SCAN = ROOT / "data/market-growth-scan.json"
+PUBLIC = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo="
+CASH = history.CASH_FIELDS
+FIELDS = ("salesWon", "operatingWon", "ownerWon", "pretaxWon", *CASH, "cashTaxPaidWon")
+RECEIPT = re.compile(r"\d{14}")
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def identity(code, scope, receipt):
+    if (re.fullmatch(r"[0-9A-Z]{6}", code or "") and scope in {"CFS", "OFS"} and
+            RECEIPT.fullmatch(receipt or "")):
+        return f"{code}:{scope}:{receipt}"
+    return None
+
+
+def valid_date(day):
+    try:
+        return date.fromisoformat(day).isoformat() == day
+    except (ValueError, TypeError):
+        return False
+
+
+def observed_receipt(receipt, day):
+    return bool(RECEIPT.fullmatch(receipt or "") and valid_date(day) and receipt[:8] < day.replace("-", ""))
+
+
+def values(row):
+    return {k: row[k] for k in FIELDS if history.signed(row.get(k)) and
+            (k not in CASH[1:] or row[k] >= 0)}
+
+
+def post(row):
+    if all(history.signed(row.get(k)) for k in CASH) and min(row[k] for k in CASH[1:]) >= 0:
+        amount = row[CASH[0]] - sum(row[k] for k in CASH[1:])
+        return amount if history.signed(amount) else None
+    return None
+
+
+def fact_packet(facts, day):
+    """Retain the reported API rows without claiming that the originals matched."""
+    if not isinstance(facts, dict) or facts.get("hasInterim") is not True or facts.get("scope") not in {"CFS", "OFS"}:
+        return None
+    end = facts.get("periodEnd")
+    if not valid_date(end) or end[5:] not in {"03-31", "06-30", "09-30"}:
+        return None
+    refs = {k: facts.get(v) for k, v in (("annual", "annualReceipt"), ("recent", "recentReceipt"), ("prior", "priorPeriodReceipt"))}
+    if (not all(observed_receipt(r, day) and PUBLIC+r in (facts.get("sources") or []) for r in refs.values()) or
+            not refs["prior"] < refs["recent"] or not refs["annual"] < refs["recent"]):
+        return None
+    periods = {k: values(facts.get(k) or {}) for k in (*refs, "directPrior")}
+    if not periods["recent"]:
+        return None
+    direct = [k for k in FIELDS if k in periods["prior"] and periods["prior"][k] == periods["directPrior"].get(k)]
+    return {"basis": "reportedDartStatementRows", "usedForValuation": False, "scope": facts["scope"],
+            "periodEnd": end, "observedOn": day, "receipts": refs, "periods": periods,
+            "directPriorMatchedFields": direct}
+
+
+def empty():
+    return {"schema": 1, "executionEnabled": False, "usedForValuation": False,
+            "records": {}, "annualCash": {}}
+
+
+def record(book, code, scope, receipt, end, day):
+    key = identity(code, scope, receipt)
+    if not key or not observed_receipt(receipt, day) or not valid_date(end) or end.replace("-", "") > receipt[:8]:
+        return None
+    row = book["records"].setdefault(key, {"code": code, "scope": scope, "recentReceipt": receipt,
+                                        "periodEnd": end, "usedForValuation": False})
+    return row if row["periodEnd"] == end else None
+
+
+def keep(row, key, value, source, *, quality=0):
+    if row is None or not value:
+        return
+    old = row.get(key, {})
+    # Prefer completeness over a later incomplete collection. Never present the
+    # observation as a fresh financial approval for the later date.
+    if (quality, source["observedOn"]) > (old.get("quality", -1), old.get("source", {}).get("observedOn", "")):
+        row[key] = {"source": source, "quality": quality, "value": value}
+
+
+def put_facts(book, code, packet, source):
+    if not packet or packet.get("basis") != "reportedDartStatementRows" or packet.get("usedForValuation") is not False:
+        return
+    try:
+        # Rebuild from the compact packet to validate scope, dates and field matches.
+        refs = packet["receipts"]
+        facts = packet["periods"] | {"hasInterim": True, "scope": packet["scope"], "periodEnd": packet["periodEnd"],
+                                    "annualReceipt": refs["annual"], "recentReceipt": refs["recent"], "priorPeriodReceipt": refs["prior"],
+                                    "sources": [PUBLIC+r for r in refs.values()]}
+        if fact_packet(facts, packet["observedOn"]) != packet:
+            return
+        row = record(book, code, packet["scope"], refs["recent"], packet["periodEnd"], packet["observedOn"])
+        keep(row, "reportedApi", packet, source | {"observedOn": packet["observedOn"]},
+             quality=sum(len(v) for v in packet["periods"].values()))
+    except (KeyError, TypeError, ValueError):
+        return
+
+
+def put_profit(book, code, bridge, source):
+    if not isinstance(bridge, dict) or bridge.get("usedForValuation") is not False:
+        return
+    b = profit.compare(bridge.get("current"), bridge.get("prior"))
+    if not b:
+        return
+    f = b["current"]["financial"]
+    row = record(book, code, f["scope"], f["receipt"], f["periodEnd"], f["observedOn"])
+    amount = {}
+    for label in ("current", "comparative"):
+        p = b["periods"][label]
+        amount[label] = {k: p[k] for k in ("operatingWon", "pretaxWon", "attributableNetWon", "totalNetWon", "taxExpenseWon", "netFinanceWon", "otherNetWon", "equityMethodNetWon") if history.signed(p.get(k))}
+        amount[label]["salesWon"] = f["income"]["rows"]["sales"][label]*f["income"]["unitWon"]
+    keep(row, "profitBridge", {"periods": amount, "comparisonState": b["comparisonState"],
+         "documentSha256": f["documentSha256"], "unitWon": f["income"]["unitWon"],
+         "priorReceipt": (b.get("prior") or {}).get("financial", {}).get("receipt"),
+         "financeDetails": b.get("financeDetails"), "changes": b.get("changes")},
+         source | {"observedOn": f["observedOn"]}, quality=2 if b["comparisonState"] == "directMatched" else 1)
+
+
+def put_cash_driver(book, code, bridge, source):
+    if not isinstance(bridge, dict) or bridge.get("usedForValuation") is not False:
+        return
+    b = cash_drivers.compare(bridge.get("current"), bridge.get("prior"))
+    if not b:
+        return
+    f = b["current"]
+    row = record(book, code, f["scope"], f["receipt"], f["periodEnd"], f["observedOn"])
+    keep(row, "cashDrivers", {k: b[k] for k in ("comparisonState", "currentAmounts", "comparativeAmounts", "changeWon", "followupChecks")} |
+         {"documentSha256": f["documentSha256"], "priorReceipt": (b.get("prior") or {}).get("receipt")},
+         source | {"observedOn": f["observedOn"]}, quality=2 if b["comparisonState"] == "directMatched" else 1)
+
+
+def put_audit(book, code, audit, source):
+    g = audit.get("comparisonGaps") or {}
+    docs = audit.get("receiptBasis") or {}
+    recent = docs.get("recent") or {}
+    day = source["observedOn"]
+    if g.get("clearanceImplied") is not False:
+        return
+    row = record(book, code, g.get("scope"), recent.get("receipt"), g.get("periodEnd"), day)
+    if row is None:
+        return
+    api_periods, refs = {}, {}
+    for period, doc in docs.items():
+        if period not in {"annual", "recent", "prior"} or not auto.document_reference(doc) or not observed_receipt(doc["receipt"], day):
+            continue
+        matched = {}
+        for k, v in (doc.get("cashRows") or {}).items():
+            if (k in FIELDS and (doc.get("cashMatch") or {}).get(k) is True and history.signed(v.get("won")) and
+                    (k not in CASH[1:] or v["won"] >= 0) and type(v.get("block")) is int and v["block"] > 0):
+                matched[k] = v
+        if matched:
+            keep(row, "matched"+period.title(), {"receipt": doc["receipt"], "documentSha256": doc["documentSha256"], "rows": matched}, source,
+                 quality=len(matched))
+        api_values = {k: v["won"] for k, v in matched.items()}
+        for gap in g.get("cashRowsNeedingReview", []):
+            k, v = gap.get("field"), gap.get("statementWon")
+            if gap.get("period") == period and gap.get("receipt") == doc["receipt"] and k in FIELDS and history.signed(v) and (k not in CASH[1:] or v >= 0):
+                api_values.setdefault(k, v)
+        api_periods[period], refs[period] = api_values, doc["receipt"]
+    if api_periods:
+        prior_gaps = g.get("priorComparisonsNeedingReview")
+        direct = isinstance(prior_gaps, list) and not any(v.get("field") in CASH for v in prior_gaps)
+        keep(row, "auditApiCash", {"periods": api_periods, "receipts": refs, "directCashMatched": direct}, source,
+             quality=sum(len(v) for v in api_periods.values()))
+    trend = auto.cash_trend(audit)
+    if trend:
+        keep(row, "cashTrend", trend, source)
+    keep(row, "cashGaps", {"cash": g.get("cashRowsNeedingReview", []), "prior": g.get("priorComparisonsNeedingReview", [])}, source)
+
+
+def put_row(book, code, r, source):
+    t = r.get("thesisReview") or {}
+    put_facts(book, code, r.get("accountingFacts"), source)
+    g = t.get("reportedGrowthDrivers") or {}
+    day = source["observedOn"]
+    if g.get("basis") == "reportedYtdOperatingBridge" and g.get("usedForValuation") is False:
+        row = record(book, code, g.get("scope"), g.get("recentReceipt"), g.get("periodEnd"), day)
+        if observed_receipt(g.get("priorReceipt"), day):
+            keep(row, "reportedGrowth", g, source, quality=len(g.get("ownerBridge") or {}))
+    q = t.get("quarterMomentum") or {}
+    if q.get("basis") == "reconciledReportedQuarterAndCumulativeApi" and q.get("usedForValuation") is False and observed_receipt(q.get("priorReceipt"), day):
+        y = q.get("yearToDate") or {}
+        if all(history.signed((y.get(p) or {}).get(k)) for p in ("current", "prior") for k in ("salesWon", "operatingWon")):
+            row = record(book, code, q.get("scope"), q.get("recentReceipt"), q.get("periodEnd"), day)
+            keep(row, "quarterCumulative", {"current": y["current"], "prior": y["prior"], "priorReceipt": q["priorReceipt"]}, source)
+    put_profit(book, code, t.get("reportedProfitBridge") or t.get("profitBridge"), source)
+    put_cash_driver(book, code, t.get("operatingCashDrivers") or t.get("reportedOperatingCashDrivers"), source)
+    audit = r.get("accountingAudit") or (r.get("discovery") or {}).get("automaticReview") or {}
+    put_audit(book, code, audit, source)
+    l = r.get("filingEvidenceLedger") or {}
+    topics = l.get("topics") or {}
+    e = (topics.get("earnings") or {}).get("interpretation") or {}
+    if e.get("basis") == "reportedInterimPretaxComponents" and e.get("usedForValuation") is False and history.SHA.fullmatch(e.get("documentSha256") or ""):
+        row = record(book, code, e.get("scope"), e.get("receipt"), e.get("periodEnd"), day)
+        keep(row, "earningsNotes", e, source)
+    # The ledger itself may lack a receipt on some older schema versions. Only
+    # bind blockers to an explicitly referenced current interim filing.
+    for key in ("earningsNotes", "reportedGrowth", "reportedApi", "audit"):
+        if key == "earningsNotes" and e.get("receipt"):
+            receipt, scope, end = e.get("receipt"), e.get("scope"), e.get("periodEnd")
+        elif key == "reportedGrowth" and g.get("recentReceipt"):
+            receipt, scope, end = g.get("recentReceipt"), g.get("scope"), g.get("periodEnd")
+        elif key == "reportedApi" and r.get("accountingFacts"):
+            p = r["accountingFacts"]
+            receipt, scope, end = p["receipts"]["recent"], p["scope"], p["periodEnd"]
+        elif key == "audit" and (audit.get("receiptBasis") or {}).get("recent"):
+            receipt = audit["receiptBasis"]["recent"].get("receipt")
+            scope, end = (audit.get("comparisonGaps") or {}).get("scope"), (audit.get("comparisonGaps") or {}).get("periodEnd")
+        else:
+            continue
+        row = record(book, code, scope, receipt, end, day)
+        keep(row, "reviewNotes", {"reasonCodes": r.get("reasonCodes", []), "nextChecks": r.get("nextChecks", []),
+              "cash": topics.get("cash", {}), "earningsNextCheck": (topics.get("earnings") or {}).get("nextCheck"),
+              "statusAtObservation": r.get("status")}, source)
+
+
+def ingest(book, feed, source):
+    if feed.get("executionEnabled") is not False or not valid_date(feed.get("asOf")):
+        raise ValueError("Not a dated review-only publication")
+    source = source | {"observedOn": feed["asOf"]}
+    for section in (feed, feed.get("scanFollowup") or {}):
+        for code, row in (section.get("companies") or {}).items():
+            put_row(book, code, row, source)
+    for code, w in ((feed.get("valuationWatch") or {}).get("records") or {}).items():
+        put_row(book, code, {"thesisReview": w.get("latestThesis") or {}}, source)
+    h = feed.get("fundamentalHistory") or {}
+    for packets in (h.get("records") or {}).values():
+        for p in packets:
+            if history.valid_packet(p) and p["mode"] == "interim":
+                row = record(book, p["code"], p["scope"], p["periods"]["recent"]["receipt"], p["periodEnd"], p["reviewSession"])
+                keep(row, "historicalAdjustment", p, source | {"observedOn": p["reviewSession"]})
+    for packets in (h.get("reportedCashRecords") or {}).values():
+        for p in packets:
+            if history.valid_cash(p):
+                key = identity(p["code"], p["scope"], p["receipt"])
+                keep(book["annualCash"], key, p, source | {"observedOn": p["reviewSession"]})
+
+
+def archived_state(book, path):
+    paper = importlib.import_module("run-growth-paper")
+    state = read(path)
+    if state != paper.seal(state["book"], state["report"]):
+        raise ValueError("Sealed valuation archive differs")
+    r = state["report"]
+    if r["realOrders"] is not False or r["inputs"]["filingAuditSha256"] != paper.shadow.fingerprint(r["filingAudit"]):
+        raise ValueError("Filing archive differs")
+    for code, f in r["filingAudit"]["issuerFacts"].items():
+        put_facts(book, code, fact_packet(f, r["asOf"]), {"observedOn": r["asOf"], "sealedStateSha256": state["sha256"],
+              "url": "https://github.com/seungyeongKim/growth-stock-dashboard/actions/runs/48533774902"})
+
+
+def seeds(book, market):
+    items = {r["recentReceipt"]: r for r in market.get("items", [])}
+    for receipt, s in profit.seeds().items():
+        if receipt in items:
+            put_profit(book, items[receipt]["code"], s, {"file": str(profit.SEED.relative_to(ROOT)).replace("\\", "/")})
+    for receipt, s in cash_drivers.seeds().items():
+        if receipt in items:
+            put_cash_driver(book, items[receipt]["code"], s, {"file": str(cash_drivers.SEED.relative_to(ROOT)).replace("\\", "/")})
+
+
+def local_research(book, market, folder):
+    """Import the existing read-only KIND research, with all recorded input hashes checked."""
+    def checked(name, day):
+        path = folder/name
+        payload = read(path)
+        deps = payload.get("sourceHashes") or {}
+        if not deps or any(Path(k).name != k or sha256((folder/k).read_bytes()).hexdigest() != v for k, v in deps.items()):
+            raise ValueError(f"Research inputs changed: {name}")
+        if payload.get("productionChanged") is not False or payload.get("realOrders", payload.get("orders", False)) is not False:
+            raise ValueError(f"Not a read-only artifact: {name}")
+        return payload, {"observedOn": day, "localArtifact": name, "artifactSha256": sha256(path.read_bytes()).hexdigest(), "inputHashes": deps}
+
+    day = "2026-12-10"
+    refresh, refresh_source = checked("growth-market-refresh-results.json", day)
+    items = {r["code"]: r for r in market.get("items", [])}
+    for name in ("growth-shortlist-decision-results.json", "growth-priority-earnings-results.json"):
+        payload, src = checked(name, day)
+        for code, card in payload["cards"].items():
+            c = items.get(code)
+            matched = refresh["items"].get(code, {})
+            snap = matched.get("publishedFinancialSnapshot") or {}
+            if not c or card.get("orderAuthorized") is not False or any(c[k] != snap.get(k) for k in ("scope", "annualReceipt", "recentReceipt")) or card.get("scope") != c["scope"]:
+                continue
+            if name.startswith("growth-shortlist"):
+                refs = card.get("statementSources") or {}
+                if matched.get("reusedArtifact") != name or matched.get("reportEvidenceStatus") != "priorReportEvidenceReusable" or refs != matched.get("reportSources"):
+                    continue
+                metrics = card.get("metrics") or {}
+            else:
+                if any(card.get(k) != c[k] for k in ("annualReceipt", "recentReceipt")):
+                    continue
+                refs = {k: (card.get("filings") or {}).get(k, {}).get("source") for k in ("annual", "quarter")}
+                f = card.get("financials") or {}
+                metrics = f.get("metrics") or f.get("operatingCashMetricsOnly") or {}
+            if not all(isinstance(refs.get(k), str) and refs[k].startswith("https://kind.krx.co.kr/external/") for k in ("annual", "quarter")):
+                continue
+            periods = {}
+            fields = {"salesWon": "salesWon", "opWon": "operatingWon", "parentOrSeparateNetWon": "ownerWon", "pretaxWon": "pretaxWon",
+                      "taxExpenseWon": "taxExpenseWon", "operatingCashWon": "cfoWon", "tangibleCashWon": "tangibleSpendWon"}
+            for p, label in (("annual", "FY25"), ("recent", "2026NineMonths"), ("priorFiled", "2025NineMonths")):
+                a = metrics.get(label) or {}
+                v = {f: a[k] for k, f in fields.items() if history.signed(a.get(k)) and (f != "tangibleSpendWon" or a[k] >= 0)}
+                if all(k in v for k in ("cfoWon", "tangibleSpendWon")):
+                    value = v["cfoWon"] - v["tangibleSpendWon"]
+                    if a.get("postTangibleCashWon") != value:
+                        raise ValueError(f"Tangible cash arithmetic differs: {code} {p}")
+                    v["postTangibleWon"] = value
+                periods[p] = v
+            if not periods["recent"]:
+                continue
+            row = record(book, code, c["scope"], c["recentReceipt"], "2026-09-30", day)
+            keep(row, "kindReview", {"periods": periods, "annualReceipt": c["annualReceipt"], "kindSources": refs,
+                 "usedForValuation": False, "directPriorVerified": False}, src | {"marketLinkageSha256": refresh_source["artifactSha256"]}, quality=len(periods["recent"]))
+            finding = card.get("businessEvidence") or {}
+            if finding.get("source") == refs["quarter"] and isinstance(finding.get("officialFinding"), str) and isinstance(finding.get("decisionChangeCondition"), str):
+                keep(row, "kindInterpretation", {k: finding[k] for k in ("source", "officialFinding", "decisionChangeCondition")}, src)
+    for name in ("growth-commercial-evidence-batch-results.json", "growth-core-cash-batch-results.json", "growth-growth-driver-review-results.json", "growth-final-three-review-results.json"):
+        payload, src = checked(name, "2026-12-09")
+        for code, case in payload["cases"].items():
+            c, refs = items.get(code), case.get("sources") or {}
+            if (not c or case.get("validatedBuy") is not False or case.get("orderAuthorized") is not False or case.get("scope") != c["scope"] or refs.get("receipt") != c["recentReceipt"] or
+                    not all(isinstance(refs.get(k), str) and refs[k].startswith("https://kind.krx.co.kr/external/") for k in ("current", "prior"))):
+                continue
+            row = record(book, code, c["scope"], c["recentReceipt"], "2026-09-30", src["observedOn"])
+            keep(row, "businessCashContext", {"review": case["review"], "sources": refs, "usedForValuation": False}, src)
+    overlay, src = checked("growth-operating-source-overlay-results.json", "2026-12-08")
+    for case in overlay["items"]:
+        c = items.get(case["code"])
+        ev = case.get("evidence") or {}
+        if (c and case.get("orderAuthorized") is False and case.get("validatedBuy") is False and case.get("scope") == c["scope"] and
+                ev.get("receipt") == c["recentReceipt"] and ev.get("scope") == c["scope"] and (ev.get("url") or "").startswith("https://kind.krx.co.kr/external/")):
+            row = record(book, c["code"], c["scope"], c["recentReceipt"], "2026-09-30", src["observedOn"])
+            keep(row, "kindOperatingContext", {"type": ev.get("type"), "details": ev.get("details"), "source": ev["url"]}, src)
+
+
+def summarize(row, annual_book, annual_hint=None):
+    """Compute only observed accounting quantities; different evidence grades stay distinct."""
+    def get(k):
+        return row.get(k, {}).get("value", {})
+
+    def source(k):
+        return row.get(k, {}).get("source", {})
+
+    api, growth, bridge, adjusted = (get(k) for k in ("reportedApi", "reportedGrowth", "profitBridge", "historicalAdjustment"))
+    recent, prior, field_sources = {}, {}, {}
+    if api:
+        recent = dict(api["periods"]["recent"])
+        field_sources.update({k: "reportedApi" for k in recent})
+        prior = {k: api["periods"]["prior"][k] for k in api["directPriorMatchedFields"]}
+    if growth:
+        for period, pref in ((recent, "current"), (prior, "prior")):
+            for key, name in (("salesWon", "SalesWon"), ("operatingWon", "OperatingWon"), ("ownerWon", "OwnerWon"), ("pretaxWon", "PretaxWon")):
+                val = (growth.get("operating", {}) | growth.get("ownerBridge", {})).get(pref+name)
+                if history.signed(val) and key not in period:
+                    period[key] = val
+                    if period is recent:
+                        field_sources[key] = "reportedGrowth"
+    if bridge:
+        # The original may be rounded to the printed unit. Do not overwrite
+        # exact API amounts or use its comparative as independently verified.
+        for dest, label in ((recent, "current"), (prior, "comparative")):
+            if label == "comparative" and bridge["comparisonState"] != "directMatched":
+                continue
+            for k, v in bridge["periods"][label].items():
+                if label == "comparative" and k == "salesWon":
+                    continue  # The profit bridge does not independently match sales.
+                target = "ownerWon" if k == "attributableNetWon" else k
+                if target not in dest:
+                    dest[target] = v
+                    if dest is recent:
+                        field_sources[target] = "profitBridge"
+    quarter = get("quarterCumulative")
+    for dest, label in ((recent, "current"), (prior, "prior")):
+        for k, v in quarter.get(label, {}).items():
+            if k in ("salesWon", "operatingWon") and history.signed(v):
+                if k not in dest:
+                    dest[k] = v
+                    if dest is recent:
+                        field_sources[k] = "quarterCumulative"
+    kind = get("kindReview")
+    kind_recent = kind.get("periods", {}).get("recent", {})
+    for k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon"):
+        if history.signed(kind_recent.get(k)) and k not in recent:
+            recent[k], field_sources[k] = kind_recent[k], "kindReview"
+    reported = {"recent": {k: v for k, v in recent.items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
+                "priorDirect": {k: v for k, v in prior.items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
+                "priorAsFiled": {k: v for k, v in kind.get("periods", {}).get("priorFiled", {}).items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
+                "recentFieldSources": {k: v for k, v in field_sources.items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
+                "sources": {k: source(k) for k in ("reportedApi", "reportedGrowth", "profitBridge", "quarterCumulative", "kindReview") if get(k)}}
+    cash = {}
+    trend = get("cashTrend")
+    for period in ("annual", "recent", "prior"):
+        key = "matched"+period.title()
+        matched = get(key)
+        api_period = api.get("periods", {}).get(period, {})
+        api_source = "reportedApi"
+        audit_values = get("auditApiCash").get("periods", {}).get(period, {})
+        if sum(k in audit_values for k in CASH) > sum(k in api_period for k in CASH):
+            api_period, api_source = audit_values, "auditApiCash"
+        # Full current and comparative original/API matches have priority;
+        # a more complete older API-only reading remains a separate observation.
+        vals = {k: v["won"] for k, v in matched.get("rows", {}).items()}
+        derived = trend.get("periods", {}).get(period, {})
+        if derived and (not matched or matched["receipt"] == derived["receipt"] and matched["documentSha256"] == derived["documentSha256"]):
+            vals.update({k: derived[k] for k in CASH})
+        a = adjusted.get("periods", {}).get(period, {})
+        if a and (not matched or matched["receipt"] == a["receipt"] and matched["documentSha256"] == a["documentSha256"]):
+            vals.update({k: a[k] for k in (*CASH, "cashTaxPaidWon", "pretaxWon")})
+        ref = matched.get("receipt") or derived.get("receipt") or a.get("receipt") or get(api_source).get("receipts", {}).get(period) or ((kind.get("annualReceipt") or annual_hint) if period == "annual" else None)
+        # Do not transfer API figures between corrected or different reports.
+        if ref != get(api_source).get("receipts", {}).get(period):
+            api_period = {}
+        annual_source = {}
+        if period == "annual" and ref:
+            entry = annual_book.get(identity(row["code"], row["scope"], ref), {})
+            annual = entry.get("value", {})
+            if annual and history.valid_cash(annual) and (not matched or matched["documentSha256"] == annual["documentSha256"]):
+                vals.update({k: annual[k] for k in CASH})
+                annual_source = entry.get("source", {})
+        amount = post(vals)
+        api_amount = post(api_period)
+        upper = None
+        if amount is None and history.signed(vals.get("cfoWon")):
+            upper = vals["cfoWon"]-sum(vals.get(k, 0) for k in CASH[1:])
+        elif amount is None and api_amount is None and history.signed(api_period.get("cfoWon")):
+            upper = api_period["cfoWon"]-sum(api_period.get(k, 0) for k in CASH[1:])
+        driver = get("cashDrivers").get("currentAmounts", {}) if period == "recent" else {}
+        kind_period = kind.get("periods", {}).get("priorFiled" if period == "prior" else period, {})
+        kind_bound = kind_period.get("postTangibleWon")
+        upper_basis = "originalAndApi" if "cfoWon" in vals else "apiOnly"
+        if amount is None and api_amount is None and history.signed(kind_bound) and (upper is None or kind_bound < upper):
+            upper, upper_basis = kind_bound, "kindTangibleOnly"
+        cash[period] = {"receipt": ref, "matchedAmounts": vals, "matchedPostInvestmentWon": amount,
+                        "apiAmounts": {k: api_period[k] for k in (*CASH, "cashTaxPaidWon", "pretaxWon") if k in api_period},
+                        "apiPostInvestmentWon": api_amount, "reportedOriginalCfoWon": driver.get("cfoWon"),
+                        "apiSource": api_source if api_period else None,
+                        "kindTangibleOnlyWon": kind_bound, "kindCfoWon": kind_period.get("cfoWon"), "kindTangibleSpendWon": kind_period.get("tangibleSpendWon"),
+                        "upperBoundWon": upper, "upperBoundBasis": upper_basis,
+                        "missingMatchedFields": [k for k in (*CASH, "cashTaxPaidWon", "pretaxWon") if k not in vals],
+                        "sources": {k: source(k) for k in (key, "cashTrend", "historicalAdjustment", "reportedApi", "auditApiCash", "cashDrivers", "kindReview") if get(k)} | ({"annualCash": annual_source} if annual_source else {})}
+    current, old = cash["recent"], cash["prior"]
+    # Comparing across original filings requires direct-prior matching of all
+    # cash components, not merely two individually printed numbers.
+    comparable = bool(trend and all(trend["periods"][p]["receipt"] == cash[p]["receipt"] and
+                      trend["periods"][p]["cashAfterInvestmentAndFinancingLeaseWon"] == cash[p]["matchedPostInvestmentWon"] for p in ("recent", "prior")) or adjusted and all(
+                      adjusted["periods"][p]["receipt"] == cash[p]["receipt"] and adjusted["periods"][p]["reportedPostInvestmentWon"] == cash[p]["matchedPostInvestmentWon"] for p in ("recent", "prior")))
+    annual_ref = cash["annual"]["receipt"]
+    ttm = None
+    if comparable and all(history.signed(cash[p]["matchedPostInvestmentWon"]) for p in ("annual", "recent", "prior")):
+        ttm = cash["annual"]["matchedPostInvestmentWon"] + current["matchedPostInvestmentWon"] - old["matchedPostInvestmentWon"]
+        if not history.signed(ttm):
+            ttm = None
+    normal = None
+    if adjusted and history.valid_packet(adjusted):
+        normal = {"reviewSession": adjusted["reviewSession"], "annualReceipt": adjusted["periods"]["annual"]["receipt"],
+                  "cashTaxStressBps": adjusted["cashTaxStressBps"], "source": source("historicalAdjustment"),
+                  "periods": {k: {f: v[f] for f in ("reportedOwnerWon", "ownerReductionWon", "adjustedOwnerWon", "reportedPostInvestmentWon", "stressedCashWon")} for k, v in adjusted["periods"].items()},
+                  "currentApproval": False}
+    api_comparable = bool((current["apiSource"] == old["apiSource"] == "reportedApi" and api and set(CASH) <= set(api["directPriorMatchedFields"]) or
+                           current["apiSource"] == old["apiSource"] == "auditApiCash" and get("auditApiCash").get("directCashMatched") is True) and
+                          all(history.signed(cash[p]["apiPostInvestmentWon"]) for p in ("recent", "prior")))
+    return {"usedForValuation": False, "reported": reported, "cash": cash, "directCashComparison": comparable,
+            "matchedCashChangeWon": current["matchedPostInvestmentWon"]-old["matchedPostInvestmentWon"] if comparable else None,
+            "apiCashChangeWon": current["apiPostInvestmentWon"]-old["apiPostInvestmentWon"] if api_comparable else None,
+            "matchedTrailingCashWon": ttm, "annualReceipt": annual_ref, "historicalAdjustment": normal}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--rebuild", action="store_true")
+    p.add_argument("--state", type=Path)
+    p.add_argument("--local-research", type=Path)
+    p.add_argument("--output", type=Path, default=BOOK)
+    args = p.parse_args()
+    book = empty() if args.rebuild or not args.output.exists() else read(args.output)
+    if book.get("usedForValuation") is not False or book.get("executionEnabled") is not False:
+        raise ValueError("Invalid accounting evidence book")
+    if args.rebuild:
+        revisions = subprocess.check_output(["git", "log", "--format=%H", "--", "data/daily-valuation-review.json"], cwd=ROOT, text=True).splitlines()
+        for revision in reversed(revisions):
+            feed = json.loads(subprocess.check_output(["git", "show", revision+":data/daily-valuation-review.json"], cwd=ROOT))
+            ingest(book, feed, {"revision": revision})
+    if args.state:
+        archived_state(book, args.state)
+    ingest(book, read(FEED), {"file": "data/daily-valuation-review.json"})
+    scan = read(SCAN)
+    seeds(book, scan)
+    if args.local_research:
+        local_research(book, scan, args.local_research)
+    annual_hints = {identity(c["code"], c["scope"], c["recentReceipt"]): c["annualReceipt"] for c in scan.get("items", [])}
+    for row in book["records"].values():
+        row["summary"] = summarize(row, book["annualCash"], annual_hints.get(identity(row["code"], row["scope"], row["recentReceipt"])))
+    tmp = args.output.with_suffix(".tmp")
+    tmp.write_text(json.dumps(book, ensure_ascii=False, sort_keys=True, indent=2)+"\n", encoding="utf-8")
+    tmp.replace(args.output)
+    print(json.dumps({"records": len(book["records"]), "annualCash": len(book["annualCash"]), "executionEnabled": False}))
+
+
+if __name__ == "__main__":
+    main()

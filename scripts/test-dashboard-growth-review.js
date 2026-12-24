@@ -9,6 +9,24 @@ const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, not
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
 
+test("receipt-bound accounting book keeps historical adjustments and partial cash distinct", () => {
+  const {accountingRecord, accountingStatus, accountingInterpretationLines}=require("./dashboard-growth-review.js");
+  const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  const p={code:"005690",scope:"OFS",recentReceipt:"20261112000058",annualReceipt:"20260318000243"};
+  const r=accountingRecord(book,p);
+  assert.ok(r);
+  assert.match(accountingStatus(r,p).normalized,/302.46억원.*과거/);
+  assert.match(accountingStatus(r,{...p,annualReceipt:"20261201000001"}).normalized,/미확정/);
+  assert.equal(accountingRecord(book,{...p,scope:"CFS"}),null);
+  assert.equal(accountingRecord(book,{...p,recentReceipt:"20261112000059"}),null);
+  const f={code:"025560",scope:"CFS",recentReceipt:"20261113000612",annualReceipt:"20260319001166"};
+  const cash=accountingRecord(book,f).summary.cash.recent;
+  assert.match(accountingStatus({summary:{reported:{},cash:{recent:{upperBoundWon:cash.kindTangibleOnlyWon,upperBoundBasis:"kindTangibleOnly"}}}},f).cash,/-191.33억원 이하.*유형자산만/);
+  const j={code:"080220",scope:"CFS",recentReceipt:"20261113000183",annualReceipt:"20260319000001"};
+  assert.ok(accountingInterpretationLines(accountingRecord(book,j)).some(v=>v.includes("매출채권")&&v.includes("재고")));
+  assert.match(accountingStatus(null,p).cash,/미확인/);
+});
+
 test("profit bridge displays volatile finance and direct partial comparisons without price approval",()=>{
   const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-profit-bridge-originals-2026-12-24.json"),"utf8"));
   const sk=profitBridgeLines(s["20261116001715"]);

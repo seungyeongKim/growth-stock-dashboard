@@ -103,6 +103,11 @@ jobs:
           if ! git diff --quiet -- data/daily-valuation-review.json "$ledger"; then
             python3 -Bu scripts/shadow/verify_growth_publication.py --previous-feed "$prior/review.json" --previous-ledger "$prior/ledger.json"
           fi
+          if python3 -Bu scripts/shadow/growth_accounting_review.py; then
+            git add -- data/growth-accounting-evidence.json
+          else
+            echo "::warning::Accounting evidence refresh failed; retained the previous verified accounting book."
+          fi
           git add -- data/daily-valuation-review.json "$ledger"
           if git diff --cached --quiet; then exit 0; fi
           if [[ "$GITHUB_EVENT_NAME" != "workflow_run" && -f research/growth-selection-latest.json ]]; then
