@@ -420,6 +420,14 @@ def assess(thesis, evidence):
         next_checks.append("재무 매출과 대조된 주력 제품·사업 부문의 동일 기간 판매량, 단가 및 반복 수요를 확인.")
     if evidence.get("recentBusinessNotices"):
         next_checks.append("최근 사업 관련 공시의 원문 금액·대상 기간·조건 확인(제목만으로 승인하지 않음).")
+    deal = thesis.get("acquisitionEvidence") or {}
+    if deal.get("organicGrowthVerified") is False and deal.get("acquiredProfitContributionVerified") is False:
+        target = (deal.get("transaction") or {}).get("target")
+        if isinstance(target,str) and target:
+            next_checks.insert(0, f"{target} 인수 후 연결 매출·손익 기여액, 내부거래 및 기존 사업 동일 범위 실적을 대조하고 실제 투자 후 현금 회수 확인.")
+    roster = thesis.get("scopeRoster") or {}
+    if roster.get("organicGrowthVerified") is False and (roster.get("newReportedNames") or roster.get("removedReportedNames") or roster.get("sameNameStakeChanges")):
+        next_checks.insert(0, "연결 대상 명칭·지분율이 전년 원문과 달라진 법인의 편입일 및 사업별 연결 손익·내부거래를 확인. 종속기업 요약 손익은 연결 기여액이 아님.")
     base = {"usedForValuation": False, "forecastVerified": False, "orderEvidenceState": order_state,
             "capacityEvidenceCount": len(capacity), "annualSalesCoverageVerified": False, "nextEvidence": next_checks}
     if req.get("basis") != "reviewedBaseToTrailingSalesConditional":

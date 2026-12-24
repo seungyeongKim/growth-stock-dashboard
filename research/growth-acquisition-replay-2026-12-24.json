@@ -1,0 +1,133 @@
+{
+  "asOf": "2026-12-24",
+  "usedForValuation": false,
+  "independentSample": false,
+  "coverage": [
+    {
+      "receipt": "20261116001715",
+      "scope": "CFS",
+      "acquisitionAllocationVerified": false,
+      "cashMatched": null,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261112000058",
+      "scope": "OFS",
+      "acquisitionAllocationVerified": false,
+      "cashMatched": null,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261113000134",
+      "scope": "CFS",
+      "acquisitionAllocationVerified": false,
+      "cashMatched": null,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261116001343",
+      "scope": "CFS",
+      "acquisitionAllocationVerified": false,
+      "cashMatched": null,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261113001605",
+      "scope": "CFS",
+      "acquisitionAllocationVerified": true,
+      "cashMatched": true,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261113000516",
+      "scope": "OFS",
+      "acquisitionAllocationVerified": false,
+      "cashMatched": null,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261113001686",
+      "scope": "CFS",
+      "acquisitionAllocationVerified": true,
+      "cashMatched": true,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261116001322",
+      "scope": "CFS",
+      "acquisitionAllocationVerified": false,
+      "cashMatched": null,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261113000882",
+      "scope": "CFS",
+      "acquisitionAllocationVerified": false,
+      "cashMatched": null,
+      "subsidiarySummaryVerified": false
+    },
+    {
+      "receipt": "20261116001659",
+      "scope": "CFS",
+      "acquisitionAllocationVerified": true,
+      "cashMatched": true,
+      "subsidiarySummaryVerified": true
+    }
+  ],
+  "historicalCases": [
+    {
+      "case": "soop",
+      "code": "067160",
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20191113000456",
+      "exitReceipt": "20241114001271",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "me2on",
+      "code": "201490",
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20191114002336",
+      "exitReceipt": "20241114002937",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "neooto",
+      "code": "212560",
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20211112001142",
+      "exitReceipt": "20261113000537",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "nara",
+      "code": "051490",
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20211115001222",
+      "exitReceipt": "20261113000859",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "skhynix",
+      "code": "000660",
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20211115001474",
+      "exitReceipt": "20261116001715",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "kinx",
+      "code": "093320",
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20191114001256",
+      "exitReceipt": "20241114001491",
+      "base": null,
+      "exit": null
+    }
+  ]
+}

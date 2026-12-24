@@ -4,10 +4,25 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("business acquisitions and roster summaries are not organic growth or price approval",()=>{
+  const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-acquisition-originals-2026-12-24.json"),"utf8"));
+  assert.ok(acquisitionEvidenceLines(s["20261113001605"]).some(x=>/순자산 -23.6억원.*영업권 149.36억원/.test(x)));
+  assert.ok(acquisitionEvidenceLines(s["20261113001605"]).some(x=>/34.24억원.*151원.*이익·투자 회수 아님/.test(x)));
+  assert.ok(acquisitionEvidenceLines(s["20261113001686"]).some(x=>/420.04억원.*50.99%/.test(x)));
+  assert.ok(acquisitionEvidenceLines(s["20261116001659"]).some(x=>/1,336.57억원.*-58.53억원.*연결 기여액/.test(x)));
+  assert.deepEqual(acquisitionEvidenceLines({...s["20261116001659"],usedForValuation:true}),[]);
+  const p=JSON.parse(fs.readFileSync(path.join(root,"research/growth-scope-roster-originals-2026-12-24.json"),"utf8"))["20261113000882"];
+  const lines=scopeRosterLines(p);
+  assert.ok(lines.some(x=>/12 → 21개.*새 명칭 9개/.test(x)));
+  assert.ok(lines.some(x=>/-8.66억원.*적자 7개.*내부거래/.test(x)));
+  assert.ok(lines.some(x=>/일본.*매출 금액 미확인/.test(x)));
+  assert.deepEqual(scopeRosterLines({...p,consolidatedContributionVerified:true}),[]);
+});
 
 test("reported research costs and development assets stay separate from normalized profit",()=>{
   const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-research-investment-originals-2026-12-24.json"),"utf8"));

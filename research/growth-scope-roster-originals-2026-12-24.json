@@ -1,0 +1,1086 @@
+{
+  "20261113000882": {
+    "schema": 1,
+    "basis": "reportedConsolidationRoster",
+    "usedForValuation": false,
+    "organicGrowthVerified": false,
+    "consolidatedContributionVerified": false,
+    "legalIdentityVerified": false,
+    "current": {
+      "rosterProof": [
+        {
+          "block": 910,
+          "cells": [
+            "\uc885\uc18d\uae30\uc5c5\uba85",
+            "\uc601\uc5c5\uc18c\uc7ac\uc9c0",
+            "\uc9c0\ubd84\uc728(%)(*)",
+            "\uc8fc\uc694\uc601\uc5c5\ud65c\ub3d9"
+          ]
+        },
+        {
+          "block": 911,
+          "cells": [
+            "\ub2f9\ubd84\uae30\ub9d0",
+            "\uc804\uae30\ub9d0"
+          ]
+        },
+        {
+          "block": 912,
+          "cells": [
+            "StyleKoreanInc.",
+            "\ubbf8\uad6d",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 913,
+          "cells": [
+            "STYLEKOREANVIETNAMCO.,LTD",
+            "\ubca0\ud2b8\ub0a8",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 914,
+          "cells": [
+            "STYLEKOREANMYSDN.BHD.",
+            "\ub9d0\ub808\uc774\uc2dc\uc544",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 915,
+          "cells": [
+            "SKOSp.zo.o.",
+            "\ud3f4\ub780\ub4dc",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 916,
+          "cells": [
+            "STYLEKOREANEUB.V.",
+            "\ub124\ub35c\ub780\ub4dc",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 917,
+          "cells": [
+            "MOIDALLC",
+            "\ub7ec\uc2dc\uc544",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 918,
+          "cells": [
+            "STYLEKOREANUKLIMITED.",
+            "\uc601\uad6d",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 919,
+          "cells": [
+            "STYLEKOREANFRSAS.",
+            "\ud504\ub791\uc2a4",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 920,
+          "cells": [
+            "STYLEKOREANSGPTE.LTD.",
+            "\uc2f1\uac00\ud3ec\ub974",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 921,
+          "cells": [
+            "STYLEKOREANMIDDLEEASTFZE",
+            "\uc544\ub78d\uc5d0\ubbf8\ub9ac\ud2b8",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 922,
+          "cells": [
+            "StylekoreanItalyS.r.l.",
+            "\uc774\ud0c8\ub9ac\uc544",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 923,
+          "cells": [
+            "StylekoreanMXS.DER.L.DEC.V.",
+            "\uba55\uc2dc\ucf54",
+            "99.99",
+            "99.99",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 924,
+          "cells": [
+            "MOIDAGermanyGmbH",
+            "\ub3c5\uc77c",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 925,
+          "cells": [
+            "STYLEKOREANHISPANIA,SOCIEDADLIMITADA",
+            "\uc2a4\ud398\uc778",
+            "100.00",
+            "-",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 926,
+          "cells": [
+            "STYLEKOREANPORTUGAL,UNIPESSOALLDA",
+            "\ud3ec\ub974\ud22c\uac08",
+            "100.00",
+            "-",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 927,
+          "cells": [
+            "SILICON2JAPANCO.,LTD(*1)",
+            "\uc77c\ubcf8",
+            "100.00",
+            "50.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 928,
+          "cells": [
+            "STYLEKOREANMIDDLEEASTTRADINGCO.LLC(*2)",
+            "\uc544\ub78d\uc5d0\ubbf8\ub9ac\ud2b8",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 929,
+          "cells": [
+            "Bloomingkoco,LLC",
+            "\ubbf8\uad6d",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 930,
+          "cells": [
+            "88SEOULRESTAURANTL.L.C.(*3)",
+            "\uc544\ub78d\uc5d0\ubbf8\ub9ac\ud2b8",
+            "100.00",
+            "-",
+            "\uc74c\uc2dd\uc810\uc5c5"
+          ]
+        },
+        {
+          "block": 931,
+          "cells": [
+            "UYUCORPORACIONS.A.DEC.V.(*4)",
+            "\uba55\uc2dc\ucf54",
+            "99.99",
+            "-",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 932,
+          "cells": [
+            "NURIRAINTERNACIONALTRADINGS.A.DEC.V.(*4)",
+            "\uba55\uc2dc\ucf54",
+            "99.99",
+            "-",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        }
+      ],
+      "scopeContext": {
+        "block": 899,
+        "cells": [
+          "1.\uc77c\ubc18\uc0ac\ud56d(\uc5f0\uacb0)"
+        ]
+      },
+      "summaryProof": {
+        "unit": {
+          "block": 957,
+          "cells": [
+            "(\ub2e8\uc704:\uc6d0)"
+          ]
+        },
+        "rows": [
+          {
+            "block": 958,
+            "cells": [
+              "\uad6c\ubd84",
+              "\ub2f9\ubd84\uae30",
+              "\uc804\ubd84\uae30"
+            ]
+          },
+          {
+            "block": 959,
+            "cells": [
+              "\ub9e4\ucd9c",
+              "\ubd84\uae30\uc21c\uc774\uc775(\uc190\uc2e4)",
+              "\ub9e4\ucd9c",
+              "\ubd84\uae30\uc21c\uc774\uc775(\uc190\uc2e4)"
+            ]
+          },
+          {
+            "block": 960,
+            "cells": [
+              "StyleKoreanInc.",
+              "218,454,338,727",
+              "15,863,200,567",
+              "133,329,699,095",
+              "1,578,037,845"
+            ]
+          },
+          {
+            "block": 961,
+            "cells": [
+              "STYLEKOREANMYSDN.BHD.",
+              "21,173,497,398",
+              "1,000,127,977",
+              "24,600,835,819",
+              "(79,297,331)"
+            ]
+          },
+          {
+            "block": 962,
+            "cells": [
+              "STYLEKOREANEUB.V.",
+              "-",
+              "(240,072,628)",
+              "11,157,597,780",
+              "29,720,396"
+            ]
+          },
+          {
+            "block": 963,
+            "cells": [
+              "SKOSp.zo.o.",
+              "341,827,206,187",
+              "5,561,580,974",
+              "165,621,430,627",
+              "5,315,631,697"
+            ]
+          },
+          {
+            "block": 964,
+            "cells": [
+              "MOIDALLC",
+              "48,386,066",
+              "(30,577,788)",
+              "48,572,555",
+              "16,299,073"
+            ]
+          },
+          {
+            "block": 965,
+            "cells": [
+              "STYLEKOREANVIETNAMCO.,LTD",
+              "8,379,356,500",
+              "(233,677,479)",
+              "9,349,960,706",
+              "(1,251,370,106)"
+            ]
+          },
+          {
+            "block": 966,
+            "cells": [
+              "STYLEKOREANUKLIMITED",
+              "80,495,307,380",
+              "16,502,990,120",
+              "22,435,658,059",
+              "5,811,240,470"
+            ]
+          },
+          {
+            "block": 967,
+            "cells": [
+              "STYLEKOREANSGPTE.LTD.",
+              "435,232,439",
+              "(115,243,117)",
+              "777,214,321",
+              "55,361,216"
+            ]
+          },
+          {
+            "block": 968,
+            "cells": [
+              "STYLEKOREANFRSAS",
+              "6,788,731,134",
+              "(1,183,023,992)",
+              "781,147,593",
+              "(615,655,800)"
+            ]
+          },
+          {
+            "block": 969,
+            "cells": [
+              "STYLEKOREANMIDDLEEASTFZE",
+              "48,446,065,233",
+              "1,087,880,146",
+              "9,709,840,788",
+              "(203,733,204)"
+            ]
+          },
+          {
+            "block": 970,
+            "cells": [
+              "StylekoreanItalyS.r.l.",
+              "1,021,189,816",
+              "(444,668,748)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 971,
+            "cells": [
+              "StylekoreanMXS.DER.L.DEC.V.",
+              "1,962,626,824",
+              "(1,667,708,960)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 972,
+            "cells": [
+              "MOIDAGermanyGmbH",
+              "1,690,180,162",
+              "(758,532,508)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 973,
+            "cells": [
+              "STYLEKOREANHISPANIA,SOCIEDADLIMITADA",
+              "-",
+              "(240,067,940)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 974,
+            "cells": [
+              "STYLEKOREANPORTUGAL,UNIPESSOALLDA",
+              "1,440,696,336",
+              "(472,651,543)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 975,
+            "cells": [
+              "SILICON2JAPANCO.,LTD",
+              "-",
+              "(48,023,281)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 976,
+            "cells": [
+              "STYLEKOREANMIDDLEEASTTRADINGCO.LLC",
+              "-",
+              "(175,347,400)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 977,
+            "cells": [
+              "Bloomingkoco,LLC",
+              "2,078,352,000",
+              "1,058,993,793",
+              "2,169,014,697",
+              "817,612,004"
+            ]
+          },
+          {
+            "block": 978,
+            "cells": [
+              "88SEOULRESTAURANTL.L.C.",
+              "555,681,592",
+              "(297,117,681)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 979,
+            "cells": [
+              "UYUCORPORACIONS.A.DEC.V.",
+              "568,094,384",
+              "67,436,478",
+              "7,708,655,660",
+              "779,029,213"
+            ]
+          },
+          {
+            "block": 980,
+            "cells": [
+              "NURIRAINTERNACIONALTRADINGS.A.DEC.V.",
+              "-",
+              "(1,160,733)",
+              "3,626,526,275",
+              "74,061,814"
+            ]
+          }
+        ]
+      },
+      "financial": {
+        "receipt": "20261113000882",
+        "scope": "CFS",
+        "periodEnd": "2026-09-30",
+        "observedOn": "2026-12-24",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000882",
+        "documentSha256": "c7d02322d9c42e899bb2a573fbd43928f79f84d9a207c0f9353f7c4d6a0f0502",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 746,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 1235117697904,
+              "comparative": 709448340772
+            },
+            "currentAssets": {
+              "block": 730,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 978366522297,
+              "comparative": 552801735021
+            },
+            "noncurrentAssets": {
+              "block": 738,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 256751175607,
+              "comparative": 156646605751
+            },
+            "liabilities": {
+              "block": 766,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 517654793371,
+              "comparative": 252018395129
+            },
+            "currentLiabilities": {
+              "block": 748,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 201004599358,
+              "comparative": 121616125599
+            },
+            "noncurrentLiabilities": {
+              "block": 758,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 316650194013,
+              "comparative": 130402269530
+            },
+            "equity": {
+              "block": 774,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 717462904533,
+              "comparative": 457429945643
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 775,
+              "label": "\ubd80\ucc44\uc640\uc790\ubcf8\ucd1d\uacc4",
+              "current": 1235117697904,
+              "comparative": 709448340772
+            },
+            "cash": {
+              "block": 731,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0(\uc8fc5,6,7)",
+              "current": 447549720559,
+              "comparative": 77322804082
+            },
+            "retained": {
+              "block": 773,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uc8fc25)",
+              "current": 475250758431,
+              "comparative": 359801368417
+            },
+            "tangible": {
+              "block": 742,
+              "label": "\uc720\ud615\uc790\uc0b0(\uc8fc11)",
+              "current": 145299064980,
+              "comparative": 108322536498
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 783,
+              "label": "\ub9e4\ucd9c\uc561(\uc8fc4,28,35)",
+              "current": 1173515955257,
+              "comparative": 810338213439
+            },
+            "operating": {
+              "block": 787,
+              "label": "\uc601\uc5c5\uc774\uc775",
+              "current": 217126977519,
+              "comparative": 162984159667
+            }
+          }
+        }
+      }
+    },
+    "prior": {
+      "rosterProof": [
+        {
+          "block": 885,
+          "cells": [
+            "\uc885\uc18d\uae30\uc5c5\uba85",
+            "\uc601\uc5c5\uc18c\uc7ac\uc9c0",
+            "\uc9c0\ubd84\uc728(%)",
+            "\uc8fc\uc694\uc601\uc5c5\ud65c\ub3d9"
+          ]
+        },
+        {
+          "block": 886,
+          "cells": [
+            "\ub2f9\ubd84\uae30\ub9d0",
+            "\uc804\uae30\ub9d0"
+          ]
+        },
+        {
+          "block": 887,
+          "cells": [
+            "StyleKoreanInc.",
+            "\ubbf8\uad6d",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 888,
+          "cells": [
+            "STYLEKOREANMYSDN.BHD.",
+            "\ub9d0\ub808\uc774\uc2dc\uc544",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 889,
+          "cells": [
+            "STYLEKOREANEUB.V.",
+            "\ub124\ub35c\ub780\ub4dc",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 890,
+          "cells": [
+            "SKOSp.zo.o.",
+            "\ud3f4\ub780\ub4dc",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 891,
+          "cells": [
+            "MOIDALLC",
+            "\ub7ec\uc2dc\uc544",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 892,
+          "cells": [
+            "STYLEKOREANVIETNAMCO.,LTD.",
+            "\ubca0\ud2b8\ub0a8",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 893,
+          "cells": [
+            "STYLEKOREANUKLIMITED.",
+            "\uc601\uad6d",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 894,
+          "cells": [
+            "STYLEKOREANSGPTE.LTD.",
+            "\uc2f1\uac00\ud3ec\ub974",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 895,
+          "cells": [
+            "STYLEKOREANFRSAS.",
+            "\ud504\ub791\uc2a4",
+            "100.00",
+            "100.00",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 896,
+          "cells": [
+            "STYLEKOREANMIDDLEEASTFZE",
+            "\ub450\ubc14\uc774",
+            "100.00",
+            "-",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 897,
+          "cells": [
+            "StylekoreanItalyS.r.l.",
+            "\uc774\ud0c8\ub9ac\uc544",
+            "100.00",
+            "-",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        },
+        {
+          "block": 898,
+          "cells": [
+            "StylekoreanMXS.DER.L.DEC.V.",
+            "\uba55\uc2dc\ucf54",
+            "100.00",
+            "-",
+            "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5"
+          ]
+        }
+      ],
+      "scopeContext": {
+        "block": 884,
+        "cells": [
+          "\ubcf4\uace0\uae30\uac04\uc885\ub8cc\uc77c\ud604\uc7ac\uc5f0\uacb0\ub300\uc0c1\uc885\uc18d\uae30\uc5c5\ud604\ud669\uc740\ub2e4\uc74c\uacfc\uac19\uc2b5\ub2c8\ub2e4."
+        ]
+      },
+      "summaryProof": {
+        "unit": {
+          "block": 916,
+          "cells": [
+            "(\ub2e8\uc704:\uc6d0)"
+          ]
+        },
+        "rows": [
+          {
+            "block": 917,
+            "cells": [
+              "\uad6c\ubd84",
+              "\ub2f9\ubd84\uae30",
+              "\uc804\ubd84\uae30"
+            ]
+          },
+          {
+            "block": 918,
+            "cells": [
+              "\ub9e4\ucd9c",
+              "\ub2f9\uae30\uc21c\uc774\uc775",
+              "\ub9e4\ucd9c",
+              "\ub2f9\uae30\uc21c\uc774\uc775"
+            ]
+          },
+          {
+            "block": 919,
+            "cells": [
+              "StyleKoreanInc.",
+              "133,329,699,095",
+              "1,578,037,845",
+              "160,036,807,197",
+              "17,491,725,204"
+            ]
+          },
+          {
+            "block": 920,
+            "cells": [
+              "STYLEKOREANMYSDN,BHD",
+              "24,600,835,819",
+              "(79,297,331)",
+              "18,967,179,867",
+              "2,783,415,801"
+            ]
+          },
+          {
+            "block": 921,
+            "cells": [
+              "STYLEKOREANEUB.V.",
+              "11,157,597,780",
+              "29,720,396",
+              "24,097,058,948",
+              "2,218,824,921"
+            ]
+          },
+          {
+            "block": 922,
+            "cells": [
+              "SKOSp.zo.o.",
+              "165,621,430,627",
+              "5,315,631,697",
+              "33,493,897,831",
+              "4,863,100,316"
+            ]
+          },
+          {
+            "block": 923,
+            "cells": [
+              "MOIDALLC",
+              "48,572,555",
+              "16,299,073",
+              "39,485,127",
+              "570,760"
+            ]
+          },
+          {
+            "block": 924,
+            "cells": [
+              "STYLEKOREANVIETNAMCO.,LTD",
+              "9,349,960,706",
+              "(1,251,370,106)",
+              "145,555,088",
+              "(516,968,139)"
+            ]
+          },
+          {
+            "block": 925,
+            "cells": [
+              "STYLEKOREANUKLIMITED.",
+              "22,435,658,059",
+              "5,811,240,470",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 926,
+            "cells": [
+              "STYLEKOREANSGPTE.LTD.",
+              "777,214,321",
+              "55,361,216",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 927,
+            "cells": [
+              "STYLEKOREANFRSAS.",
+              "781,147,593",
+              "(615,655,800)",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "block": 928,
+            "cells": [
+              "STYLEKOREANMIDDLEEASTFZE",
+              "9,709,840,788",
+              "(203,733,204)",
+              "-",
+              "-"
+            ]
+          }
+        ]
+      },
+      "financial": {
+        "receipt": "20251113000448",
+        "scope": "CFS",
+        "periodEnd": "2025-09-30",
+        "observedOn": "2026-12-24",
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000448",
+        "documentSha256": "433bc65814be75f2e7d57151c0d31d032c443ae7c6e6d42891c40ac2560305ec",
+        "balance": {
+          "unitWon": 1,
+          "rows": {
+            "assets": {
+              "block": 724,
+              "label": "\uc790\uc0b0\ucd1d\uacc4",
+              "current": 668116410713,
+              "comparative": 457759144111
+            },
+            "currentAssets": {
+              "block": 708,
+              "label": "\uc720\ub3d9\uc790\uc0b0",
+              "current": 497314165366,
+              "comparative": 297095793185
+            },
+            "noncurrentAssets": {
+              "block": 716,
+              "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+              "current": 170802245347,
+              "comparative": 160663350926
+            },
+            "liabilities": {
+              "block": 743,
+              "label": "\ubd80\ucc44\ucd1d\uacc4",
+              "current": 249592262848,
+              "comparative": 196171192588
+            },
+            "currentLiabilities": {
+              "block": 726,
+              "label": "\uc720\ub3d9\ubd80\ucc44",
+              "current": 122768715414,
+              "comparative": 189336374914
+            },
+            "noncurrentLiabilities": {
+              "block": 735,
+              "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+              "current": 126823547434,
+              "comparative": 6834817674
+            },
+            "equity": {
+              "block": 750,
+              "label": "\uc790\ubcf8\ucd1d\uacc4",
+              "current": 418524147865,
+              "comparative": 261587951523
+            },
+            "totalLiabilitiesAndEquity": {
+              "block": 751,
+              "label": "\ubd80\ucc44\uc640\uc790\ubcf8\ucd1d\uacc4",
+              "current": 668116410713,
+              "comparative": 457759144111
+            },
+            "cash": {
+              "block": 709,
+              "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0(\uc8fc5,6,7)",
+              "current": 120202550294,
+              "comparative": 86017437082
+            },
+            "retained": {
+              "block": 749,
+              "label": "\uc774\uc775\uc789\uc5ec\uae08(\uc8fc25)",
+              "current": 323986102532,
+              "comparative": 191544104253
+            },
+            "tangible": {
+              "block": 720,
+              "label": "\uc720\ud615\uc790\uc0b0(\uc8fc11)",
+              "current": 105814542940,
+              "comparative": 106508930584
+            }
+          }
+        },
+        "income": {
+          "unitWon": 1,
+          "rows": {
+            "sales": {
+              "block": 759,
+              "label": "\ub9e4\ucd9c\uc561(\uc8fc4,28,35)",
+              "current": 810338213439,
+              "comparative": 517962077636
+            },
+            "operating": {
+              "block": 763,
+              "label": "\uc601\uc5c5\uc774\uc775",
+              "current": 162984159667,
+              "comparative": 110986335140
+            }
+          }
+        }
+      }
+    },
+    "currentNames": 21,
+    "directPriorNames": 12,
+    "matchedNames": 12,
+    "newReportedNames": [
+      {
+        "reportedName": "MOIDAGermanyGmbH",
+        "location": "\ub3c5\uc77c",
+        "reportedBusiness": "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5",
+        "currentStakeBps": 10000,
+        "previousYearEndStakeBps": 10000,
+        "reportedSubsidiaryResults": {
+          "salesWon": 1690180162,
+          "netIncomeWon": -758532508,
+          "comparativeSalesWon": null,
+          "comparativeNetIncomeWon": null
+        }
+      },
+      {
+        "reportedName": "STYLEKOREANHISPANIA,SOCIEDADLIMITADA",
+        "location": "\uc2a4\ud398\uc778",
+        "reportedBusiness": "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5",
+        "currentStakeBps": 10000,
+        "previousYearEndStakeBps": null,
+        "reportedSubsidiaryResults": {
+          "salesWon": null,
+          "netIncomeWon": -240067940,
+          "comparativeSalesWon": null,
+          "comparativeNetIncomeWon": null
+        }
+      },
+      {
+        "reportedName": "STYLEKOREANPORTUGAL,UNIPESSOALLDA",
+        "location": "\ud3ec\ub974\ud22c\uac08",
+        "reportedBusiness": "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5",
+        "currentStakeBps": 10000,
+        "previousYearEndStakeBps": null,
+        "reportedSubsidiaryResults": {
+          "salesWon": 1440696336,
+          "netIncomeWon": -472651543,
+          "comparativeSalesWon": null,
+          "comparativeNetIncomeWon": null
+        }
+      },
+      {
+        "reportedName": "SILICON2JAPANCO.,LTD(*1)",
+        "location": "\uc77c\ubcf8",
+        "reportedBusiness": "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5",
+        "currentStakeBps": 10000,
+        "previousYearEndStakeBps": 5000,
+        "reportedSubsidiaryResults": {
+          "salesWon": null,
+          "netIncomeWon": -48023281,
+          "comparativeSalesWon": null,
+          "comparativeNetIncomeWon": null
+        }
+      },
+      {
+        "reportedName": "STYLEKOREANMIDDLEEASTTRADINGCO.LLC(*2)",
+        "location": "\uc544\ub78d\uc5d0\ubbf8\ub9ac\ud2b8",
+        "reportedBusiness": "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5",
+        "currentStakeBps": 10000,
+        "previousYearEndStakeBps": 10000,
+        "reportedSubsidiaryResults": {
+          "salesWon": null,
+          "netIncomeWon": -175347400,
+          "comparativeSalesWon": null,
+          "comparativeNetIncomeWon": null
+        }
+      },
+      {
+        "reportedName": "Bloomingkoco,LLC",
+        "location": "\ubbf8\uad6d",
+        "reportedBusiness": "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5",
+        "currentStakeBps": 10000,
+        "previousYearEndStakeBps": 10000,
+        "reportedSubsidiaryResults": {
+          "salesWon": 2078352000,
+          "netIncomeWon": 1058993793,
+          "comparativeSalesWon": 2169014697,
+          "comparativeNetIncomeWon": 817612004
+        }
+      },
+      {
+        "reportedName": "88SEOULRESTAURANTL.L.C.(*3)",
+        "location": "\uc544\ub78d\uc5d0\ubbf8\ub9ac\ud2b8",
+        "reportedBusiness": "\uc74c\uc2dd\uc810\uc5c5",
+        "currentStakeBps": 10000,
+        "previousYearEndStakeBps": null,
+        "reportedSubsidiaryResults": {
+          "salesWon": 555681592,
+          "netIncomeWon": -297117681,
+          "comparativeSalesWon": null,
+          "comparativeNetIncomeWon": null
+        }
+      },
+      {
+        "reportedName": "UYUCORPORACIONS.A.DEC.V.(*4)",
+        "location": "\uba55\uc2dc\ucf54",
+        "reportedBusiness": "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5",
+        "currentStakeBps": 9999,
+        "previousYearEndStakeBps": null,
+        "reportedSubsidiaryResults": {
+          "salesWon": 568094384,
+          "netIncomeWon": 67436478,
+          "comparativeSalesWon": 7708655660,
+          "comparativeNetIncomeWon": 779029213
+        }
+      },
+      {
+        "reportedName": "NURIRAINTERNACIONALTRADINGS.A.DEC.V.(*4)",
+        "location": "\uba55\uc2dc\ucf54",
+        "reportedBusiness": "\ud654\uc7a5\ud488\uc720\ud1b5\ud310\ub9e4\uc5c5",
+        "currentStakeBps": 9999,
+        "previousYearEndStakeBps": null,
+        "reportedSubsidiaryResults": {
+          "salesWon": null,
+          "netIncomeWon": -1160733,
+          "comparativeSalesWon": 3626526275,
+          "comparativeNetIncomeWon": 74061814
+        }
+      }
+    ],
+    "removedReportedNames": [],
+    "sameNameStakeChanges": [
+      {
+        "reportedName": "StylekoreanMXS.DER.L.DEC.V.",
+        "currentStakeBps": 9999,
+        "priorStakeBps": 10000
+      }
+    ],
+    "directComparativeSubsidiaryResults": {
+      "matched": 9,
+      "mismatched": 0,
+      "unconfirmed": 3
+    },
+    "newNamesWithNetIncome": 9,
+    "newNamesWithLoss": 7,
+    "newNamesReportedNetIncomeSubtotalWon": -866470815
+  }
+}

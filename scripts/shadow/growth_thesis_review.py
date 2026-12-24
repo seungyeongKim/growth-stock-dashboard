@@ -14,6 +14,8 @@ import growth_asset_efficiency as asset_efficiency
 import growth_customer_exposure as customer_exposure
 import growth_segment_profit as segment_profit
 import growth_research_investment as research_investment
+import growth_acquisition_evidence as acquisition
+import growth_scope_roster as scope_roster
 
 
 RECEIPT = re.compile(r"\d{14}")
@@ -50,7 +52,7 @@ def source_matches(record, when, receipt, engine):
                     for k in ("evidence", "counterpoint", "nextCheck", "section")))
 
 
-def build(result, facts, record, when, engine, *, raw=None, prior_business=None, prior_shareholder=None, prior_cash_drivers=None, prior_asset_efficiency=None, prior_customer_exposure=None, prior_segment_profit=None, prior_research_investment=None):
+def build(result, facts, record, when, engine, *, raw=None, prior_business=None, prior_shareholder=None, prior_cash_drivers=None, prior_asset_efficiency=None, prior_customer_exposure=None, prior_segment_profit=None, prior_research_investment=None, prior_acquisition=None, prior_scope_roster=None):
     facts = facts or {}
     receipt = facts.get("recentReceipt")
     newer_report = any(
@@ -120,6 +122,13 @@ def build(result, facts, record, when, engine, *, raw=None, prior_business=None,
         thesis["researchInvestmentStatus"] = "observed"
     elif facts.get("hasInterim") is True:
         thesis["researchInvestmentStatus"] = "newerPeriodicReportPending" if newer_report else "originalEvidencePending"
+    if not newer_report and (deal := acquisition.build(facts,raw,when,prior_acquisition)):
+        thesis["acquisitionEvidence"] = deal
+        thesis["acquisitionEvidenceStatus"] = "observed"
+    elif facts.get("hasInterim") is True and facts.get("scope") == "CFS":
+        thesis["acquisitionEvidenceStatus"] = "newerPeriodicReportPending" if newer_report else "originalEvidencePending"
+    if not newer_report and (roster := scope_roster.build(facts,raw,when,prior_scope_roster)):
+        thesis["scopeRoster"] = roster
     if not newer_report and (requirement := drivers.requirements(result, facts, when, engine)):
         thesis["businessPriceRequirement"] = requirement
     if not newer_report and isinstance(facts.get("eventFlags"), list):

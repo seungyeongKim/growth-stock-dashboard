@@ -18,6 +18,8 @@ import growth_asset_efficiency as asset_efficiency
 import growth_customer_exposure as customer_exposure
 import growth_segment_profit as segment_profit
 import growth_research_investment as research_investment
+import growth_acquisition_evidence as acquisition
+import growth_scope_roster as scope_roster
 import growth_value_scenarios as value_scenarios
 
 
@@ -279,6 +281,49 @@ def verify_research_investment(row,as_of=None):
         raise ValueError("Unverified research investment") from None
 
 
+def verify_acquisition(row,as_of=None):
+    thesis=row.get("thesisReview") or {}
+    r=thesis.get("acquisitionEvidence");state=thesis.get("acquisitionEvidenceStatus")
+    try:
+        if r is None:
+            if state not in (None,"originalEvidencePending","newerPeriodicReportPending"):
+                raise ValueError("Invalid acquisition evidence state")
+            return
+        c=r["current"]
+        if state!="observed" or type(r["currentOriginalRechecked"]) is not bool or not acquisition.valid_report({k:v for k,v in r.items() if k!="currentOriginalRechecked"}):
+            raise ValueError("Unreconciled acquisition evidence")
+        if as_of and c["observedOn"]>as_of:
+            raise ValueError("Future original")
+        if reported:=thesis.get("reportedGrowthDrivers"):
+            if (c["receipt"],c["scope"],c["periodEnd"])!=(reported["recentReceipt"],reported["scope"],reported["periodEnd"]):
+                raise ValueError("Unmatched report")
+            o=reported["operating"]
+            facts={"recent":{"salesWon":o["currentSalesWon"],"operatingWon":o["currentOperatingWon"]},
+                   "prior":{"salesWon":o["priorSalesWon"],"operatingWon":o["priorOperatingWon"]}}
+            if not asset_efficiency.matches_facts(c,facts,"current","recent") or not asset_efficiency.matches_facts(c,facts,"comparative","prior"):
+                raise ValueError("Unmatched corporate income")
+    except (KeyError,ValueError,TypeError):
+        raise ValueError("Unverified acquisition evidence") from None
+
+
+def verify_scope_roster(row,as_of=None):
+    thesis=row.get("thesisReview") or {};r=thesis.get("scopeRoster")
+    if r is None:return
+    try:
+        c,p=r["current"]["financial"],r["prior"]["financial"]
+        if type(r["bothOriginalsRechecked"]) is not bool or r!=scope_roster.compare(r["current"],r["prior"])|{"bothOriginalsRechecked":r["bothOriginalsRechecked"]}:
+            raise ValueError("Unmatched roster")
+        if as_of and max(c["observedOn"],p["observedOn"])>as_of:raise ValueError("Future original")
+        if g:=thesis.get("reportedGrowthDrivers"):
+            if (c["receipt"],c["scope"],c["periodEnd"],p["receipt"])!=(g["recentReceipt"],g["scope"],g["periodEnd"],g["priorReceipt"]):raise ValueError("Unmatched receipts")
+            o=g["operating"]
+            f={"recent":{"salesWon":o["currentSalesWon"],"operatingWon":o["currentOperatingWon"]},
+               "prior":{"salesWon":o["priorSalesWon"],"operatingWon":o["priorOperatingWon"]}}
+            if not asset_efficiency.matches_facts(c,f,"current","recent") or not asset_efficiency.matches_facts(c,f,"comparative","prior") or not asset_efficiency.matches_facts(p,f,"current","prior"):raise ValueError("Unmatched income")
+    except (KeyError,ValueError,TypeError,AttributeError):
+        raise ValueError("Unverified consolidation roster") from None
+
+
 def verify_rows(section, label):
     if section.get("executionEnabled") is not False or not isinstance(section.get("companies"), dict):
         raise ValueError(f"{label}: missing read-only company data")
@@ -293,6 +338,8 @@ def verify_rows(section, label):
         verify_customer_exposure(row,section.get("asOf"))
         verify_segment_profit(row,section.get("asOf"))
         verify_research_investment(row,section.get("asOf"))
+        verify_acquisition(row,section.get("asOf"))
+        verify_scope_roster(row,section.get("asOf"))
         audits = (((row.get("discovery") or {}).get("automaticReview") or {}),
                   (((row.get("filingEvidenceLedger") or {}).get("topics") or {}).get("cash") or {}))
         for audit in audits:
@@ -440,6 +487,8 @@ def verify_watch(feed, previous, warnings):
         verify_customer_exposure({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_segment_profit({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
         verify_research_investment({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
+        verify_acquisition({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
+        verify_scope_roster({"thesisReview":r.get("latestThesis") or {}},feed["asOf"])
     return {"tracked": len(records), "states": watch["counts"]}
 
 

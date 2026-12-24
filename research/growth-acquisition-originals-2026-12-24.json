@@ -1,0 +1,1257 @@
+{
+  "20261113001605": {
+    "schema": 1,
+    "basis": "reportedBusinessCombination",
+    "usedForValuation": false,
+    "organicGrowthVerified": false,
+    "acquiredProfitContributionVerified": false,
+    "investmentReturnVerified": false,
+    "current": {
+      "receipt": "20261113001605",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-24",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001605",
+      "documentSha256": "7d0e8ae84e9b34d93d136b03155ff7324d4c0f4998e9d0f7ed345339378541d6",
+      "income": {
+        "unitWon": 1,
+        "rows": {
+          "sales": {
+            "block": 811,
+            "label": "\ub9e4\ucd9c\uc561(\uc8fc5,31)",
+            "current": 1237588991037,
+            "comparative": 1114570609987
+          },
+          "operating": {
+            "block": 825,
+            "label": "\uc601\uc5c5\uc774\uc775(\uc8fc5)",
+            "current": 222551207301,
+            "comparative": 174527024767
+          }
+        }
+      },
+      "balance": {
+        "unitWon": 1,
+        "rows": {
+          "assets": {
+            "block": 777,
+            "label": "\uc790\uc0b0\ucd1d\uacc4",
+            "current": 2196847069899,
+            "comparative": 2137597680857
+          },
+          "currentAssets": {
+            "block": 756,
+            "label": "\uc720\ub3d9\uc790\uc0b0",
+            "current": 1053288896899,
+            "comparative": 893949426110
+          },
+          "noncurrentAssets": {
+            "block": 764,
+            "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+            "current": 1143558173000,
+            "comparative": 1243648254747
+          },
+          "liabilities": {
+            "block": 794,
+            "label": "\ubd80\ucc44\ucd1d\uacc4",
+            "current": 657626406061,
+            "comparative": 714744458123
+          },
+          "currentLiabilities": {
+            "block": 779,
+            "label": "\uc720\ub3d9\ubd80\ucc44",
+            "current": 598871683593,
+            "comparative": 605201553858
+          },
+          "noncurrentLiabilities": {
+            "block": 788,
+            "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+            "current": 58754722468,
+            "comparative": 109542904265
+          },
+          "equity": {
+            "block": 802,
+            "label": "\uc790\ubcf8\ucd1d\uacc4",
+            "current": 1539220663838,
+            "comparative": 1422853222734
+          },
+          "totalLiabilitiesAndEquity": {
+            "block": 803,
+            "label": "\ubd80\ucc44\ubc0f\uc790\ubcf8\ucd1d\uacc4",
+            "current": 2196847069899,
+            "comparative": 2137597680857
+          },
+          "cash": {
+            "block": 757,
+            "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+            "current": 194409391621,
+            "comparative": 108273819495
+          },
+          "retained": {
+            "block": 799,
+            "label": "\uc774\uc775\uc789\uc5ec\uae08",
+            "current": 927941565227,
+            "comparative": 836489101629
+          },
+          "tangible": {
+            "block": 769,
+            "label": "\uc720\ud615\uc790\uc0b0(\uc8fc11,18,31)",
+            "current": 749541371604,
+            "comparative": 760153909427
+          }
+        }
+      }
+    },
+    "transactionProof": {
+      "detail": [
+        {
+          "block": 1989,
+          "cells": [
+            "",
+            "",
+            "\ubaa8\ub4e0\uc0ac\uc5c5\uacb0\ud569\uc758\ud569\uacc4"
+          ]
+        },
+        {
+          "block": 1990,
+          "cells": [
+            "\ud53c\ucde8\ub4dd\uc790\uc5d0\ub300\ud55c\ucde8\ub4dd\uc790\uc758\uc9c0\ubc30\ub825\ud68d\ub4dd\ubc29\ubc95\uc5d0\ub300\ud55c\uae30\uc220",
+            "\uc5f0\uacb0\ud68c\uc0ac\ub2942026\ub1446\uc6d430\uc77c\uc790\ub85cHSNorthAmericaLtd.\uac00AptoseBiosciencesInc.\uc758\uc9c0\ubd8480.1%\ub97c\ucde8\ub4dd\ud568\uc5d0\ub530\ub77c\uc9c0\ubc30\ub825\uc744\ud68d\ub4dd\ud558\uc600\uc73c\uba70,\uc9c0\ubc30\ud68c\uc0ac\uac00\ubcf4\uc720\ud55cAptoseBiosciencesInc.\uc9c0\ubd8419.9%\ub294\uae30\ud0c0\ud3ec\uad04\uc190\uc775-\uacf5\uc815\uac00\uce58\uce21\uc815\uae08\uc735\uc790\uc0b0\uc5d0\uc11c\uc885\uc18d\uae30\uc5c5\ud22c\uc790\uc8fc\uc2dd\uc73c\ub85c\ub300\uccb4\ub418\uc5c8\uc2b5\ub2c8\ub2e4.\uc774\ud6c4\uc9c0\ubc30\ud68c\uc0ac\ub294\ud574\ub2f9\uc9c0\ubd8419.9%\ub97cHSNorthAmericaLtd.\uc5d0\ud604\ubb3c\ucd9c\uc790\ud558\uc600\uc73c\uba70,\uc774\uc5d0\ub530\ub77c\uc5f0\uacb0\ud68c\uc0ac\uc758AptoseBiosciencesInc.\uc5d0\ub300\ud55c\uc9c0\ubd84\uc728\uc740100%\uc785\ub2c8\ub2e4."
+          ]
+        },
+        {
+          "block": 1991,
+          "cells": [
+            "\ud53c\ucde8\ub4dd\uc790\uc5d0\ub300\ud55c\uba85\uce6d",
+            "AptoseBiosciencesInc."
+          ]
+        },
+        {
+          "block": 1992,
+          "cells": [
+            "\ucde8\ub4dd\uc77c",
+            "2026-06-30"
+          ]
+        },
+        {
+          "block": 1993,
+          "cells": [
+            "\ucde8\ub4dd\ud55c\uc758\uacb0\uad8c\uc774\uc788\ub294\uc9c0\ubd84\uc728",
+            "0.801"
+          ]
+        },
+        {
+          "block": 1994,
+          "cells": [
+            "\ucd1d\uc774\uc804\ub300\uac00,\ucde8\ub4dd\uc77c\uc758\uacf5\uc815\uac00\uce58",
+            "12,575,688"
+          ]
+        },
+        {
+          "block": 1995,
+          "cells": [
+            "\ucd1d\uc774\uc804\ub300\uac00,\ucde8\ub4dd\uc77c\uc758\uacf5\uc815\uac00\uce58",
+            "\ucde8\ub4dd\uc790\uc758\uc9c0\ubd84",
+            "1,330,286"
+          ]
+        },
+        {
+          "block": 1996,
+          "cells": [
+            "\uc774\uc804\ub41c\ud604\uae08",
+            "5,551,010"
+          ]
+        },
+        {
+          "block": 1997,
+          "cells": [
+            "\uae30\uc874\uac70\ub798\uc758\uc815\uc0b0",
+            "5,694,392"
+          ]
+        },
+        {
+          "block": 1998,
+          "cells": [
+            "\ucde8\ub4dd\ud55c\uc2dd\ubcc4\uac00\ub2a5\uc790\uc0b0(\uc778\uc218\ud55c\ubd80\ucc44)",
+            "(2,360,156)"
+          ]
+        },
+        {
+          "block": 1999,
+          "cells": [
+            "\ucde8\ub4dd\ud55c\uc2dd\ubcc4\uac00\ub2a5\uc790\uc0b0(\uc778\uc218\ud55c\ubd80\ucc44)",
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+            "8,974,523"
+          ]
+        },
+        {
+          "block": 2000,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\uae08\uc735\uc790\uc0b0",
+            "61,987"
+          ]
+        },
+        {
+          "block": 2001,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\uc790\uc0b0",
+            "8,536,172"
+          ]
+        },
+        {
+          "block": 2002,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9e4\uc785\ucc44\ubb34\ubc0f\uae30\ud0c0\ucc44\ubb34",
+            "19,932,838"
+          ]
+        },
+        {
+          "block": 2003,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\uc5d0\uc778\uc2dd\ud55c\uc601\uc5c5\uad8c",
+            "14,935,844"
+          ]
+        },
+        {
+          "block": 2004,
+          "cells": [
+            "\uc790\uc0b0\uc758\ucde8\ub4dd\uacfc\ubd80\ucc44\uc758\uc778\uc218\uc640\ub294\ubcc4\ub3c4\ub85c\uc778\uc2dd\ub41c\uac70\ub798\uc5d0\uc11c\uae30\uc874\uad00\uacc4\uc758\uc815\uc0b0\uae08\uc561\uc744\uacb0\uc815\ud558\ub294\ub370\uc0ac\uc6a9\ub41c\ubc29\ubc95",
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc5f0\uacb0\ud68c\uc0ac\uc640\ud53c\ucde8\ub4dd\ud68c\uc0ac\uac04\uc5d0\uc874\uc7ac\ud558\ub358\ub300\uc5ec\uae08\ubc0f\ucc28\uc785\uae08\uc740\uc0ac\uc5c5\uacb0\ud569\uc73c\ub85c\uc778\ud558\uc5ec\uc2e4\uc9c8\uc801\uc73c\ub85c\uc815\uc0b0\ub41c\uac83\uc73c\ub85c\ud310\ub2e8\ud558\uc5ec\uc2dd\ubcc4\uac00\ub2a5\uc21c\uc790\uc0b0\uc758\uacf5\uc815\uac00\uce58\uce21\uc815\uc5d0\uc11c\uc81c\uc678\ud558\uc600\uc73c\uba70,\uad00\ub828\ud6a8\uacfc\ub294\uc190\uc2e4\ucda9\ub2f9\uae08\ucc28\uac10\ud6c4\uc21c\uc561\uae30\uc900\uc73c\ub85c\uae30\uc874\uac70\ub798\uc758\uc815\uc0b0\uc5d0\ubc18\uc601\ud558\uc600\uc2b5\ub2c8\ub2e4."
+          ]
+        },
+        {
+          "block": 2005,
+          "cells": [
+            "\ucd5c\ucd08\uc758\ud68c\uacc4\ucc98\ub9ac\uac00\uc644\ub8cc\ub418\uc9c0\ubabb\ud55c\uc790\uc0b0,\ubd80\ucc44,\uc9c0\ubd84\ub610\ub294\ub300\uac00\ud56d\ubaa9\uc5d0\ub300\ud55c\uae30\uc220",
+            "\uc601\uc5c5\uad8c\uc744\ud3ec\ud568\ud55c\uc2dd\ubcc4\uac00\ub2a5\uc21c\uc790\uc0b0\uc758\uacf5\uc815\uac00\uce58\ub294\ub3c5\ub9bd\uc801\uc778\uac00\uce58\ud3c9\uac00\uac00\uc644\ub8cc\ub418\uc9c0\uc54a\uc544\uc7a0\uc815\uc801\uc73c\ub85c\uacb0\uc815\ub418\uc5c8\uc2b5\ub2c8\ub2e4.\ub9cc\uc77c\ucde8\ub4dd\uc77c\ub85c\ubd80\ud1301\ub144\uc774\ub0b4\uc5d0\ucde8\ub4dd\uc77c\uc5d0\uc874\uc7ac\ud558\ub358\uc0ac\uc2e4\uacfc\uc0c1\ud669\uc5d0\ub300\ud574\ud68d\ub4dd\ub41c\uc0c8\ub85c\uc6b4\uc815\ubcf4\ub85c\ucde8\ub4dd\uc77c\uc5d0\uc778\uc2dd\ud55c\uc0c1\uae30\uae08\uc561\uc744\uc870\uc815\ud574\uc57c\ud558\uac70\ub098,\ucde8\ub4dd\uc77c\uc5d0\uc874\uc7ac\ud558\ub294\ucd94\uac00\uc801\uc778\ubd80\ucc44\ub97c\uc778\uc2dd\ud574\uc57c\ud55c\ub2e4\uba74,\uc0ac\uc5c5\uacb0\ud569\ud68c\uacc4\ucc98\ub9ac\uc5d0\uc11c\uc870\uc815\ub420\uac83\uc785\ub2c8\ub2e4."
+          ]
+        }
+      ],
+      "unit": {
+        "block": 1988,
+        "cells": [
+          "",
+          "(\ub2e8\uc704:\ucc9c\uc6d0)"
+        ]
+      },
+      "caption": {
+        "block": 1987,
+        "cells": [
+          "\uc0ac\uc5c5\uacb0\ud569\uc5d0\ub300\ud55c\uc138\ubd80\uc815\ubcf4\uacf5\uc2dc"
+        ]
+      },
+      "heading": {
+        "block": 1986,
+        "cells": [
+          "34.\uc0ac\uc5c5\uacb0\ud569(\uc5f0\uacb0)"
+        ]
+      }
+    },
+    "transaction": {
+      "target": "AptoseBiosciencesInc.",
+      "acquisitionDate": "2026-06-30",
+      "acquiredStakeBps": 8010,
+      "allocationState": "netAssetsAndGoodwillMatched",
+      "considerationWon": 12575688000,
+      "considerationUnitWon": 1000,
+      "identifiableNetAssetsWon": -2360156000,
+      "acquiredAssetsWon": {
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0": 8974523000,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\uae08\uc735\uc790\uc0b0": 61987000,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\uc790\uc0b0": 8536172000
+      },
+      "acquiredLiabilitiesSignedWon": {
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9e4\uc785\ucc44\ubb34\ubc0f\uae30\ud0c0\ucc44\ubb34": -19932838000
+      },
+      "otherSignedBalancesWon": {},
+      "netAssetRoundingResidualWon": 0,
+      "measurementProvisional": true,
+      "reportedGoodwillWon": 14935844000,
+      "considerationComponentsWon": {
+        "\uc774\uc804\ub41c\ud604\uae08": 5551010000,
+        "\ucde8\ub4dd\uc790\uc758\uc9c0\ubd84": 1330286000,
+        "\uae30\uc874\uac70\ub798\uc758\uc815\uc0b0": 5694392000
+      }
+    },
+    "cashProof": {
+      "heading": {
+        "block": 876,
+        "cells": [
+          "2-4.\uc5f0\uacb0\ud604\uae08\ud750\ub984\ud45c"
+        ]
+      },
+      "dates": [
+        {
+          "block": 878,
+          "cells": [
+            "\uc81c17\uae303\ubd84\uae302026.01.01\ubd80\ud1302026.09.30\uae4c\uc9c0"
+          ]
+        },
+        {
+          "block": 879,
+          "cells": [
+            "\uc81c16\uae303\ubd84\uae302025.01.01\ubd80\ud1302025.09.30\uae4c\uc9c0"
+          ]
+        }
+      ],
+      "unit": {
+        "block": 880,
+        "cells": [
+          "(\ub2e8\uc704:\uc6d0)"
+        ]
+      },
+      "header": {
+        "block": 881,
+        "cells": [
+          "",
+          "\uc81c17\uae303\ubd84\uae30",
+          "\uc81c16\uae303\ubd84\uae30"
+        ]
+      },
+      "investment": {
+        "block": 926,
+        "cells": [
+          "\ud22c\uc790\ud65c\ub3d9\uc73c\ub85c\uc778\ud55c\ud604\uae08\ud750\ub984",
+          "(27,981,162,414)",
+          "(166,091,432,628)"
+        ]
+      },
+      "row": {
+        "block": 931,
+        "cells": [
+          "\uc0ac\uc5c5\uacb0\ud569\uc73c\ub85c\uc778\ud55c\ubcc0\ub3d9",
+          "3,423,513,151",
+          "0"
+        ]
+      }
+    },
+    "reportedAcquisitionCashFlow": {
+      "label": "\uc0ac\uc5c5\uacb0\ud569\uc73c\ub85c\uc778\ud55c\ubcc0\ub3d9",
+      "signedCurrentWon": 3423513151,
+      "signedComparativeWon": 0,
+      "unitWon": 1
+    },
+    "cashReconciliation": {
+      "asFiledNetCashWon": 3423513151,
+      "calculatedNetCashWon": 3423513000,
+      "residualWon": 151,
+      "basis": "reportedAcquiredCashLessTransferredCash",
+      "matched": true,
+      "cashIsNotProfit": true
+    },
+    "followupChecks": [
+      "reconcileAcquiredRevenueProfitAndEliminations",
+      "verifyAcquisitionCashReturn",
+      "verifyFinalPurchasePriceAllocation"
+    ]
+  },
+  "20261113001686": {
+    "schema": 1,
+    "basis": "reportedBusinessCombination",
+    "usedForValuation": false,
+    "organicGrowthVerified": false,
+    "acquiredProfitContributionVerified": false,
+    "investmentReturnVerified": false,
+    "current": {
+      "receipt": "20261113001686",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-24",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001686",
+      "documentSha256": "43802958014132ff518e624b913f2a4cabe61ad02e1e95630b2390f3790d246f",
+      "income": {
+        "unitWon": 1,
+        "rows": {
+          "sales": {
+            "block": 610,
+            "label": "\ub9e4\ucd9c\uc561(\uc8fc3,17)",
+            "current": 496347154830,
+            "comparative": 392943828772
+          },
+          "operating": {
+            "block": 619,
+            "label": "\uc601\uc5c5\uc774\uc775(\uc190\uc2e4)",
+            "current": 186389299055,
+            "comparative": 162481833161
+          }
+        }
+      },
+      "balance": {
+        "unitWon": 1,
+        "rows": {
+          "assets": {
+            "block": 571,
+            "label": "\uc790\uc0b0\ucd1d\uacc4",
+            "current": 1149240146443,
+            "comparative": 1043888016418
+          },
+          "currentAssets": {
+            "block": 553,
+            "label": "\uc720\ub3d9\uc790\uc0b0",
+            "current": 738460133928,
+            "comparative": 759541747785
+          },
+          "noncurrentAssets": {
+            "block": 562,
+            "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+            "current": 410780012515,
+            "comparative": 284346268633
+          },
+          "liabilities": {
+            "block": 593,
+            "label": "\ubd80\ucc44\ucd1d\uacc4",
+            "current": 334337173465,
+            "comparative": 320010430799
+          },
+          "currentLiabilities": {
+            "block": 573,
+            "label": "\uc720\ub3d9\ubd80\ucc44",
+            "current": 96208739690,
+            "comparative": 110473363955
+          },
+          "noncurrentLiabilities": {
+            "block": 585,
+            "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+            "current": 238128433775,
+            "comparative": 209537066844
+          },
+          "equity": {
+            "block": 601,
+            "label": "\uc790\ubcf8\ucd1d\uacc4",
+            "current": 814902972978,
+            "comparative": 723877585619
+          },
+          "totalLiabilitiesAndEquity": {
+            "block": 602,
+            "label": "\uc790\ubcf8\uacfc\ubd80\ucc44\ucd1d\uacc4",
+            "current": 1149240146443,
+            "comparative": 1043888016418
+          },
+          "cash": {
+            "block": 554,
+            "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0(\uc8fc4,24,25)",
+            "current": 157643010369,
+            "comparative": 175663243434
+          },
+          "retained": {
+            "block": 599,
+            "label": "\uc774\uc775\uc789\uc5ec\uae08(\uc8fc21)",
+            "current": 585377757694,
+            "comparative": 492070692938
+          }
+        }
+      }
+    },
+    "transactionProof": {
+      "detail": [
+        {
+          "block": 2500,
+          "cells": [
+            "",
+            "",
+            "",
+            "\ubaa8\ub4e0\uc0ac\uc5c5\uacb0\ud569\uc758\ud569\uacc4"
+          ]
+        },
+        {
+          "block": 2501,
+          "cells": [
+            "\ud53c\ucde8\ub4dd\uc790\uc5d0\ub300\ud55c\uba85\uce6d",
+            "CosmeticGroupUSA,LLC."
+          ]
+        },
+        {
+          "block": 2502,
+          "cells": [
+            "\ucde8\ub4dd\uc77c",
+            "2026-07-31"
+          ]
+        },
+        {
+          "block": 2503,
+          "cells": [
+            "\ucde8\ub4dd\ud55c\uc758\uacb0\uad8c\uc774\uc788\ub294\uc9c0\ubd84\uc728",
+            "1"
+          ]
+        },
+        {
+          "block": 2504,
+          "cells": [
+            "\uc0ac\uc5c5\uacb0\ud569\uc758\uc8fc\ub41c\uc774\uc720\uc5d0\ub300\ud55c\uae30\uc220",
+            "\uc5f0\uacb0\ud68c\uc0ac\ub294\ubbf8\uad6d\ub0b4\uc0dd\uc0b0\uae30\ubc18\ud655\ubcf4\ubc0f\uae30\uc874\uc0ac\uc5c5\uacfc\uc758\uc2dc\ub108\uc9c0\ud6a8\uacfc\ub97c\ucc3d\ucd9c\ud558\uae30\uc704\ud558\uc5ec\uc885\uc18d\uae30\uc5c5\uc778PharmaresearchFrontier,Inc.\ub97c\ud1b5\ud574CosmeticGroupUSA,LLC.(\uc774\ud558\"CGUSA\")\uc5d0\ub300\ud55c\uc9c0\ubc30\ub825\uc7442026\ub1447\uc6d4\uc5d0\ud68d\ub4dd\ud558\uc600\uc2b5\ub2c8\ub2e4.\ub2f9\ubd84\uae30\ub9d0\uae30\uc900CGUSA\uc5d0\ub300\ud55c\uc9c0\ubd84\uc728\uc740100%\uc774\uba70,\uac04\uc8fc\ucde8\ub4dd\uc77c\uc7402026\ub1447\uc6d431\uc77c\uc785\ub2c8\ub2e4."
+          ]
+        },
+        {
+          "block": 2505,
+          "cells": [
+            "\ucde8\ub4dd\uc790\uc0b0\uacfc\uc778\uc218\ubd80\ucc44\uc758\uc8fc\uc694\uc885\ub958\ubcc4\ub85c\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae08\uc561",
+            ""
+          ]
+        },
+        {
+          "block": 2506,
+          "cells": [
+            "\ucde8\ub4dd\uc790\uc0b0\uacfc\uc778\uc218\ubd80\ucc44\uc758\uc8fc\uc694\uc885\ub958\ubcc4\ub85c\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae08\uc561",
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc790\uc0b0",
+            "49,350,742,831"
+          ]
+        },
+        {
+          "block": 2507,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc790\uc0b0",
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+            "110,774,604"
+          ]
+        },
+        {
+          "block": 2508,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc7ac\uace0\uc790\uc0b0",
+            "4,567,021,095"
+          ]
+        },
+        {
+          "block": 2509,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc720\ud615\uc790\uc0b0",
+            "42,004,305,931"
+          ]
+        },
+        {
+          "block": 2510,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc2dd\ubcc4\uac00\ub2a5\ud55c\ubb34\ud615\uc790\uc0b0",
+            "4,010,639"
+          ]
+        },
+        {
+          "block": 2511,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9e4\ucd9c\ucc44\uad8c\ubc0f\uae30\ud0c0\ucc44\uad8c",
+            "1,907,197,884"
+          ]
+        },
+        {
+          "block": 2512,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae08\uc735\uc790\uc0b0",
+            "152,100,669"
+          ]
+        },
+        {
+          "block": 2513,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\uc790\uc0b0",
+            "598,414,729"
+          ]
+        },
+        {
+          "block": 2514,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub2f9\uae30\ubc95\uc778\uc138\uc790\uc0b0",
+            "6,917,280"
+          ]
+        },
+        {
+          "block": 2515,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ubd80\ucc44",
+            "24,618,843,916"
+          ]
+        },
+        {
+          "block": 2516,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ubd80\ucc44",
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9e4\uc785\ucc44\ubb34\ubc0f\uae30\ud0c0\ucc44\ubb34",
+            "2,452,104,166"
+          ]
+        },
+        {
+          "block": 2517,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9ac\uc2a4\ubd80\ucc44",
+            "18,248,115,272"
+          ]
+        },
+        {
+          "block": 2518,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\ubd80\ucc44",
+            "1,396,699,478"
+          ]
+        },
+        {
+          "block": 2519,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ucc28\uc785\uae08",
+            "2,521,925,000"
+          ]
+        },
+        {
+          "block": 2520,
+          "cells": [
+            "\ucde8\ub4dd\ud55c\uc2dd\ubcc4\uac00\ub2a5\ud55c\uc21c\uc790\uc0b0",
+            "24,731,898,915"
+          ]
+        },
+        {
+          "block": 2521,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\uc5d0\uc778\uc2dd\ud55c\uc601\uc5c5\uad8c",
+            "11,694,531,088"
+          ]
+        }
+      ],
+      "unit": {
+        "block": 2499,
+        "cells": [
+          "",
+          "(\ub2e8\uc704:\uc6d0)"
+        ]
+      },
+      "caption": {
+        "block": 2498,
+        "cells": [
+          "\uc0ac\uc5c5\uacb0\ud569\uc5d0\ub300\ud55c\uc138\ubd80\uc815\ubcf4\uacf5\uc2dc"
+        ]
+      },
+      "heading": {
+        "block": 2488,
+        "cells": [
+          "34.\uc0ac\uc5c5\uacb0\ud569(\uc5f0\uacb0)"
+        ]
+      },
+      "cashNote": {
+        "rows": [
+          {
+            "block": 2493,
+            "cells": [
+              "",
+              "\ubaa8\ub4e0\uc0ac\uc5c5\uacb0\ud569\uc758\ud569\uacc4"
+            ]
+          },
+          {
+            "block": 2494,
+            "cells": [
+              "\uc774\uc804\ub41c\ud604\uae08",
+              "32,318,605,782"
+            ]
+          },
+          {
+            "block": 2495,
+            "cells": [
+              "\ubbf8\uc9c0\uae09\uc778\uc218\ub300\uac00",
+              "4,107,824,221"
+            ]
+          },
+          {
+            "block": 2496,
+            "cells": [
+              "\ucd1d\uc774\uc804\ub300\uac00,\ucde8\ub4dd\uc77c\uc758\uacf5\uc815\uac00\uce58",
+              "36,426,430,003"
+            ]
+          }
+        ],
+        "unit": {
+          "block": 2492,
+          "cells": [
+            "",
+            "(\ub2e8\uc704:\uc6d0)"
+          ]
+        },
+        "caption": {
+          "block": 2491,
+          "cells": [
+            "\uc0ac\uc5c5\uacb0\ud569\uc73c\ub85c\uc778\ud55c\ud604\uae08\ud750\ub984\uc5d0\ub300\ud55c\uacf5\uc2dc"
+          ]
+        }
+      }
+    },
+    "transaction": {
+      "target": "CosmeticGroupUSA,LLC.",
+      "acquisitionDate": "2026-07-31",
+      "acquiredStakeBps": 10000,
+      "allocationState": "netAssetsAndGoodwillMatched",
+      "considerationWon": 36426430003,
+      "considerationUnitWon": 1,
+      "identifiableNetAssetsWon": 24731898915,
+      "acquiredAssetsWon": {
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0": 110774604,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc7ac\uace0\uc790\uc0b0": 4567021095,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc720\ud615\uc790\uc0b0": 42004305931,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc2dd\ubcc4\uac00\ub2a5\ud55c\ubb34\ud615\uc790\uc0b0": 4010639,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9e4\ucd9c\ucc44\uad8c\ubc0f\uae30\ud0c0\ucc44\uad8c": 1907197884,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae08\uc735\uc790\uc0b0": 152100669,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\uc790\uc0b0": 598414729,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub2f9\uae30\ubc95\uc778\uc138\uc790\uc0b0": 6917280
+      },
+      "acquiredLiabilitiesSignedWon": {
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9e4\uc785\ucc44\ubb34\ubc0f\uae30\ud0c0\ucc44\ubb34": -2452104166,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9ac\uc2a4\ubd80\ucc44": -18248115272,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\ubd80\ucc44": -1396699478,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ucc28\uc785\uae08": -2521925000
+      },
+      "otherSignedBalancesWon": {},
+      "netAssetRoundingResidualWon": 0,
+      "measurementProvisional": false,
+      "reportedGoodwillWon": 11694531088,
+      "considerationComponentsWon": {
+        "\uc774\uc804\ub41c\ud604\uae08": 32318605782,
+        "\ubbf8\uc9c0\uae09\uc778\uc218\ub300\uac00": 4107824221
+      }
+    },
+    "cashProof": {
+      "heading": {
+        "block": 677,
+        "cells": [
+          "2-4.\uc5f0\uacb0\ud604\uae08\ud750\ub984\ud45c"
+        ]
+      },
+      "dates": [
+        {
+          "block": 679,
+          "cells": [
+            "\uc81c26\uae303\ubd84\uae302026.01.01\ubd80\ud1302026.09.30\uae4c\uc9c0"
+          ]
+        },
+        {
+          "block": 680,
+          "cells": [
+            "\uc81c25\uae303\ubd84\uae302025.01.01\ubd80\ud1302025.09.30\uae4c\uc9c0"
+          ]
+        }
+      ],
+      "unit": {
+        "block": 681,
+        "cells": [
+          "(\ub2e8\uc704:\uc6d0)"
+        ]
+      },
+      "header": {
+        "block": 682,
+        "cells": [
+          "",
+          "\uc81c26\uae303\ubd84\uae30",
+          "\uc81c25\uae303\ubd84\uae30"
+        ]
+      },
+      "investment": {
+        "block": 690,
+        "cells": [
+          "\ud22c\uc790\ud65c\ub3d9\ud604\uae08\ud750\ub984",
+          "(54,408,624,713)",
+          "(103,606,638,130)"
+        ]
+      },
+      "row": {
+        "block": 709,
+        "cells": [
+          "\uc0ac\uc5c5\uacb0\ud569\uc5d0\ub530\ub978\ud604\uae08\uc720\ucd9c",
+          "(32,207,831,178)",
+          "0"
+        ]
+      }
+    },
+    "reportedAcquisitionCashFlow": {
+      "label": "\uc0ac\uc5c5\uacb0\ud569\uc5d0\ub530\ub978\ud604\uae08\uc720\ucd9c",
+      "signedCurrentWon": -32207831178,
+      "signedComparativeWon": 0,
+      "unitWon": 1
+    },
+    "cashReconciliation": {
+      "asFiledNetCashWon": -32207831178,
+      "calculatedNetCashWon": -32207831178,
+      "residualWon": 0,
+      "basis": "reportedAcquiredCashLessTransferredCash",
+      "matched": true,
+      "cashIsNotProfit": true
+    },
+    "ppeProof": [
+      {
+        "block": 1032,
+        "cells": [
+          "\ub2f9\ubd84\uae30",
+          "(\ub2e8\uc704:\uc6d0)"
+        ]
+      },
+      {
+        "block": 1033,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "\uc0ac\uc6a9\uad8c\uc790\uc0b0\uc744\ud3ec\ud568\ud558\ub294\uae30\ucd08\uc720\ud615\uc790\uc0b0",
+          "\uc0ac\uc5c5\uacb0\ud569\uc744\ud1b5\ud55c\ucde8\ub4dd\uc774\uc678\uc758\uc99d\uac00,\uc720\ud615\uc790\uc0b0(\uc0ac\uc6a9\uad8c\uc790\uc0b0\ud3ec\ud568)",
+          "\ucc98\ubd84,\uc720\ud615\uc790\uc0b0(\uc0ac\uc6a9\uad8c\uc790\uc0b0\ud3ec\ud568)",
+          "\uac10\uac00\uc0c1\uac01\ube44,\uc720\ud615\uc790\uc0b0(\uc0ac\uc6a9\uad8c\uc790\uc0b0\ud3ec\ud568)",
+          "\uc815\ubd80\ubcf4\uc870\uae08\uc0c1\uac01,\uc720\ud615\uc790\uc0b0(\uc0ac\uc6a9\uad8c\uc790\uc0b0\ud3ec\ud568)",
+          "\ub300\uccb4\uc5d0\ub530\ub978\uc99d\uac00(\uac10\uc18c),\uc720\ud615\uc790\uc0b0(\uc0ac\uc6a9\uad8c\uc790\uc0b0\ud3ec\ud568)",
+          "\uc0ac\uc5c5\uacb0\ud569\uc744\ud1b5\ud55c\ucde8\ub4dd,\uc720\ud615\uc790\uc0b0(\uc0ac\uc6a9\uad8c\uc790\uc0b0\ud3ec\ud568)",
+          "\uadf8\ubc16\uc758\ubcc0\ub3d9\uc5d0\ub530\ub978\uc99d\uac00(\uac10\uc18c),\uc720\ud615\uc790\uc0b0(\uc0ac\uc6a9\uad8c\uc790\uc0b0\ud3ec\ud568)",
+          "\uc0ac\uc6a9\uad8c\uc790\uc0b0\uc744\ud3ec\ud568\ud558\ub294\uae30\ub9d0\uc720\ud615\uc790\uc0b0",
+          "\uae30\ud0c0\uae08\uc561\ubcc0\ub3d9\uc5d0\ub300\ud55c\uc124\uba85"
+        ]
+      },
+      {
+        "block": 1054,
+        "cells": [
+          "\uc0ac\uc6a9\uad8c\uc790\uc0b0\uc744\ud3ec\ud568\ud558\ub294\uc720\ud615\uc790\uc0b0\ud569\uacc4",
+          "174,549,327,722",
+          "47,625,486,090",
+          "(136,980,883)",
+          "(10,240,484,103)",
+          "346,223,478",
+          "0",
+          "42,004,305,931",
+          "2,785,396,486",
+          "256,933,274,721",
+          "\uc5f0\uacb0\ud68c\uc0ac\uc758\uc124\ube44\ud22c\uc790\uc640\uad00\ub828\ud558\uc5ec\uac15\ub989\uc2dc\ub85c\ubd80\ud130\uc9c0\ubc29\ud22c\uc790\ucd09\uc9c4\ubcf4\uc870\uae08\uc744\uc9c0\uc6d0\ubc1b\uace0\uc788\uc73c\uba70,\ud574\ub2f9\uc815\ubd80\ubcf4\uc870\uae08\uc740\uad00\ub828\uacc4\uc815\uc758\ucc28\uac10\uc73c\ub85c\ud45c\uc2dc\ud558\uace0\uc788\uc2b5\ub2c8\ub2e4.\ubcf4\uc870\uae08\uc744\uc9c0\uc6d0\ubc1b\ub294\uc870\uac74\uc73c\ub85c\uc0ac\uc5c5\uc774\ud589\uae30\uac04\uc900\uc218,\ud22c\uc790\ubc0f\uace0\uc6a9\uc758\ubb34\uc774\ud589\ubc0f\uace0\uc6a9\uc720\uc9c0\uc758\uc758\ubb34,\ud1a0\uc9c0\ub4f1\uc758\ucc98\ubd84\uc81c\ud55c\uc744\uc900\uc218\ud560\uc758\ubb34\uac00\uc788\uc73c\uba70,\uc774\uc640\uad00\ub828\ud558\uc5ec\ub2f9\ubd84\uae30\ub9d0\ud604\uc7ac\uc5f0\uacb0\ud68c\uc0ac\uc758\ud1a0\uc9c0\uc640\uac74\ubb3c\uc774\uac15\ub989\uc2dc\uc5d0\ub2f4\ubcf4\ub85c\uc81c\uacf5\ub418\uc5b4\uc788\uc2b5\ub2c8\ub2e4(\uc8fc\uc11d29\ucc38\uc870).\ub610\ud55c,\uc5f0\uacb0\ud68c\uc0ac\uc758\uae30\uacc4\uc7a5\uce58\uac00CosmeticGroupUSA,LLC\uc8fc\uc2dd\uc778\uc218\uc640\uad00\ub828\ub41c\ubbf8\uc9c0\uae09\uc778\uc218\ub300\uae08\uc758\ub2f4\ubcf4\ub85c\uc8fc\uc2dd\uc591\uc218\ub3c4\uacc4\uc57d\uc0c1\uc591\ub3c4\uc778\uc5d0\uac8c\uc81c\uacf5\ub418\uc5b4\uc788\uc2b5\ub2c8\ub2e4(\uc8fc\uc11d29\ucc38\uc870).\uc5f0\uacb0\ud68c\uc0ac\uac00\uc784\ucc28\ud55c\uc0ac\ubb34\uc2e4\uc758\uc804\ub300\uba74\uc801\uac10\uc18c\uc5d0\ub530\ub77c\ud22c\uc790\ubd80\ub3d9\uc0b0\uc5d0\uc11c\uc0ac\uc6a9\uad8c\uc790\uc0b0\uc73c\ub85c\ub300\uccb4\ub41c\uae08\uc561\uc74039,117\ucc9c\uc6d0\uc774\uba70,\uc5f0\uacb0\ud68c\uc0ac\uac00\ubcf4\uc720\ud55c\uc0ac\ubb34\uc2e4\uc758\uc784\ub300\uba74\uc801\uac10\uc18c\uc5d0\ub530\ub77c\ud22c\uc790\ubd80\ub3d9\uc0b0\uc5d0\uc11c\uc720\ud615\uc790\uc0b0\uc73c\ub85c\ub300\uccb4\ub41c\uae08\uc561\uc7404,560,922\ucc9c\uc6d0\uc785\ub2c8\ub2e4.\ucc28\uc785\uc6d0\uac00\ub97c\uc790\ubcf8\ud654\ud568\uc5d0\ub530\ub77c682,503\ucc9c\uc6d0\uc774\uac74\uc124\uc911\uc778\uc790\uc0b0\uc73c\ub85c\ub300\uccb4\ub418\uc5c8\uc2b5\ub2c8\ub2e4."
+        ]
+      }
+    ],
+    "assetExpansion": {
+      "openingWon": 174549327722,
+      "closingWon": 256933274721,
+      "netChangeWon": 82383946999,
+      "acquiredWon": 42004305931,
+      "acquiredShareOfPositiveNetChangeBps": 5099,
+      "reconciliationResidualWon": 0,
+      "basis": "reportedPpeIncludingRightOfUse"
+    },
+    "followupChecks": [
+      "reconcileAcquiredRevenueProfitAndEliminations",
+      "verifyAcquisitionCashReturn"
+    ]
+  },
+  "20261116001659": {
+    "schema": 1,
+    "basis": "reportedBusinessCombination",
+    "usedForValuation": false,
+    "organicGrowthVerified": false,
+    "acquiredProfitContributionVerified": false,
+    "investmentReturnVerified": false,
+    "current": {
+      "receipt": "20261116001659",
+      "scope": "CFS",
+      "periodEnd": "2026-09-30",
+      "observedOn": "2026-12-24",
+      "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001659",
+      "documentSha256": "4f3d3af6a5860fb94125ccc52cfedbd12884270f3c61675d48880066097db632",
+      "income": {
+        "unitWon": 1,
+        "rows": {
+          "sales": {
+            "block": 444,
+            "label": "\ub9e4\ucd9c\uc561",
+            "current": 4068355446882,
+            "comparative": 3271265917174
+          },
+          "operating": {
+            "block": 448,
+            "label": "\uc601\uc5c5\uc774\uc775",
+            "current": 1807287704649,
+            "comparative": 1540970734909
+          }
+        }
+      },
+      "balance": {
+        "unitWon": 1,
+        "rows": {
+          "assets": {
+            "block": 408,
+            "label": "\uc790\uc0b0\ucd1d\uacc4",
+            "current": 12670150701530,
+            "comparative": 11060741976837
+          },
+          "currentAssets": {
+            "block": 389,
+            "label": "\uc720\ub3d9\uc790\uc0b0",
+            "current": 5444469469432,
+            "comparative": 4408366515907
+          },
+          "noncurrentAssets": {
+            "block": 397,
+            "label": "\ube44\uc720\ub3d9\uc790\uc0b0",
+            "current": 7225681232098,
+            "comparative": 6652375460930
+          },
+          "liabilities": {
+            "block": 427,
+            "label": "\ubd80\ucc44\ucd1d\uacc4",
+            "current": 3980873131485,
+            "comparative": 3609631328852
+          },
+          "currentLiabilities": {
+            "block": 410,
+            "label": "\uc720\ub3d9\ubd80\ucc44",
+            "current": 2695163325444,
+            "comparative": 2532917332501
+          },
+          "noncurrentLiabilities": {
+            "block": 418,
+            "label": "\ube44\uc720\ub3d9\ubd80\ucc44",
+            "current": 1285709806041,
+            "comparative": 1076713996351
+          },
+          "equity": {
+            "block": 435,
+            "label": "\uc790\ubcf8\ucd1d\uacc4",
+            "current": 8689277570045,
+            "comparative": 7451110647985
+          },
+          "totalLiabilitiesAndEquity": {
+            "block": 436,
+            "label": "\ubd80\ucc44\uc640\uc790\ubcf8\ucd1d\uacc4",
+            "current": 12670150701530,
+            "comparative": 11060741976837
+          },
+          "cash": {
+            "block": 390,
+            "label": "\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+            "current": 686038617222,
+            "comparative": 148851266520
+          },
+          "retained": {
+            "block": 434,
+            "label": "\uc774\uc775\uc789\uc5ec\uae08",
+            "current": 8161962516414,
+            "comparative": 6870960680790
+          },
+          "tangible": {
+            "block": 400,
+            "label": "\uc720\ud615\uc790\uc0b0",
+            "current": 6394417392462,
+            "comparative": 6028651127383
+          }
+        }
+      }
+    },
+    "transactionProof": {
+      "detail": [
+        {
+          "block": 2367,
+          "cells": [
+            "",
+            "",
+            "HumanGenomeSciences,Inc."
+          ]
+        },
+        {
+          "block": 2368,
+          "cells": [
+            "\ud53c\uc778\uc218\ud68c\uc0ac\uba85",
+            "HumanGenomeSciences,Inc."
+          ]
+        },
+        {
+          "block": 2369,
+          "cells": [
+            "\uc778\uc218\ubaa9\uc801",
+            "\ubbf8\uad6d\ud604\uc9c0\uc0dd\uc0b0\uc2dc\uc124\uc778\uc218\ub97c\ud1b5\ud55c\uc7a5\uae30\uc801\uc778\ubbf8\uad6d\ud604\uc9c0\uc218\uc694\ub300\uc751"
+          ]
+        },
+        {
+          "block": 2370,
+          "cells": [
+            "\uad6d\uc801",
+            "\ubbf8\uad6d"
+          ]
+        },
+        {
+          "block": 2371,
+          "cells": [
+            "\uc8fc\uc694\uc0ac\uc5c5",
+            "\uc758\uc57d\ud488\uc81c\uc870\uc5c5"
+          ]
+        },
+        {
+          "block": 2372,
+          "cells": [
+            "\ucde8\ub4dd\uc77c",
+            "2026-03-31"
+          ]
+        },
+        {
+          "block": 2373,
+          "cells": [
+            "\ucde8\ub4dd\ud55c\uc9c0\ubd84\uc728",
+            "1.00"
+          ]
+        },
+        {
+          "block": 2374,
+          "cells": [
+            "\ud53c\ucde8\ub4dd\uc790\uc5d0\ub300\ud55c\ucde8\ub4dd\uc790\uc758\uc9c0\ubc30\ub825\ud68d\ub4dd\ubc29\ubc95\uc5d0\ub300\ud55c\uae30\uc220",
+            "\uc5f0\uacb0\ud68c\uc0ac\uc758\ubc14\uc774\uc624\uc758\uc57d\ud488\uac1c\ubc1c\uc5ed\ub7c9\uac15\ud654\ub97c\ud1b5\ud55c\uae00\ub85c\ubc8c\uc0ac\uc5c5\uacbd\uc7c1\ub825\uc744\uac15\ud654\ud558\uace0\uc790,\uc9c0\ubc30\uae30\uc5c5\uc758\uc885\uc18d\uae30\uc5c5SamsungBiologicsAmerica,Inc.\ub2942026\ub1443\uc6d431\uc77c\uc790\ub85cHumanGenomeSciences,Inc.\uc758\uc9c0\ubd84100%\ub97c\uc778\uc218\ud558\uc600\uc2b5\ub2c8\ub2e4."
+          ]
+        },
+        {
+          "block": 2375,
+          "cells": [
+            "\ucde8\ub4dd\uc790\uc0b0\uacfc\uc778\uc218\ubd80\ucc44\uc758\uc8fc\uc694\uc885\ub958\ubcc4\ub85c\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae08\uc561",
+            ""
+          ]
+        },
+        {
+          "block": 2376,
+          "cells": [
+            "\ucde8\ub4dd\uc790\uc0b0\uacfc\uc778\uc218\ubd80\ucc44\uc758\uc8fc\uc694\uc885\ub958\ubcc4\ub85c\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae08\uc561",
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0",
+            "665,798,991"
+          ]
+        },
+        {
+          "block": 2377,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9e4\ucd9c\ucc44\uad8c\ubc0f\uae30\ud0c0\ucc44\uad8c",
+            "90,901,009"
+          ]
+        },
+        {
+          "block": 2378,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc7ac\uace0\uc790\uc0b0",
+            "98,412,176,466"
+          ]
+        },
+        {
+          "block": 2379,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\uc790\uc0b0",
+            "3,031,756,141"
+          ]
+        },
+        {
+          "block": 2380,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc720\ud615\uc790\uc0b0\ubc0f\uc0ac\uc6a9\uad8c\uc790\uc0b0",
+            "730,551,706,080"
+          ]
+        },
+        {
+          "block": 2381,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc2dd\ubcc4\uac00\ub2a5\ud55c\ubb34\ud615\uc790\uc0b0",
+            "7,069,027,867"
+          ]
+        },
+        {
+          "block": 2382,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc774\uc5f0\ubc95\uc778\uc138\uc790\uc0b0(\ubd80\ucc44)",
+            "(30,789,584,200)"
+          ]
+        },
+        {
+          "block": 2383,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ucda9\ub2f9\ubd80\ucc44",
+            "(5,864,527,245)"
+          ]
+        },
+        {
+          "block": 2384,
+          "cells": [
+            "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9ac\uc2a4\ubd80\ucc44\ubc0f\uae30\ud0c0\ubd80\ucc44",
+            "(268,833,924,648)"
+          ]
+        },
+        {
+          "block": 2385,
+          "cells": [
+            "\ucde8\ub4dd\ud55c\uc2dd\ubcc4\uac00\ub2a5\ud55c\uc21c\uc790\uc0b0",
+            "534,333,330,461"
+          ]
+        },
+        {
+          "block": 2386,
+          "cells": [
+            "\uc0ac\uc5c5\uacb0\ud569\uc5d0\uc11c\uc778\uc2dd\ub41c\uacf5\uc815\uac00\uce58\uc758\uc7a0\uc815\uc801\uce21\uc815\uc5d0\ub300\ud55c\uc124\uba85",
+            "\ub2f9\ubd84\uae30\uc911\uc0ac\uc5c5\uacb0\ud569\uc73c\ub85c\uc778\ud558\uc5ec\uc778\uc2dd\ub41c\uc2dd\ubcc4\uac00\ub2a5\ud55c\uc21c\uc790\uc0b0\uae08\uc561\uc740\uc7a0\uc815\uc801\uc73c\ub85c\uacb0\uc815\ub41c\uac00\uc561\uc73c\ub85c\uc11c\ucd5c\uc885\uac00\uce58\ud3c9\uac00\uacb0\uacfc\uc5d0\ub530\ub77c\ubcc0\ub3d9\ub420\uc218\uc788\uc2b5\ub2c8\ub2e4."
+          ]
+        },
+        {
+          "block": 2387,
+          "cells": [
+            "\ucd1d\uc774\uc804\ub300\uac00\uc758\ucde8\ub4dd\uc77c\uc758\uacf5\uc815\uac00\uce58",
+            ""
+          ]
+        },
+        {
+          "block": 2388,
+          "cells": [
+            "\ucd1d\uc774\uc804\ub300\uac00\uc758\ucde8\ub4dd\uc77c\uc758\uacf5\uc815\uac00\uce58",
+            "\ucd1d\uc774\uc804\ub300\uac00,\ucde8\ub4dd\uc77c\uc758\uacf5\uc815\uac00\uce58",
+            "534,333,330,461"
+          ]
+        }
+      ],
+      "unit": {
+        "block": 2366,
+        "cells": [
+          "",
+          "(\ub2e8\uc704:\uc6d0)"
+        ]
+      },
+      "caption": {
+        "block": 2365,
+        "cells": [
+          "\uc0ac\uc5c5\uacb0\ud569\uc5d0\ub300\ud55c\uc138\ubd80\uc815\ubcf4\uacf5\uc2dc"
+        ]
+      },
+      "heading": {
+        "block": 2364,
+        "cells": [
+          "35.\uc0ac\uc5c5\uacb0\ud569(\uc5f0\uacb0)"
+        ]
+      }
+    },
+    "transaction": {
+      "target": "HumanGenomeSciences,Inc.",
+      "acquisitionDate": "2026-03-31",
+      "acquiredStakeBps": 10000,
+      "allocationState": "considerationMatchesNetAssetsGoodwillNotPrinted",
+      "considerationWon": 534333330461,
+      "considerationUnitWon": 1,
+      "identifiableNetAssetsWon": 534333330461,
+      "acquiredAssetsWon": {
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ud604\uae08\ubc0f\ud604\uae08\uc131\uc790\uc0b0": 665798991,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9e4\ucd9c\ucc44\uad8c\ubc0f\uae30\ud0c0\ucc44\uad8c": 90901009,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc7ac\uace0\uc790\uc0b0": 98412176466,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uae30\ud0c0\uc790\uc0b0": 3031756141,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc720\ud615\uc790\uc0b0\ubc0f\uc0ac\uc6a9\uad8c\uc790\uc0b0": 730551706080,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc2dd\ubcc4\uac00\ub2a5\ud55c\ubb34\ud615\uc790\uc0b0": 7069027867
+      },
+      "acquiredLiabilitiesSignedWon": {
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ucda9\ub2f9\ubd80\ucc44": -5864527245,
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\ub9ac\uc2a4\ubd80\ucc44\ubc0f\uae30\ud0c0\ubd80\ucc44": -268833924648
+      },
+      "otherSignedBalancesWon": {
+        "\ucde8\ub4dd\uc77c\ud604\uc7ac\uc778\uc2dd\ud55c\uc774\uc5f0\ubc95\uc778\uc138\uc790\uc0b0(\ubd80\ucc44)": -30789584200
+      },
+      "netAssetRoundingResidualWon": 0,
+      "measurementProvisional": true
+    },
+    "cashProof": {
+      "heading": {
+        "block": 497,
+        "cells": [
+          "2-4.\uc5f0\uacb0\ud604\uae08\ud750\ub984\ud45c"
+        ]
+      },
+      "dates": [
+        {
+          "block": 499,
+          "cells": [
+            "\uc81c16\uae303\ubd84\uae302026.01.01\ubd80\ud1302026.09.30\uae4c\uc9c0"
+          ]
+        },
+        {
+          "block": 500,
+          "cells": [
+            "\uc81c15\uae303\ubd84\uae302025.01.01\ubd80\ud1302025.09.30\uae4c\uc9c0"
+          ]
+        }
+      ],
+      "unit": {
+        "block": 501,
+        "cells": [
+          "(\ub2e8\uc704:\uc6d0)"
+        ]
+      },
+      "header": {
+        "block": 502,
+        "cells": [
+          "",
+          "\uc81c16\uae303\ubd84\uae30",
+          "\uc81c15\uae303\ubd84\uae30"
+        ]
+      },
+      "investment": {
+        "block": 508,
+        "cells": [
+          "\ud22c\uc790\ud65c\ub3d9\ud604\uae08\ud750\ub984",
+          "(1,114,492,313,791)",
+          "(1,004,213,635,013)"
+        ]
+      },
+      "row": {
+        "block": 520,
+        "cells": [
+          "\uc0ac\uc5c5\uacb0\ud569\uc73c\ub85c\uc778\ud55c\uc21c\ud604\uae08\uc720\ucd9c\uc561",
+          "(533,667,531,470)",
+          "0"
+        ]
+      }
+    },
+    "reportedAcquisitionCashFlow": {
+      "label": "\uc0ac\uc5c5\uacb0\ud569\uc73c\ub85c\uc778\ud55c\uc21c\ud604\uae08\uc720\ucd9c\uc561",
+      "signedCurrentWon": -533667531470,
+      "signedComparativeWon": 0,
+      "unitWon": 1
+    },
+    "cashReconciliation": {
+      "asFiledNetCashWon": -533667531470,
+      "calculatedNetCashWon": -533667531470,
+      "residualWon": 0,
+      "basis": "acquiredCashLessConsiderationOnly",
+      "matched": true,
+      "cashIsNotProfit": true
+    },
+    "subsidiaryProof": [
+      {
+        "block": 545,
+        "cells": [
+          "(\ub2e8\uc704:\uc6d0)"
+        ]
+      },
+      {
+        "block": 546,
+        "cells": [
+          "\uad6c\ubd84",
+          "\ub2f9\ubd84\uae30(2026.09.30)"
+        ]
+      },
+      {
+        "block": 547,
+        "cells": [
+          "\uc790\uc0b0\ucd1d\uacc4",
+          "\ubd80\ucc44\ucd1d\uacc4",
+          "\uc790\ubcf8\ucd1d\uacc4",
+          "\ub9e4\ucd9c\uc561",
+          "\ubd84\uae30\uc21c\uc190\uc775",
+          "\ucd1d\ud3ec\uad04\uc190\uc775"
+        ]
+      },
+      {
+        "block": 549,
+        "cells": [
+          "HumanGenomeSciences,Inc.",
+          "790,859,470,984",
+          "334,494,699,159",
+          "456,364,771,825",
+          "133,656,798,323",
+          "(5,853,257,500)",
+          "(58,133,151,404)"
+        ]
+      }
+    ],
+    "reportedSubsidiary": {
+      "assetsWon": 790859470984,
+      "liabilitiesWon": 334494699159,
+      "equityWon": 456364771825,
+      "salesWon": 133656798323,
+      "netIncomeWon": -5853257500,
+      "comprehensiveIncomeWon": -58133151404,
+      "consolidatedContributionVerified": false
+    },
+    "followupChecks": [
+      "reconcileAcquiredRevenueProfitAndEliminations",
+      "verifyAcquisitionCashReturn",
+      "verifyFinalPurchasePriceAllocation"
+    ]
+  }
+}
