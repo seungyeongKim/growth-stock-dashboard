@@ -776,6 +776,71 @@
     group.append(list);target.append(group);
   }
 
+  function researchInvestmentLines(r,state) {
+    if(!r) return state==="originalEvidencePending"?["동일 기간·회계범위의 연구개발비·개발비 원문 대기"]:
+      state==="newerPeriodicReportPending"?["새 정기·정정 공시 확인 · 기존 연구개발 판단 보류"]:[];
+    if(r.schema!==1||r.basis!=="reportedResearchInvestment"||r.usedForValuation!==false||
+      r.forecastVerified!==false||r.normalizedProfitVerified!==false||r.innovationReturnVerified!==false||
+      !/^\d{14}$/.test(r.current?.receipt||"")||!/^\d{4}-\d{2}-\d{2}$/.test(r.current?.periodEnd||"")||
+      !/^\d{4}-\d{2}-\d{2}$/.test(r.current?.observedOn||"")) return [];
+    const a=r.currentResearch;
+    if(!a||!Object.keys(a).length)return [];
+    const won=v=>Number.isSafeInteger(v)?`${(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:4})}억원`:"미확인";
+    const pct=v=>Number.isSafeInteger(v)?`${(v/100).toFixed(2)}%`:"미확인";
+    const lines=[`${r.current.periodEnd} 누적 · ${r.current.scope==="CFS"?"연결":"별도"} · ${r.currentOriginalRechecked?"당일 원문":"보관 원문 "+r.current.observedOn}`];
+    for(const k of ["expense","business"]){
+      const d=a[k];
+      if(!d||!Number.isSafeInteger(d.researchCostWon)||k==="business"&&r.expenseAndBusinessMatch===true)continue;
+      const b={beforeGrant:"보조금 차감 전",afterGrant:"보조금 차감 후",unspecified:"보조금 기준 미확인"}[d.grantBasis];
+      lines.push(`${k==="expense"?"손익 주석 연구개발 총지출액":"사업보고 연구개발비"} ${won(d.researchCostWon)} · 매출 대비 ${pct(d.researchToSalesBps)}${b?" · "+b:""}`);
+      if(Number.isSafeInteger(d.expenseClassifiedWon))lines.push(`보고 비용 분류 ${won(d.expenseClassifiedWon)}${Number.isSafeInteger(d.reportedGrantSignedWon)?" · 보고 보조금 "+won(d.reportedGrantSignedWon):""} (제조경비·현금 지출과 당기 손익은 동일하지 않을 수 있음)`);
+      if(Number.isSafeInteger(d.capitalizedWon))lines.push(`보고 개발비 자산화 ${won(d.capitalizedWon)} · 보고 연구개발비 대비 ${pct(d.capitalizedShareBps)} · 영업이익 대비 ${pct(d.capitalizedToOperatingProfitBps)} (이익 차감 가정 아님)`);
+      else lines.push(d.capitalizedDisclosure==="dashNotZero"?"공시 개발비 자산화 칸은 대시(0으로 단정하지 않음)":"개발비 자산화 금액 미확인");
+      if(k==="business"&&d.accountingState!=="reportedPartsReconciled")lines.push("비용·자산화 분류 합계 미대조: 연구개발비 총액만 확인.");
+    }
+    if(r.expenseAndBusinessMatch===true)lines.push("당기 사업 공시와 손익 주석의 연구개발비·자산화·비용 분류 일치");
+    else if(r.expenseAndBusinessMatch===false)lines.push("당기 사업 공시와 손익 주석 금액 차이 · 동일 금액으로 간주하지 않음");
+    const names={expense:"손익 주석 연구개발비",business:"사업 공시 연구개발비",asset:"개발비 장부잔액"};
+    for(const [k,d] of Object.entries(r.changes||{})){
+      if(!names[k]||![d.changeWon,d.growthBps].every(Number.isSafeInteger)||!["directPrior","currentReportComparative"].includes(d.source))continue;
+      lines.push(`${names[k]} 전년 동기 변화 ${won(d.changeWon)} (${pct(d.growthBps)}) · ${d.source==="directPrior"?"전년 직접 원문":"현재 보고서 비교값"}${Number.isSafeInteger(d.intensityChangeBps)?" · 매출 대비 비중 변화 "+(d.intensityChangeBps/100).toFixed(2)+"%p":""}`);
+    }
+    for(const k of ["expense","business","asset"]){
+      if(a[k]&&!r.changes?.[k]&&!(k==="business"&&r.expenseAndBusinessMatch===true))
+        lines.push(`${names[k]}: 전년 동기 비교 근거 미확보 또는 대조 불충분`);
+    }
+    const x=a.asset;
+    if(x&&[x.openingWon,x.closingWon,x.rollforwardResidualWon].every(Number.isSafeInteger)){
+      lines.push(`개발비 장부잔액 기초 ${won(x.openingWon)} → 기말 ${won(x.closingWon)} · 변동 합계 대조`);
+      const movements=Object.entries(x.movementsWon||{}).filter(([k,v])=>typeof k==="string"&&Number.isSafeInteger(v)&&v!==0);
+      if(movements.length)lines.push(`보고 변동: ${movements.map(([k,v])=>k+" "+won(v)).join(" · ")}`);
+      if(Number.isSafeInteger(x.internalIncreaseWon))lines.push(`내부 창출 개발비 증가 ${won(x.internalIncreaseWon)} · 외부 취득 ${won(x.externalIncreaseWon)}`);
+      if(Number.isSafeInteger(r.developmentIncreaseLessReportedCapitalizationWon))lines.push(`장부 내부창출 증가와 사업 공시 자산화 금액 차이 ${won(r.developmentIncreaseLessReportedCapitalizationWon)} · 서로 다른 금액을 임의 합산하지 않음`);
+    }
+    const project=a.project;
+    if(project?.commercialReturnVerified===false&&Number.isSafeInteger(project.carryingWon)&&Number.isSafeInteger(project.remainingAmortizationMonths)&&typeof project.reportedDescription==="string"){
+      lines.push(`공시 개별 개발 자산 ${won(project.carryingWon)} · 잔여 상각 기간 ${project.remainingAmortizationMonths}개월`);
+      lines.push(project.reportedDescription);
+    }
+    lines.push("추적: 제품 승인·고객 인증·반복 판매·실제 마진과 현금 회수, 개발 자산 상각·손상. 연구비 자체는 성장률·정상 이익·적정 가격의 증명이 아님.");
+    return lines;
+  }
+
+  function renderResearchInvestment(target,r,state) {
+    const lines=researchInvestmentLines(r,state);
+    if(!lines.length)return;
+    const group=el("details",null,"detail-group");
+    group.append(el("summary",r?"연구개발 투자와 회계처리":"연구개발 투자와 회계처리 · 근거 대기"));
+    const list=el("ul",null,"detail-group-body");
+    for(const line of lines)list.append(el("li",line));
+    for(const p of [r?.current,r?.prior]){
+      if(!/^\d{14}$/.test(p?.receipt||""))continue;
+      const link=sourceLink(`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.receipt}`,"연구개발비·개발비 공시 원문");
+      if(link){const item=el("li");item.append(link);list.append(item);}
+    }
+    group.append(list);target.append(group);
+  }
+
   function businessFilingLines(t) {
     const d = t?.businessFilingEvidence, a = t?.growthFeasibility, lines = [];
     const amount = v => `${(v/1e8).toLocaleString("ko-KR", {maximumFractionDigits: 2})}억원`;
@@ -900,6 +965,7 @@
     renderAssetEfficiency(detail,t.assetEfficiency,t.assetEfficiencyStatus);
     renderCustomerExposure(detail,t.customerExposure,t.customerExposureStatus);
     renderSegmentProfit(detail,t.segmentProfit,t.segmentProfitStatus);
+    renderResearchInvestment(detail,t.researchInvestment,t.researchInvestmentStatus);
     renderFundamentalHistory(detail,t.fundamentalHistory,t.annualCashHistory);
     renderBusinessFiling(detail, t);
     const line = momentumEvidenceLine(t.quarterMomentum);
@@ -1479,6 +1545,8 @@
         renderCustomerExposure(target,row.latestThesis.customerExposure,row.latestThesis.customerExposureStatus);
       if (row.latestThesis.segmentProfit?.current?.receipt===row.currentFinancials.recentReceipt)
         renderSegmentProfit(target,row.latestThesis.segmentProfit,row.latestThesis.segmentProfitStatus);
+      if (row.latestThesis.researchInvestment?.current?.receipt===row.currentFinancials.recentReceipt)
+        renderResearchInvestment(target,row.latestThesis.researchInvestment,row.latestThesis.researchInvestmentStatus);
       if (row.latestThesis.businessFilingEvidence?.receipt === row.currentFinancials.recentReceipt) {
         renderBusinessFiling(target, { businessFilingEvidence: row.latestThesis.businessFilingEvidence,
           growthFeasibility: summary.active && currentThesis.businessPriceRequirement ? row.latestThesis.growthFeasibility :
@@ -1845,7 +1913,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines,
   };
   else window.growthReview = { init, renderCompany };
 })();

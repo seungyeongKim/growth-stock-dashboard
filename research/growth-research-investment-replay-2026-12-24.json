@@ -1,0 +1,922 @@
+{
+  "asOf": "2026-12-24",
+  "independentSample": false,
+  "usedForValuation": false,
+  "coverage": [
+    {
+      "receipt": "20261116001715",
+      "scope": "CFS",
+      "observations": [
+        "expense",
+        "business"
+      ],
+      "priorReceipt": null,
+      "directPrior": []
+    },
+    {
+      "receipt": "20261112000058",
+      "scope": "OFS",
+      "observations": [
+        "business"
+      ],
+      "priorReceipt": "20251113000199",
+      "directPrior": [
+        "business"
+      ]
+    },
+    {
+      "receipt": "20261113000134",
+      "scope": "CFS",
+      "observations": [
+        "business"
+      ],
+      "priorReceipt": null,
+      "directPrior": []
+    },
+    {
+      "receipt": "20261116001343",
+      "scope": "CFS",
+      "observations": [
+        "asset"
+      ],
+      "priorReceipt": null,
+      "directPrior": []
+    },
+    {
+      "receipt": "20261113001605",
+      "scope": "CFS",
+      "observations": [
+        "asset",
+        "business"
+      ],
+      "priorReceipt": null,
+      "directPrior": []
+    },
+    {
+      "receipt": "20261113000516",
+      "scope": "OFS",
+      "observations": [
+        "business"
+      ],
+      "priorReceipt": "20251114000749",
+      "directPrior": [
+        "business"
+      ]
+    },
+    {
+      "receipt": "20261113001686",
+      "scope": "CFS",
+      "observations": [
+        "asset",
+        "project"
+      ],
+      "priorReceipt": "20251114000932",
+      "directPrior": []
+    },
+    {
+      "receipt": "20261116001322",
+      "scope": "CFS",
+      "observations": [],
+      "priorReceipt": "20251121000329",
+      "directPrior": []
+    },
+    {
+      "receipt": "20261113000882",
+      "scope": "CFS",
+      "observations": [],
+      "priorReceipt": "20251113000448",
+      "directPrior": []
+    },
+    {
+      "receipt": "20261116001659",
+      "scope": "CFS",
+      "observations": [
+        "business"
+      ],
+      "priorReceipt": null,
+      "directPrior": []
+    }
+  ],
+  "historicalCases": [
+    {
+      "case": "soop",
+      "code": "067160",
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20191113000456",
+      "exitReceipt": "20241114001271",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "me2on",
+      "code": "201490",
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20191114002336",
+      "exitReceipt": "20241114002937",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "neooto",
+      "code": "212560",
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20211112001142",
+      "exitReceipt": "20261113000537",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "nara",
+      "code": "051490",
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20211115001222",
+      "exitReceipt": "20261113000859",
+      "base": null,
+      "exit": null
+    },
+    {
+      "case": "skhynix",
+      "code": "000660",
+      "fiveYearGrowthSuccess": true,
+      "baseReceipt": "20211115001474",
+      "exitReceipt": "20261116001715",
+      "base": {
+        "schema": 1,
+        "basis": "reportedResearchInvestment",
+        "usedForValuation": false,
+        "forecastVerified": false,
+        "innovationReturnVerified": false,
+        "normalizedProfitVerified": false,
+        "current": {
+          "receipt": "20211115001474",
+          "scope": "CFS",
+          "periodEnd": "2021-09-30",
+          "observedOn": "2026-12-24",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211115001474",
+          "documentSha256": "3ceaa09acab582489d267c9ec0a6724beadd358f75e546ba8ee431254f7d7f2b",
+          "income": {
+            "unitWon": 1000000,
+            "rows": {
+              "sales": {
+                "block": 816,
+                "label": "\ub9e4\ucd9c\uc561",
+                "current": 30621183,
+                "comparative": 23934193
+              },
+              "operating": {
+                "block": 820,
+                "label": "\uc601\uc5c5\uc774\uc775",
+                "current": 8190816,
+                "comparative": 4053727
+              }
+            }
+          },
+          "business": {
+            "rows": [
+              {
+                "block": 534,
+                "cells": [
+                  "\uacfc\ubaa9",
+                  "\uc81c74\uae303\ubd84\uae30&cr;(\ub204\uc801)",
+                  "\uc81c73\uae30",
+                  "\uc81c72\uae30",
+                  "\ube44\uace0"
+                ]
+              },
+              {
+                "block": 535,
+                "cells": [
+                  "\uc5f0\uad6c\uac1c\ubc1c\ube44\uc6a9",
+                  "\uc6d0\uc7ac\ub8cc\ube44",
+                  "89,593",
+                  "152,149",
+                  "156,745",
+                  "-"
+                ]
+              },
+              {
+                "block": 536,
+                "cells": [
+                  "\uc778\uac74\ube44",
+                  "997,221",
+                  "940,501",
+                  "836,022",
+                  "-"
+                ]
+              },
+              {
+                "block": 537,
+                "cells": [
+                  "\uac10\uac00\uc0c1\uac01\ube44",
+                  "409,364",
+                  "500,144",
+                  "407,084",
+                  "-"
+                ]
+              },
+              {
+                "block": 538,
+                "cells": [
+                  "\uc704\ud0c1\uc6a9\uc5ed\ube44",
+                  "193,423",
+                  "280,835",
+                  "268,762",
+                  "-"
+                ]
+              },
+              {
+                "block": 539,
+                "cells": [
+                  "\uae30\ud0c0",
+                  "1,316,939",
+                  "1,608,325",
+                  "1,519,917",
+                  "-"
+                ]
+              },
+              {
+                "block": 540,
+                "cells": [
+                  "\uc5f0\uad6c\uac1c\ubc1c\ube44\uc6a9\ud569\uacc4",
+                  "3,006,540",
+                  "3,481,955",
+                  "3,188,531",
+                  "-"
+                ]
+              },
+              {
+                "block": 541,
+                "cells": [
+                  "\ud68c\uacc4\ucc98\ub9ac",
+                  "\uc5f0\uad6c\uac1c\ubc1c\ube44(\ube44\uc6a9)",
+                  "2,699,006",
+                  "3,222,934",
+                  "2,855,643",
+                  "-"
+                ]
+              },
+              {
+                "block": 542,
+                "cells": [
+                  "\uac1c\ubc1c\ube44(\ubb34\ud615\uc790\uc0b0)",
+                  "307,535",
+                  "259,020",
+                  "332,888",
+                  "-"
+                ]
+              },
+              {
+                "block": 543,
+                "cells": [
+                  "\uc5f0\uad6c\uac1c\ubc1c\ube44/\ub9e4\ucd9c\uc561\ube44\uc728&cr;[\uc5f0\uad6c\uac1c\ubc1c\ube44\uc6a9\uacc4\u00f7\ub2f9\uae30\ub9e4\ucd9c\uc561\u00d7100]",
+                  "9.8%",
+                  "10.9%",
+                  "11.8%",
+                  "-"
+                ]
+              },
+              {
+                "block": 544,
+                "cells": [
+                  "\ub9e4\ucd9c\uc561",
+                  "30,621,183",
+                  "31,900,418",
+                  "26,990,733",
+                  "-"
+                ]
+              }
+            ],
+            "unitPrinted": "(\ub2e8\uc704:\ubc31\ub9cc\uc6d0)",
+            "scopeContext": [
+              {
+                "block": 545,
+                "text": "\u203b\ud55c\uad6d\ucc44\ud0dd\uad6d\uc81c\ud68c\uacc4\uae30\uc900\uc5d0\ub530\ub77c\uc5f0\uacb0\uae30\uc900\uc73c\ub85c\uc791\uc131\ub418\uc5c8\uc2b5\ub2c8\ub2e4."
+              }
+            ],
+            "separateEvidence": [],
+            "qualifier": "\u203b\ud55c\uad6d\ucc44\ud0dd\uad6d\uc81c\ud68c\uacc4\uae30\uc900\uc5d0\ub530\ub77c\uc5f0\uacb0\uae30\uc900\uc73c\ub85c\uc791\uc131\ub418\uc5c8\uc2b5\ub2c8\ub2e4. &cr;\ub2e4.\uc5f0\uad6c\uac1c\ubc1c\uc2e4\uc801"
+          },
+          "notes": {}
+        },
+        "prior": null,
+        "currentResearch": {
+          "business": {
+            "basis": "businessSectionReportedResearchCost",
+            "researchCostWon": 3006540000000,
+            "salesWon": 30621183000000,
+            "researchToSalesBps": 982,
+            "printedRatio": "9.8%",
+            "grantBasis": "unspecified",
+            "accountingState": "reportedPartsReconciled",
+            "capitalizedWon": 307535000000,
+            "expenseClassifiedWon": 2699006000000,
+            "capitalizedShareBps": 1023,
+            "capitalizedToOperatingProfitBps": 375
+          }
+        },
+        "asFiledComparative": {},
+        "directPriorResearch": {},
+        "changes": {},
+        "followupChecks": [
+          "verifyResearchCommercialConversion",
+          "verifyCapitalizedDevelopmentReturn"
+        ]
+      },
+      "exit": {
+        "schema": 1,
+        "basis": "reportedResearchInvestment",
+        "usedForValuation": false,
+        "forecastVerified": false,
+        "innovationReturnVerified": false,
+        "normalizedProfitVerified": false,
+        "current": {
+          "receipt": "20261116001715",
+          "scope": "CFS",
+          "periodEnd": "2026-09-30",
+          "observedOn": "2026-12-24",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+          "documentSha256": "c89e5010f480b1280f4ae1e0a7c67d4b2b812ac3f4ecf3e02d74e38014be6185",
+          "income": {
+            "unitWon": 1000000,
+            "rows": {
+              "sales": {
+                "block": 641,
+                "label": "\ub9e4\ucd9c\uc561(\uc8fc4,21,28)",
+                "current": 236510516,
+                "comparative": 64320022
+              },
+              "operating": {
+                "block": 645,
+                "label": "\uc601\uc5c5\uc774\uc775",
+                "current": 181486709,
+                "comparative": 28036745
+              }
+            }
+          },
+          "business": {
+            "rows": [
+              {
+                "block": 364,
+                "cells": [
+                  "\uacfc\ubaa9",
+                  "\uc81c79\uae303\ubd84\uae30",
+                  "\uc81c78\uae30",
+                  "\uc81c77\uae30",
+                  "\ube44\uace0"
+                ]
+              },
+              {
+                "block": 365,
+                "cells": [
+                  "\uc5f0\uad6c\uac1c\ubc1c\ube44\uc6a9",
+                  "\uc6d0\uc7ac\ub8cc\ube44",
+                  "94,266",
+                  "114,739",
+                  "104,687",
+                  "-"
+                ]
+              },
+              {
+                "block": 366,
+                "cells": [
+                  "\uc778\uac74\ube44",
+                  "6,311,778",
+                  "2,718,918",
+                  "1,612,207",
+                  "-"
+                ]
+              },
+              {
+                "block": 367,
+                "cells": [
+                  "\uac10\uac00\uc0c1\uac01\ube44",
+                  "496,741",
+                  "503,697",
+                  "531,223",
+                  "-"
+                ]
+              },
+              {
+                "block": 368,
+                "cells": [
+                  "\uc704\ud0c1\uc6a9\uc5ed\ube44",
+                  "654,087",
+                  "533,136",
+                  "426,303",
+                  "-"
+                ]
+              },
+              {
+                "block": 369,
+                "cells": [
+                  "\uae30\ud0c0",
+                  "2,537,970",
+                  "2,862,038",
+                  "2,280,027",
+                  "-"
+                ]
+              },
+              {
+                "block": 370,
+                "cells": [
+                  "\uc5f0\uad6c\uac1c\ubc1c\ube44\uc6a9\ud569\uacc4",
+                  "10,094,842",
+                  "6,732,527",
+                  "4,954,447",
+                  "-"
+                ]
+              },
+              {
+                "block": 371,
+                "cells": [
+                  "\ud68c\uacc4\ucc98\ub9ac",
+                  "\uc5f0\uad6c\uac1c\ubc1c\ube44(\ube44\uc6a9)",
+                  "9,695,015",
+                  "6,465,637",
+                  "4,536,723",
+                  "-"
+                ]
+              },
+              {
+                "block": 372,
+                "cells": [
+                  "\uac1c\ubc1c\ube44(\ubb34\ud615\uc790\uc0b0)",
+                  "399,827",
+                  "266,890",
+                  "417,724",
+                  "-"
+                ]
+              },
+              {
+                "block": 373,
+                "cells": [
+                  "\uc5f0\uad6c\uac1c\ubc1c\ube44/\ub9e4\ucd9c\uc561\ube44\uc728[\uc5f0\uad6c\uac1c\ubc1c\ube44\uc6a9\uacc4\u00f7\ub2f9\uae30\ub9e4\ucd9c\uc561\u00d7100]",
+                  "4.3%",
+                  "6.9%",
+                  "7.5%",
+                  "-"
+                ]
+              },
+              {
+                "block": 374,
+                "cells": [
+                  "\ub9e4\ucd9c\uc561",
+                  "236,510,516",
+                  "97,146,675",
+                  "66,192,960",
+                  "-"
+                ]
+              }
+            ],
+            "unitPrinted": "(\ub2e8\uc704:\ubc31\ub9cc\uc6d0)",
+            "scopeContext": [
+              {
+                "block": 375,
+                "text": "\u203b\ud55c\uad6d\ucc44\ud0dd\uad6d\uc81c\ud68c\uacc4\uae30\uc900\uc5d0\ub530\ub77c\uc5f0\uacb0\uae30\uc900\uc73c\ub85c\uc791\uc131\ub418\uc5c8\uc2b5\ub2c8\ub2e4."
+              }
+            ],
+            "separateEvidence": [],
+            "qualifier": "\u203b\ud55c\uad6d\ucc44\ud0dd\uad6d\uc81c\ud68c\uacc4\uae30\uc900\uc5d0\ub530\ub77c\uc5f0\uacb0\uae30\uc900\uc73c\ub85c\uc791\uc131\ub418\uc5c8\uc2b5\ub2c8\ub2e4. \ub2e4.\uc5f0\uad6c\uac1c\ubc1c\uc2e4\uc801"
+          },
+          "notes": {
+            "expense": {
+              "current": {
+                "kind": "expense",
+                "caption": "\ud310\ub9e4\ube44\uc640\uad00\ub9ac\ube44\uc5d0\ub300\ud55c\uacf5\uc2dc",
+                "periodRow": {
+                  "block": 1800,
+                  "cells": [
+                    "\ub2f9\ubd84\uae30",
+                    "(\ub2e8\uc704:\ubc31\ub9cc\uc6d0)"
+                  ]
+                },
+                "rows": [
+                  {
+                    "block": 1801,
+                    "cells": [
+                      "",
+                      "\uc7a5\ubd80\uae08\uc561"
+                    ]
+                  },
+                  {
+                    "block": 1802,
+                    "cells": [
+                      "",
+                      "\uacf5\uc2dc\uae08\uc561"
+                    ]
+                  },
+                  {
+                    "block": 1803,
+                    "cells": [
+                      "",
+                      "3\uac1c\uc6d4",
+                      "\ub204\uc801"
+                    ]
+                  },
+                  {
+                    "block": 1804,
+                    "cells": [
+                      "\uae09\uc5ec",
+                      "1,572,548",
+                      "3,618,625"
+                    ]
+                  },
+                  {
+                    "block": 1805,
+                    "cells": [
+                      "\ud1f4\uc9c1\uae09\uc5ec",
+                      "12,915",
+                      "38,805"
+                    ]
+                  },
+                  {
+                    "block": 1806,
+                    "cells": [
+                      "\ubcf5\ub9ac\ud6c4\uc0dd\ube44",
+                      "88,677",
+                      "265,116"
+                    ]
+                  },
+                  {
+                    "block": 1807,
+                    "cells": [
+                      "\uc9c0\uae09\uc218\uc218\ub8cc",
+                      "186,924",
+                      "554,440"
+                    ]
+                  },
+                  {
+                    "block": 1808,
+                    "cells": [
+                      "\uac10\uac00\uc0c1\uac01\ube44",
+                      "72,239",
+                      "204,478"
+                    ]
+                  },
+                  {
+                    "block": 1809,
+                    "cells": [
+                      "\ubb34\ud615\uc790\uc0b0\uc0c1\uac01\ube44",
+                      "111,164",
+                      "348,201"
+                    ]
+                  },
+                  {
+                    "block": 1810,
+                    "cells": [
+                      "\uc6b4\ubc18\ubcf4\uad00\ube44",
+                      "24,302",
+                      "64,298"
+                    ]
+                  },
+                  {
+                    "block": 1811,
+                    "cells": [
+                      "\uc138\uae08\uacfc\uacf5\uacfc",
+                      "50,494",
+                      "127,522"
+                    ]
+                  },
+                  {
+                    "block": 1812,
+                    "cells": [
+                      "\uad11\uace0\uc120\uc804\ube44",
+                      "61,504",
+                      "134,347"
+                    ]
+                  },
+                  {
+                    "block": 1813,
+                    "cells": [
+                      "\uc18c\ubaa8\ud488\ube44",
+                      "33,256",
+                      "114,726"
+                    ]
+                  },
+                  {
+                    "block": 1814,
+                    "cells": [
+                      "\ud310\ub9e4\ucd09\uc9c4\ube44",
+                      "112,854",
+                      "340,532"
+                    ]
+                  },
+                  {
+                    "block": 1815,
+                    "cells": [
+                      "\ud488\uc9c8\uad00\ub9ac\ube44",
+                      "(42,839)",
+                      "(81,402)"
+                    ]
+                  },
+                  {
+                    "block": 1816,
+                    "cells": [
+                      "\uad50\uc721\ud6c8\ub828\ube44",
+                      "32,844",
+                      "81,059"
+                    ]
+                  },
+                  {
+                    "block": 1817,
+                    "cells": [
+                      "\uae30\ud0c0",
+                      "123,504",
+                      "331,235"
+                    ]
+                  },
+                  {
+                    "block": 1818,
+                    "cells": [
+                      "\uc18c\uacc4",
+                      "2,440,386",
+                      "6,141,982"
+                    ]
+                  },
+                  {
+                    "block": 1819,
+                    "cells": [
+                      "\uc5f0\uad6c\uac1c\ubc1c\ube44\ucd1d\uc9c0\ucd9c\uc561",
+                      "4,051,972",
+                      "10,094,842"
+                    ]
+                  },
+                  {
+                    "block": 1820,
+                    "cells": [
+                      "\uac1c\ubc1c\ube44\uc790\uc0b0\ud654",
+                      "(173,240)",
+                      "(399,827)"
+                    ]
+                  },
+                  {
+                    "block": 1821,
+                    "cells": [
+                      "\uacbd\uc0c1\uac1c\ubc1c\ube44",
+                      "3,878,732",
+                      "9,695,015"
+                    ]
+                  },
+                  {
+                    "block": 1822,
+                    "cells": [
+                      "\ud310\ub9e4\ube44\uc640\uad00\ub9ac\ube44",
+                      "6,319,118",
+                      "15,836,997"
+                    ]
+                  }
+                ]
+              },
+              "comparative": {
+                "kind": "expense",
+                "caption": "\ud310\ub9e4\ube44\uc640\uad00\ub9ac\ube44\uc5d0\ub300\ud55c\uacf5\uc2dc",
+                "periodRow": {
+                  "block": 1823,
+                  "cells": [
+                    "\uc804\ubd84\uae30",
+                    "(\ub2e8\uc704:\ubc31\ub9cc\uc6d0)"
+                  ]
+                },
+                "rows": [
+                  {
+                    "block": 1824,
+                    "cells": [
+                      "",
+                      "\uc7a5\ubd80\uae08\uc561"
+                    ]
+                  },
+                  {
+                    "block": 1825,
+                    "cells": [
+                      "",
+                      "\uacf5\uc2dc\uae08\uc561"
+                    ]
+                  },
+                  {
+                    "block": 1826,
+                    "cells": [
+                      "",
+                      "3\uac1c\uc6d4",
+                      "\ub204\uc801"
+                    ]
+                  },
+                  {
+                    "block": 1827,
+                    "cells": [
+                      "\uae09\uc5ec",
+                      "409,544",
+                      "1,285,336"
+                    ]
+                  },
+                  {
+                    "block": 1828,
+                    "cells": [
+                      "\ud1f4\uc9c1\uae09\uc5ec",
+                      "13,261",
+                      "40,452"
+                    ]
+                  },
+                  {
+                    "block": 1829,
+                    "cells": [
+                      "\ubcf5\ub9ac\ud6c4\uc0dd\ube44",
+                      "68,330",
+                      "203,351"
+                    ]
+                  },
+                  {
+                    "block": 1830,
+                    "cells": [
+                      "\uc9c0\uae09\uc218\uc218\ub8cc",
+                      "180,605",
+                      "613,447"
+                    ]
+                  },
+                  {
+                    "block": 1831,
+                    "cells": [
+                      "\uac10\uac00\uc0c1\uac01\ube44",
+                      "69,844",
+                      "220,085"
+                    ]
+                  },
+                  {
+                    "block": 1832,
+                    "cells": [
+                      "\ubb34\ud615\uc790\uc0b0\uc0c1\uac01\ube44",
+                      "114,109",
+                      "369,458"
+                    ]
+                  },
+                  {
+                    "block": 1833,
+                    "cells": [
+                      "\uc6b4\ubc18\ubcf4\uad00\ube44",
+                      "16,820",
+                      "45,489"
+                    ]
+                  },
+                  {
+                    "block": 1834,
+                    "cells": [
+                      "\uc138\uae08\uacfc\uacf5\uacfc",
+                      "42,413",
+                      "101,891"
+                    ]
+                  },
+                  {
+                    "block": 1835,
+                    "cells": [
+                      "\uad11\uace0\uc120\uc804\ube44",
+                      "48,633",
+                      "96,178"
+                    ]
+                  },
+                  {
+                    "block": 1836,
+                    "cells": [
+                      "\uc18c\ubaa8\ud488\ube44",
+                      "32,179",
+                      "86,247"
+                    ]
+                  },
+                  {
+                    "block": 1837,
+                    "cells": [
+                      "\ud310\ub9e4\ucd09\uc9c4\ube44",
+                      "45,030",
+                      "188,464"
+                    ]
+                  },
+                  {
+                    "block": 1838,
+                    "cells": [
+                      "\ud488\uc9c8\uad00\ub9ac\ube44",
+                      "(40,691)",
+                      "19,338"
+                    ]
+                  },
+                  {
+                    "block": 1839,
+                    "cells": [
+                      "\uad50\uc721\ud6c8\ub828\ube44",
+                      "25,531",
+                      "70,753"
+                    ]
+                  },
+                  {
+                    "block": 1840,
+                    "cells": [
+                      "\uae30\ud0c0",
+                      "98,615",
+                      "268,368"
+                    ]
+                  },
+                  {
+                    "block": 1841,
+                    "cells": [
+                      "\uc18c\uacc4",
+                      "1,124,223",
+                      "3,608,857"
+                    ]
+                  },
+                  {
+                    "block": 1842,
+                    "cells": [
+                      "\uc5f0\uad6c\uac1c\ubc1c\ube44\ucd1d\uc9c0\ucd9c\uc561",
+                      "1,601,660",
+                      "4,647,270"
+                    ]
+                  },
+                  {
+                    "block": 1843,
+                    "cells": [
+                      "\uac1c\ubc1c\ube44\uc790\uc0b0\ud654",
+                      "(80,173)",
+                      "(178,457)"
+                    ]
+                  },
+                  {
+                    "block": 1844,
+                    "cells": [
+                      "\uacbd\uc0c1\uac1c\ubc1c\ube44",
+                      "1,521,487",
+                      "4,468,813"
+                    ]
+                  },
+                  {
+                    "block": 1845,
+                    "cells": [
+                      "\ud310\ub9e4\ube44\uc640\uad00\ub9ac\ube44",
+                      "2,645,710",
+                      "8,077,670"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "prior": null,
+        "currentResearch": {
+          "expense": {
+            "basis": "incomeNotesResearchExpense",
+            "researchCostWon": 10094842000000,
+            "capitalizedWon": 399827000000,
+            "expenseClassifiedWon": 9695015000000,
+            "researchToSalesBps": 427,
+            "capitalizedShareBps": 396,
+            "capitalizedToOperatingProfitBps": 22
+          },
+          "business": {
+            "basis": "businessSectionReportedResearchCost",
+            "researchCostWon": 10094842000000,
+            "salesWon": 236510516000000,
+            "researchToSalesBps": 427,
+            "printedRatio": "4.3%",
+            "grantBasis": "unspecified",
+            "accountingState": "reportedPartsReconciled",
+            "capitalizedWon": 399827000000,
+            "expenseClassifiedWon": 9695015000000,
+            "capitalizedShareBps": 396,
+            "capitalizedToOperatingProfitBps": 22
+          }
+        },
+        "asFiledComparative": {
+          "expense": {
+            "basis": "incomeNotesResearchExpense",
+            "researchCostWon": 4647270000000,
+            "capitalizedWon": 178457000000,
+            "expenseClassifiedWon": 4468813000000,
+            "researchToSalesBps": 723,
+            "capitalizedShareBps": 384,
+            "capitalizedToOperatingProfitBps": 64
+          }
+        },
+        "directPriorResearch": {},
+        "changes": {
+          "expense": {
+            "source": "currentReportComparative",
+            "changeWon": 5447572000000,
+            "growthBps": 11722,
+            "intensityChangeBps": -296
+          }
+        },
+        "expenseAndBusinessMatch": true,
+        "followupChecks": [
+          "verifyResearchCommercialConversion",
+          "verifyCapitalizedDevelopmentReturn"
+        ]
+      }
+    },
+    {
+      "case": "kinx",
+      "code": "093320",
+      "fiveYearGrowthSuccess": false,
+      "baseReceipt": "20191114001256",
+      "exitReceipt": "20241114001491",
+      "base": null,
+      "exit": null
+    }
+  ]
+}

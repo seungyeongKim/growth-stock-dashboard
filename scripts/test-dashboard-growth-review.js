@@ -4,10 +4,23 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, regularCloseDiagnosticLines, businessGrowthLines, businessFilingLines,
   firstEntryLines, filingNoteWorkLines, validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine,
-  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines } = require("./dashboard-growth-review.js");
+  watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
+
+test("reported research costs and development assets stay separate from normalized profit",()=>{
+  const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-research-investment-originals-2026-12-24.json"),"utf8"));
+  const sk=researchInvestmentLines(s["20261116001715"]);
+  assert.ok(sk.some(x=>/3,998.27억원.*3.96%.*이익 차감 가정 아님/.test(x)));
+  assert.ok(sk.some(x=>/117.22%.*현재 보고서 비교값/.test(x)));
+  assert.ok(researchInvestmentLines(s["20261112000058"]).some(x=>/24.87%.*전년 직접 원문/.test(x)));
+  assert.ok(researchInvestmentLines(s["20261112000058"]).some(x=>/대시\(0으로 단정하지 않음\)/.test(x)));
+  assert.ok(researchInvestmentLines(s["20261113001605"]).some(x=>/손상 -2.1121억원/.test(x)));
+  assert.ok(researchInvestmentLines(s["20261113001686"]).some(x=>/잔여 상각 기간 28개월/.test(x)));
+  assert.deepEqual(researchInvestmentLines({...s["20261116001715"],usedForValuation:true}),[]);
+  assert.match(researchInvestmentLines(null,"newerPeriodicReportPending")[0],/판단 보류/);
+});
 
 test("segment profit distinguishes underlying losses and reported technology revenue from forecasts",()=>{
   const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-segment-profit-originals-2026-12-23.json"),"utf8"));
