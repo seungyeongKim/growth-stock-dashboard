@@ -18,6 +18,7 @@ test("reported research costs and development assets stay separate from normaliz
   assert.ok(researchInvestmentLines(s["20261112000058"]).some(x=>/대시\(0으로 단정하지 않음\)/.test(x)));
   assert.ok(researchInvestmentLines(s["20261113001605"]).some(x=>/손상 -2.1121억원/.test(x)));
   assert.ok(researchInvestmentLines(s["20261113001686"]).some(x=>/잔여 상각 기간 28개월/.test(x)));
+  assert.ok(researchInvestmentLines(s["20261116001343"]).some(x=>/기초 1,000원 → 기말 1,000원/.test(x)));
   assert.deepEqual(researchInvestmentLines({...s["20261116001715"],usedForValuation:true}),[]);
   assert.match(researchInvestmentLines(null,"newerPeriodicReportPending")[0],/판단 보류/);
 });

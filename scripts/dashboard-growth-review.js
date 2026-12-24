@@ -785,7 +785,7 @@
       !/^\d{4}-\d{2}-\d{2}$/.test(r.current?.observedOn||"")) return [];
     const a=r.currentResearch;
     if(!a||!Object.keys(a).length)return [];
-    const won=v=>Number.isSafeInteger(v)?`${(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:4})}억원`:"미확인";
+    const won=v=>Number.isSafeInteger(v)?(v!==0&&Math.abs(v)<10000?`${v.toLocaleString("ko-KR")}원`:`${(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:4})}억원`):"미확인";
     const pct=v=>Number.isSafeInteger(v)?`${(v/100).toFixed(2)}%`:"미확인";
     const lines=[`${r.current.periodEnd} 누적 · ${r.current.scope==="CFS"?"연결":"별도"} · ${r.currentOriginalRechecked?"당일 원문":"보관 원문 "+r.current.observedOn}`];
     for(const k of ["expense","business"]){
