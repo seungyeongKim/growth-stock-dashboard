@@ -1,6 +1,8 @@
 import unittest
+from copy import deepcopy
 
 import growth_accounting_review as accounting
+import growth_normalization_bridge as bridge
 
 
 class AccountingEvidenceTests(unittest.TestCase):
@@ -62,6 +64,50 @@ class AccountingEvidenceTests(unittest.TestCase):
             self.assertFalse(row["usedForValuation"])
             self.assertEqual(row["summary"], accounting.summarize(row, self.book["annualCash"], row["summary"]["annualReceipt"]))
             self.assertNotIn("reviewCeilingWon", row["summary"])
+
+    def test_alteogen_snapshot_binds_cumulative_owner_not_quarter_or_total(self):
+        r = self.fixture("196170", "20261116001577")
+        p = r["reportedStatementSnapshot"]["value"]
+        self.assertEqual(p["ownerWon"], 143087194005)
+        self.assertEqual(p["priorAsFiledOwnerWon"], 72427694045)
+        self.assertFalse(p["originalVerified"])
+        self.assertFalse(p["usedForValuation"])
+        self.assertIsNone(r["summary"]["historicalAdjustment"])
+        b = accounting.empty()
+        accounting.put_snapshot_owner(b, {"items": [{"code": "196170", "scope": "OFS", "recentReceipt": p["receipt"]}]}, accounting.SNAPSHOTS)
+        self.assertFalse(b["records"])
+
+    def test_protek_reconciles_tax_scope_and_only_adjusts_separate_net(self):
+        seed = accounting.read(bridge.SEED)
+        p = bridge.protek(seed)
+        self.assertEqual(p["scopes"]["CFS"]["priorPeriodTaxExpenseEffectWon"], -87342000)
+        self.assertEqual(p["scopes"]["OFS"]["standaloneNetWithoutPriorPeriodTaxWon"], 56182931110)
+        self.assertNotIn("standaloneNetWithoutPriorPeriodTaxWon", p["scopes"]["CFS"])
+        self.assertFalse(p["consolidatedOwnerAdjustmentVerified"])
+        self.assertFalse(p["normalizationVerified"])
+        wrong = deepcopy(seed)
+        wrong["OFS"]["taxNote"]["rows"][1]["cells"][1] = "1"
+        self.assertIsNone(bridge.protek(wrong))
+        self.assertIsNone(bridge.protek(dict(seed, OFS=seed["CFS"])))
+
+    def test_signed_tax_cash_comparison_and_original_only_cash(self):
+        tax = bridge.tax_cash(-1506079060, -1189244870, "originalStatement", "originalAndApi")
+        self.assertEqual(tax["expenseLessPaidWon"], -316834190)
+        self.assertIsNone(bridge.tax_cash(0, None, "originalStatement", "reportedApi"))
+        r = self.fixture("053610", "20261113000134")
+        row = {k:r[k] for k in ("code", "scope", "recentReceipt", "cashOriginalReplay", "reportedApi")}
+        c = accounting.summarize(row, {})["cash"]["recent"]
+        self.assertEqual(c["originalReplayPostInvestmentWon"], 1769688619)
+        # If the complete API row is not present, do not call the original a cross-check.
+        self.assertEqual(c["matchedPostInvestmentWon"] is not None, accounting.post(c["apiAmounts"]) is not None)
+        p = deepcopy(r["cashOriginalReplay"]["value"])
+        p["rows"]["leaseSpendWon"]["won"] = 0
+        self.assertIsNone(bridge.validate_cash_original(r["recentReceipt"], p))
+
+    def test_hynix_cash_statement_reconciles_without_promoting_profit(self):
+        r = self.fixture("000660", "20261116001715")
+        self.assertEqual(r["summary"]["cash"]["recent"]["matchedPostInvestmentWon"], 113251145000000)
+        self.assertIsNone(r["summary"]["historicalAdjustment"])
 
 
 if __name__ == "__main__":

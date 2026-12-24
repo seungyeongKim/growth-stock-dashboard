@@ -12,6 +12,7 @@ import subprocess
 import growth_auto_review as auto
 import growth_cash_drivers as cash_drivers
 import growth_fundamental_history as history
+import growth_normalization_bridge as normalization
 import growth_profit_bridge as profit
 
 
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BOOK = ROOT / "data/growth-accounting-evidence.json"
 FEED = ROOT / "data/daily-valuation-review.json"
 SCAN = ROOT / "data/market-growth-scan.json"
+SNAPSHOTS = ROOT / "data/financial-snapshots.json"
 PUBLIC = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo="
 CASH = history.CASH_FIELDS
 FIELDS = ("salesWon", "operatingWon", "ownerWon", "pretaxWon", *CASH, "cashTaxPaidWon")
@@ -282,6 +284,52 @@ def seeds(book, market):
     for receipt, s in cash_drivers.seeds().items():
         if receipt in items:
             put_cash_driver(book, items[receipt]["code"], s, {"file": str(cash_drivers.SEED.relative_to(ROOT)).replace("\\", "/")})
+    for seed, field in ((normalization.SEED, "priorTaxNote"), (normalization.CASH_SEED, "cashOriginalReplay")):
+        if not seed.is_file():
+            continue
+        raw = seed.read_bytes()
+        data = json.loads(raw)
+        source = {"file": seed.relative_to(ROOT).as_posix(), "artifactSha256": sha256(raw).hexdigest(), "observedOn": "2026-12-24"}
+        if field == "priorTaxNote":
+            data = {normalization.RECEIPT: normalization.protek(data)}
+        for receipt, p in data.items():
+            if not p or receipt not in items:
+                continue
+            c = items[receipt]
+            if field == "cashOriginalReplay" and (p["scope"] != c["scope"] or not normalization.validate_cash_original(receipt, p)):
+                continue
+            if field == "priorTaxNote" and c["scope"] != "CFS":
+                continue
+            row = record(book, c["code"], c["scope"], receipt, p["periodEnd"], source["observedOn"])
+            keep(row, field, p, source)
+
+
+def put_snapshot_owner(book, market, path):
+    raw = path.read_bytes()
+    snapshot = json.loads(raw)
+    session = (snapshot.get("updatedAt") or "")[:10]
+    for c in market.get("items", []):
+        code, scope, receipt = (c[k] for k in ("code", "scope", "recentReceipt"))
+        company = snapshot.get("companies", {}).get(code) or {}
+        p = company.get("latestInterim") or {}
+        year, report = p.get("year"), p.get("reportCode")
+        suffix = {"11013": "03-31", "11012": "06-30", "11014": "09-30"}.get(report)
+        if (company.get("code") != code or not suffix or type(year) is not int or not 2000 <= year <= 2100 or
+                p.get("source") != "OpenDART 단일회사 전체 재무제표" or p.get("fsDiv") != scope or p.get("receipt") != receipt or
+                not history.signed(p.get("cumulativeOwnerNet"))):
+            continue
+        end = f"{year}-{suffix}"
+        existing = book["records"].get(identity(code, scope, receipt), {})
+        observed = existing.get("summary", {}).get("reported", {}).get("recent", {}).get("ownerWon")
+        if history.signed(observed) and observed != p["cumulativeOwnerNet"]:
+            continue
+        row = record(book, code, scope, receipt, end, session)
+        period = {"ownerWon": p["cumulativeOwnerNet"], "receipt": receipt, "scope": scope, "periodEnd": end, "reportCode": report,
+                  "usedForValuation": False, "originalVerified": False, "source": PUBLIC+receipt}
+        if history.signed(prior := (p.get("priorComparable") or {}).get("cumulativeOwnerNet")):
+            period["priorAsFiledOwnerWon"] = prior
+        keep(row, "reportedStatementSnapshot", period,
+             {"file": path.relative_to(ROOT).as_posix(), "artifactSha256": sha256(raw).hexdigest(), "observedOn": session})
 
 
 def local_research(book, market, folder):
@@ -357,6 +405,15 @@ def local_research(book, market, folder):
                 ev.get("receipt") == c["recentReceipt"] and ev.get("scope") == c["scope"] and (ev.get("url") or "").startswith("https://kind.krx.co.kr/external/")):
             row = record(book, c["code"], c["scope"], c["recentReceipt"], "2026-09-30", src["observedOn"])
             keep(row, "kindOperatingContext", {"type": ev.get("type"), "details": ev.get("details"), "source": ev["url"]}, src)
+    n2, src = checked("growth-n2tech-earnings-quality-results.json", "2026-12-08")
+    c = items.get("227950", {})
+    row = book["records"].get(identity(c.get("code"), c.get("scope"), c.get("recentReceipt")))
+    source = (row or {}).get("kindReview", {}).get("value", {}).get("kindSources", {}).get("quarter")
+    a = n2.get("financialAssets") or {}
+    cash_fields = ("securitiesCashPurchasedWon", "securitiesCashSoldWon", "securitiesCashNetOutflowWon", "securitiesNetMarkWon")
+    if (row and n2.get("code") == row["code"] and n2.get("orderAuthorized") is False and source and n2["filings"]["Q326"] == source and
+            all(history.signed(a.get(k)) for k in cash_fields) and a[cash_fields[0]]-a[cash_fields[1]] == a[cash_fields[2]]):
+        keep(row, "reportedSecuritiesCash", {k: a[k] for k in cash_fields} | {"source": source, "usedForValuation": False}, src)
 
 
 def summarize(row, annual_book, annual_hint=None):
@@ -408,11 +465,17 @@ def summarize(row, annual_book, annual_hint=None):
     for k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon"):
         if history.signed(kind_recent.get(k)) and k not in recent:
             recent[k], field_sources[k] = kind_recent[k], "kindReview"
+    snapshot = get("reportedStatementSnapshot")
+    if "ownerWon" not in recent and snapshot.get("receipt") == row["recentReceipt"] and snapshot.get("scope") == row["scope"] and history.signed(snapshot.get("ownerWon")):
+        recent["ownerWon"], field_sources["ownerWon"] = snapshot["ownerWon"], "reportedStatementSnapshot"
+    as_filed = {k: v for k, v in kind.get("periods", {}).get("priorFiled", {}).items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")}
+    if field_sources.get("ownerWon") == "reportedStatementSnapshot" and history.signed(snapshot.get("priorAsFiledOwnerWon")):
+        as_filed.setdefault("ownerWon", snapshot["priorAsFiledOwnerWon"])
     reported = {"recent": {k: v for k, v in recent.items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
                 "priorDirect": {k: v for k, v in prior.items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
-                "priorAsFiled": {k: v for k, v in kind.get("periods", {}).get("priorFiled", {}).items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
+                "priorAsFiled": as_filed,
                 "recentFieldSources": {k: v for k, v in field_sources.items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
-                "sources": {k: source(k) for k in ("reportedApi", "reportedGrowth", "profitBridge", "quarterCumulative", "kindReview") if get(k)}}
+                "sources": {k: source(k) for k in ("reportedApi", "reportedGrowth", "profitBridge", "quarterCumulative", "kindReview", "reportedStatementSnapshot") if get(k)}}
     cash = {}
     trend = get("cashTrend")
     for period in ("annual", "recent", "prior"):
@@ -436,6 +499,19 @@ def summarize(row, annual_book, annual_hint=None):
         # Do not transfer API figures between corrected or different reports.
         if ref != get(api_source).get("receipts", {}).get(period):
             api_period = {}
+        raw_cash = get("cashOriginalReplay") if period == "recent" else {}
+        original = normalization.validate_cash_original(row["recentReceipt"], raw_cash) if raw_cash else None
+        # Only independently agreeing fields are upgraded to an original/API match.
+        # A complete original without all API fields still gives a distinct reported total.
+        if original and (ref not in (None, raw_cash["receipt"]) or matched and matched["documentSha256"] != raw_cash["documentSha256"] or
+                         any(original[k] != v for k, v in vals.items() if k in original) or
+                         any(original[k] != v for k, v in api_period.items() if k in original)):
+            original = None
+        if original:
+            ref = raw_cash["receipt"]
+            for k, v in original.items():
+                if k not in vals and api_period.get(k) == v:
+                    vals[k] = v
         annual_source = {}
         if period == "annual" and ref:
             entry = annual_book.get(identity(row["code"], row["scope"], ref), {})
@@ -459,11 +535,12 @@ def summarize(row, annual_book, annual_hint=None):
         cash[period] = {"receipt": ref, "matchedAmounts": vals, "matchedPostInvestmentWon": amount,
                         "apiAmounts": {k: api_period[k] for k in (*CASH, "cashTaxPaidWon", "pretaxWon") if k in api_period},
                         "apiPostInvestmentWon": api_amount, "reportedOriginalCfoWon": driver.get("cfoWon"),
+                        "originalReplayAmounts": original or {}, "originalReplayPostInvestmentWon": post(original) if original else None,
                         "apiSource": api_source if api_period else None,
                         "kindTangibleOnlyWon": kind_bound, "kindCfoWon": kind_period.get("cfoWon"), "kindTangibleSpendWon": kind_period.get("tangibleSpendWon"),
                         "upperBoundWon": upper, "upperBoundBasis": upper_basis,
                         "missingMatchedFields": [k for k in (*CASH, "cashTaxPaidWon", "pretaxWon") if k not in vals],
-                        "sources": {k: source(k) for k in (key, "cashTrend", "historicalAdjustment", "reportedApi", "auditApiCash", "cashDrivers", "kindReview") if get(k)} | ({"annualCash": annual_source} if annual_source else {})}
+                        "sources": {k: source(k) for k in (key, "cashTrend", "historicalAdjustment", "reportedApi", "auditApiCash", "cashDrivers", "kindReview", "cashOriginalReplay") if get(k)} | ({"annualCash": annual_source} if annual_source else {})}
     current, old = cash["recent"], cash["prior"]
     # Comparing across original filings requires direct-prior matching of all
     # cash components, not merely two individually printed numbers.
@@ -485,10 +562,21 @@ def summarize(row, annual_book, annual_hint=None):
     api_comparable = bool((current["apiSource"] == old["apiSource"] == "reportedApi" and api and set(CASH) <= set(api["directPriorMatchedFields"]) or
                            current["apiSource"] == old["apiSource"] == "auditApiCash" and get("auditApiCash").get("directCashMatched") is True) and
                           all(history.signed(cash[p]["apiPostInvestmentWon"]) for p in ("recent", "prior")))
+    expense = bridge.get("periods", {}).get("current", {}).get("taxExpenseWon")
+    tax_basis = "originalStatement"
+    if not history.signed(expense):
+        expense, tax_basis = kind_recent.get("taxExpenseWon"), "kindStatementReconciliation"
+    paid, paid_basis = current["matchedAmounts"].get("cashTaxPaidWon"), "originalAndApi"
+    if not history.signed(paid):
+        paid, paid_basis = current["originalReplayAmounts"].get("cashTaxPaidWon"), "archivedOriginal"
+    if not history.signed(paid):
+        paid, paid_basis = current["apiAmounts"].get("cashTaxPaidWon"), "reportedApi"
+    followup = normalization.FOLLOWUP.get(row["recentReceipt"])
     return {"usedForValuation": False, "reported": reported, "cash": cash, "directCashComparison": comparable,
             "matchedCashChangeWon": current["matchedPostInvestmentWon"]-old["matchedPostInvestmentWon"] if comparable else None,
             "apiCashChangeWon": current["apiPostInvestmentWon"]-old["apiPostInvestmentWon"] if api_comparable else None,
-            "matchedTrailingCashWon": ttm, "annualReceipt": annual_ref, "historicalAdjustment": normal}
+            "matchedTrailingCashWon": ttm, "annualReceipt": annual_ref, "historicalAdjustment": normal,
+            "taxCashDifference": normalization.tax_cash(expense, paid, tax_basis, paid_basis), "normalizationNextCheck": followup}
 
 
 def main():
@@ -513,11 +601,13 @@ def main():
     seeds(book, scan)
     if args.local_research:
         local_research(book, scan, args.local_research)
+    if SNAPSHOTS.is_file():
+        put_snapshot_owner(book, scan, SNAPSHOTS)
     annual_hints = {identity(c["code"], c["scope"], c["recentReceipt"]): c["annualReceipt"] for c in scan.get("items", [])}
     for row in book["records"].values():
         row["summary"] = summarize(row, book["annualCash"], annual_hints.get(identity(row["code"], row["scope"], row["recentReceipt"])))
     tmp = args.output.with_suffix(".tmp")
-    tmp.write_text(json.dumps(book, ensure_ascii=False, sort_keys=True, indent=2)+"\n", encoding="utf-8")
+    tmp.write_text(json.dumps(book, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     tmp.replace(args.output)
     print(json.dumps({"records": len(book["records"]), "annualCash": len(book["annualCash"]), "executionEnabled": False}))
 

@@ -27,6 +27,19 @@ test("receipt-bound accounting book keeps historical adjustments and partial cas
   assert.match(accountingStatus(null,p).cash,/미확인/);
 });
 
+test("partial tax normalization never appears as consolidated adjusted earnings", () => {
+  const {accountingRecord, accountingStatus, normalizationLines}=require("./dashboard-growth-review.js");
+  const b=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  const row={code:"053610",scope:"CFS",recentReceipt:"20261113000134",annualReceipt:"20260320000304"};
+  const r=accountingRecord(b,row);
+  assert.match(accountingStatus(r,row).normalized,/미확정/);
+  assert.ok(normalizationLines(r).some(line=>line.includes("561.83억원")&&line.includes("연결 정상화 이익이 아닙니다")));
+  const sk=accountingRecord(b,{code:"000660",scope:"CFS",recentReceipt:"20261116001715"});
+  assert.ok(normalizationLines(sk).some(line=>line.includes("402,561.53억원")&&line.includes("1,847,775.6억원")));
+  const sample=accountingRecord(b,{code:"252990",scope:"OFS",recentReceipt:"20261113000516"});
+  assert.ok(normalizationLines(sample).some(line=>line.includes("순환급 11.89억원")));
+});
+
 test("profit bridge displays volatile finance and direct partial comparisons without price approval",()=>{
   const s=JSON.parse(fs.readFileSync(path.join(root,"research/growth-profit-bridge-originals-2026-12-24.json"),"utf8"));
   const sk=profitBridgeLines(s["20261116001715"]);
