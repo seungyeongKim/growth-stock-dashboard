@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:32:16",
+  "updatedAt": "2026-12-25T02:26:04",
   "sourcePolicy": "DART 공시 제목을 규칙 기반으로 분류한 보조 신호이며, 실제 영향은 공시 원문 확인이 필요하다.",
   "companies": {
     "145020": {
@@ -131,19 +131,9 @@
     "010120": {
       "code": "010120",
       "name": "LS ELECTRIC",
-      "status": "정보",
-      "headline": "수주·매출: [기재정정]단일판매ㆍ공급계약체결              ",
-      "items": [
-        {
-          "date": "20261223",
-          "title": "[기재정정]단일판매ㆍ공급계약체결              ",
-          "receiptNo": "20261223800475",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800475",
-          "category": "수주·매출",
-          "severity": "정보",
-          "impact": "계약 규모·마진·매출 인식 시점 확인"
-        }
-      ]
+      "status": "변화 없음",
+      "headline": "최근 수집 범위에서 주요 DART 공시 없음",
+      "items": []
     },
     "051360": {
       "code": "051360",
