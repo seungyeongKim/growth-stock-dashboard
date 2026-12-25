@@ -1,5 +1,5 @@
 {
-  "priceAsOf": "2026-12-25T02:26:07",
+  "priceAsOf": "2026-12-26T02:23:01",
   "financialAsOf": "2026-12-22T04:58:01",
   "assumptions": {
     "years": 2,
@@ -14,7 +14,7 @@
     "145020": {
       "name": "휴젤",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 196300,
       "marketCap": 2456728459900,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -70,7 +70,7 @@
     "192080": {
       "name": "더블유게임즈",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 62100,
       "marketCap": 1314872362800,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -124,7 +124,7 @@
     "196170": {
       "name": "알테오젠",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 176600,
       "marketCap": 12301096487800,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -178,7 +178,7 @@
     "206640": {
       "name": "바디텍메드",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 11910,
       "marketCap": 278052896610,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -233,7 +233,7 @@
     "207940": {
       "name": "삼성바이오로직스",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 1426000,
       "marketCap": 66010896126000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -288,7 +288,7 @@
     "214150": {
       "name": "클래시스",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 25850,
       "marketCap": 1693321285150,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -344,7 +344,7 @@
     "214450": {
       "name": "파마리서치",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 223000,
       "marketCap": 2316891504000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -399,7 +399,7 @@
     "251970": {
       "name": "펌텍코리아",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 71400,
       "marketCap": 885360000000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -451,7 +451,7 @@
     "257720": {
       "name": "실리콘투",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 27350,
       "marketCap": 1793500000000,
       "marketCapSource": "Npay 증권 표시 시가총액 (별도 조회·반올림)",
@@ -508,7 +508,7 @@
     "267260": {
       "name": "HD현대일렉트릭",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 551000,
       "marketCap": 19861971385000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -562,7 +562,7 @@
     "278470": {
       "name": "에이피알",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 284500,
       "marketCap": 10651155097500,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -616,7 +616,7 @@
     "000660": {
       "name": "SK하이닉스",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 1175000,
       "marketCap": 858328528875000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -670,7 +670,7 @@
     "003230": {
       "name": "삼양식품",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 1092000,
       "marketCap": 8226052380000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -725,7 +725,7 @@
     "062040": {
       "name": "산일전기",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 136400,
       "marketCap": 4152725280000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -779,7 +779,7 @@
     "064760": {
       "name": "티씨케이",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 176000,
       "marketCap": 1967577216000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -831,7 +831,7 @@
     "018290": {
       "name": "브이티",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 11620,
       "marketCap": 406024157560,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -885,7 +885,7 @@
     "053800": {
       "name": "안랩",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 358000,
       "marketCap": 3983289148000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -939,7 +939,7 @@
     "058470": {
       "name": "리노공업",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 52500,
       "marketCap": 4001122125000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -995,7 +995,7 @@
     "010120": {
       "name": "LS ELECTRIC",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 155800,
       "marketCap": 23370000000000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
@@ -1047,7 +1047,7 @@
     "051360": {
       "name": "토비스",
       "financialAsOf": "2026-12-22T04:58:01",
-      "priceAsOf": "2026-12-25T02:26:07",
+      "priceAsOf": "2026-12-26T02:23:01",
       "price": 10550,
       "marketCap": 166975461900,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
