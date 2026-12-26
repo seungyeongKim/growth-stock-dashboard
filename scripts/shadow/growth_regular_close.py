@@ -41,7 +41,10 @@ def stamp(n):
 def ohlcv(value):
     a,b,c,d,volume = value
     if not all(whole(n) for n in (a,b,c,d,volume)) or not c <= min(a,d) <= max(a,d) <= b:
-        raise QuoteGap("dailyBarNotExecutable")
+        error = QuoteGap("dailyBarNotExecutable")
+        error.invalidFields = [key for key, n in zip(("open", "high", "low", "close", "volume"), value)
+                               if not whole(n)] or ["priceRange"]
+        raise error
     return tuple(map(int, value))
 
 
@@ -57,7 +60,7 @@ def daum_bar(data, code, day):
     return ohlcv([rows[0].get(k) for k in fields]), int(shares)
 
 
-def yahoo_bar(data, code, board, observed, *, historical=False, instrument="EQUITY"):
+def yahoo_bar(data, code, board, observed, *, historical=False, instrument="EQUITY", window=False):
     suffix, exchange = MARKETS[board]
     chart = data["chart"]
     if chart["error"] is not None or len(chart["result"]) != 1:
@@ -74,14 +77,23 @@ def yahoo_bar(data, code, board, observed, *, historical=False, instrument="EQUI
             raise QuoteGap("yahooRegularCloseTimeUnverified")
     visits = [stamp(x) for x in result["timestamp"]]
     bars = result["indicators"]["quote"]
-    if len(bars) != 1 or len(visits) != 1 or visits[0].date() != day or not dt.time(9) <= visits[0].time() <= dt.time(16):
+    if historical and window:
+        # The range query can return other sessions. Never take the last bar by position.
+        if (len(visits) > 7 or any(v.date() > day or v.date() < day-dt.timedelta(days=6) for v in visits)
+                or len({v.date() for v in visits}) != len(visits)):
+            raise QuoteGap("yahooRegularDayNotUnique")
+        indexes = [i for i, v in enumerate(visits) if v.date() == day]
+    else:
+        indexes = [0] if len(visits) == 1 and visits[0].date() == day else []
+    if len(bars) != 1 or len(indexes) != 1 or not dt.time(9) <= visits[indexes[0]].time() <= dt.time(16):
         raise QuoteGap("yahooRegularDayNotUnique")
+    index = indexes[0]
     fields = ("open", "high", "low", "close", "volume")
-    if any(len(bars[0][k]) != 1 for k in fields):
+    if any(len(bars[0][k]) != len(visits) for k in fields):
         raise QuoteGap("yahooRegularDayShapeInvalid")
-    bar = ohlcv([bars[0][k][0] for k in fields])
+    bar = ohlcv([bars[0][k][index] for k in fields])
     if historical:
-        return bar, visits[0]
+        return bar, visits[index]
     if m["regularMarketPrice"] != bar[3]:
         raise QuoteGap("yahooRegularMarketPriceConflict")
     return bar, regular
@@ -107,7 +119,7 @@ def inspect_historical(row, observed, reader=get_json):
     return _inspect(row, observed, reader, historical=True)
 
 
-def _inspect(row, observed, reader, *, historical):
+def _inspect(row, observed, reader, *, historical, retry_source=None):
     code, board = row["code"], row["market"]
     legacy = row.get("marketQuote", {})
     if board not in MARKETS or not isinstance(code, str) or len(code) != 6 or not code.isascii() or not code.isalnum():
@@ -127,23 +139,36 @@ def _inspect(row, observed, reader, *, historical):
     midnight = dt.datetime.combine(day,dt.time(),KST)
     page = f"{DAUM}/quotes/A{code}"
     market = code+MARKETS[board][0]
-    queries = urlencode({"period1":int(midnight.timestamp()), "period2":int((midnight+dt.timedelta(days=1)).timestamp()),
+    window = retry_source == "yahoo"
+    begin = midnight - dt.timedelta(days=6) if window else midnight
+    queries = urlencode({"period1":int(begin.timestamp()), "period2":int((midnight+dt.timedelta(days=1)).timestamp()),
                          "interval":"1d","includePrePost":"false"})
+    def gap(error, source):
+        if str(error) != "dailyBarNotExecutable":
+            return {"status": str(error)}
+        detail = {"source": source, "invalidFields": error.invalidFields}
+        if not historical or retry_source:
+            return {"status": str(error), **detail}
+        # One fresh dated pair only. A disputed but valid pair never enters this path.
+        checked = _inspect(row, observed, reader, historical=True, retry_source=source)
+        return checked | {"datedBarRetry": detail}
+
     try:
-        primary, shares = daum_bar(reader(f"{DAUM}/api/quote/A{code}/days?symbolCode=A{code}&page=1&perPage=7", page),
+        size = 14 if retry_source == "daum" else 7
+        primary, shares = daum_bar(reader(f"{DAUM}/api/quote/A{code}/days?symbolCode=A{code}&page=1&perPage={size}", page),
                                    code, day.isoformat())
     except QuoteGap as error:
-        return {"status":str(error)}
+        return gap(error, "daum")
     except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError):
         return {"status":"daumDailySourceUnavailable"}
     latest = None
     for host in YAHOO:
         try:
             latest = yahoo_bar(reader(f"{host}/v8/finance/chart/{market}?{queries}"),code,board,observed,
-                               historical=historical)
+                               historical=historical, window=window)
             break
         except QuoteGap as error:
-            return {"status":str(error)}
+            return gap(error, "yahoo")
         except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError):
             continue
     if latest is None:
@@ -176,7 +201,7 @@ def recheck_marks(marks, fetch, parallel):
 def diagnostic(first, last, retried, verified):
     def evidence(mark):
         # Keep the actual disputed OHLC values, not an inferred executable price.
-        return {k: mark[k] for k in ("status", "daumOHLC", "yahooOHLC") if k in mark}
+        return {k: mark[k] for k in ("status", "daumOHLC", "yahooOHLC", "source", "invalidFields", "datedBarRetry") if k in mark}
     return {"initial": evidence(first), "final": evidence(last), "retried": retried,
             "verified": verified, "usedForValuation": False}
 

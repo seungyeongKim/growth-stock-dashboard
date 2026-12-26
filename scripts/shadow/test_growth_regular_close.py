@@ -46,6 +46,58 @@ class RegularQuotes(unittest.TestCase):
         self.assertEqual(close.inspect_historical(row, OBSERVED, providers(y=250500))["status"],
                          "regularDailyPricesDisagree")
 
+    def test_dated_recovery_requires_a_unique_complete_matching_bar(self):
+        def replay(mode):
+            calls = []
+            def read(url, *args):
+                calls.append(url)
+                data = providers()(url, *args)
+                if "finance.daum.net" in url:
+                    return data
+                result = data["chart"]["result"][0]
+                bar = result["indicators"]["quote"][0]
+                if len(calls) == 2 or mode == "empty":
+                    bar["volume"] = [0]
+                else:
+                    if mode == "disputed":
+                        bar["close"] = [250500]
+                    result["timestamp"].insert(0, result["timestamp"][0] - (0 if mode == "duplicate" else 86400))
+                    for field in bar:
+                        bar[field].insert(0, 1)
+                    if mode == "misaligned":
+                        bar["volume"].pop()
+                return data
+            mark = close.inspect_historical(ROW, OBSERVED, read)
+            self.assertEqual(len(calls), 4)
+            self.assertNotEqual(calls[1], calls[3])
+            self.assertEqual(mark["datedBarRetry"], {"source":"yahoo", "invalidFields":["volume"]})
+            return mark
+        recovered = replay("good")
+        self.assertTrue(close.valid_historical(recovered, CODE, "KOSDAQ", OBSERVED))
+        self.assertFalse(close.valid(recovered, CODE, "KOSDAQ", OBSERVED))
+        for mode, expected in (("duplicate","yahooRegularDayNotUnique"), ("disputed","regularDailyPricesDisagree"),
+                               ("misaligned","yahooRegularDayShapeInvalid"), ("empty","dailyBarNotExecutable")):
+            mark = replay(mode)
+            self.assertEqual(mark["status"], expected)
+            self.assertFalse(close.valid_historical(mark, CODE, "KOSDAQ", OBSERVED))
+
+    def test_zero_primary_volume_is_not_a_close_and_live_path_does_not_use_range(self):
+        calls = []
+        def read(url, *args):
+            calls.append(url)
+            data = providers()(url, *args)
+            data["data"][0]["accTradeVolume"] = 0
+            return data
+        live = close.inspect(ROW, OBSERVED, read)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(live["status"], "dailyBarNotExecutable")
+        mark = close.inspect_historical(ROW, OBSERVED, read)
+        self.assertEqual(len(calls), 3)
+        self.assertNotEqual(calls[1], calls[2])
+        self.assertEqual(mark["source"], "daum")
+        self.assertEqual(mark["status"], "dailyBarNotExecutable")
+        self.assertIn("datedBarRetry", close.diagnostic(mark, mark, False, False)["initial"])
+
     def test_same_day_regular_witnesses_override_different_aggregate_print_only(self):
         mark = close.inspect(ROW,OBSERVED,providers())
         self.assertEqual(mark["priceWon"],252000)

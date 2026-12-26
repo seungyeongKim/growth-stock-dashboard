@@ -105,15 +105,33 @@ def published_handoff(feed, scan_at, as_of, code):
     return "discoveryReviewObserved" if row.get("discovery") else "registryReviewObserved"
 
 
-def report(plan, audit, as_of, key, *, since=None, engine=publisher, now=None, review_feed=None):
+def observation_cutoff(as_of, scanned, now, audit, scan):
+    close = datetime.combine(as_of, time(16), tzinfo=publisher.scan.KST)
+    if close <= now:
+        return close, as_of
+    # A delayed automatic scan may finish after midnight. Date the filing check
+    # at the actual scan, never at a future close or before the plan existed.
+    if (scan and scanned.date() == as_of and scanned <= now and now.time() < time(9)
+            and audit["scanSha256"] == digest(scan) and scan["updatedAt"] == audit["scanAt"]):
+        prices = [publisher.paper.local(row["priceTime"]) for track in scan["tracks"].values()
+                  for row in track["items"]]
+        if prices:
+            day = prices[0].date()
+            if (day.weekday() < 5 and day < as_of and publisher.scan_followup.before_next_open(now, day)
+                    and all(p.date() == day and time(15, 30) <= p.time() and p <= scanned for p in prices)):
+                return scanned, day
+    raise ValueError("Observation needs a closed session and a recent comparison plan")
+
+
+def report(plan, audit, as_of, key, *, since=None, engine=publisher, now=None, review_feed=None, automatic_scan=None):
     scanned, end = read_cohort(plan, audit)
     now = now or datetime.now(engine.scan.KST)
     if not 0 <= (now.date() - as_of).days <= 90 or as_of < scanned.date():
         raise ValueError("Observation date falls outside the available scan window")
     if since and scanned < valid_stamp(since):
         raise ValueError("No new frozen comparison plan was published by this market scan")
-    cutoff = datetime.combine(as_of, time(16), tzinfo=engine.scan.KST)
-    if cutoff > now or as_of - scanned.date() > timedelta(days=14):
+    cutoff, session = observation_cutoff(as_of, scanned, now, audit, automatic_scan if since else None)
+    if as_of - scanned.date() > timedelta(days=14):
         raise ValueError("Observation needs a closed session and a recent comparison plan")
     cohort, batch = select_batch(plan, as_of)
     rows = {}
@@ -146,6 +164,7 @@ def report(plan, audit, as_of, key, *, since=None, engine=publisher, now=None, r
         results.append({"comparisonGroup": pair["comparisonGroup"], **result})
     return {"schema": 1, "mode": "rankMatchedEvidenceOnly", "asOf": as_of.isoformat(),
             "collectedAt": now.isoformat(timespec="seconds"), "scanAt": plan["scanAt"],
+            "closedSession": session.isoformat(), "filingCutoffAt": cutoff.isoformat(timespec="seconds"),
             "planSha256": plan["planSha256"], "executionEnabled": False, "changesSelection": False,
             "usesMarketQuotes": False, "growthOutcomeMeasured": False, "batch": batch, "totalPairs": len(plan["pairs"]),
             "pairedCoverage": dict(coverage), "results": results}
@@ -163,9 +182,12 @@ def main():
     research = publisher.ROOT / "research"
     plan = json.loads((research / "growth-rank-comparison-latest.json").read_text(encoding="utf-8"))
     audit = json.loads((research / "growth-selection-latest.json").read_text(encoding="utf-8"))
-    observed = args.as_of or datetime.now(publisher.scan.KST).date()
+    now = datetime.now(publisher.scan.KST)
+    observed = args.as_of or now.date()
+    automatic_scan = publisher.paper.read(publisher.MARKET_SCAN) if args.scan_since and not args.as_of else None
     feed = json.loads(publisher.FEED.read_text(encoding="utf-8")) if publisher.FEED.is_file() else None
-    result = report(plan, audit, observed, os.environ.get("DART_API_KEY"), since=args.scan_since, review_feed=feed)
+    result = report(plan, audit, observed, os.environ.get("DART_API_KEY"), since=args.scan_since,
+                    review_feed=feed, automatic_scan=automatic_scan, now=now)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "results"}), flush=True)
     for pair in result["results"]:

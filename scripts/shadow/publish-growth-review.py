@@ -210,11 +210,12 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     verified = {code: mark for code, mark in marks.items()
                 if valid(mark, code, rows[code]["market"], map_time)}
     quote_diagnostics = {code: market.diagnostic(initial_marks[code], mark, code in retried, code in verified)
-                         for code, mark in marks.items() if code in retried or code not in verified}
+                         for code, mark in marks.items() if code in retried or code not in verified or "datedBarRetry" in initial_marks[code]}
     print(json.dumps({"stage": "regularCloses", "session": session_date, "catchUp": delayed,
                       "requested": len(rows), "verified": len(verified),
                       "coverage": dict(Counter(m.get("status") for m in marks.values())),
-                      "rechecked": len(retried), "diagnostics": quote_diagnostics}), flush=True)
+                      "rechecked": len(retried), "datedBarRetries": sum("datedBarRetry" in m for m in initial_marks.values()),
+                      "diagnostics": quote_diagnostics}), flush=True)
     if not (verified.keys() & standard_codes):
         raise ValueError(f"No cross-checked KRX closes for {session_date}; retaining the last published result.")
     mapped = [mapping[c] for c in sorted(rows.keys() & standard_codes) if c in mapping]

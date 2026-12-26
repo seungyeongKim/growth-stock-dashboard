@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import unittest
 from unittest.mock import patch
 
@@ -37,6 +37,42 @@ class RankEvidenceTest(unittest.TestCase):
         scanned, _ = watch.read_cohort(plan, audit)
         sample, _ = watch.select_batch(plan, scanned.date())
         self.assertEqual(len(sample), min(watch.MAX_PAIRS, len(plan["pairs"])))
+
+    def test_delayed_scan_uses_prior_session_and_actual_filing_cutoff(self):
+        plan, audit, peer = self.fixture()
+        scanned = datetime(2026, 12, 24, 2, 52, tzinfo=watch.publisher.scan.KST)
+        price = scanned.replace(day=23, hour=20)
+        scan = {"updatedAt": scanned.isoformat(), "tracks": {"verified": {"items": [
+            {"priceTime": price.isoformat()}, {"priceTime": price.isoformat()}]}}}
+        audit.update(scanAt=scan["updatedAt"], scanSha256=digest(scan))
+        audit["auditSha256"] = digest({k:v for k,v in audit.items() if k != "auditSha256"})
+        plan.update(scanAt=scan["updatedAt"], auditSha256=audit["auditSha256"])
+        plan["planSha256"] = digest({k:v for k,v in plan.items() if k != "planSha256"})
+        now = scanned + timedelta(minutes=10)
+        with (patch.object(watch.publisher.scan, "dart_codes", return_value={}),
+              patch.object(watch.publisher.filings, "collect_raw", return_value={}) as collect):
+            result = watch.report(plan, audit, now.date(), "test", now=now, automatic_scan=scan,
+                                  since=(scanned-timedelta(minutes=1)).isoformat())
+            self.assertEqual(collect.call_args.args[3], scanned)
+            self.assertEqual(result["closedSession"], "2026-12-23")
+            self.assertEqual(result["asOf"], "2026-12-24")
+            self.assertEqual(result["batch"], 1)
+            self.assertFalse(result["executionEnabled"])
+            for other in (None, scan | {"changed": True}, scan):
+                with self.assertRaisesRegex(ValueError, "closed session"):
+                    watch.report(plan, audit, now.date(), "test", now=now, automatic_scan=other,
+                                 since=None if other is scan else scanned.isoformat())
+            collect.assert_called_once()
+
+    def test_overnight_proof_rejects_mixed_dates_and_stale_or_future_prices(self):
+        scanned = datetime(2026, 12, 24, 2, 52, tzinfo=watch.publisher.scan.KST)
+        price = scanned.replace(day=23, hour=20)
+        for invalid in (price - timedelta(days=1), price.replace(hour=14), scanned, scanned+timedelta(hours=1)):
+            scan = {"updatedAt": scanned.isoformat(), "tracks": {"verified": {"items": [
+                {"priceTime": p.isoformat()} for p in (price, invalid)]}}}
+            audit = {"scanAt": scanned.isoformat(), "scanSha256": digest(scan)}
+            with self.assertRaisesRegex(ValueError, "closed session"):
+                watch.observation_cutoff(scanned.date(), scanned, scanned, audit, scan)
 
     def test_both_roles_use_the_same_dates_pipeline_and_no_quotes(self):
         plan, audit, peer = self.fixture()
