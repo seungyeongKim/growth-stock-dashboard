@@ -241,6 +241,24 @@ class PublishReview(unittest.TestCase):
             self.assertEqual(extra["companies"][late_code]["status"], "held")
             self.assertEqual(extra["discovery"]["scanSession"], OBSERVED.date().isoformat())
             self.assertEqual(extra["verifiedCloses"], 1)
+            summary = publisher.scan_followup.report_coverage(extra)
+            self.assertEqual((summary["selected"], summary["verifiedCloses"], summary["reconciled"]), (1, 1, 1))
+            held = extra["companies"][late_code]
+            partial = extra | {"verifiedCloses": 0, "companies": {late_code: held | {"closeWon": None,
+                "discovery": held["discovery"] | {"sourceEvidenceReady": False}}}}
+            with patch("builtins.print") as output:
+                gap = publisher.scan_followup.report_coverage(partial)
+            self.assertEqual(gap["missingCloses"], [late_code])
+            self.assertEqual(gap["pending"][late_code]["reasonCodes"], held["reasonCodes"])
+            self.assertTrue(output.call_args.args[0].startswith("::warning::"))
+            empty = extra | {"companies": {}, "verifiedCloses": 0, "discovery": {"reviewedToday": 0, "deferred": 0}}
+            with patch("builtins.print") as output:
+                self.assertEqual(publisher.scan_followup.report_coverage(empty)["selected"], 0)
+            self.assertTrue(output.call_args.args[0].startswith("::notice::"))
+            with self.assertRaisesRegex(ValueError, "coverage"):
+                publisher.scan_followup.report_coverage(extra | {"verifiedCloses": 0})
+            with self.assertRaisesRegex(ValueError, "coverage"):
+                publisher.scan_followup.report_coverage(extra | {"companies": {}})
             self.assertIn(fresh, supplemental["filingNoteCheckpoint"]["issuers"])
             self.assertIn(late_code, supplemental["filingNoteCheckpoint"]["issuers"])
             self.assertEqual(publisher.scan_followup.last_discovery(supplemental)["lastAttempted"],

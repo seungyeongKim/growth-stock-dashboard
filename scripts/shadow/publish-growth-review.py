@@ -816,6 +816,8 @@ def main():
         selection_audit = paper.read(SELECTION_AUDIT) if args.collect or args.follow_market_scan else None
     except (OSError, ValueError):
         selection_audit = None
+    if args.follow_market_scan:
+        scan_followup.check_trigger(current_scan, selection_audit)
     previous = paper.read(args.output) if args.output.is_file() else None
     ledger_day, archive, timing_archive, timing_saved = None, None, None, None
     if args.first_entry_ledger:
@@ -842,7 +844,11 @@ def main():
         return
     except scan_followup.Skip as exc:
         print(json.dumps({"stage": "scanFollowup", "status": str(exc), "executionEnabled": False}), flush=True)
+        if str(exc) in ("scanSessionNotProven", "noDailyReviewToSupplement", "lateScanShapeNotSupported"):
+            print(f"::warning::Market follow-up not performed: {exc}. Check the daily review and scan dates.", flush=True)
         return
+    if args.follow_market_scan:
+        scan_followup.report_coverage(result["scanFollowup"])
     if previous:
         if previous["asOf"] > result["asOf"] or paper.local(previous["observedAt"]) > paper.local(result["observedAt"]):
             p.error("Refusing to replace a newer published valuation")

@@ -185,10 +185,18 @@ def main():
     now = datetime.now(publisher.scan.KST)
     observed = args.as_of or now.date()
     automatic_scan = publisher.paper.read(publisher.MARKET_SCAN) if args.scan_since and not args.as_of else None
+    publisher.scan_followup.check_trigger(automatic_scan, audit)
     feed = json.loads(publisher.FEED.read_text(encoding="utf-8")) if publisher.FEED.is_file() else None
     result = report(plan, audit, observed, os.environ.get("DART_API_KEY"), since=args.scan_since,
                     review_feed=feed, automatic_scan=automatic_scan, now=now)
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    checked = len(result["results"])
+    matched = result["pairedCoverage"].get("bothReconciled", 0)
+    if matched < checked:
+        print(f"::warning::Only {matched}/{checked} pairs have both statements reconciled. "
+              "Missing evidence is not a negative growth outcome.", flush=True)
+    elif not checked:
+        print("::notice::No eligible matched pairs in this frozen scan.", flush=True)
     print(json.dumps({k: v for k, v in result.items() if k != "results"}), flush=True)
     for pair in result["results"]:
         print(json.dumps({role: {k: pair[role].get(k) for k in

@@ -1,4 +1,6 @@
 import json
+import os
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from datetime import date, datetime, timedelta
 import unittest
@@ -11,6 +13,29 @@ from test_growth_review_prices import fixture
 
 
 class RankEvidenceTest(unittest.TestCase):
+    def test_both_automatic_consumers_require_the_triggering_scan_and_frozen_rows(self):
+        check = watch.publisher.scan_followup.check_trigger
+        scan = {"updatedAt": "2026-12-24T02:52:58+09:00", "tracks": {}}
+        body = {"scanAt": scan["updatedAt"], "scanSha256": digest(scan), "rows": {}}
+        audit = body | {"auditSha256": digest(body)}
+        run = {"id": 1, "run_started_at": "2026-12-23T17:52:44Z", "updated_at": "2026-12-23T18:02:37Z"}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "event.json"
+            with patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_run", GITHUB_EVENT_PATH=str(path)):
+                path.write_text(json.dumps({"workflow_run": run}), encoding="utf-8")
+                check(scan, audit)
+                for stale, changed in ((scan | {"new": True}, audit), (scan, audit | {"rows": {"x": {}}}),
+                                       (None, audit), (scan, None)):
+                    with self.assertRaises(ValueError):
+                        check(stale, changed)
+                for key, at in (("run_started_at", "2026-12-23T17:53:01Z"),
+                                ("updated_at", "2026-12-23T17:52:57Z"), ("updated_at", "2026-12-23T18:03:00")):
+                    path.write_text(json.dumps({"workflow_run": run | {key:at}}), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "triggering run"):
+                        check(scan, audit)
+            with patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_dispatch"):
+                check(None, None)
+
     def fixture(self):
         _, _, facts, _ = fixture()
         group = {"market": "KOSDAQ", "industry": "Fixture industry", "scope": facts["scope"], "track": "verified"}
