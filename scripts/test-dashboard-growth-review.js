@@ -7,6 +7,52 @@ const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, not
   watchedEntries, watchSummary, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines } = require("./dashboard-growth-review.js");
 
 const root = path.join(__dirname, "..");
+
+test("sales hurdle connects matching cumulative earnings to the screen price, not an entry approval", () => {
+  const {salesHurdle,hurdleLines}=require("./dashboard-growth-review.js");
+  const candidate={code:"123456",scope:"CFS",annualReceipt:"20260320000001",recentReceipt:"20261113000001",
+    price:5000,marketCap:200000000000,priceTime:"2026-12-23T20:00:00+09:00",
+    annualOperatingMargin:20,recentOperatingMargin:25,recentGrowth:50};
+  const amount=(sales,op,profit)=>({salesWon:sales*1e8,operatingWon:op*1e8,ownerWon:profit*1e8});
+  const annual=amount(1000,200,100),prior=amount(600,120,60),recent=amount(900,225,180);
+  const row={code:candidate.code,scope:candidate.scope,recentReceipt:candidate.recentReceipt,periodEnd:"2026-09-30",
+    usedForValuation:false,kindReview:{value:{usedForValuation:false,annualReceipt:candidate.annualReceipt,
+      periods:{annual,priorFiled:prior,recent}}},
+    summary:{usedForValuation:false,annualReceipt:candidate.annualReceipt,reported:{recent,priorDirect:prior},
+      directCashComparison:true,matchedTrailingCashWon:-1e8,cash:{annual:{receipt:candidate.annualReceipt},recent:{receipt:candidate.recentReceipt}}}};
+  const h=salesHurdle(row,candidate);
+  assert.deepEqual(h.trailing,amount(1300,305,220));
+  assert.equal(h.direct,true);
+  assert.equal(h.cash,-1e8);
+  assert.equal(h.usedForValuation,false);
+  assert.equal(h.executionEnabled,false);
+  assert.ok(!("reviewCeilingWon" in h));
+  const policy=JSON.parse(fs.readFileSync(path.join(__dirname,"shadow/growth-paper-policy.json"),"utf8"));
+  assert.equal(h.years,policy.valueYears);
+  assert.equal(h.annualReturn*10000,policy.valueReturnBps);
+  assert.equal(h.fee*10000,policy.assumedFeeBpsPerSide);
+  assert.deepEqual(h.cases.map(v=>v.per),[12,15]);
+  for (const v of h.cases) {
+    assert.ok(v.rate<v.priorRate);
+    for (const [rate,margin] of [[v.rate,h.margin],[v.priorRate,h.annualMargin]]) {
+      const proceeds=h.trailing.salesWon*(1+rate)**3*margin*v.per*(1-h.fee);
+      assert.ok(Math.abs(proceeds/(candidate.marketCap*(1+h.fee))-1.12**3)<1e-9);
+    }
+  }
+  assert.ok(hurdleLines(h,candidate).every(l=>!/(NaN|undefined|Infinity|미확인)/.test(l)));
+  const provisional=salesHurdle({...row,summary:{...row.summary,reported:{recent,priorDirect:{}},directCashComparison:false}},candidate);
+  assert.equal(provisional.direct,false);
+  assert.equal(provisional.cash,null);
+  assert.match(hurdleLines(provisional,candidate)[0],/잠정/);
+  for(const change of [{scope:"OFS"},{annualReceipt:"20260321000001"},{recentReceipt:"20261114000001"},
+      {marketCap:null},{priceTime:"2026-11-13T20:00:00+09:00"},{recentGrowth:45},{annualOperatingMargin:12}])
+    assert.ok(salesHurdle(row,{...candidate,...change}).reason);
+  for(const bad of [null,{...row,periodEnd:"2026-06-30"},{...row,usedForValuation:true},
+      {...row,summary:{...row.summary,reported:{recent,priorDirect:{...prior,ownerWon:5}}}},
+      {...row,kindReview:{value:{...row.kindReview.value,periods:{annual:{...annual,ownerWon:null},priorFiled:prior,recent}}}}])
+    assert.equal(salesHurdle(bad,candidate).cases,undefined);
+});
+
 const load = () => JSON.parse(fs.readFileSync(path.join(root, "data/daily-valuation-review.json"), "utf8"));
 
 test("profit conversion uses same-scope net income and withholds conflicting cash tax", () => {
