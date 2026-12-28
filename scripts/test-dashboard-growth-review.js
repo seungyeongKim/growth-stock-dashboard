@@ -116,7 +116,7 @@ test("archived filings explain margin-sensitive cases, without approving the sce
     const bad=structuredClone(row);
     bad.standaloneQuarter.value.amounts.ownerWon++;
     assert.equal(marginDurability(bad,c).ownerRate,undefined);
-    const missing={...row,standaloneQuarter:null,originalQuarterProfit:null};
+    const missing={...row,standaloneQuarter:null,originalQuarterProfit:null,originalAttribution:null};
     if (row.reportedStatementSnapshot?.value?.singleQuarter) {
       assert.match(marginDurability(missing,c).label,/잠정/);
       missing.reportedStatementSnapshot=null;
@@ -135,6 +135,37 @@ test("archived filings explain margin-sensitive cases, without approving the sce
     assert.ok(x.lines.length && x.lines.every(s=>!/(NaN|Infinity|undefined)/.test(s)));
     assert.equal(x.executionEnabled,false);
   }
+});
+
+test("screen supplements are receipt-bound, independent of daily review and fail closed",()=>{
+  const {accountingRecord,recheckEvidence,recheckLines,reviewStage}=require("./dashboard-growth-review.js");
+  const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  const scan=JSON.parse(fs.readFileSync(path.join(root,"data/market-growth-scan.json"),"utf8"));
+  let n=0;
+  for(const c of scan.items){
+    const r=accountingRecord(book,c);
+    if(!r?.screenRecheck)continue;
+    const e=recheckEvidence(r,c);
+    if(!e && r.screenRecheck.issue)continue;
+    assert.ok(e);
+    n++;
+    assert.equal(recheckEvidence(r,{...c,scope:"unknown"}),null);
+    const changed=structuredClone(r);
+    changed.screenRecheck.documents.prior.receipt="20250101000000";
+    assert.equal(recheckEvidence(changed,c),null);
+    if(e.verified.includes("cfoWon")){
+      const altered=structuredClone(r);
+      altered.screenRecheck.documents.recent.comparison.cfoWon++;
+      assert.equal(recheckEvidence(altered,c),null);
+    }
+    assert.match(reviewStage({companies:{}},c),/선별만/);
+    assert.match(reviewStage({companies:{[c.code]:{status:"held",reasonCodes:["issuerReviewIncomplete"]}}},c),/가격 보류/);
+    const detail=recheckLines(r,c).join(" ");
+    assert.doesNotMatch(detail,/undefined|NaN|Infinity/);
+    if(e.allocationSupport)assert.match(detail,/귀속 판단 보류/);
+    if(e.taxSign==="paymentConfirmedApiUsesFlowSign")assert.match(detail,/법인세 납부/);
+  }
+  if(scan.updatedAt.startsWith("2026-12-24"))assert.ok(n>=19);
 });
 
 test("sales hurdle connects matching cumulative earnings to the screen price, not an entry approval", () => {

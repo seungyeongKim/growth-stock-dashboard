@@ -4,6 +4,7 @@ from copy import deepcopy
 import growth_owner_source as source
 import growth_attribution_notes as notes
 import growth_accounting_review as accounting
+import growth_screen_recheck as screen_check
 
 
 def table(rows):
@@ -21,6 +22,52 @@ def filing():
 
 
 class OriginalSourceTests(unittest.TestCase):
+    def test_cash_positive_details_require_exact_outflow_and_correct_scope(self):
+        head=table([["연결 현금흐름표"],["제 6 기 3분기 2026.01.01 부터 2026.09.30 까지"],
+                    ["제 5 기 3분기 2025.01.01 부터 2025.09.30 까지"],["(단위 : 천원)"]])
+        doc=head+table([["","제6기3분기","제5기3분기"],["영업활동현금흐름",50,30],
+                      ["투자활동으로인한현금유출액","(12)","(6)"],["유형자산의취득",10,5],
+                      ["무형자산의취득",2,1],["재무활동현금흐름",20,10]])
+        def amounts(d):
+            return screen_check.cash(d,"2026-09-30","CFS",1)[0]
+        self.assertEqual(amounts(doc)["tangibleSpendWon"],10000)
+        self.assertNotIn("leaseSpendWon",amounts(doc))
+        self.assertNotIn("tangibleSpendWon",amounts(doc.replace("(12)","(11)")))
+        with self.assertRaises(source.Gap):
+            screen_check.cash(doc,"2026-09-30","OFS",1)
+
+    def test_no_cash_total_with_comparative_or_api_conflict(self):
+        v=dict(cfoWon=10,tangibleSpendWon=3,intangibleSpendWon=2,leaseSpendWon=1,taxFlowWon=-1)
+        docs={"recent":{"values":v,"comparison":v.copy()},"prior":{"values":v.copy()}}
+        row={"summary":{"cash":{"recent":{},"prior":{}}}}
+        self.assertEqual(screen_check.cross_cash(docs,row)["afterSpendWon"],4)
+        docs["prior"]["values"]["cfoWon"]+=1
+        self.assertNotIn("afterSpendWon",screen_check.cross_cash(docs,row))
+        docs["prior"]["values"]=v
+        row["summary"]["cash"]["recent"]["apiAmounts"]={"leaseSpendWon":0}
+        self.assertNotIn("afterSpendWon",screen_check.cross_cash(docs,row))
+
+    def test_replay_public_receipts_not_inputs(self):
+        book,market=accounting.read(accounting.BOOK),accounting.read(accounting.SCAN)
+        for c in market["items"]:
+            row=book["records"].get(accounting.identity(c["code"],c["scope"],c["recentReceipt"]),{})
+            e=row.get("screenRecheck")
+            if not e or len(e["documents"])!=2:
+                continue
+            self.assertFalse(e["usedForValuation"] or e["executionEnabled"])
+            for k,doc in e["documents"].items():
+                self.assertEqual(doc["receipt"],e["receipts"][k])
+                self.assertEqual(doc["source"],source.public(doc["receipt"]))
+                self.assertEqual(doc["versions"][0],doc["receipt"])
+                self.assertEqual(len(doc["sha256"]),64)
+            for k,v in screen_check.cross_cash(e["documents"],row).items():
+                self.assertEqual(e[k],v)
+            if "allocationSupport" in e:
+                self.assertFalse(e["allocationSupport"]["statementClearance"])
+                self.assertNotEqual(e["incomeState"],"matched")
+            if e.get("conflicts") or e.get("missing"):
+                self.assertNotEqual(len(e["verified"]),len(screen_check.PATTERNS))
+
     def test_comparative_classification_never_waives_a_one_won_difference(self):
         obs=next(v["originalAttribution"] for v in accounting.read(accounting.BOOK)["records"].values()
                  if v["code"]=="227950" and v["recentReceipt"]=="20261113001062")
@@ -69,8 +116,13 @@ class OriginalSourceTests(unittest.TestCase):
         self.assertEqual(d["quarter"]["totalWon"],-7)
         self.assertEqual(d["current"]["minorityWon"],-1)
 
+    def test_currency_converts_before_comparing_and_unknown_units_fail(self):
+        for unit,multiplier in (("원",1),("천원",1000),("백만원",1000000)):
+            doc=filing().replace("단위 : 원","단위 : "+unit)
+            self.assertEqual(source.parse_income(doc,"2026-09-30")["current"]["ownerWon"],11*multiplier)
+
     def test_wrong_period_unit_scope_sign_and_wrong_subtotal_never_pass(self):
-        for before,after in (("3개월","누적"),("09.30","06.30"),("단위 : 원","단위 : 천원"),
+        for before,after in (("3개월","누적"),("09.30","06.30"),("단위 : 원","단위 : 달러"),
                              ("연결 포괄","포괄"),("(8)","(9)"),("지배기업의소유주","계속영업지배기업의소유주"),
                              ("3분기순이익(손실)의귀속","총포괄손익의귀속")):
             with self.subTest(after=after):
