@@ -8,6 +8,48 @@ const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, not
 
 const root = path.join(__dirname, "..");
 
+test("previously held margins: one provisional snapshot, two missing standalone amounts and a one-won conflict",()=>{
+  const {marginDurability,marginFollowup,salesHurdle}=require("./dashboard-growth-review.js");
+  const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  for(const [code,receipt,reason,expected] of [
+    ["227950","20261113001062","ownerMissing","81.89%"],
+    ["039200","20261113001110","netCaptionUnmatched","118.01억원"],
+    ["025560","20261113000612","attributionMismatch","196.42억원"],
+    ["196170","20261116001577","netCaptionUnmatched","원문"]
+  ]) {
+    const row=book.records[`${code}:CFS:${receipt}`];
+    const {recent,priorFiled,annual}=row.kindReview.value.periods;
+    const c={code,scope:"CFS",recentReceipt:receipt,annualReceipt:row.kindReview.value.annualReceipt,
+      priceTime:"2026-12-23T20:00:00+09:00",price:1500,marketCap:500000000000,
+      annualOperatingMargin:100*annual.operatingWon/annual.salesWon,recentGrowth:100*(recent.salesWon/priorFiled.salesWon-1),
+      recentOperatingMargin:100*recent.operatingWon/recent.salesWon};
+    const x=marginDurability(row,c), lines=marginFollowup(row,c);
+    assert.equal(row.quarterAttributionGap.value.reason,reason);
+    assert.ok(lines.some(l=>l.includes(expected)));
+    assert.deepEqual(marginFollowup(row,{...c,recentReceipt:"20261117000001"}),[]);
+    assert.equal(x.executionEnabled,false);
+    if(code==="196170"){
+      assert.equal(x.ownerRate,42971017763/119791545284);
+      assert.equal(salesHurdle(row,c).direct,false);
+      assert.match(x.label,/잠정/);
+      for(const change of [{scope:"OFS"},{receipt:"20261116000000"},{priorAsFiledOwnerWon:1},
+                           {annual:{...row.reportedStatementSnapshot.value.annual,receipt:"20260323001111"}},
+                           {singleQuarter:{...row.reportedStatementSnapshot.value.singleQuarter,salesWon:1}}]){
+        const alt=structuredClone(row);
+        Object.assign(alt.reportedStatementSnapshot.value,change);
+        assert.equal(marginDurability(alt,c).ownerRate,undefined);
+      }
+    } else if (code==="227950"){
+      assert.match(x.lines.join(" "),/전년 보고서/);
+      assert.equal(salesHurdle(row,c).cases,undefined);
+    } else {
+      assert.equal(x.ownerRate,null);
+      assert.match(x.label,/미확인/);
+      if(code==="025560")assert.ok(lines.some(s=>s.includes("영업현금")));
+    }
+  }
+});
+
 test("archived filings explain margin-sensitive cases, without approving the scenario", () => {
   const {marginDurability,accountingRecord}=require("./dashboard-growth-review.js");
   const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
@@ -38,6 +80,10 @@ test("archived filings explain margin-sensitive cases, without approving the sce
     bad.standaloneQuarter.value.amounts.ownerWon++;
     assert.equal(marginDurability(bad,c).ownerRate,undefined);
     const missing={...row,standaloneQuarter:null,originalQuarterProfit:null};
+    if (row.reportedStatementSnapshot?.value?.singleQuarter) {
+      assert.match(marginDurability(missing,c).label,/잠정/);
+      missing.reportedStatementSnapshot=null;
+    }
     assert.equal(marginDurability(missing,c).ownerRate,null);
     if (row.quarterCheck) {
       const conflict=structuredClone(row);

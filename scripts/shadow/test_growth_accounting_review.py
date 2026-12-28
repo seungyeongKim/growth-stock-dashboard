@@ -8,6 +8,40 @@ import growth_momentum as momentum
 
 
 class AccountingEvidenceTests(unittest.TestCase):
+    def test_archived_owner_snapshot_does_not_mix_ytd_or_restated_periods(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        row = self.fixture("196170", "20261116001577")
+        market = {"items":[{"code":row["code"], "scope":row["scope"], "recentReceipt":row["recentReceipt"],
+                            "annualReceipt":row["summary"]["annualReceipt"]}]}
+        data = accounting.read(accounting.SNAPSHOTS)
+        company = data["companies"][row["code"]]
+        def replay(c):
+            with TemporaryDirectory() as tmp, patch.object(accounting, "ROOT", Path(tmp)):
+                path=Path(tmp)/"archive.json"
+                path.write_text(json.dumps(data | {"companies":{row["code"]:c}}),encoding="utf-8")
+                book=accounting.empty()
+                cloned=deepcopy(row)
+                del cloned["reportedStatementSnapshot"]
+                book["records"][accounting.identity(row["code"],row["scope"],row["recentReceipt"])]=cloned
+                accounting.put_snapshot_owner(book,market,path)
+                return cloned.get("reportedStatementSnapshot",{}).get("value",{})
+        p=replay(company)
+        self.assertEqual(p["annual"]["ownerWon"],141666024710)
+        self.assertEqual(p["singleQuarter"]["ownerWon"],42971017763)
+        self.assertEqual(p["ownerWon"],143087194005)
+        self.assertFalse(p["originalVerified"])
+        self.assertFalse(p["usedForValuation"])
+        year=company["annual"][-1]
+        for change in ({"fsDiv":"OFS"},{"receipt":"20260323001111"},{"revenue":1},
+                       {"ownerNet":year["netIncome"]},{"cumulativeOwnerNet":None}):
+            self.assertNotIn("annual",replay(company | {"annual":[year | change]}))
+        interim=company["latestInterim"]
+        for change in ({"receipt":"20261116000001"},{"revenue":1},{"operatingProfit":1},{"ownerNet":None}):
+            self.assertNotIn("singleQuarter",replay(company | {"latestInterim":interim|change}))
+
     def test_auto_quarter_replays_exact_periods_before_it_can_be_retained(self):
         current = {"salesWon":100, "operatingWon":25}
         prior = {"salesWon":80, "operatingWon":10}

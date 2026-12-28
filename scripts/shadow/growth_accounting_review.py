@@ -356,12 +356,47 @@ def put_snapshot_owner(book, market, path):
         if history.signed(observed) and observed != p["cumulativeOwnerNet"]:
             continue
         row = record(book, code, scope, receipt, end, session)
+        if row is None:
+            continue
         period = {"ownerWon": p["cumulativeOwnerNet"], "receipt": receipt, "scope": scope, "periodEnd": end, "reportCode": report,
                   "usedForValuation": False, "originalVerified": False, "source": PUBLIC+receipt}
         if history.signed(prior := (p.get("priorComparable") or {}).get("cumulativeOwnerNet")):
             period["priorAsFiledOwnerWon"] = prior
+        # Interim API "ownerNet" is a single quarter, not the YTD figure.
+        # Annual and standalone evidence must survive correction/scope checks separately.
+        kind = (row.get("kindReview") or {}).get("value", {})
+        api_name = p["source"]
+        def agrees(amounts, source):
+            return (isinstance(source, dict) and all(history.signed(amounts.get(k)) and
+                    amounts[k] == source.get(k) for k in ("salesWon", "operatingWon")))
+        prior = p.get("priorComparable") or {}
+        latest = {"salesWon":p.get("revenue"), "operatingWon":p.get("operatingProfit")}
+        older = {"salesWon":prior.get("revenue"), "operatingWon":prior.get("operatingProfit")}
+        def standalone(x, result):
+            if history.signed(result) and history.signed(x.get("salesWon")) and x["salesWon"]>0 and history.signed(x.get("operatingWon")):
+                return x | {"ownerWon":result}
+        if (report in ("11012","11014") and (q:=standalone(latest,p.get("ownerNet"))) and
+                (baseline:=standalone(older,prior.get("ownerNet"))) and
+                history.signed(period.get("priorAsFiledOwnerWon")) and
+                (row.get("quarterCheck") or {}).get("value",{}).get("priorReceipt") == (company.get("priorInterim") or {}).get("receipt") and
+                (company.get("priorInterim") or {}).get("fsDiv")==scope and
+                (company.get("priorInterim") or {}).get("reportCode")==report and
+                all(agrees(v,w) for v,w in ((q,(row.get("quarterCheck") or {}).get("value",{}).get("current")),
+                                            (baseline,(row.get("quarterCheck") or {}).get("value",{}).get("prior"))))):
+            period["singleQuarter"] = q
+            period["priorComparableQuarter"] = baseline
+        years = [x for x in (company.get("annual") or []) if isinstance(x,dict) and x.get("year")==year-1 and x.get("reportCode")=="11011"]
+        if len(years)==1:
+            a=years[0]
+            annual={"salesWon":a.get("revenue"),"operatingWon":a.get("operatingProfit"),"ownerWon":a.get("ownerNet")}
+            if (a.get("fsDiv")==scope and a.get("source")==api_name and a.get("receipt")==c.get("annualReceipt")==kind.get("annualReceipt")
+                    and observed_receipt(a.get("receipt"),session) and a["receipt"]<receipt and
+                    history.signed(annual["ownerWon"]) and annual["ownerWon"]==a.get("cumulativeOwnerNet") and
+                    agrees(annual,kind.get("periods",{}).get("annual"))):
+                period["annual"] = annual | {"receipt": a["receipt"], "periodEnd": f"{year-1}-12-31"}
         keep(row, "reportedStatementSnapshot", period,
-             {"file": path.relative_to(ROOT).as_posix(), "artifactSha256": sha256(raw).hexdigest(), "observedOn": session})
+             {"file": path.relative_to(ROOT).as_posix(), "artifactSha256": sha256(raw).hexdigest(), "observedOn": session},
+             quality=int("singleQuarter" in period)+int("annual" in period))
 
 
 def local_research(book, market, folder):
@@ -428,6 +463,15 @@ def local_research(book, market, folder):
                 keep(row, "standaloneQuarter", {"receipt":c["recentReceipt"], "scope":c["scope"],
                      "periodEnd":"2026-09-30", "source":refs["quarter"], "usedForValuation":False,
                      "amounts":{v:single[k] for k,v in names.items()}}, src)
+            financials = card.get("financials") or {}
+            issue = financials.get("expandedParserIssue") or ""
+            if (financials.get("issue") == "cannotReconcileStatement" and financials.get("incomeAttributionUsable") is False
+                    and isinstance(issue,str) and not single):
+                why = ("attributionMismatch" if "parent and noncontrolling interest do not reconcile" in issue else
+                       "ownerMissing" if "parent income not attributed" in issue else
+                       "netCaptionUnmatched" if "expected exactly one match" in issue and "순" in issue else "statementPending")
+                keep(row, "quarterAttributionGap", {"receipt":c["recentReceipt"], "scope":c["scope"],
+                     "periodEnd":"2026-09-30","usedForValuation":False,"source":refs["quarter"],"reason":why}, src)
             finding = card.get("businessEvidence") or {}
             if finding.get("source") == refs["quarter"] and isinstance(finding.get("officialFinding"), str) and isinstance(finding.get("decisionChangeCondition"), str):
                 keep(row, "kindInterpretation", {k: finding[k] for k in ("source", "officialFinding", "decisionChangeCondition")}, src)
