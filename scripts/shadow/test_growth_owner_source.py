@@ -2,6 +2,7 @@
 import unittest
 from copy import deepcopy
 import growth_owner_source as source
+import growth_attribution_notes as notes
 import growth_accounting_review as accounting
 
 
@@ -20,6 +21,48 @@ def filing():
 
 
 class OriginalSourceTests(unittest.TestCase):
+    def test_comparative_classification_never_waives_a_one_won_difference(self):
+        obs=next(v["originalAttribution"] for v in accounting.read(accounting.BOOK)["records"].values()
+                 if v["code"]=="227950" and v["recentReceipt"]=="20261113001062")
+        rec=obs["noteReconciliation"]
+        self.assertEqual(rec["state"], "classificationSupported")
+        self.assertEqual(rec["receipts"],obs["receipts"])
+        self.assertEqual(obs["state"],"comparisonConflict")
+        self.assertFalse(rec["statementClearance"])
+        self.assertFalse(rec["executionEnabled"])
+        self.assertFalse(rec["usedForValuation"])
+        for key,doc in rec["documents"].items():
+            self.assertEqual(doc["income"]["sha256"],obs["documents"][key]["sha256"])
+            self.assertEqual(len(doc["notes"]["sha256"]),64)
+        def replay(d):
+            return notes.reconcile(obs,d["ownerEpsBasisWon"],d["equity"],d["finance"])
+        gaps=replay(rec)["allocationResidualsWon"]
+        self.assertEqual((gaps["current"],gaps["quarterEps"],gaps["movement"]),(1,1,84588))
+        for field in ("expenseQuarterWon","expenseYtdWon","cashAddbackWon","cashNetWon","comparativeEndWon"):
+            bad=deepcopy(rec)
+            bad["finance"][field]+=1
+            with self.assertRaises(source.Gap):
+                replay(bad)
+        bad=deepcopy(rec)
+        bad["equity"]["recent"]["profit"]["ownerWon"]-=1
+        with self.assertRaises(source.Gap):
+            replay(bad)
+        self.assertEqual(notes.review(obs,"issuer",lambda u:(_ for _ in ()).throw(TimeoutError()))["state"],"pending")
+
+    def test_unit_period_and_correction_protection(self):
+        sample=[[["(단위:원)"],["내역","당분기","전분기"],["3개월","누적"]*2,
+                ["지배기업보통주지분순이익(손실)","(21)","100","13","82"]]]
+        self.assertEqual(notes.cash_and_eps(sample,True),[-21,100])
+        self.assertEqual(notes.cash_and_eps(sample,False),[13,82])
+        with self.assertRaises(source.Gap):
+            notes.cash_and_eps(sample*2,True)
+        sample[0][0]=["(단위:천원)"]
+        with self.assertRaises(source.Gap):
+            notes.cash_and_eps(sample,True)
+        doc=b'<title>X/Quarterly/2026.11.13</title><select id="family">rcpNo=20261113001062 rcpNo=20261210000001</select>'
+        with self.assertRaises(source.Gap):
+            source.bound_sections(lambda _:doc,"20261113001062","X","2026-09-30")
+
     def test_three_month_sign_and_comprehensive_section(self):
         d=source.parse_income(filing(),"2026-09-30")
         self.assertEqual([d[k]["ownerWon"] for k in ("quarter","current","priorQuarter","comparative")],[-8,11,2,5])

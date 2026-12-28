@@ -2198,9 +2198,38 @@
       `분기 전체 순손익 ${a(q.totalWon)} · 지배주주 ${a(q.ownerWon)} · 비지배주주 ${q.minorityWon===null?"공란(전체와 지배주주 동일)":a(q.minorityWon)}. 누적 지배주주 손익 ${a(y.ownerWon)}과 구분했습니다.`];
     if (proof.state==="comparisonConflict") {
       const won=v=>Number.isSafeInteger(v)?v.toLocaleString("ko-KR")+"원":"공란";
-      lines.push(`당기 비교열 / 전년 보고서 누적 귀속액 ${won(vs.ownerWon)} / ${won(before.ownerWon)} · 비지배지분 ${won(vs.minorityWon)} / ${won(before.minorityWon)}. 귀속 비교 기준이 달라 전년 비교 및 12개월 역산은 보류합니다.`);
+      lines.push(`전년 동기 누적 · 당기 비교열 / 전년 원문: 연결 순손익 ${won(vs.totalWon)} / ${won(before.totalWon)} · 지배주주 귀속 ${won(vs.ownerWon)} / ${won(before.ownerWon)} · 비지배지분 ${won(vs.minorityWon)} / ${won(before.minorityWon)}. 전년 비교와 12개월 역산 보류.`);
       if (Number.isSafeInteger(before.minorityWon) && before.totalWon!==before.ownerWon+before.minorityWon)
         lines.push(`전년 원문에서 연결 순손익과 두 귀속액 합계의 차이는 ${won(before.totalWon-before.ownerWon-before.minorityWon)}입니다. 이를 반올림으로 단정하지 않았습니다.`);
+      const note=p.noteReconciliation, f=note?.finance, eps=note?.ownerEpsBasisWon;
+      const valid=Number.isSafeInteger;
+      const changed=before.totalWon-vs.totalWon;
+      const periods=["recent","prior","annual"];
+      if (note?.state==="classificationSupported" && note.schema===1 && note.statementClearance===false &&
+          note.usedForValuation===false && note.executionEnabled===false && f &&
+          periods.every(k=>note.receipts?.[k]===docs[k].receipt && note.documents?.[k]?.income?.sha256===docs[k].sha256 &&
+            /^[a-f0-9]{64}$/.test(note.documents[k].notes?.sha256)) &&
+          ["prior","recent"].every(k=>/^[a-f0-9]{64}$/.test(note.documents[k].equity?.sha256)) &&
+          Object.values(f).every(valid) && valid(f.expenseYtdWon) && valid(f.comparativeOtherWon) &&
+          changed===f.expenseYtdWon && changed===before.minorityWon && changed===f.cashAddbackWon &&
+          changed===before.pretaxWon-vs.pretaxWon && f.cashNetWon===vs.totalWon &&
+          eps?.prior?.[1]===before.ownerWon && eps.recent?.[1]===vs.ownerWon &&
+          f.comparativeIssueWon+f.comparativeOtherWon===f.comparativeEndWon &&
+          note.equity?.prior?.end?.minorityWon===f.comparativeEndWon) {
+        lines.push(`표시 차이의 주된 근거: 전년 사업보고서 연결 주석에서 비지배지분을 금융부채로 분류한 사실을 확인했습니다. 전년 동기 누적 연결 순이익 감소액 ${won(changed)}은 전년 비지배주주 귀속분, 당기 비교열 금융부채평가손실 및 현금흐름 조정액과 같습니다. 현금 지출로 다시 차감하지 않습니다.`);
+        lines.push(`연결 자본변동표의 전년 동기 말 비지배지분 ${won(f.comparativeEndWon)}은 당기 비교 주석의 비지배지분부채 기말액과 일치합니다. 주석상 전년 말 부채 ${a(f.openingLiabilityWon)} → 당분기 말 ${a(f.endLiabilityWon)}.`);
+        if (f.expenseYtdWon!==f.comparativeOtherWon)
+          lines.push(`미해소: 부채 변동표의 기타증감 ${won(f.comparativeOtherWon)}과 금융비용 주석 평가손실 ${won(f.expenseYtdWon)}의 차이 ${won(f.expenseYtdWon-f.comparativeOtherWon)}. 두 항목의 정의가 같다고 가정하지 않았습니다.`);
+        const comp=docs.recent.periods.priorQuarter;
+        lines.push("근거 위치: 각 보고서 III. 재무에 관한 사항 → 연결재무제표 주석(영업외손익·주당손익·금융상품 공정가치), 연결 자본변동표 및 기타 재무에 관한 사항.");
+        if (valid(eps.recent[0]) && valid(comp?.ownerWon) && eps.recent[0]!==comp.ownerWon)
+          lines.push(`단독 분기 전년 비교열: 손익계산서 귀속액 ${won(comp.ownerWon)} / 주당이익 주석의 귀속액 ${won(eps.recent[0])}. 차이 ${won(comp.ownerWon-eps.recent[0])}.`);
+        if (periods.every(k=>note.documents[k].mentionsDiscontinuedBusiness && !note.documents[k].attributionExplanationPending))
+          lines.push("대조한 세 보고서에서 별도 본문 정정본을 찾지 못했습니다. 재작성 사유란의 중단영업 설명은 이 귀속 차이에 대한 명시적 해명이 아닙니다.");
+        lines.push("부분 해소 · 분류 변경을 뒷받침하는 근거이며 회사가 차액을 모두 해명한 것은 아닙니다. 정정본이나 귀속·부채 변동 대조표를 확인할 때까지 보류합니다.");
+      } else if (note) {
+        lines.push("연결 주석·자본변동표 확인 대기 · 자료 누락이나 표 구조 차이는 자동 해소하지 않습니다.");
+      }
     } else {
       lines.push("당기 누적·전년 동기·전년 연간 손익 대조 완료. 분기 귀속 손익의 확인은 미래 이익의 승인이 아닙니다.");
       if (docs.prior.equity) lines.push("전년 동기 보고서에 순이익 귀속 행이 없어 연결 자본변동표의 누적 순이익을 대조했습니다. 총포괄손익은 사용하지 않았습니다.");
@@ -2301,7 +2330,8 @@
       const fallback=hold(h.reason);
       const confirmed=originalAttribution(r,candidate);
       if (confirmed?.state==="comparisonConflict") {
-        fallback.label="당기 원문 확인 · 전년 비교 보류";
+        fallback.label=r.originalAttribution.noteReconciliation?.state==="classificationSupported"
+          ? "전년 차이 일부 설명 · 비교 보류" : "당기 원문 확인 · 전년 비교 보류";
         fallback.ownerRate=confirmed.q.ownerWon/confirmed.q.salesWon;
         fallback.lines=["당기 단독 손익은 확인했고 전년 비교 기준은 보류합니다."];
       }

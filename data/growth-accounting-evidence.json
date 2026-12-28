@@ -27159,7 +27159,7 @@
         }
       },
       "originalAttribution": {
-        "checkedOn": "2026-12-24",
+        "attempts": 1,
         "code": "227950",
         "differences": {
           "comparative:minorityWon": [
@@ -27291,6 +27291,137 @@
           }
         },
         "executionEnabled": false,
+        "noteReconciliation": {
+          "allocationResidualsWon": {
+            "current": 1,
+            "currentEps": 0,
+            "movement": 84588,
+            "quarter": 1,
+            "quarterEps": 1
+          },
+          "documents": {
+            "annual": {
+              "attributionExplanationPending": false,
+              "income": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260323000313&dcmNo=11161589&eleId=21&offset=323717&length=37921&dtd=dart4.xsd",
+                "sha256": "b449a0b8fb806481eae171e8c712c2265b98436fc28ad2d2ef2ac9d074996eb3"
+              },
+              "mentionsDiscontinuedBusiness": true,
+              "notes": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260323000313&dcmNo=11161589&eleId=24&offset=493374&length=451248&dtd=dart4.xsd",
+                "sha256": "7d4b45fa72f2084666933274eeb162ecdc0da032e4afee67b49b9288ce85e924"
+              },
+              "restatement": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260323000313&dcmNo=11161589&eleId=35&offset=1578265&length=17751&dtd=dart4.xsd",
+                "sha256": "55276bf747a4f0d8d2ebbde0398e4a22fea0794df2d7af38510acc9fb93f05a5"
+              }
+            },
+            "prior": {
+              "attributionExplanationPending": false,
+              "equity": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001409&dcmNo=10880528&eleId=22&offset=391642&length=44640&dtd=dart4.xsd",
+                "sha256": "69c5996abee6d6d5bbcc8bcaa770041cc96f68a458a3dc5ca9313917b26aa997"
+              },
+              "income": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001409&dcmNo=10880528&eleId=21&offset=339996&length=51646&dtd=dart4.xsd",
+                "sha256": "f4722f4fb1f9f6a4bcce9251d702822d1e29a92a1424a801716602356b301d7e"
+              },
+              "mentionsDiscontinuedBusiness": true,
+              "notes": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001409&dcmNo=10880528&eleId=24&offset=469277&length=351518&dtd=dart4.xsd",
+                "sha256": "e4c4357b93c3bdb576164e71964b4e29d3a427442de9a188a25bcc1f904439f2"
+              },
+              "restatement": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001409&dcmNo=10880528&eleId=35&offset=1323417&length=17985&dtd=dart4.xsd",
+                "sha256": "26d4d91117d4603163ca9b6a39dc17d7138f271b3f29c1623c297a4e74ade178"
+              }
+            },
+            "recent": {
+              "attributionExplanationPending": false,
+              "equity": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001062&dcmNo=11655008&eleId=22&offset=373538&length=46418&dtd=dart4.xsd",
+                "sha256": "0d56a620cb3909ca8e66713cdaf0fb626461b385bae3e9709189f6a0406fb046"
+              },
+              "income": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001062&dcmNo=11655008&eleId=21&offset=325256&length=48282&dtd=dart4.xsd",
+                "sha256": "2ca3b14e1d72b3bd14b866c52b995b8f31d7ae8cf5a60e460e7883601b47ded7"
+              },
+              "mentionsDiscontinuedBusiness": true,
+              "notes": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001062&dcmNo=11655008&eleId=24&offset=455909&length=379249&dtd=dart4.xsd",
+                "sha256": "aac275d5ea8807ae8b3fa39825127f04352ca6ba4e8dfb75fdc11e33f19129ff"
+              },
+              "restatement": {
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001062&dcmNo=11655008&eleId=35&offset=1366799&length=17576&dtd=dart4.xsd",
+                "sha256": "78df6b27cbfb1da78f5212c264e9b40e88cfaf5f04a40667ec3b0ce76d776562"
+              }
+            }
+          },
+          "equity": {
+            "prior": {
+              "end": {
+                "minorityWon": 2854534768,
+                "ownerWon": 124955878579,
+                "totalWon": 127810413347
+              },
+              "profit": {
+                "minorityWon": 233619356,
+                "ownerWon": 16350272097,
+                "totalWon": 16583891454
+              }
+            },
+            "recent": {
+              "end": {
+                "minorityWon": null,
+                "ownerWon": 124955878580,
+                "totalWon": 124955878580
+              },
+              "profit": {
+                "minorityWon": null,
+                "ownerWon": 16350272098,
+                "totalWon": 16350272098
+              }
+            }
+          },
+          "executionEnabled": false,
+          "finance": {
+            "cashAddbackWon": 233619356,
+            "cashNetWon": 16350272098,
+            "comparativeEndWon": 2854534768,
+            "comparativeIssueWon": 2621000000,
+            "comparativeOtherWon": 233534768,
+            "endLiabilityWon": 3809974941,
+            "expenseQuarterWon": 233619356,
+            "expenseYtdWon": 233619356,
+            "openingLiabilityWon": 2925413822
+          },
+          "openItems": [
+            "quarterEps",
+            "quarter",
+            "current",
+            "movement"
+          ],
+          "ownerEpsBasisWon": {
+            "prior": [
+              -945975652,
+              16350272097
+            ],
+            "recent": [
+              -945975652,
+              16350272098
+            ]
+          },
+          "receipts": {
+            "annual": "20260323000313",
+            "prior": "20251114001409",
+            "recent": "20261113001062"
+          },
+          "schema": 1,
+          "screenAt": "2026-12-24T02:52:58+09:00",
+          "state": "classificationSupported",
+          "statementClearance": false,
+          "usedForValuation": false
+        },
         "periodEnd": "2026-09-30",
         "receipts": {
           "annual": "20260323000313",
@@ -27299,6 +27430,7 @@
         },
         "schema": 1,
         "scope": "CFS",
+        "screenedOn": "2026-12-24",
         "state": "comparisonConflict",
         "usedForValuation": false
       },

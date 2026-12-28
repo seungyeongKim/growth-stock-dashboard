@@ -66,12 +66,14 @@ def rows(doc):
 
 
 def node(main,receipt,kind):
-    title="연결(?:포괄)?손익계산서" if kind=="income" else "연결자본변동표"
+    title={"income":"연결(?:포괄)?손익계산서","equity":"연결자본변동표",
+           "notes":"연결재무제표주석","restatement":"기타재무에관한사항"}[kind]
+    heading={"notes":r"3\.", "restatement":r"8\."}.get(kind,r"2-\d+\.")
     blocks=re.split(r"var\s+node\d+\s*=\s*\{\}",main)
     matches=[]
     for block in blocks:
         kv=dict(re.findall(r"""node\d+\['(\w+)'\]\s*=\s*"([^"]+)";""",block))
-        if re.fullmatch(r"2-\d+\."+title,clean(kv.get("text",""))):
+        if re.fullmatch(heading+title,clean(kv.get("text",""))):
             matches.append(kv)
     require(len(matches)==1,"ambiguousConsolidatedSection")
     meta=matches[0]
@@ -158,7 +160,7 @@ def equity_split(body,end,total):
     return {"ownerWon":owner,"minorityWon":other}
 
 
-def extract(read,receipt,name,end,*,historical=False):
+def bound_sections(read,receipt,name,end):
     report=ENDS[end[5:]][0]
     main=read(public(receipt)).decode("utf-8-sig")
     title=re.findall(r"(?is)<title>(.*?)</title>",main)
@@ -170,6 +172,11 @@ def extract(read,receipt,name,end,*,historical=False):
         link=node(main,receipt,key)
         raw=read(link)
         return raw.decode("utf-8-sig"),{"link":link,"sha256":sha256(raw).hexdigest()}
+    return section
+
+
+def extract(read,receipt,name,end,*,historical=False):
+    section=bound_sections(read,receipt,name,end)
     body,proof=section("income")
     periods=parse_income(body,end,historical=historical)
     k="annual" if "annual" in periods else "current"
@@ -256,7 +263,8 @@ def review(row,c,read=read_url):
         diff=compare(proof,row,c)
     except (Gap,LookupError,TypeError) as exc:
         return result | {"state":"conflict","issue":str(exc) if isinstance(exc,Gap) else "incompleteEvidence"}
-    return result | {"state":"comparisonConflict" if diff else "matched","differences":diff}
+    result.update(state="comparisonConflict" if diff else "matched",differences=diff)
+    return result
 
 
 def refresh(book,market,read=read_url,limit=4):
@@ -281,7 +289,11 @@ def refresh(book,market,read=read_url,limit=4):
                 and existing.get("state") in ("matched","comparisonConflict")):
             try:
                 if compare(existing["documents"],row,c)==existing["differences"]:
-                    continue
+                    if existing["state"]=="matched":
+                        continue
+                    if (existing.get("noteReconciliation",{}).get("state")=="classificationSupported" and
+                            existing.get("noteReconciliation",{}).get("screenAt")==market["updatedAt"]):
+                        continue
             except (Gap,KeyError,TypeError):
                 pass
         jobs.append((row,c))
@@ -304,6 +316,12 @@ def refresh(book,market,read=read_url,limit=4):
                    "receipts":{"recent":c["recentReceipt"],"annual":c["annualReceipt"],
                                "prior":row["summary"]["cash"]["prior"]["receipt"]},
                    "usedForValuation":False,"executionEnabled":False}
+        if proof["state"]=="comparisonConflict":
+            import growth_attribution_notes as notes
+            check=notes.review(proof,c["name"],bounded)
+            proof["noteReconciliation"]=check | {"screenAt":market["updatedAt"]}
+            print(json.dumps({"stage":"attributionFootnotes","code":c["code"],"state":check["state"],
+                              "openItems":check.get("openItems"),"executionEnabled":False}),flush=True)
         if proof["state"] not in ("matched","comparisonConflict"):
             print("::warning::Review pending: original statement for "+c["code"],flush=True)
         attempts=row.get("originalAttribution",{}).get("attempts",0)

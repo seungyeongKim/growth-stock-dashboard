@@ -39,6 +39,12 @@ test("filing reconciliation distinguishes reported attribution from a cross-peri
     assert.ok(!marginFollowup(row,c).some(x=>x.startsWith("기존 공시 검토에서")));
     if(code==="227950"){
       assert.equal(proof.vs.ownerWon-proof.before.ownerWon,1);
+      const display=attributionLines(row,c).join(" ");
+      for(const amount of ["233,619,356원","233,534,768원","84,588원","2,854,534,768원","부분 해소"]) assert.ok(display.includes(amount));
+      const wrong=structuredClone(row);
+      wrong.originalAttribution.noteReconciliation.finance.cashAddbackWon--;
+      assert.ok(!attributionLines(wrong,c).join(" ").includes("부분 해소"));
+      assert.equal(salesHurdle(wrong,c).cases,undefined);
       assert.equal(proof.before.minorityWon,233619356);
       assert.ok(salesHurdle(row,c).reason);
     }else{
