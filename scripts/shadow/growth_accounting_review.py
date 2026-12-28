@@ -730,6 +730,8 @@ def main():
     p.add_argument("--state", type=Path)
     p.add_argument("--local-research", type=Path)
     p.add_argument("--output", type=Path, default=BOOK)
+    p.add_argument("--verify-owner-originals", action="store_true",
+                   help="Check a bounded set of unresolved consolidated income statements against public DART")
     args = p.parse_args()
     book = empty() if args.rebuild or not args.output.exists() else read(args.output)
     if book.get("usedForValuation") is not False or book.get("executionEnabled") is not False:
@@ -751,6 +753,9 @@ def main():
     annual_hints = {identity(c["code"], c["scope"], c["recentReceipt"]): c["annualReceipt"] for c in scan.get("items", [])}
     for row in book["records"].values():
         row["summary"] = summarize(row, book["annualCash"], annual_hints.get(identity(row["code"], row["scope"], row["recentReceipt"])))
+    if args.verify_owner_originals:
+        import growth_owner_source
+        growth_owner_source.refresh(book,scan)
     tmp = args.output.with_suffix(".tmp")
     tmp.write_text(json.dumps(book, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     tmp.replace(args.output)

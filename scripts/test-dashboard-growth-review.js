@@ -8,7 +8,7 @@ const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, not
 
 const root = path.join(__dirname, "..");
 
-test("previously held margins: one provisional snapshot, two missing standalone amounts and a one-won conflict",()=>{
+test("filing reconciliation distinguishes reported attribution from a cross-period discrepancy",()=>{
   const {marginDurability,marginFollowup,salesHurdle}=require("./dashboard-growth-review.js");
   const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
   for(const [code,receipt,reason,expected] of [
@@ -23,25 +23,56 @@ test("previously held margins: one provisional snapshot, two missing standalone 
       priceTime:"2026-12-23T20:00:00+09:00",price:1500,marketCap:500000000000,
       annualOperatingMargin:100*annual.operatingWon/annual.salesWon,recentGrowth:100*(recent.salesWon/priorFiled.salesWon-1),
       recentOperatingMargin:100*recent.operatingWon/recent.salesWon};
-    const x=marginDurability(row,c), lines=marginFollowup(row,c);
+    const {originalAttribution,attributionLines}=require("./dashboard-growth-review.js");
+    const proof=originalAttribution(row,c);
+    const active=marginDurability(row,c);
+    assert.equal(proof.state,code==="227950"?"comparisonConflict":"matched");
+    assert.equal(active.ownerRate,proof.q.ownerWon/proof.q.salesWon);
+    assert.equal(active.executionEnabled,false);
+    assert.equal(active.usedForValuation,false);
+    assert.equal(originalAttribution(row,{...c,annualReceipt:"20260201000011"}),null);
+    assert.equal(originalAttribution(row,{...c,recentReceipt:"20261117000011"}),null);
+    assert.equal(originalAttribution(row,{...c,scope:"OFS"}),null);
+    const changed=structuredClone(row);
+    changed.originalAttribution.documents.recent.periods.quarter.ownerWon++;
+    assert.equal(originalAttribution(changed,c),null);
+    assert.ok(!marginFollowup(row,c).some(x=>x.startsWith("기존 공시 검토에서")));
+    if(code==="227950"){
+      assert.equal(proof.vs.ownerWon-proof.before.ownerWon,1);
+      assert.equal(proof.before.minorityWon,233619356);
+      assert.ok(salesHurdle(row,c).reason);
+    }else{
+      assert.ok(salesHurdle(row,c).direct);
+      assert.ok(!active.label.includes("잠정"));
+    }
+    if(code==="039200")assert.equal(proof.q.ownerWon,-17911544674);
+    if(code==="025560")assert.equal(proof.q.ownerWon,4965774330);
+    if(code==="196170") {
+      assert.ok(proof.docs.prior.equity);
+      assert.equal(proof.q.ownerWon,42971017763);
+      assert.ok(attributionLines(row,c).some(x=>x.includes("자본변동표")));
+    }
+    // Replay the pre-original evidence too. A collection gap alone cannot clear a hold.
+    const archived={...row,originalAttribution:null};
+    const x=marginDurability(archived,c), lines=marginFollowup(archived,c);
     assert.equal(row.quarterAttributionGap.value.reason,reason);
     assert.ok(lines.some(l=>l.includes(expected)));
     assert.deepEqual(marginFollowup(row,{...c,recentReceipt:"20261117000001"}),[]);
     assert.equal(x.executionEnabled,false);
     if(code==="196170"){
       assert.equal(x.ownerRate,42971017763/119791545284);
-      assert.equal(salesHurdle(row,c).direct,false);
+      assert.equal(salesHurdle(archived,c).direct,false);
       assert.match(x.label,/잠정/);
       for(const change of [{scope:"OFS"},{receipt:"20261116000000"},{priorAsFiledOwnerWon:1},
                            {annual:{...row.reportedStatementSnapshot.value.annual,receipt:"20260323001111"}},
                            {singleQuarter:{...row.reportedStatementSnapshot.value.singleQuarter,salesWon:1}}]){
-        const alt=structuredClone(row);
+        const alt=structuredClone(archived);
         Object.assign(alt.reportedStatementSnapshot.value,change);
         assert.equal(marginDurability(alt,c).ownerRate,undefined);
       }
     } else if (code==="227950"){
       assert.match(x.lines.join(" "),/전년 보고서/);
-      assert.equal(salesHurdle(row,c).cases,undefined);
+      assert.equal(salesHurdle(archived,c).cases,undefined);
     } else {
       assert.equal(x.ownerRate,null);
       assert.match(x.label,/미확인/);

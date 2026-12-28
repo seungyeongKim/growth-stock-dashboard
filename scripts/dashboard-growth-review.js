@@ -2156,6 +2156,58 @@
   }
 
   // Screen-only sensitivity. Never supply reported profit to the approved price model.
+  function originalAttribution(r,c) {
+    const p=r?.originalAttribution;
+    if (!p || !c || p.schema!==1 || p.usedForValuation!==false || p.executionEnabled!==false ||
+        !["matched","comparisonConflict"].includes(p.state) || p.code!==c.code || p.code!==r.code ||
+        p.scope!=="CFS" || r.scope!==p.scope || c.scope!==r.scope || p.periodEnd!==r.periodEnd ||
+        p.receipts?.recent!==r.recentReceipt || c.recentReceipt!==r.recentReceipt ||
+        p.receipts?.annual!==c.annualReceipt || p.receipts?.prior!==r.summary?.cash?.prior?.receipt ||
+        c.annualReceipt!==r.summary?.annualReceipt || !p.differences ||
+        (Object.keys(p.differences).length===0)!==(p.state==="matched")) return null;
+    const docs=p.documents, year=Number(r.periodEnd.slice(0,4)), ok=Number.isSafeInteger;
+    const checks={recent:r.periodEnd,prior:(year-1)+r.periodEnd.slice(4),annual:(year-1)+"-12-31"};
+    for(const [key,end] of Object.entries(checks)){
+      const d=docs?.[key];
+      if(!d || d.periodEnd!==end || d.receipt!==p.receipts[key] || !/^\d{14}$/.test(d.receipt) ||
+         !/^[a-f0-9]{64}$/.test(d.sha256) || d.source!=="https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+d.receipt)return null;
+    }
+    const {quarter:q,current:y,comparative:vs}=docs.recent.periods || {};
+    const before=docs.prior.periods?.current, annual=docs.annual.periods?.annual;
+    const fits=(x,v)=>["salesWon","operatingWon"].every(k=>ok(x?.[k]) && x[k]===v?.[k]);
+    const allocated=x=>positive(x?.salesWon) && ok(x.operatingWon) && ok(x.ownerWon) && ok(x.totalWon) &&
+      (x.minorityWon===null || ok(x.minorityWon)) && x.ownerWon+(x.minorityWon??0)===x.totalWon;
+    if (![q,y,annual].every(allocated) || !ok(q.pretaxWon) || !fits(y,r.summary.reported?.recent) ||
+        y.ownerWon!==r.summary.reported.recent.ownerWon ||
+        !fits(annual,r.kindReview?.value?.periods?.annual ?? r.reportedApi?.value?.periods?.annual) ||
+        !fits(before,r.summary.reported?.priorDirect) || !fits(vs,before) ||
+        (p.state==="matched" && (!allocated(vs) || !allocated(before) ||
+         vs.ownerWon!==before.ownerWon || vs.totalWon!==before.totalWon)) ||
+        (r.reportedStatementSnapshot?.value?.singleQuarter &&
+          ["salesWon","operatingWon","ownerWon"].some(k=>r.reportedStatementSnapshot.value.singleQuarter[k]!==q[k])))return null;
+    return {q,y,annual,before,vs,docs,state:p.state};
+  }
+
+  function attributionLines(r,c) {
+    const p=r?.originalAttribution;
+    if (!p) return [];
+    const proof=originalAttribution(r,c);
+    if(!proof) return [p.state==="sourceUnavailable"?"DART 원문 조회 실패 · 다음 실행 재시도":"DART 원문 대조 보류 · 정정 여부, 공시 기간, 합계 또는 자료 차이를 확인하세요."];
+    const {q,y,vs,before,docs}=proof, a=accountingAmount;
+    const lines=[`DART 연결 원문 · ${r.periodEnd} 종료 3개월 매출 ${a(q.salesWon)}, 지배주주 귀속 ${a(q.ownerWon)}, 순이익률 ${(100*q.ownerWon/q.salesWon).toFixed(2)}%.`,
+      `분기 전체 순손익 ${a(q.totalWon)} · 지배주주 ${a(q.ownerWon)} · 비지배주주 ${q.minorityWon===null?"공란(전체와 지배주주 동일)":a(q.minorityWon)}. 누적 지배주주 손익 ${a(y.ownerWon)}과 구분했습니다.`];
+    if (proof.state==="comparisonConflict") {
+      const won=v=>Number.isSafeInteger(v)?v.toLocaleString("ko-KR")+"원":"공란";
+      lines.push(`당기 비교열 / 전년 보고서 누적 귀속액 ${won(vs.ownerWon)} / ${won(before.ownerWon)} · 비지배지분 ${won(vs.minorityWon)} / ${won(before.minorityWon)}. 귀속 비교 기준이 달라 전년 비교 및 12개월 역산은 보류합니다.`);
+      if (Number.isSafeInteger(before.minorityWon) && before.totalWon!==before.ownerWon+before.minorityWon)
+        lines.push(`전년 원문에서 연결 순손익과 두 귀속액 합계의 차이는 ${won(before.totalWon-before.ownerWon-before.minorityWon)}입니다. 이를 반올림으로 단정하지 않았습니다.`);
+    } else {
+      lines.push("당기 누적·전년 동기·전년 연간 손익 대조 완료. 분기 귀속 손익의 확인은 미래 이익의 승인이 아닙니다.");
+      if (docs.prior.equity) lines.push("전년 동기 보고서에 순이익 귀속 행이 없어 연결 자본변동표의 누적 순이익을 대조했습니다. 총포괄손익은 사용하지 않았습니다.");
+    }
+    return lines;
+  }
+
   function salesHurdle(r, c) {
     const s = r?.summary, k = r?.kindReview?.value, api = r?.reportedApi?.value;
     const wait = reason => ({reason, usedForValuation:false, executionEnabled:false});
@@ -2176,6 +2228,9 @@
         api.receipts?.recent!==r.recentReceipt || api.receipts?.annual!==c.annualReceipt))
       return wait("재무표의 기간·공시번호 재확인 필요");
     const reported=s.reported, filed=k?.periods;
+    const proof=originalAttribution(r,c);
+    if (r.originalAttribution && !proof) return wait("연결 공시 원문과 대조 전 · 성장률 계산 보류");
+    if (proof?.state==="comparisonConflict") return wait("전년 보고서와 당기 비교열의 순손익 귀속 기준이 다릅니다.");
     const snap=r.reportedStatementSnapshot?.value;
     if (snap?.annual && (snap.receipt!==r.recentReceipt || snap.scope!==r.scope || snap.periodEnd!==r.periodEnd ||
         snap.usedForValuation!==false || snap.originalVerified!==false || snap.annual.receipt!==c.annualReceipt ||
@@ -2186,8 +2241,8 @@
     const annual={}, prior={}, recent={}, trailing={};
     let direct=true;
     for (const field of fields) {
-      const a=api?.periods?.annual?.[field] ?? filed?.annual?.[field] ?? snap?.annual?.[field];
-      const n=reported?.recent?.[field], p=reported?.priorDirect?.[field] ?? filed?.priorFiled?.[field] ??
+      const a=api?.periods?.annual?.[field] ?? filed?.annual?.[field] ?? snap?.annual?.[field] ?? proof?.annual?.[field];
+      const n=reported?.recent?.[field], p=reported?.priorDirect?.[field] ?? proof?.before?.[field] ?? filed?.priorFiled?.[field] ??
         (field==="ownerWon" && snap?.annual ? snap.priorAsFiledOwnerWon : undefined);
       if (field==="ownerWon" && validPriorGap(api)) return wait("전년 동기 귀속 순이익이 당기 비교열과 전년 공시에서 달라 재대조 필요");
       if (![a,n,p].every(Number.isSafeInteger))
@@ -2195,7 +2250,9 @@
       if ([[filed?.annual?.[field],a],[filed?.recent?.[field],n],[filed?.priorFiled?.[field],p],
            [api?.periods?.recent?.[field],n],[snap?.annual?.[field],a]].some(([v,expected])=>v!=null && v!==expected))
         return wait("원문과 재무표 간 금액 차이 재확인 필요");
-      direct &&= Number.isSafeInteger(reported.priorDirect?.[field]) && !snap?.annual;
+      if (proof && (proof.annual[field]!==a || proof.before[field]!==p || proof.y[field]!==n))
+        return wait("공시 원문과 재무표가 불일치합니다.");
+      direct &&= !!proof || (Number.isSafeInteger(reported.priorDirect?.[field]) && !snap?.annual);
       annual[field]=a; recent[field]=n; prior[field]=p;
       trailing[field]=a+n-p;
       if (!Number.isSafeInteger(a+n) || !Number.isSafeInteger(trailing[field])) return wait("보고 금액 단위 확인 필요");
@@ -2242,6 +2299,12 @@
     const hold = reason=>({label:"판단 보류",lines:[reason],usedForValuation:false,executionEnabled:false});
     if (h.reason) {
       const fallback=hold(h.reason);
+      const confirmed=originalAttribution(r,candidate);
+      if (confirmed?.state==="comparisonConflict") {
+        fallback.label="당기 원문 확인 · 전년 비교 보류";
+        fallback.ownerRate=confirmed.q.ownerWon/confirmed.q.salesWon;
+        fallback.lines=["당기 단독 손익은 확인했고 전년 비교 기준은 보류합니다."];
+      }
       const k=r?.kindReview?.value, y=k?.periods?.recent, p=k?.periods?.priorFiled;
       const api=r?.reportedApi?.value, d=r?.quarterCheck?.value;
       if (!k || !candidate || r.usedForValuation!==false || r.summary?.usedForValuation!==false ||
@@ -2286,8 +2349,12 @@
       same(api.cumulative?.current,r.quarterCumulative.value.current) &&
       same(api.cumulative?.prior,r.quarterCumulative.value.prior) &&
       same(api.cumulative?.current,recent) && same(api.cumulative?.prior,prior) ? api : null;
-    const q=direct?.current || filed || comparative?.current;
-    const last=direct?.prior || comparative?.prior;
+    const source=originalAttribution(r,candidate);
+    const q=direct?.current || filed || comparative?.current || source?.q;
+    const last=direct?.prior || comparative?.prior || source?.docs.recent.periods.priorQuarter;
+    if (source && (!same(q,source.q) || !same(last,source.docs.recent.periods.priorQuarter) ||
+        [filed,r.originalQuarterProfit?.value].some(v=>v && (v.ownerWon!==source.q.ownerWon || v.pretaxWon!==source.q.pretaxWon))))
+      return hold("거래소 원문과 DART 단독 손익 대조 필요");
     if (api && (!direct || !direct.current || !direct.prior)) return hold("같은 접수번호의 단독 분기와 누적 재무표 대조 필요");
     if (q && (![q,filed,comparative?.current].filter(Boolean).every(x=>same(x,q)) ||
         !positive(q.salesWon) || q.salesWon>=recent.salesWon ||
@@ -2314,7 +2381,7 @@
         !valid(snapshotQuarter.ownerWon) || !valid(snap.priorComparableQuarter.ownerWon) ||
         (filed && filed.ownerWon!==snapshotQuarter.ownerWon) || (original && original.ownerWon!==snapshotQuarter.ownerWon)))
       return hold("보관 재무표 단독 분기와 원문·누적 실적 재대조 필요");
-    const single=filed || (q && original) || snapshotQuarter;
+    const single=filed || (q && original) || source?.q || snapshotQuarter;
     const fourthSales=annual.salesWon-prior.salesWon;
     const required=positive(fourthSales) ? target*(recent.salesWon+fourthSales)-recent.ownerWon : null;
     const neededRate=required===null ? null : required/fourthSales;
@@ -2337,7 +2404,7 @@
              !r.summary.taxPaymentConflict && single.pretaxWon<=single.operatingWon && single.ownerWon<=single.pretaxWon)
       label=recovery?"회복 근거 일부":"유지 근거 일부";
     else if (q) label=single?"추가 확인":"분기 귀속 이익 미확인";
-    if (snapshotQuarter && !filed && !original) label="잠정 · "+label;
+    if (snapshotQuarter && !filed && !original && !source) label="잠정 · "+label;
     else if (!q) label="분기 귀속 이익 미확인";
     lines.push(`${goal} 기준 ${pct(target)} · ${h.direct?"전년 동기 직접 대조":"공시 비교열 포함"} · ${label}`);
     if (q) {
@@ -2345,7 +2412,7 @@
       lines.push(`영업이익률 ${h.months===9?'상반기':'1분기'} ${pct(earlier)} → ${quarter} 단독 ${pct(op(q))}${last?" (전년 "+quarter+" "+pct(op(last))+")":" (전년 단독 미확인)"}. ${direct?"직접 대조":"공시 원문 기준"}.`);
       if (opFell) checks.push("전년 동기보다 낮은 영업이익률이 다시 개선되는지");
     } else checks.push("단독 분기 매출과 영업이익");
-    if (snapshotQuarter && !filed && !original) {
+    if (snapshotQuarter && !filed && !original && !source) {
       const prev=snap.priorComparableQuarter;
       lines.push(`보관 OpenDART 재무표 기준 ${quarter} 지배주주 귀속 순이익 ${a(single.ownerWon)} / 매출 ${a(q.salesWon)}, 순이익률 ${pct(ownerRate)} (전년 동기 비교열 ${pct(prev.ownerWon/prev.salesWon)}). 누적 금액과 분리한 단독 분기이며 원문 귀속 대조 전입니다.`);
       checks.push("원문 지배주주·비지배주주 손익 합계 대조");
@@ -2411,7 +2478,7 @@
         issue.receipt!==r.recentReceipt || issue.usedForValuation!==false) return [];
     const why={ownerMissing:"주주 귀속액을 따로 식별하지 못함",attributionMismatch:"전체 순손익과 지배·비지배주주 합계 불일치",
       netCaptionUnmatched:"순손익 행을 기존 추출기가 식별하지 못함"};
-    const lines=["기존 공시 검토에서 "+(why[issue.reason] || "손익표 대조 미완료")+". 연결 전체 순이익으로 대체하지 않았습니다."];
+    const lines=originalAttribution(r,c) ? [] : ["기존 공시 검토에서 "+(why[issue.reason] || "손익표 대조 미완료")+". 연결 전체 순이익으로 대체하지 않았습니다."];
     const part=r.kindOperatingContext?.value;
     const d=part?.source===src ? part?.details : null;
     const y=r.kindReview.value.periods?.recent, p=r.kindReview.value.periods?.priorFiled, a=accountingAmount;
@@ -2465,16 +2532,26 @@
     const proof = marginDurability(r,candidate);
     const evidence = el("details",null,"detail-group");
     const gaps=marginFollowup(r,candidate);
-    evidence.open = proof.flip===true || gaps.length>0;
+    evidence.open = proof.flip===true || gaps.length>0 || !!r.originalAttribution;
     evidence.append(el("summary", "순이익률 유지·회복 근거 · "+proof.label));
-    for (const line of [...proof.lines,...gaps]) evidence.append(el("p",line));
+    for (const line of [...attributionLines(r,candidate),...proof.lines,...gaps]) evidence.append(el("p",line));
+    const matched=originalAttribution(r,candidate);
+    if (matched) {
+      const links=el("p");
+      for (const [key,label] of Object.entries({recent:"당기 연결 손익",prior:"전년 동기",annual:"전년 연간"})) {
+        const doc=matched.docs[key];
+        const link=sourceLink(doc.source,label+" "+doc.receipt);
+        if(link) links.append(link,el("span"," "));
+      }
+      evidence.append(links);
+    }
     target.append(evidence);
     const scenario = el("details", null, "detail-group");
     scenario.append(el("summary", "선별 시세가 요구하는 3년 매출 성장률"));
     for (const line of hurdleLines(hurdle,candidate)) scenario.append(el("p",line));
     target.append(scenario);
     const a = s.reported?.recent || {}, c = s.cash?.recent || {};
-    const basisNames={reportedApi:"기존 DART 재무표",reportedGrowth:"직접 전년 대조",profitBridge:"공시 손익계산서",quarterCumulative:"분기·누적 재무표 대조",kindReview:"KRX 공시 원문",reportedStatementSnapshot:"보관 OpenDART 재무표 (원문 대조 전)"};
+    const basisNames={reportedApi:"기존 DART 재무표",reportedGrowth:"직접 전년 대조",profitBridge:"공시 손익계산서",quarterCumulative:"분기·누적 재무표 대조",kindReview:"KRX 공시 원문",reportedStatementSnapshot:matched?"보관 OpenDART 재무표와 DART 원문 대조":"보관 OpenDART 재무표 (원문 대조 전)"};
     const f=s.reported?.recentFieldSources || {};
     target.append(el("p",`영업이익 근거: ${basisNames[f.operatingWon] || "미확인"} · 주주 귀속 근거: ${basisNames[f.ownerWon] || "미확인"}`));
     if (Number.isSafeInteger(a.ownerWon) && Number.isSafeInteger(a.operatingWon)) target.append(el("p", `주주 귀속 이익과 영업이익 차이 ${accountingAmount(a.ownerWon-a.operatingWon)} (세금·금융·기타·귀속 영향 포함, 일회성 조정액 아님)`));
@@ -2532,6 +2609,8 @@
     const compared = metrics.filter(q=>["currentFilingComparative","directPriorApi"].includes(q.comparison));
     const hurdles = records.map((r,i)=>salesHurdle(r,candidates[i]));
     const observed = hurdles.filter(h=>!h.reason);
+    const docs=records.map((r,i)=>originalAttribution(r,candidates[i])).filter(Boolean);
+    if (docs.length) target.append(el("p",`귀속 손익 원문 확인 ${docs.length}개 · 전년 누적·연간 일치 ${docs.filter(p=>p.state==="matched").length}개 · 전년 비교 차이 ${docs.filter(p=>p.state==="comparisonConflict").length}개. 분기와 누적을 구분하며 매수 승인에 사용하지 않습니다.`, "data-caption"));
     if (hurdles.length) target.append(el("p",`3년 매출 성장률 역산: 전년 동기 직접 대조 ${observed.filter(h=>h.direct).length}개 · 공시 비교열 포함 ${observed.filter(h=>!h.direct).length}개 · 보류 ${candidates.length-observed.length}개. 선별표 시가총액 기준으로 연 12% 수익과 3년 뒤 PER 12배를 가정한 비교입니다. 예상 성장률이 아닙니다.`, "data-caption"));
     if (metrics.length) target.append(el("p",`영업이익은 늘고 영업현금은 줄어든 종목 ${compared.filter(q=>q.operatingUpCashDown===true).length}/${compared.length}개 · 세후 귀속 손익 대조 ${metrics.filter(q=>q.afterTax).length}개. 전년 동기 대비 누적 기준이며 정상화 이익 확정과는 별개입니다.`, "data-caption"));
     target.append(el("p", `최신 시장 선별 ${candidates.length}종목 · 동일 공시 근거 ${records.filter(Boolean).length}종목. 보고 이익·보고 현금과 과거 조정 이익을 구분하며, 가격 승인으로 사용하지 않습니다.`, "data-caption"));
@@ -2598,7 +2677,7 @@
   }
 
   if (typeof module === "object" && module.exports) module.exports = {
-    salesHurdle, hurdleLines, marginDurability, marginFollowup,
+    salesHurdle, hurdleLines, marginDurability, marginFollowup, originalAttribution, attributionLines,
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
     validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines, accountingRecord, accountingStatus, accountingInterpretationLines, normalizationLines, earningsCashLines,
   };
