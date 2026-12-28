@@ -1249,6 +1249,38 @@
           "unitWon": 1000000
         }
       },
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-22",
+          "revision": "4b5f4a8e2023326576e9cade34f9e3b94aaedfe6"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 181486709000000,
+              "salesWon": 236510516000000
+            },
+            "prior": {
+              "operatingWon": 28036745000000,
+              "salesWon": 64320022000000
+            }
+          },
+          "current": {
+            "operatingWon": 83333818000000,
+            "salesWon": 104615483000000
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 11383390000000,
+            "salesWon": 24448929000000
+          },
+          "priorReceipt": "20251114001805",
+          "recentReceipt": "20261116001715",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -1498,6 +1530,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 241201000000,
+            "operatingWon": 83333818000000,
+            "ownerWon": 39534392000000,
+            "pretaxWon": 50708500000000,
+            "salesWon": 104615483000000,
+            "taxExpenseWon": 10932907000000
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261116001715",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/001998/20261116004745/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260317000635",
         "apiCashChangeWon": 97520297000000,
@@ -2440,6 +2504,37 @@
         }
       },
       "code": "005690",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "1601ecbd82cb9e3c58c3772dc68e79da44492b1a728786ee2466a5256479e327",
+          "inputHashes": {
+            "audit-growth-pharmicell-protec-review.py": "6442096567c019f6d3670088edcd24c0a02a5a9cc9829e5e0914bb044740c3e1",
+            "growth-candidate-valuation-review-results.json": "41ed04d44f59e542d9dd0111d81b6f9838c230e407eceec45d0b00a097a26ced",
+            "growth-operating-source-overlay-results.json": "ecd01a17ce17686d726de55222af49c5f57029dc038c9e6af66aa59e9c5d0ba1",
+            "growth-pharmicell-protec-review-plan.json": "e4337d61c29357db1a714cfb664f3e97c0bd8fa42f7381c0b4971edce0e05cf5"
+          },
+          "localArtifact": "growth-pharmicell-protec-review-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 11932630530,
+              "salesWon": 36966410316
+            },
+            "prior": {
+              "operatingWon": 8141453495,
+              "salesWon": 25647340058
+            }
+          },
+          "receipt": "20261112000058",
+          "scope": "OFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/12/000195/20261112000305/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "historicalAdjustment": {
         "quality": 0,
         "source": {
@@ -2851,6 +2946,24 @@
           }
         }
       },
+      "originalQuarterProfit": {
+        "quality": 1,
+        "source": {
+          "file": "research/growth-profit-bridge-originals-2026-12-24.json",
+          "observedOn": "2026-12-24"
+        },
+        "value": {
+          "cumulativeOwnerWon": 30372717888,
+          "documentSha256": "649fca250802bd56f0a9f6fba3d9ef2b09f40143f5c0f8add8b5f50956965682",
+          "operatingWon": 11932630530,
+          "ownerWon": 8287675930,
+          "periodEnd": "2026-09-30",
+          "pretaxWon": 10282734891,
+          "receipt": "20261112000058",
+          "scope": "OFS",
+          "usedForValuation": false
+        }
+      },
       "periodEnd": "2026-09-30",
       "profitBridge": {
         "quality": 1,
@@ -3088,6 +3201,38 @@
         }
       },
       "scope": "OFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 11932630530,
+            "ownerWon": 8287675930,
+            "pretaxWon": 10282734891,
+            "salesWon": 36966410316,
+            "taxExpenseWon": 1995058961
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261112000058",
+          "scope": "OFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/12/000195/20261112000305/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260318000243",
         "apiCashChangeWon": null,
@@ -7264,6 +7409,24 @@
           }
         }
       },
+      "originalQuarterProfit": {
+        "quality": 2,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-24"
+        },
+        "value": {
+          "cumulativeOwnerWon": 35509300344,
+          "documentSha256": "5c1d8dee0509552136a6cae359fa8a4449d360aae93b65f6bcaf0dcb79d7c3c2",
+          "operatingWon": 11733838222,
+          "ownerWon": 9960140638,
+          "periodEnd": "2026-09-30",
+          "pretaxWon": 13045256598,
+          "receipt": "20261116001413",
+          "scope": "OFS",
+          "usedForValuation": false
+        }
+      },
       "periodEnd": "2026-09-30",
       "profitBridge": {
         "quality": 2,
@@ -9971,6 +10134,37 @@
         }
       },
       "code": "053610",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "1601ecbd82cb9e3c58c3772dc68e79da44492b1a728786ee2466a5256479e327",
+          "inputHashes": {
+            "audit-growth-pharmicell-protec-review.py": "6442096567c019f6d3670088edcd24c0a02a5a9cc9829e5e0914bb044740c3e1",
+            "growth-candidate-valuation-review-results.json": "41ed04d44f59e542d9dd0111d81b6f9838c230e407eceec45d0b00a097a26ced",
+            "growth-operating-source-overlay-results.json": "ecd01a17ce17686d726de55222af49c5f57029dc038c9e6af66aa59e9c5d0ba1",
+            "growth-pharmicell-protec-review-plan.json": "e4337d61c29357db1a714cfb664f3e97c0bd8fa42f7381c0b4971edce0e05cf5"
+          },
+          "localArtifact": "growth-pharmicell-protec-review-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 24444432981,
+              "salesWon": 78156411612
+            },
+            "prior": {
+              "operatingWon": 15552015645,
+              "salesWon": 51043854828
+            }
+          },
+          "receipt": "20261113000134",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/000297/20261113000504/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindReview": {
         "quality": 10,
         "source": {
@@ -10187,6 +10381,38 @@
           "unitWon": 1
         }
       },
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-21",
+          "revision": "4bd2c7fb3e5e508b63d1b0b5b3b7155611edbb9b"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 62960255422,
+              "salesWon": 217882582893
+            },
+            "prior": {
+              "operatingWon": 28298578701,
+              "salesWon": 145901946079
+            }
+          },
+          "current": {
+            "operatingWon": 24444432981,
+            "salesWon": 78156411612
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 15552015645,
+            "salesWon": 51043854828
+          },
+          "priorReceipt": "20251114000077",
+          "recentReceipt": "20261113000134",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -10270,6 +10496,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": -817929636,
+            "operatingWon": 24444432981,
+            "ownerWon": 14523570254,
+            "pretaxWon": 17401652847,
+            "salesWon": 78156411612,
+            "taxExpenseWon": 3696012229
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113000134",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/000297/20261113000504/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260319000272",
         "apiCashChangeWon": null,
@@ -11819,6 +12077,36 @@
         }
       },
       "code": "071970",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "a099d1b448a4aeff2f431335f2618f1d47647d6dd4abe553394fac938aa512fb",
+          "inputHashes": {
+            "audit-growth-driver-review.py": "3e895c34ac896899bb8108e98ced5bd5047362def6830eead242b1c8ecfc5178",
+            "growth-core-cash-batch-results.json": "185e5d655a1fe744ff33d3bb056654ee28e52d3c8da1c230549ba16026af70f0",
+            "growth-growth-driver-review-plan.json": "c54c31af4cc235f9b2628a05daf43af9371f3b8c95f4c971536ee1663b764246"
+          },
+          "localArtifact": "growth-growth-driver-review-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 60289605000,
+              "salesWon": 211417135000
+            },
+            "prior": {
+              "operatingWon": 20288216000,
+              "salesWon": 109168868000
+            }
+          },
+          "receipt": "20261116001343",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/001559/20261116003739/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "earningsNotes": {
         "quality": 0,
         "source": {
@@ -12379,6 +12667,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 60289605000,
+            "ownerWon": 46514874000,
+            "pretaxWon": 56736021000,
+            "salesWon": 211417135000,
+            "taxExpenseWon": 10221147000
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261116001343",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/001559/20261116003739/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260316001327",
         "apiCashChangeWon": null,
@@ -12806,6 +13126,36 @@
         }
       },
       "code": "080220",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "185e5d655a1fe744ff33d3bb056654ee28e52d3c8da1c230549ba16026af70f0",
+          "inputHashes": {
+            "audit-growth-core-cash-batch.py": "d38195f2b45874697431677ba5f0424b6d36dd69b565ea0926e6065167386a53",
+            "growth-commercial-evidence-batch-results.json": "d1dbfeb4363bf4c394b9f535a9dae69be2275f85826756526a77dda23ad251a1",
+            "growth-core-cash-batch-plan.json": "1091db625e39e21f39c77ec66b6d5a8e100917009e8c5da418316851791b6e87"
+          },
+          "localArtifact": "growth-core-cash-batch-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 159882519960,
+              "salesWon": 346130681010
+            },
+            "prior": {
+              "operatingWon": 13901794568,
+              "salesWon": 110951148841
+            }
+          },
+          "receipt": "20261113000183",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/000355/20261113000628/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindInterpretation": {
         "quality": 0,
         "source": {
@@ -13171,6 +13521,40 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
+          "inputHashes": {
+            "audit-growth-expansion-statement.py": "6c49d74dc303931e3fcda7b72c413721e8a1dc326e3704e719397342c02801da",
+            "audit-growth-outside-shortlist.py": "9c73849fc937566dff686f1f4a819143737ea2a994d52ee2d5a4626d01284354",
+            "audit-growth-priority-earnings.py": "2d4e3b179e0ed41885329899b4b6c9bf28eec93293b6a7829c92b330c71080a2",
+            "growth-market-refresh-plan.json": "7c98e8c27082a89d09d9dda7008eba1f3f08500115b975be22fb2b2132bb1308",
+            "growth-market-refresh-results.json": "5c1c363c78513d3cc22a2fa1fb4f1bac98cf993ca5d12b15bd516f7193535ea5",
+            "growth-priority-earnings-plan.json": "dc22d1afaf9a5ee0204bf5746739ddb79b42ad29ac7727fa9f0501815b7b02ff",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "locate-growth-outside-shortlist.cjs": "4c298c062c6af628c3aacc6d3f6de644001ba9ca6811608e6bfea68b5af3abab"
+          },
+          "localArtifact": "growth-priority-earnings-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 7235126,
+            "operatingWon": 159882519960,
+            "ownerWon": 67258900131,
+            "pretaxWon": 89974035053,
+            "salesWon": 346130681010,
+            "taxExpenseWon": 22707899796
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113000183",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/000355/20261113000628/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260323001029",
         "apiCashChangeWon": -117173017267,
@@ -14685,6 +15069,36 @@
         }
       },
       "code": "089970",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "d1dbfeb4363bf4c394b9f535a9dae69be2275f85826756526a77dda23ad251a1",
+          "inputHashes": {
+            "audit-growth-commercial-evidence-batch.py": "d803d53427394c0e7902bb1a5f6f8f40916cf2a5944a9346342a9d7f829178f5",
+            "growth-commercial-evidence-batch-plan.json": "a841298096928eea7ff727549604f5318758922692efeed5f931088bfc46b8ba",
+            "growth-pharmicell-protec-review-results.json": "1601ecbd82cb9e3c58c3772dc68e79da44492b1a728786ee2466a5256479e327"
+          },
+          "localArtifact": "growth-commercial-evidence-batch-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 29894140512,
+              "salesWon": 84900735951
+            },
+            "prior": {
+              "operatingWon": 9042315781,
+              "salesWon": 36449756504
+            }
+          },
+          "receipt": "20261113000301",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/000474/20261113000884/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindReview": {
         "quality": 10,
         "source": {
@@ -15028,6 +15442,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 29894140512,
+            "ownerWon": 17763210305,
+            "pretaxWon": 23610805746,
+            "salesWon": 84900735951,
+            "taxExpenseWon": 5847595441
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113000301",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/000474/20261113000884/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260320000666",
         "apiCashChangeWon": 71552149762,
@@ -15406,6 +15852,38 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-21",
+          "revision": "4bd2c7fb3e5e508b63d1b0b5b3b7155611edbb9b"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 31133078436,
+              "salesWon": 117220825882
+            },
+            "prior": {
+              "operatingWon": 12577298986,
+              "salesWon": 73079016481
+            }
+          },
+          "current": {
+            "operatingWon": 11847456560,
+            "salesWon": 47751348394
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 3901587384,
+            "salesWon": 25391969862
+          },
+          "priorReceipt": "20251113000932",
+          "recentReceipt": "20261116002180",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -15488,6 +15966,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 45015471,
+            "operatingWon": 11847456560,
+            "ownerWon": 6499062744,
+            "pretaxWon": 8460662097,
+            "salesWon": 47751348394,
+            "taxExpenseWon": 1916583882
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261116002180",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/002494/20261116005901/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260319001387",
         "apiCashChangeWon": null,
@@ -16121,6 +16631,24 @@
               "won": 3708189769
             }
           }
+        }
+      },
+      "originalQuarterProfit": {
+        "quality": 1,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-24"
+        },
+        "value": {
+          "cumulativeOwnerWon": 4533144043,
+          "documentSha256": "6d5a3e8e8cb160d1070b7c9abbb3dc9151b761fadf9c7ab80dca8895c7e470e1",
+          "operatingWon": 1568007123,
+          "ownerWon": -1602210442,
+          "periodEnd": "2026-09-30",
+          "pretaxWon": -1602210442,
+          "receipt": "20261113000451",
+          "scope": "OFS",
+          "usedForValuation": false
         }
       },
       "periodEnd": "2026-09-30",
@@ -17576,6 +18104,24 @@
               "won": 50256802911
             }
           }
+        }
+      },
+      "originalQuarterProfit": {
+        "quality": 2,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-24"
+        },
+        "value": {
+          "cumulativeOwnerWon": 141034382944,
+          "documentSha256": "7d0e8ae84e9b34d93d136b03155ff7324d4c0f4998e9d0f7ed345339378541d6",
+          "operatingWon": 37809182554,
+          "ownerWon": 12233702062,
+          "periodEnd": "2026-09-30",
+          "pretaxWon": 12316109246,
+          "receipt": "20261113001605",
+          "scope": "CFS",
+          "usedForValuation": false
         }
       },
       "periodEnd": "2026-09-30",
@@ -22217,6 +22763,36 @@
         }
       },
       "code": "196170",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "e0b15ddabafd4c395fce88d6a6f9bac4d270abc456bb00ce9bddc218b51767a2",
+          "inputHashes": {
+            "audit-growth-final-three-review.py": "a0dd2dd9f9149341e9937cd38f8b4d1e990b059480e94fe340e43c3f603d0287",
+            "growth-final-three-review-plan.json": "ba67c339819a98995311f444a3b64568f62f20f6ab6c53f090ee5129b5ded426",
+            "growth-growth-driver-review-results.json": "a099d1b448a4aeff2f431335f2618f1d47647d6dd4abe553394fac938aa512fb"
+          },
+          "localArtifact": "growth-final-three-review-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 78895311587,
+              "salesWon": 119791545284
+            },
+            "prior": {
+              "operatingWon": 26670839372,
+              "salesWon": 49012996870
+            }
+          },
+          "receipt": "20261116001577",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/001818/20261116004364/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "earningsNotes": {
         "quality": 0,
         "source": {
@@ -22611,6 +23187,38 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-22",
+          "revision": "4b5f4a8e2023326576e9cade34f9e3b94aaedfe6"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 152376216409,
+              "salesWon": 260284430969
+            },
+            "prior": {
+              "operatingWon": 87262114486,
+              "salesWon": 151352074897
+            }
+          },
+          "current": {
+            "operatingWon": 78895311587,
+            "salesWon": 119791545284
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 26670839372,
+            "salesWon": 49012996870
+          },
+          "priorReceipt": "20251114000465",
+          "recentReceipt": "20261116001577",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -23627,6 +24235,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 280413646,
+            "operatingWon": 62627294301,
+            "ownerWon": 29952406795,
+            "pretaxWon": 44144711153,
+            "salesWon": 171542095037,
+            "taxExpenseWon": 13911890712
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113001686",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/002046/20261113004391/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260319001417",
         "apiCashChangeWon": -46374616878,
@@ -25787,6 +26427,38 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-23",
+          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 24404876718,
+              "salesWon": 49544866754
+            },
+            "prior": {
+              "operatingWon": 7110569242,
+              "salesWon": 21474705846
+            }
+          },
+          "current": {
+            "operatingWon": 13283538211,
+            "salesWon": 22079626998
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": -530169719,
+            "salesWon": 3987123234
+          },
+          "priorReceipt": "20251114001409",
+          "recentReceipt": "20261113001062",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -26412,6 +27084,36 @@
         }
       },
       "code": "252990",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "185e5d655a1fe744ff33d3bb056654ee28e52d3c8da1c230549ba16026af70f0",
+          "inputHashes": {
+            "audit-growth-core-cash-batch.py": "d38195f2b45874697431677ba5f0424b6d36dd69b565ea0926e6065167386a53",
+            "growth-commercial-evidence-batch-results.json": "d1dbfeb4363bf4c394b9f535a9dae69be2275f85826756526a77dda23ad251a1",
+            "growth-core-cash-batch-plan.json": "1091db625e39e21f39c77ec66b6d5a8e100917009e8c5da418316851791b6e87"
+          },
+          "localArtifact": "growth-core-cash-batch-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 11172587961,
+              "salesWon": 32210906557
+            },
+            "prior": {
+              "operatingWon": 5427371253,
+              "salesWon": 20829504316
+            }
+          },
+          "receipt": "20261113000516",
+          "scope": "OFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/000733/20261113001529/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindReview": {
         "quality": 10,
         "source": {
@@ -26693,6 +27395,24 @@
               "won": 12890745224
             }
           }
+        }
+      },
+      "originalQuarterProfit": {
+        "quality": 2,
+        "source": {
+          "file": "research/growth-profit-bridge-originals-2026-12-24.json",
+          "observedOn": "2026-12-24"
+        },
+        "value": {
+          "cumulativeOwnerWon": 29482329505,
+          "documentSha256": "488788762209255d8d90a0668a31ee54ea9dc594f1e0220af8685e27e72d6d9d",
+          "operatingWon": 11172587961,
+          "ownerWon": 10396752902,
+          "periodEnd": "2026-09-30",
+          "pretaxWon": 10396752902,
+          "receipt": "20261113000516",
+          "scope": "OFS",
+          "usedForValuation": false
         }
       },
       "periodEnd": "2026-09-30",
@@ -27004,6 +27724,38 @@
         }
       },
       "scope": "OFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 11172587961,
+            "ownerWon": 10396752902,
+            "pretaxWon": 10396752902,
+            "salesWon": 32210906557,
+            "taxExpenseWon": 0
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113000516",
+          "scope": "OFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/000733/20261113001529/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260316001120",
         "apiCashChangeWon": 11284132556,
@@ -28124,6 +28876,36 @@
         }
       },
       "code": "257720",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "e0b15ddabafd4c395fce88d6a6f9bac4d270abc456bb00ce9bddc218b51767a2",
+          "inputHashes": {
+            "audit-growth-final-three-review.py": "a0dd2dd9f9149341e9937cd38f8b4d1e990b059480e94fe340e43c3f603d0287",
+            "growth-final-three-review-plan.json": "ba67c339819a98995311f444a3b64568f62f20f6ab6c53f090ee5129b5ded426",
+            "growth-growth-driver-review-results.json": "a099d1b448a4aeff2f431335f2618f1d47647d6dd4abe553394fac938aa512fb"
+          },
+          "localArtifact": "growth-final-three-review-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 69617046443,
+              "salesWon": 424362712228
+            },
+            "prior": {
+              "operatingWon": 63073092892,
+              "salesWon": 299375144222
+            }
+          },
+          "receipt": "20261113000882",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/001102/20261113002350/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "earningsNotes": {
         "quality": 0,
         "source": {
@@ -28628,6 +29410,38 @@
           "unitWon": 1
         }
       },
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-23",
+          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 217126977519,
+              "salesWon": 1173515955257
+            },
+            "prior": {
+              "operatingWon": 162984159667,
+              "salesWon": 810338213439
+            }
+          },
+          "current": {
+            "operatingWon": 69617046443,
+            "salesWon": 424362712228
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 63073092892,
+            "salesWon": 299375144222
+          },
+          "priorReceipt": "20251113000448",
+          "recentReceipt": "20261113000882",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -28815,6 +29629,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 69617046443,
+            "ownerWon": 8800673748,
+            "pretaxWon": 22083017259,
+            "salesWon": 424362712228,
+            "taxExpenseWon": 13282343511
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113000882",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/001102/20261113002350/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260320001024",
         "apiCashChangeWon": 60943524997,
@@ -29852,6 +30698,36 @@
         }
       },
       "code": "297570",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "a099d1b448a4aeff2f431335f2618f1d47647d6dd4abe553394fac938aa512fb",
+          "inputHashes": {
+            "audit-growth-driver-review.py": "3e895c34ac896899bb8108e98ced5bd5047362def6830eead242b1c8ecfc5178",
+            "growth-core-cash-batch-results.json": "185e5d655a1fe744ff33d3bb056654ee28e52d3c8da1c230549ba16026af70f0",
+            "growth-growth-driver-review-plan.json": "c54c31af4cc235f9b2628a05daf43af9371f3b8c95f4c971536ee1663b764246"
+          },
+          "localArtifact": "growth-growth-driver-review-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 4503813088,
+              "salesWon": 19643903973
+            },
+            "prior": {
+              "operatingWon": 1229708162,
+              "salesWon": 12392295908
+            }
+          },
+          "receipt": "20261112000331",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/12/000516/20261112001048/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindInterpretation": {
         "quality": 0,
         "source": {
@@ -30075,6 +30951,24 @@
               "won": 9244305291
             }
           }
+        }
+      },
+      "originalQuarterProfit": {
+        "quality": 1,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-24"
+        },
+        "value": {
+          "cumulativeOwnerWon": 7030873345,
+          "documentSha256": "c17377ef6cc2a695123921149ef132843b5c9d31b8c8e2a9dda83657bd0d7086",
+          "operatingWon": 4503813088,
+          "ownerWon": 3177536829,
+          "periodEnd": "2026-09-30",
+          "pretaxWon": 3362916404,
+          "receipt": "20261112000331",
+          "scope": "CFS",
+          "usedForValuation": false
         }
       },
       "periodEnd": "2026-09-30",
@@ -30317,6 +31211,40 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
+          "inputHashes": {
+            "audit-growth-expansion-statement.py": "6c49d74dc303931e3fcda7b72c413721e8a1dc326e3704e719397342c02801da",
+            "audit-growth-outside-shortlist.py": "9c73849fc937566dff686f1f4a819143737ea2a994d52ee2d5a4626d01284354",
+            "audit-growth-priority-earnings.py": "2d4e3b179e0ed41885329899b4b6c9bf28eec93293b6a7829c92b330c71080a2",
+            "growth-market-refresh-plan.json": "7c98e8c27082a89d09d9dda7008eba1f3f08500115b975be22fb2b2132bb1308",
+            "growth-market-refresh-results.json": "5c1c363c78513d3cc22a2fa1fb4f1bac98cf993ca5d12b15bd516f7193535ea5",
+            "growth-priority-earnings-plan.json": "dc22d1afaf9a5ee0204bf5746739ddb79b42ad29ac7727fa9f0501815b7b02ff",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "locate-growth-outside-shortlist.cjs": "4c298c062c6af628c3aacc6d3f6de644001ba9ca6811608e6bfea68b5af3abab"
+          },
+          "localArtifact": "growth-priority-earnings-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 404882772,
+            "operatingWon": 4503813088,
+            "ownerWon": 3177536829,
+            "pretaxWon": 3362916404,
+            "salesWon": 19643903973,
+            "taxExpenseWon": -219503197
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261112000331",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/12/000516/20261112001048/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260323000695",
         "apiCashChangeWon": -10147712393,
@@ -30752,6 +31680,36 @@
         }
       },
       "code": "303360",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "185e5d655a1fe744ff33d3bb056654ee28e52d3c8da1c230549ba16026af70f0",
+          "inputHashes": {
+            "audit-growth-core-cash-batch.py": "d38195f2b45874697431677ba5f0424b6d36dd69b565ea0926e6065167386a53",
+            "growth-commercial-evidence-batch-results.json": "d1dbfeb4363bf4c394b9f535a9dae69be2275f85826756526a77dda23ad251a1",
+            "growth-core-cash-batch-plan.json": "1091db625e39e21f39c77ec66b6d5a8e100917009e8c5da418316851791b6e87"
+          },
+          "localArtifact": "growth-core-cash-batch-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 1136747973,
+              "salesWon": 4675437933
+            },
+            "prior": {
+              "operatingWon": 1175175647,
+              "salesWon": 4033621418
+            }
+          },
+          "receipt": "20261111000053",
+          "scope": "OFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/11/000096/20261111000222/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindInterpretation": {
         "quality": 0,
         "source": {
@@ -31082,6 +32040,40 @@
         }
       },
       "scope": "OFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
+          "inputHashes": {
+            "audit-growth-expansion-statement.py": "6c49d74dc303931e3fcda7b72c413721e8a1dc326e3704e719397342c02801da",
+            "audit-growth-outside-shortlist.py": "9c73849fc937566dff686f1f4a819143737ea2a994d52ee2d5a4626d01284354",
+            "audit-growth-priority-earnings.py": "2d4e3b179e0ed41885329899b4b6c9bf28eec93293b6a7829c92b330c71080a2",
+            "growth-market-refresh-plan.json": "7c98e8c27082a89d09d9dda7008eba1f3f08500115b975be22fb2b2132bb1308",
+            "growth-market-refresh-results.json": "5c1c363c78513d3cc22a2fa1fb4f1bac98cf993ca5d12b15bd516f7193535ea5",
+            "growth-priority-earnings-plan.json": "dc22d1afaf9a5ee0204bf5746739ddb79b42ad29ac7727fa9f0501815b7b02ff",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "locate-growth-outside-shortlist.cjs": "4c298c062c6af628c3aacc6d3f6de644001ba9ca6811608e6bfea68b5af3abab"
+          },
+          "localArtifact": "growth-priority-earnings-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 1136747973,
+            "ownerWon": 441497138,
+            "pretaxWon": 459867837,
+            "salesWon": 4675437933,
+            "taxExpenseWon": 18370699
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261111000053",
+          "scope": "OFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/11/000096/20261111000222/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260318000568",
         "apiCashChangeWon": -822041136,
@@ -32091,6 +33083,36 @@
         }
       },
       "code": "326030",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "e0b15ddabafd4c395fce88d6a6f9bac4d270abc456bb00ce9bddc218b51767a2",
+          "inputHashes": {
+            "audit-growth-final-three-review.py": "a0dd2dd9f9149341e9937cd38f8b4d1e990b059480e94fe340e43c3f603d0287",
+            "growth-final-three-review-plan.json": "ba67c339819a98995311f444a3b64568f62f20f6ab6c53f090ee5129b5ded426",
+            "growth-growth-driver-review-results.json": "a099d1b448a4aeff2f431335f2618f1d47647d6dd4abe553394fac938aa512fb"
+          },
+          "localArtifact": "growth-final-three-review-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 116282873449,
+              "salesWon": 258417543407
+            },
+            "prior": {
+              "operatingWon": 70105599407,
+              "salesWon": 191726834800
+            }
+          },
+          "receipt": "20261116000480",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/000591/20261116001407/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "earningsNotes": {
         "quality": 0,
         "source": {
@@ -32454,6 +33476,38 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-23",
+          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 303115207716,
+              "salesWon": 733670711124
+            },
+            "prior": {
+              "operatingWon": 157660286835,
+              "salesWon": 512380998760
+            }
+          },
+          "current": {
+            "operatingWon": 116282873449,
+            "salesWon": 258417543407
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 70105599407,
+            "salesWon": 191726834800
+          },
+          "priorReceipt": "20251114001570",
+          "recentReceipt": "20261116000480",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -32611,6 +33665,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 116282873449,
+            "ownerWon": 54340826310,
+            "pretaxWon": 95369725341,
+            "salesWon": 258417543407,
+            "taxExpenseWon": 41028899031
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261116000480",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/000591/20261116001407/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260318000773",
         "apiCashChangeWon": 97102801399,
@@ -33033,6 +34119,36 @@
         }
       },
       "code": "389260",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "d1dbfeb4363bf4c394b9f535a9dae69be2275f85826756526a77dda23ad251a1",
+          "inputHashes": {
+            "audit-growth-commercial-evidence-batch.py": "d803d53427394c0e7902bb1a5f6f8f40916cf2a5944a9346342a9d7f829178f5",
+            "growth-commercial-evidence-batch-plan.json": "a841298096928eea7ff727549604f5318758922692efeed5f931088bfc46b8ba",
+            "growth-pharmicell-protec-review-results.json": "1601ecbd82cb9e3c58c3772dc68e79da44492b1a728786ee2466a5256479e327"
+          },
+          "localArtifact": "growth-commercial-evidence-batch-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 5117566692,
+              "salesWon": 53982778443
+            },
+            "prior": {
+              "operatingWon": 239558730,
+              "salesWon": 36954528129
+            }
+          },
+          "receipt": "20261113000833",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/001040/20261113002226/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindInterpretation": {
         "quality": 0,
         "source": {
@@ -33123,6 +34239,38 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-23",
+          "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 26441752481,
+              "salesWon": 110139584634
+            },
+            "prior": {
+              "operatingWon": 8910880036,
+              "salesWon": 78178795348
+            }
+          },
+          "current": {
+            "operatingWon": 5117566692,
+            "salesWon": 53982778443
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 239558730,
+            "salesWon": 36954528129
+          },
+          "priorReceipt": "20251114000838",
+          "recentReceipt": "20261113000833",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -33351,6 +34499,40 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
+          "inputHashes": {
+            "audit-growth-expansion-statement.py": "6c49d74dc303931e3fcda7b72c413721e8a1dc326e3704e719397342c02801da",
+            "audit-growth-outside-shortlist.py": "9c73849fc937566dff686f1f4a819143737ea2a994d52ee2d5a4626d01284354",
+            "audit-growth-priority-earnings.py": "2d4e3b179e0ed41885329899b4b6c9bf28eec93293b6a7829c92b330c71080a2",
+            "growth-market-refresh-plan.json": "7c98e8c27082a89d09d9dda7008eba1f3f08500115b975be22fb2b2132bb1308",
+            "growth-market-refresh-results.json": "5c1c363c78513d3cc22a2fa1fb4f1bac98cf993ca5d12b15bd516f7193535ea5",
+            "growth-priority-earnings-plan.json": "dc22d1afaf9a5ee0204bf5746739ddb79b42ad29ac7727fa9f0501815b7b02ff",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "locate-growth-outside-shortlist.cjs": "4c298c062c6af628c3aacc6d3f6de644001ba9ca6811608e6bfea68b5af3abab"
+          },
+          "localArtifact": "growth-priority-earnings-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 5117566692,
+            "ownerWon": 2039599842,
+            "pretaxWon": 1403985453,
+            "salesWon": 53982778443,
+            "taxExpenseWon": -635614389
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113000833",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/001040/20261113002226/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260319000900",
         "apiCashChangeWon": 72281937905,
@@ -37332,6 +38514,36 @@
         }
       },
       "code": "458870",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "d1dbfeb4363bf4c394b9f535a9dae69be2275f85826756526a77dda23ad251a1",
+          "inputHashes": {
+            "audit-growth-commercial-evidence-batch.py": "d803d53427394c0e7902bb1a5f6f8f40916cf2a5944a9346342a9d7f829178f5",
+            "growth-commercial-evidence-batch-plan.json": "a841298096928eea7ff727549604f5318758922692efeed5f931088bfc46b8ba",
+            "growth-pharmicell-protec-review-results.json": "1601ecbd82cb9e3c58c3772dc68e79da44492b1a728786ee2466a5256479e327"
+          },
+          "localArtifact": "growth-commercial-evidence-batch-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": -1899381738,
+              "salesWon": 9776264226
+            },
+            "prior": {
+              "operatingWon": 6726422650,
+              "salesWon": 15737059302
+            }
+          },
+          "receipt": "20261113001542",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/001896/20261113004060/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindInterpretation": {
         "quality": 0,
         "source": {
@@ -37662,6 +38874,40 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "e10c86984855f7827b4c698df0ee3684bc0ce014368f7bcb4d80bbf5ae19fbc7",
+          "inputHashes": {
+            "audit-growth-expansion-statement.py": "6c49d74dc303931e3fcda7b72c413721e8a1dc326e3704e719397342c02801da",
+            "audit-growth-outside-shortlist.py": "9c73849fc937566dff686f1f4a819143737ea2a994d52ee2d5a4626d01284354",
+            "audit-growth-priority-earnings.py": "2d4e3b179e0ed41885329899b4b6c9bf28eec93293b6a7829c92b330c71080a2",
+            "growth-market-refresh-plan.json": "7c98e8c27082a89d09d9dda7008eba1f3f08500115b975be22fb2b2132bb1308",
+            "growth-market-refresh-results.json": "5c1c363c78513d3cc22a2fa1fb4f1bac98cf993ca5d12b15bd516f7193535ea5",
+            "growth-priority-earnings-plan.json": "dc22d1afaf9a5ee0204bf5746739ddb79b42ad29ac7727fa9f0501815b7b02ff",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "locate-growth-outside-shortlist.cjs": "4c298c062c6af628c3aacc6d3f6de644001ba9ca6811608e6bfea68b5af3abab"
+          },
+          "localArtifact": "growth-priority-earnings-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": -15124135,
+            "operatingWon": -1899381738,
+            "ownerWon": -1845278745,
+            "pretaxWon": -1860402880,
+            "salesWon": 9776264226,
+            "taxExpenseWon": 0
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113001542",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/13/001896/20261113004060/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260319000571",
         "apiCashChangeWon": null,
@@ -38558,6 +39804,36 @@
         }
       },
       "code": "483650",
+      "comparativeQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "a099d1b448a4aeff2f431335f2618f1d47647d6dd4abe553394fac938aa512fb",
+          "inputHashes": {
+            "audit-growth-driver-review.py": "3e895c34ac896899bb8108e98ced5bd5047362def6830eead242b1c8ecfc5178",
+            "growth-core-cash-batch-results.json": "185e5d655a1fe744ff33d3bb056654ee28e52d3c8da1c230549ba16026af70f0",
+            "growth-growth-driver-review-plan.json": "c54c31af4cc235f9b2628a05daf43af9371f3b8c95f4c971536ee1663b764246"
+          },
+          "localArtifact": "growth-growth-driver-review-results.json",
+          "observedOn": "2026-12-09"
+        },
+        "value": {
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "current": {
+              "operatingWon": 33424483222,
+              "salesWon": 155591234403
+            },
+            "prior": {
+              "operatingWon": 16652191024,
+              "salesWon": 114165748515
+            }
+          },
+          "receipt": "20261116000110",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/000186/20261116000372/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "kindReview": {
         "quality": 10,
         "source": {
@@ -38800,6 +40076,38 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "observedOn": "2026-12-22",
+          "revision": "4b5f4a8e2023326576e9cade34f9e3b94aaedfe6"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 125755821827,
+              "salesWon": 513694175286
+            },
+            "prior": {
+              "operatingWon": 75933601257,
+              "salesWon": 356298324020
+            }
+          },
+          "current": {
+            "operatingWon": 33424483222,
+            "salesWon": 155591234403
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 16652191024,
+            "salesWon": 114165748515
+          },
+          "priorReceipt": "20260219001288",
+          "recentReceipt": "20261116000110",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "quarterCumulative": {
         "quality": 0,
         "source": {
@@ -38902,6 +40210,38 @@
         }
       },
       "scope": "CFS",
+      "standaloneQuarter": {
+        "quality": 0,
+        "source": {
+          "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
+          "inputHashes": {
+            "audit-growth-shortlist-decision.py": "dae5e7964896abf840dca1a3e530e563e3e1a2491a8b65945e38999fb7a4541d",
+            "growth-shareholder-earnings-results.json": "5448e09c38467ab5eafb74671276af4529c606194d3a427e0886316fa5f1bb34",
+            "growth-shortlist-capital-audit-results.json": "4fd9aafc5df444242170a316d2c10cd8a57ab31a81225a6ff5b52d07f6375c4b",
+            "growth-shortlist-decision-references.json": "6f12f640d3ee03acbd3c75f270c926a71dc62c57373fa8a294a48908b368479c",
+            "growth-three-year-price-compare-plan.json": "c1e39b1c3b293d87a1132b7adcd128fc5e25bb37bf1a5c980b8a5e99ea7d686b",
+            "growth-three-year-price-compare-results.json": "65aaf2d1562c00f4b55e7b403f1e46a64256c47bdd170831925554652fe641ec"
+          },
+          "localArtifact": "growth-shortlist-decision-results.json",
+          "observedOn": "2026-12-10"
+        },
+        "value": {
+          "amounts": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "operatingWon": 33424483222,
+            "ownerWon": 14783045107,
+            "pretaxWon": 19975112365,
+            "salesWon": 155591234403,
+            "taxExpenseWon": 5192067258
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261116000110",
+          "scope": "CFS",
+          "source": "https://kind.krx.co.kr/external/2026/11/16/000186/20261116000372/11013.htm",
+          "usedForValuation": false
+        }
+      },
       "summary": {
         "annualReceipt": "20260407001978",
         "apiCashChangeWon": 45510710293,

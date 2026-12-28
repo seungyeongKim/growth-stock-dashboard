@@ -4,9 +4,30 @@ from copy import deepcopy
 import growth_accounting_review as accounting
 import growth_normalization_bridge as bridge
 import growth_earnings_cash_quality as quality
+import growth_momentum as momentum
 
 
 class AccountingEvidenceTests(unittest.TestCase):
+    def test_auto_quarter_replays_exact_periods_before_it_can_be_retained(self):
+        current = {"salesWon":100, "operatingWon":25}
+        prior = {"salesWon":80, "operatingWon":10}
+        observed = {"observedOn":"2026-11-17"}
+        base = {"scope":"CFS", "recentReceipt":"20261113000134", "periodEnd":"2026-09-30"}
+        q = base | {"basis":"reconciledReportedQuarterAndCumulativeApi","priorReceipt":"20251114000077",
+                    "usedForValuation":False} | momentum.compare_interim(
+                        current, prior, {"salesWon":270, "operatingWon":62}, {"salesWon":185, "operatingWon":28})
+        row = dict(base)
+        accounting.store_quarter(row, q, observed)
+        self.assertEqual(row["quarterCheck"]["value"]["current"], current)
+        self.assertEqual(row["quarterCumulative"]["value"]["current"]["salesWon"], 270)
+        for update in ({"scope":"OFS"}, {"periodEnd":"2026-06-30"}, {"recentReceipt":"20261113000135"},
+                       {"priorReceipt":"20261201000001"}, {"usedForValuation":True},
+                       {"latestQuarter":q["latestQuarter"] | {"current":current | {"salesWon":101}}}):
+            row = dict(base)
+            accounting.store_quarter(row, q | update, observed)
+            self.assertNotIn("quarterCheck",row)
+            self.assertNotIn("quarterCumulative",row)
+
     @classmethod
     def setUpClass(cls):
         cls.book = accounting.read(accounting.BOOK)

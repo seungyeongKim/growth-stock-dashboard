@@ -15,6 +15,7 @@ import growth_fundamental_history as history
 import growth_earnings_cash_quality as quality
 import growth_normalization_bridge as normalization
 import growth_profit_bridge as profit
+import growth_momentum as momentum
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -137,6 +138,15 @@ def put_profit(book, code, bridge, source):
         p = b["periods"][label]
         amount[label] = {k: p[k] for k in ("operatingWon", "pretaxWon", "attributableNetWon", "totalNetWon", "taxExpenseWon", "netFinanceWon", "otherNetWon", "equityMethodNetWon") if history.signed(p.get(k))}
         amount[label]["salesWon"] = f["income"]["rows"]["sales"][label]*f["income"]["unitWon"]
+    # Only the matched income statement can supply a standalone owner result.
+    # It has no sales row for the single quarter: require a separate sales witness in the UI.
+    q = b["periods"]["quarter"]
+    if history.signed(q.get("attributableNetWon")):
+        keep(row, "originalQuarterProfit", {"scope": f["scope"], "receipt": f["receipt"], "periodEnd": f["periodEnd"],
+             "documentSha256": f["documentSha256"], "usedForValuation": False,
+             "operatingWon": q["operatingWon"], "pretaxWon": q["pretaxWon"], "ownerWon": q["attributableNetWon"],
+             "cumulativeOwnerWon": amount["current"].get("attributableNetWon")},
+             source | {"observedOn": f["observedOn"]}, quality=2 if b["comparisonState"] == "directMatched" else 1)
     keep(row, "profitBridge", {"periods": amount, "comparisonState": b["comparisonState"],
          "documentSha256": f["documentSha256"], "unitWon": f["income"]["unitWon"],
          "priorReceipt": (b.get("prior") or {}).get("financial", {}).get("receipt"),
@@ -199,6 +209,22 @@ def put_audit(book, code, audit, source):
     keep(row, "cashGaps", {"cash": g.get("cashRowsNeedingReview", []), "prior": g.get("priorComparisonsNeedingReview", [])}, source)
 
 
+def store_quarter(row, q, source):
+    """Retain standalone operating evidence only after replaying the two YTD reconciliations."""
+    if (not row or q.get("basis") != "reconciledReportedQuarterAndCumulativeApi" or
+            q.get("usedForValuation") is not False or q.get("scope") != row["scope"] or
+            q.get("recentReceipt") != row["recentReceipt"] or q.get("periodEnd") != row["periodEnd"] or
+            not observed_receipt(q.get("priorReceipt"), source["observedOn"]) or q["priorReceipt"] >= row["recentReceipt"]):
+        return
+    latest, ytd = q.get("latestQuarter") or {}, q.get("yearToDate") or {}
+    match = momentum.compare_interim(latest.get("current"), latest.get("prior"), ytd.get("current"), ytd.get("prior"))
+    if not match or any(q.get(k) != v for k, v in match.items()) or row["periodEnd"][5:] not in ("06-30", "09-30"):
+        return
+    keep(row, "quarterCumulative", {"current": ytd["current"], "prior": ytd["prior"], "priorReceipt": q["priorReceipt"]}, source)
+    keep(row, "quarterCheck", {k: q[k] for k in ("scope", "recentReceipt", "priorReceipt", "periodEnd", "usedForValuation")} |
+         {"current": latest["current"], "prior": latest["prior"], "cumulative": {k:ytd[k] for k in ("current","prior")}}, source)
+
+
 def put_row(book, code, r, source):
     t = r.get("thesisReview") or {}
     put_facts(book, code, r.get("accountingFacts"), source)
@@ -213,7 +239,7 @@ def put_row(book, code, r, source):
         y = q.get("yearToDate") or {}
         if all(history.signed((y.get(p) or {}).get(k)) for p in ("current", "prior") for k in ("salesWon", "operatingWon")):
             row = record(book, code, q.get("scope"), q.get("recentReceipt"), q.get("periodEnd"), day)
-            keep(row, "quarterCumulative", {"current": y["current"], "prior": y["prior"], "priorReceipt": q["priorReceipt"]}, source)
+            store_quarter(row, q, source)
     put_profit(book, code, t.get("reportedProfitBridge") or t.get("profitBridge"), source)
     put_cash_driver(book, code, t.get("operatingCashDrivers") or t.get("reportedOperatingCashDrivers"), source)
     audit = r.get("accountingAudit") or (r.get("discovery") or {}).get("automaticReview") or {}
@@ -392,18 +418,46 @@ def local_research(book, market, folder):
             row = record(book, code, c["scope"], c["recentReceipt"], "2026-09-30", day)
             keep(row, "kindReview", {"periods": periods, "annualReceipt": c["annualReceipt"], "kindSources": refs,
                  "usedForValuation": False, "directPriorVerified": False}, src | {"marketLinkageSha256": refresh_source["artifactSha256"]}, quality=len(periods["recent"]))
+            single = card.get("q3Standalone") or card.get("financials", {}).get("q3Standalone") or {}
+            names = {"salesWon":"salesWon", "opWon":"operatingWon", "parentOrSeparateNetWon":"ownerWon",
+                     "pretaxWon":"pretaxWon", "taxExpenseWon":"taxExpenseWon", "nonControllingNetWon":"minorityWon",
+                     "discontinuedNetWon":"discontinuedWon"}
+            if (all(history.signed(single.get(k)) for k in names) and single["salesWon"] > 0 and
+                    single["pretaxWon"] - single["taxExpenseWon"] + single["discontinuedNetWon"]
+                    - single["nonControllingNetWon"] == single["parentOrSeparateNetWon"]):
+                keep(row, "standaloneQuarter", {"receipt":c["recentReceipt"], "scope":c["scope"],
+                     "periodEnd":"2026-09-30", "source":refs["quarter"], "usedForValuation":False,
+                     "amounts":{v:single[k] for k,v in names.items()}}, src)
             finding = card.get("businessEvidence") or {}
             if finding.get("source") == refs["quarter"] and isinstance(finding.get("officialFinding"), str) and isinstance(finding.get("decisionChangeCondition"), str):
                 keep(row, "kindInterpretation", {k: finding[k] for k in ("source", "officialFinding", "decisionChangeCondition")}, src)
-    for name in ("growth-commercial-evidence-batch-results.json", "growth-core-cash-batch-results.json", "growth-growth-driver-review-results.json", "growth-final-three-review-results.json"):
+    for name in ("growth-pharmicell-protec-review-results.json", "growth-commercial-evidence-batch-results.json", "growth-core-cash-batch-results.json", "growth-growth-driver-review-results.json", "growth-final-three-review-results.json"):
         payload, src = checked(name, "2026-12-09")
         for code, case in payload["cases"].items():
             c, refs = items.get(code), case.get("sources") or {}
-            if (not c or case.get("validatedBuy") is not False or case.get("orderAuthorized") is not False or case.get("scope") != c["scope"] or refs.get("receipt") != c["recentReceipt"] or
-                    not all(isinstance(refs.get(k), str) and refs[k].startswith("https://kind.krx.co.kr/external/") for k in ("current", "prior"))):
+            if name == "growth-pharmicell-protec-review-results.json":
+                if (not c or refs.get("code") != code or refs.get("scope") != c["scope"] or
+                        refs.get("receipt") != c["recentReceipt"] or not c["recentReceipt"].startswith("202611")):
+                    continue
+                refs = {"current":refs["filings"]["Q326"],"prior":refs["filings"]["Q325"],"receipt":refs["receipt"]}
+            elif (not c or case.get("validatedBuy") is not False or case.get("orderAuthorized") is not False or case.get("scope") != c["scope"] or refs.get("receipt") != c["recentReceipt"]):
+                continue
+            if not all(isinstance(refs.get(k), str) and refs[k].startswith("https://kind.krx.co.kr/external/") for k in ("current", "prior")):
                 continue
             row = record(book, code, c["scope"], c["recentReceipt"], "2026-09-30", src["observedOn"])
-            keep(row, "businessCashContext", {"review": case["review"], "sources": refs, "usedForValuation": False}, src)
+            if "review" in case:
+                keep(row, "businessCashContext", {"review": case["review"], "sources": refs, "usedForValuation": False}, src)
+            periods = (row.get("kindReview") or {}).get("value", {}).get("periods", {})
+            pair, cumulative = case.get("quarterProfit") or {}, case.get("profit") or {}
+            if (all(isinstance(a.get(k), list) and len(a[k]) == 2 and all(history.signed(v) for v in a[k])
+                    for k in ("sales", "op") for a in (pair, cumulative)) and
+                    all(cumulative[k] == [periods.get(p,{}).get(field) for p in ("recent", "priorFiled")]
+                        for k,field in (("sales","salesWon"),("op","operatingWon"))) and
+                    refs["current"] == row["kindReview"]["value"]["kindSources"]["quarter"]):
+                keep(row, "comparativeQuarter", {"receipt":c["recentReceipt"], "scope":c["scope"],
+                     "periodEnd":"2026-09-30", "source":refs["current"], "usedForValuation":False,
+                     "periods":{label:{"salesWon":pair["sales"][i],"operatingWon":pair["op"][i]}
+                                for i,label in enumerate(("current","prior"))}}, src)
     overlay, src = checked("growth-operating-source-overlay-results.json", "2026-12-08")
     for case in overlay["items"]:
         c = items.get(case["code"])

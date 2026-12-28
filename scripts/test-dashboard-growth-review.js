@@ -8,6 +8,52 @@ const { validate, filingEvidenceLines, cbEvidenceLines, supplementalEntries, not
 
 const root = path.join(__dirname, "..");
 
+test("archived filings explain margin-sensitive cases, without approving the scenario", () => {
+  const {marginDurability,accountingRecord}=require("./dashboard-growth-review.js");
+  const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  const snapshot=JSON.parse(fs.readFileSync(path.join(root,"data/market-growth-scan.json"),"utf8"));
+  // Keep assertions receipt-bound even when the next weekly run replaces the screen.
+  const observations = [
+    ["053610","20261113000134",18.58,23.84,/공정가치.*233.54.*-12.89/],
+    ["389260","20261113000833",3.78,20.61,/EPC.*100.26/],
+    ["080220","20261113000183",19.43,16.43,/채권·재고.*1,902.98/],
+    ["257720","20261113000882",2.07,28.75,/외환·환산.*-550.88/]
+  ];
+  for(const [code,receipt,actual,needed,detail] of observations) {
+    const row=book.records[`${code}:CFS:${receipt}`];
+    const {recent,priorFiled,annual}=row.kindReview.value.periods;
+    const c={code,scope:"CFS",recentReceipt:receipt,annualReceipt:row.kindReview.value.annualReceipt,
+      priceTime:"2026-12-23T20:00:00+09:00",price:1000,marketCap:500000000000,
+      annualOperatingMargin:100*annual.operatingWon/annual.salesWon,recentGrowth:100*(recent.salesWon/priorFiled.salesWon-1),
+      recentOperatingMargin:100*recent.operatingWon/recent.salesWon};
+    const x=marginDurability(row,c);
+    assert.equal(+(x.ownerRate*100).toFixed(2),actual);
+    assert.equal(+(x.neededRate*100).toFixed(2),needed);
+    assert.match(x.lines.join(" "),detail);
+    assert.ok(x.ownerRate<x.target);
+    assert.equal(x.usedForValuation,false);
+    assert.equal(x.executionEnabled,false);
+    assert.equal(marginDurability(row,{...c,scope:"OFS"}).ownerRate,undefined);
+    const bad=structuredClone(row);
+    bad.standaloneQuarter.value.amounts.ownerWon++;
+    assert.equal(marginDurability(bad,c).ownerRate,undefined);
+    const missing={...row,standaloneQuarter:null,originalQuarterProfit:null};
+    assert.equal(marginDurability(missing,c).ownerRate,null);
+    if (row.quarterCheck) {
+      const conflict=structuredClone(row);
+      conflict.quarterCheck.value.cumulative.current.salesWon++;
+      assert.equal(marginDurability(conflict,c).ownerRate,undefined);
+    }
+    if(code==="080220") assert.ok(x.cfo<0);
+    if(code==="257720") assert.equal(x.opFell,true);
+  }
+  for(const c of snapshot.items) {
+    const x=marginDurability(accountingRecord(book,c),c);
+    assert.ok(x.lines.length && x.lines.every(s=>!/(NaN|Infinity|undefined)/.test(s)));
+    assert.equal(x.executionEnabled,false);
+  }
+});
+
 test("sales hurdle connects matching cumulative earnings to the screen price, not an entry approval", () => {
   const {salesHurdle,hurdleLines}=require("./dashboard-growth-review.js");
   const candidate={code:"123456",scope:"CFS",annualReceipt:"20260320000001",recentReceipt:"20261113000001",
