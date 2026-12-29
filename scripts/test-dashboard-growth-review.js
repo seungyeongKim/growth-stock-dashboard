@@ -203,6 +203,35 @@ test("interim profit diagnostics bind to both receipts; they never release a pri
     assert.deepEqual(read({executionEnabled:true}),[]);
     assert.deepEqual(read({usedForValuation:true}),[]);
     assert.deepEqual(read({documents:{...note.documents,notes:{...note.documents.notes,versions:[]}}}),[]);
+    if(note.awardLots){
+      assert.match(lines.join(" "),new RegExp(note.awardLots.parentOptions.toLocaleString("ko-KR")));
+      assert.deepEqual(read({awardLots:{...note.awardLots,parentOptions:-1}}),[]);
+    }
+    if(note.weights?.diluted?.afterTaxInterestWon)
+      assert.deepEqual(read({weights:{...note.weights,diluted:{...note.weights.diluted,afterTaxInterestWon:1}}}),[]);
+    if(note.weights?.diluted?.sameByNote)assert.deepEqual(read({weights:{...note.weights,
+      diluted:{...note.weights.diluted,sameByNote:"assumed"}}}),[]);
+    if(note.weights?.diluted?.convertibleShares)assert.deepEqual(read({weights:{...note.weights,
+      diluted:{...note.weights.diluted,convertibleShares:0}}}),[]);
+    if(note.revisedPrior){
+      const doc=note.documents.prior;
+      assert.deepEqual(read({documents:{...note.documents,prior:{...doc,versions:[...doc.versions].reverse()}}}),[]);
+    }
+    if(note.statementOwnerOnly?.length){
+      assert.deepEqual(read({statementOwnerOnly:[]}),[]);
+      const mismatch=structuredClone(row);
+      mismatch.accountingFacts.periods[note.statementOwnerOnly[0]].ownerWon=42;
+      assert.deepEqual(api.profitNoteLines(feed,book,code,mismatch),[]);
+    }
+    if(note.revisedPrior)assert.match(lines.join(" "),/정정/);
+    if(note.epsBasis==="statementOnly")assert.match(lines.join(" "),/검산하지/);
+    if(note.incomeEvents?.previousSaleWon)assert.match(lines.join(" "),/처분이익/);
+    if(note.weights?.diluted?.derivativeAdjustmentWon && note.incomeEvents?.derivativeWon){
+      assert.match(lines.join(" "),/중복 차감/);
+      assert.deepEqual(read({incomeEvents:{}}),[]);
+    }
+    if(note.weights?.diluted?.sameByNote==="noEffect")assert.match(lines.join(" "),/희석 효과가 없/);
+    if(note.weights?.diluted?.optionShares)assert.match(lines.join(" "),/선택권/);
     if(note.weights){
       const weight=note.weights.diluted;
       assert.deepEqual(read({weights:{...note.weights,diluted:{...weight,numeratorWon:0}}}),[]);
@@ -218,7 +247,7 @@ test("interim profit diagnostics bind to both receipts; they never release a pri
     seen++;
   }
   if(feed.asOf==="2026-12-28" && feed.companies["005690"]?.accountingFacts?.receipts?.recent==="20261112000058")
-    assert.equal(seen,3);
+    assert.equal(seen,10);
 });
 
 test("report notes never clear a changed receipt, altered residual or acquisition breakdown",()=>{

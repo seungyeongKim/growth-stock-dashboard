@@ -4,7 +4,7 @@ from time import monotonic
 
 import growth_owner_source as src
 from growth_owner_source import require, won
-from growth_cash_notes import note_tables
+
 
 YTD = ["3개월", "누적"] * 2
 METRICS = (*src.TERMS, "pretaxWon", "ownerWon")
@@ -16,24 +16,69 @@ def single(seq):
     return hits[0]
 
 
-def compare(income, earlier, periods):
-    require(all(type(tab.get(m)) is int for tab in (*income.values(), earlier["current"], earlier["quarter"])
-                for m in METRICS),"incompleteIncome")
+def normalize_title(name):
+    # Used only by the receipt-bound diagnostic, not the pricing parser.
+    name = re.sub(r"^[Ⅰ-Ⅻ]+\.", "", name)
+    name = re.sub(r"\(주(?:석)?\d+(?:,\d+)*\)$", "", name)
+    return {"매출":"매출액", "비지배기업소유지분":"비지배지분"}.get(src.label(name),name)
+
+
+def equity_owner(body,end,net, target=None):
+    """Do not infer parent earnings from total income or comprehensive income."""
+    t=src.title_rows(body,end,"equity","CFS")
+    require(t[1][:2]==["지배기업의소유주에게귀속되는지분","비지배지분"] and
+            t[2][-1]=="지배기업의소유주에게귀속되는지분합계","equityShape")
+    end=target or end
+    a=single(i for i,r in enumerate(t) if r[0]==end[:4]+".01.01(기초자본)")
+    z=single(i for i,r in enumerate(t) if r[0] in (end.replace("-",".")+tail
+             for tail in ("(분기말자본)","(기말자본)","(반기말자본)")))
+    require(a<z,"wrongOrder")
+    r=single(r for r in t[a+1:z] if re.fullmatch(src.NET,src.label(r[0])))
+    require(len(r)==len(t[a])==len(t[z])==len(t[2])+3,"equityAlignment")
+    own,minor,total=map(won,r[-3:])
+    require(own+minor==total==net,"attributionConflict")
+    return own
+
+
+def compare(income, earlier, periods, missing=None):
     for key in METRICS:
-        for p, col in (("recent", "current"), ("prior", "comparative")):
-            amount = periods[p][key]
-            require(type(amount) is int and amount == income[col][key], "incomePeriodConflict")
-        require(type(periods["directPrior"][key]) is int and earlier["current"][key] == income["comparative"][key] == periods["directPrior"][key]
-                and earlier["quarter"][key] == income["priorQuarter"][key], "priorFilingConflict")
-    return {k: {a: v[a] for a in METRICS} for k, v in income.items()}
+        for p, col in (("recent","current"),("prior","comparative"),("directPrior","comparative")):
+            value = periods[p].get(key)
+            if key=="ownerWon" and value is None and missing is not None:
+                missing.append(p)
+            else:
+                require(type(value) is int and value==income[col][key],"incomePeriodConflict")
+        require(type(income["current"][key]) is int and type(income["comparative"][key]) is int and
+                earlier["current"][key]==income["comparative"][key],"priorFilingConflict")
+        if key=="ownerWon" and earlier["quarter"].get(key) is None:
+            # The equity statement proves cumulative income only, never a single quarter.
+            continue
+        require(type(income["quarter"][key]) is int and type(earlier["quarter"][key]) is int and
+                earlier["quarter"][key]==income["priorQuarter"][key],"quarterConflict")
+    return {k:{a:v[a] for a in METRICS if a in v} for k,v in income.items()}
+
+
+def interim_tables(raw, end, scope, income_doc, note_doc):
+    # Notes often start with incorporation dates. Use only a sibling of the dated
+    # income statement in the same DART document and correction family.
+    def key(doc):
+        from urllib.parse import parse_qs, urlsplit
+        parts=urlsplit(doc["link"])
+        query=parse_qs(parts.query)
+        return (parts.netloc, single(query["rcpNo"]), single(query["dcmNo"]), doc["versions"])
+    require(key(income_doc)==key(note_doc) and income_doc["link"]!=note_doc["link"] and
+            re.match(r"\d+\."+("연결" if scope=="CFS" else "")+"재무제표주석",src.clean(raw)[:100]),"noteDocumentConflict")
+    rows=src.rows(raw)
+    return [(i,t,"".join(rows[i-1][-1])) for i,t in enumerate(rows) if i and t and all(r for r in t)
+            and rows[i-1] and rows[i-1][-1]]
 
 
 def eps(tb):
     require(not any(r and r[0].startswith("중단영업") and len(r)==5 and r[2] not in ("","-","0") for r in tb),"discontinuedEPS")
     def series(kind):
         row = single(r for r in tb if len(r) == 5 and re.fullmatch(
-            r"(?:계속영업)?" + kind + r"주당(?:순)?(?:이익|손익)(?:\(손실\))?\(단위:원\)", r[0]) and r[2] not in ("", "-"))
-        return won(row[2])
+            r"(?:계속영업)?" + kind + r"주당(?:순)?(?:이익|손익)(?:\(손실\))?\(단위:원\)", normalize_title(r[0])) and r[2] not in ("", "-"))
+        return won(re.sub(r"\.0+$","",row[2]))
     base, diluted = series("기본"), series("희석")
     require(base >= diluted, "antidilution")
     return {"basicWon": base, "dilutedWon": diluted}
@@ -95,7 +140,7 @@ def option_balance(tables, end):
     return {"table": i, "unexercised": left, "firstDate": first.isoformat(), "exercisable": count(tb[6]), "strikeWon": won(tb[5][2])}
 
 
-GAIN_LABELS = ("염가매수차익","파생상품평가이익")
+GAIN_LABELS = ("염가매수차익","파생상품평가이익", "파생상품자산평가이익")
 
 
 def gains(tb, tables):
@@ -105,6 +150,10 @@ def gains(tb, tables):
         if len(t) < 5 or t[0][:2] != ["구분", "당분기"] or t[1] != YTD:
             continue
         header = t[2][0].rstrip(":")
+        grouped=header=="이자수익" and units.endswith("금융수익의내역은다음과같습니다.(단위:천원)")
+        start=2 if grouped else 3
+        if grouped:
+            header="금융수익"
         if not any(r and r[0] in GAIN_LABELS and len(r)==5 and r[2] not in ("-", "0") for r in t):
             continue
         if header not in ("금융수익", "기타영업외이익", "기타수익"):
@@ -113,18 +162,78 @@ def gains(tb, tables):
         if not unit:
             continue
         total = next((j for j,r in enumerate(t) if r[0] == "합계"), None)
-        if not total or not all(len(r)==5 for r in t[3:total+1]):
+        if not total or not all(len(r)==5 for r in t[start:total+1]):
             continue
         statement = single(r for r in tb if r[0] == header and len(r)==5)
         for col in (1,2,3,4):
             subtotal = won(t[total][col])
-            require(sum(0 if r[col]=="-" else won(r[col]) for r in t[3:total]) == subtotal and
-                    2*abs(subtotal*unit-won(statement[col])) <= unit, "gainSubtotal")
-        for r in t[3:total]:
+            require(sum(0 if r[col]=="-" else won(r[col]) for r in t[start:total]) == subtotal and
+                    2*abs(subtotal*unit-won(statement[col])) <= (2*(total-start)*unit if grouped and unit>1 else unit), "gainSubtotal")
+        for r in t[start:total]:
             if r[0] in GAIN_LABELS and r[2] not in ("-", "0"):
                 require(r[0] not in found and won(r[2]) > 0, "duplicateGain")
                 found[r[0]] = dict(table=i, amountWon=won(r[2])*unit, unitWon=unit)
+                if grouped:
+                    require(abs(won(t[total][2])*unit-won(statement[2]))*2 <= unit,"gainYtd")
+                    found[r[0]]["priorWon"] = (0 if r[4]=="-" else won(r[4])*unit)
     return found
+
+def award_lots(tables,name,raw):
+    # Row extraction drops colspan. Restore only the header spans from the same
+    # source table, never add subsidiary options to the listed issuer.
+    i,t,_=single((i,t,u) for i,t,u in tables if len(t)==10 and t[1]==["","보고부문"] and
+                 t[0]==["","부문"] and t[3]==["","주식기준보상약정의유형"] and
+                 t[6][0]=="주식기준보상약정중존속하는주식선택권의수량" and
+                 t[8][0]=="행사가격,부여한주식선택권")
+    require(len(t[2])>2 and t[2][1].removesuffix("주식회사")==src.clean(name) and
+            len(t[6])>len(t[2]) and all(len(r)==len(t[6]) for r in t[4:]) and
+            all(won(x)>0 for x in t[6][1:]),"groupOptions")
+    html=re.findall(r"(?is)<table\b.*?</table>",raw)[i]
+    header=re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>",html)[2]
+    cells=re.findall(r"(?is)<th\b([^>]*)>(.*?)</th>",header)
+    require([src.clean(v) for _,v in cells]==t[2] and "rowspan" not in html.lower(),"awardHeaders")
+    def span(attrs):
+        if "colspan" not in attrs.lower():
+            return 1
+        require(attrs.lower().count("colspan")==1,"doubleSpan")
+        return int(single(re.findall(r"""(?i)\bcolspan\s*=\s*['"]([1-9]\d?)['"]""",attrs)))
+    spans=[span(attrs) for attrs,v in cells]
+    require(spans[0]==1 and sum(spans)==len(t[6]) and
+            len({x.removesuffix("주식회사") for x in t[2][1:]})==len(t[2])-1 and
+            all("colspan" not in r.lower() for r in re.findall(r"(?is)<tbody\b.*?</tbody>",html)) and
+            len(re.findall(r"(?is)<tbody\b",html))==1,"ambiguousGrantColumns")
+    count=sum(won(v) for v in t[6][1:1+spans[1]])
+    require(0<count<=src.MAX_WON,"optionCount")
+    return {"table":i,"companyCount":len(t[2])-1,"lots":len(t[6])-1,
+            "parentAwards":spans[1],"parentOptions":count}
+
+
+def income_events(tb,older,tables,amounts,prior_unit):
+    out={}
+    caption="관계기업투자처분이익"
+    if any(r[0]==caption for r in tb):
+        r=single(r for r in tb if r[0]==caption)
+        v=single(r for r in older if normalize_title(src.label(r[0]))==caption)
+        require(prior_unit=="(단위:원)" and
+                len(r)==len(v)==5 and won(r[4])==won(v[2]),"priorDisposal")
+        out["saleWon"]=won(r[2])
+        out["previousSaleWon"]=won(r[4])
+    # Finance income is not itself an EPS adjustment. Match the named component
+    # with the bridge in a separate table before displaying either as a pair.
+    if any(t and t[0]==["","","장부금액"] and any(r[0]=="파생상품평가이익(금융수익)" for r in t)
+           for _,t,u in tables):
+        i,t,u=single((i,t,u) for i,t,u in tables if t[0]==["","","장부금액"] and u=="당분기(단위:원)" and
+                     t[2][-2:]==["3개월","누적"] and any(r[0]=="파생상품평가이익(금융수익)"for r in t))
+        value=won(single(r[-1] for r in t if r[0]=="파생상품평가이익(금융수익)"))
+        total=won(single(r[-1] for r in t if len(r)==3 and r[0]=="금융수익"))
+        require(t[3][0]=="금융수익" and t[4][1]=="이자수익(금융수익)" and
+                [r[0] for r in t[5:7]]==["당기손익인식금융자산평가이익(금융수익)","파생상품평가이익(금융수익)"] and
+                not t[7][0].endswith("(금융수익)") and all(
+                    sum(won(r[j]) for r in t[4:7])==won(t[3][j]) for j in (-1,-2)),"financeComponents")
+        require(total==won(single(r[2] for r in tb if r[0]=="금융수익" and len(r)==5))>=value>0,"derivativeConflict")
+        out.update(derivativeWon=value,table=i)
+    return out
+
 
 def debt_events(tables, text):
     proof={}
@@ -192,17 +301,32 @@ def collect(row,company,asof,read):
                 receipt[:8]>=dt.replace("-",""),"profitSource")
         section=src.bound_sections(read,receipt,company["name"],dt,scope)
         body,docs[k]=section("income")
-        parsed[k]=src.parse_income(body,dt,scope=scope)
+        if k=="prior":
+            prior_body=body
+        parsed[k]=src.parse_income(body,dt,scope=scope,review_labels=normalize_title)
+        require(src.rows(body)[0][-1]==["(단위:원)"],"profitUnit")
+        if scope=="CFS" and "ownerWon" not in parsed[k]["current"]:
+            equity,docs[k+"Equity"]=section("equity")
+            parsed[k]["current"]["ownerWon"]=equity_owner(equity,dt,parsed[k]["current"]["totalWon"])
         if k=="recent":
             table=src.title_rows(body,dt,"income",scope)
-            require(src.rows(body)[0][-1]==["(단위:원)"],"profitUnit")
+
             raw,docs["notes"]=section("notes")
-    amounts=compare(parsed["recent"],parsed["prior"],f["periods"])
-    tables=note_tables(raw,end,scope)
+    missing=[]
+    if "ownerWon" not in parsed["recent"]["comparative"]:
+        equity,docs["recentEquity"]=src.bound_sections(read,refs["recent"],company["name"],end,scope)("equity")
+        # Select the prior fiscal block using the date, not row order.
+        parsed["recent"]["comparative"]["ownerWon"]=equity_owner(
+            equity,end,parsed["recent"]["comparative"]["totalWon"],day)
+    amounts=compare(parsed["recent"],parsed["prior"],f["periods"],missing)
+    notes_unit=src.rows(prior_body)[0][-1][0]
+    tables=interim_tables(raw,end,scope,docs["recent"],docs["notes"])
     text=src.clean(raw)
     result={"asOf":asof,"code":row["code"],"scope":scope,"periodEnd":end,
             "receipts":refs,"documents":docs,"amounts":amounts,
             "usedForValuation":False,"executionEnabled":False}
+    if missing:
+        result["statementOwnerOnly"]=missing
     if scope=="CFS" and re.search(r"(?:당기중|당분기중)[^;]{0,180}종속기업으로편입하였습니다\.",text):
         result["scopeAddition"]=True
     def check(key,fn):
@@ -230,16 +354,30 @@ def collect(row,company,asof,read):
         check("eps",continuing_pair)
     if "eps" in result:
         check("weights",lambda:note_eps(tables,amounts["current"]["ownerWon"],result["eps"]))
+        if "weights" not in result:
+            from growth_eps_recheck import read_pair
+            check("weights",lambda:read_pair(tables,amounts["current"]["ownerWon"],result["eps"],text))
     check("options",lambda:option_balance(tables,end))
     check("gains",lambda:gains(table,tables))
     check("debt",lambda:debt_events(tables,text))
-    debt=result.get("debt",{})
+    check("incomeEvents",lambda:income_events(table,src.title_rows(
+        prior_body,day,"income",scope),tables,amounts,notes_unit))
     weight=result.get("weights",{}).get("diluted",{})
     if "derivativeAdjustmentWon" in weight:
-        try:
-            require(result["gains"]["파생상품평가이익"]["amountWon"] >= -weight["derivativeAdjustmentWon"],"overAdjustment")
-        except (KeyError,ValueError):
-            result.pop("weights",None)
+        # Disclosure formats differ: one reconciles to the finance income
+        # components, the other to the four-column finance note.
+        gain=(result.get("incomeEvents",{}).get("derivativeWon")
+              if weight.get("unitWon")==1 else
+              result.get("gains",{}).get("파생상품평가이익",{}).get("amountWon"))
+        if not gain or gain < -weight["derivativeAdjustmentWon"]:
+            result.pop("weights")
+    if "eps" in result and "weights" not in result:
+        check("awardLots",lambda:award_lots(tables,company["name"],raw))
+    if "weights" not in result:
+        result["epsBasis"]="statementOnly" if "eps" in result else "unavailable"
+    if len(docs["prior"]["versions"])>1:
+        result["revisedPrior"]=True
+    debt=result.get("debt",{})
     if "settled" in debt and not end<debt["settled"]["date"]<=src.date.fromisoformat(
             refs["recent"][:4]+"-"+refs["recent"][4:6]+"-"+refs["recent"][6:8]).isoformat():
         debt.pop("settled")

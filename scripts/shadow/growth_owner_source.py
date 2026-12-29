@@ -115,8 +115,10 @@ def unique(tb,pattern):
 UNITS={"(단위:원)":1,"(단위:천원)":1000,"(단위:백만원)":1000000}
 
 
-def parse_income(body,end,*,historical=False,scope="CFS"):
+def parse_income(body,end,*,historical=False,scope="CFS",review_labels=None):
     tb=title_rows(body,end,"income",scope)
+    if review_labels:
+        tb=[[review_labels(r[0]),*r[1:]] if r else r for r in tb]
     unit=UNITS[rows(body)[0][-1][0]]
     def money(x):
         n=won(x)*unit

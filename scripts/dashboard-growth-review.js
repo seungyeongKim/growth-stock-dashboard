@@ -1199,17 +1199,30 @@
        rec.code!==code || rec.recentReceipt!==refs.recent || rec.usedForValuation!==false ||
        rec.periodEnd!==f.periodEnd || note.code!==code || note.periodEnd!==f.periodEnd || note.scope!==f.scope ||
        !["annual","recent","prior"].every(k=>/^\d{14}$/.test(refs[k]) && refs[k]===note.receipts?.[k])) return [];
-    for (const k of ["recent","prior","notes"]) {
-      const doc=note.documents?.[k], id=refs[k==="notes"?"recent":k];
-      if(doc?.versions?.[0]!==id || !/^[a-f0-9]{64}$/.test(doc.sha256) ||
+    const sections=Object.keys(note.documents||{});
+    if(!["recent","prior","notes"].every(k=>sections.includes(k)))return [];
+    if(sections.length>5 || sections.some(k=>!Array.isArray(note.documents[k]?.versions)))return [];
+    for (const k of sections) {
+      if(!["recent","prior","notes","recentEquity","priorEquity"].includes(k))return [];
+      const doc=note.documents?.[k], id=refs[k.startsWith("prior")?"prior":"recent"];
+      if(doc?.versions?.[0]!==id || doc.corrected!==(doc.versions.length>1) ||
+         new Set(doc.versions).size!==doc.versions.length || doc.versions.some(r=>!/^\d{14}$/.test(r)||r>id) || !/^[a-f0-9]{64}$/.test(doc.sha256) ||
           typeof doc.link!=="string" || !doc.link.startsWith("https://dart.fss.or.kr/report/viewer.do?rcpNo="+id+"&"))return [];
+      if(k!=="prior" && k!=="recent" && (doc.link.split("&eleId=")[0]!==note.documents[k.startsWith("prior")?"prior":"recent"].link?.split("&eleId=")[0] ||
+         doc.link===note.documents[k.startsWith("prior")?"prior":"recent"].link))return [];
     }
     const {current:a,comparative:b,quarter:q,priorQuarter:p}=note.amounts||{};
     const int=Number.isSafeInteger, pos=x=>int(x)&&x>0;
+    const missing=[];
     for(const k of ["salesWon","operatingWon","ownerWon","pretaxWon"]){
-      if(![a,b,q,p].every(t=>int(t?.[k])) || a[k]!==f.periods?.recent?.[k] ||
-         b[k]!==f.periods?.prior?.[k] || b[k]!==f.periods?.directPrior?.[k])return [];
+      if(![a,b].every(t=>int(t?.[k])) || (k!=="ownerWon" && ![q,p].every(t=>int(t?.[k]))))return [];
+      for(const period of ["recent","prior","directPrior"]){
+        const v=f.periods?.[period]?.[k];
+        if(k==="ownerWon" && v==null)missing.push(period);
+        else if(v!==(period==="recent"?a:b)[k])return [];
+      }
     }
+    if(JSON.stringify(missing)!==JSON.stringify(note.statementOwnerOnly||[]))return [];
     const n=v=>v.toLocaleString("ko-KR"), amt=v=>(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:2})+"억 원";
     const pair=(x,y)=>amt(x)+" → "+amt(y);
     const lines=[f.periodEnd+" "+(f.scope==="CFS"?"연결":"별도")+" · 전년 동기 → 당기 누적 영업이익 "+pair(b.operatingWon,a.operatingWon)+
@@ -1231,19 +1244,34 @@
     if(a.operatingWon>0 && int(recent.cfoWon) && recent.cfoWon<0 && prior.cfoWon===directPrior.cfoWon &&
        f.directPriorMatchedFields?.includes("cfoWon"))checks.push("영업현금 유출");
     if(Object.keys(note.gains||{}).length)checks.push("평가·인수 이익 확인");
+    if(note.incomeEvents?.previousSaleWon>note.incomeEvents?.saleWon)checks.push("전년 처분이익 감소");
+    if(note.incomeEvents?.derivativeWon)checks.push("파생상품평가이익 포함");
     if(note.eps?.basicWon>note.eps?.dilutedWon)checks.push("기본 EPS보다 낮은 희석 EPS");
     if(note.options?.unexercised>0)checks.push("미행사 선택권 잔존");
     lines.unshift((improving?"누적·최근 3개월 모두 영업이익 개선":"누적·최근 3개월 동반 개선 미확인")+
       (checks.length?" · "+checks.join(" · "):"")+" · 장기 지속성은 미확정");
+    if(missing.length)lines.push("수집표의 지배주주 순이익 빈칸은 "+
+      (sections.some(k=>k.endsWith("Equity"))?"손익계산서와 자본변동표":"당기·전년 손익계산서")+
+      "로 대조했습니다. 누적 지배주주 순이익 "+pair(b.ownerWon,a.ownerWon)+". 검토 가격에는 쓰지 않습니다.");
+    if(note.documents.prior.corrected===true)lines.push("전년 동기는 최초 공시가 아닌 정정 보고서와 대조했습니다.");
+    const ev=note.incomeEvents||{};
+    if(pos(ev.previousSaleWon) && int(ev.saleWon))
+      lines.push("관계기업투자처분이익 "+pair(ev.previousSaleWon,ev.saleWon)+" · 이 항목만 제외한 누적 세전이익 "+
+        pair(b.pretaxWon-ev.previousSaleWon,a.pretaxWon-ev.saleWon)+". 세후 정상 이익은 아닙니다.");
+    if(pos(ev.derivativeWon))lines.push("금융수익 중 파생상품평가이익 "+amt(ev.derivativeWon)+
+      " · 희석 주당이익 계산에서 조정하는 금액과 구분합니다.");
     const tax=a.pretaxWon-a.ownerWon, prev=b.pretaxWon-b.ownerWon;
     if(f.scope==="OFS" && a.pretaxWon>0 && b.pretaxWon>0)
       lines.push("세전이익과 순이익 차이 "+pair(prev,tax)+" · 순이익 "+pair(b.ownerWon,a.ownerWon)+".");
     if(note.scopeAddition===true && f.scope==="CFS")lines.push("종속기업이 편입돼 기존 사업만의 성장률은 분리 확인이 필요합니다.");
     for(const [k,v] of Object.entries(note.gains||{})){
-      if(!["염가매수차익","파생상품평가이익"].includes(k) || !pos(v?.amountWon) || !pos(v.table))return [];
+      if(!["염가매수차익","파생상품평가이익","파생상품자산평가이익"].includes(k) || !pos(v?.amountWon) || !pos(v.table))return [];
       lines.push(k+" "+amt(v.amountWon)+"만 뺄 경우 누적 세전이익 "+pair(a.pretaxWon,a.pretaxWon-v.amountWon)+
         ". 세금과 지분 귀속을 반영한 정상 이익은 아닙니다.");
     }
+    if([a,b,q,p].every(t=>pos(t.salesWon)) && (q.operatingWon*p.salesWon<p.operatingWon*q.salesWon) &&
+       a.operatingWon>b.operatingWon)
+      lines.push("누적 영업이익은 증가했지만 최근 3개월 영업이익률은 전년 동기보다 낮습니다.");
     const {eps,weights,options,debt}=note;
     if(eps && int(eps.basicWon) && int(eps.dilutedWon) && eps.basicWon>=eps.dilutedWon){
       lines.push("누적 기본 EPS "+n(eps.basicWon)+"원 · 희석 EPS "+n(eps.dilutedWon)+"원"+
@@ -1252,14 +1280,49 @@
         const {basic:x,diluted:y}=weights;
         const ok=(t,v)=>pos(t?.shares) && int(t.numeratorWon) && Math.abs(t.numeratorWon-v*t.shares)*2<=t.shares+1000;
         if(!ok(x,eps.basicWon)||!ok(y,eps.dilutedWon)||x.shares>y.shares||Math.abs(x.numeratorWon-a.ownerWon)>500)return [];
+        if(y.unitWon && (![x,y].every(t=>[1,1000].includes(t.unitWon) && pos(t.table)) ||
+           Math.abs(x.numeratorWon-a.ownerWon)*2>x.unitWon ||
+           (y.sameByNote && (!["noPotential","noEffect"].includes(y.sameByNote) || eps.basicWon!==eps.dilutedWon ||
+               x.shares!==y.shares || x.numeratorWon!==y.numeratorWon)) ||
+           (y.derivativeAdjustmentWon!=null && (!int(y.interestWon)||!int(y.derivativeAdjustmentWon)||
+              x.numeratorWon+y.derivativeAdjustmentWon+y.interestWon!==y.numeratorWon ||
+              !pos(note.incomeEvents?.derivativeWon) || note.incomeEvents.derivativeWon < -y.derivativeAdjustmentWon ||
+              !pos(y.optionShares)||!pos(y.convertibleShares)||x.shares+y.optionShares+y.convertibleShares!==y.shares)) ||
+           (y.afterTaxInterestWon!=null && (!pos(y.afterTaxInterestWon)||x.numeratorWon+y.afterTaxInterestWon!==y.numeratorWon)) ||
+           (y.optionShares!=null && y.convertibleShares==null && (!int(y.optionShares)||y.optionShares<0 ||
+              x.shares+y.optionShares!==y.shares))))return [];
         lines.push("가중평균 주식 수 "+n(x.shares)+"주 → "+n(y.shares)+"주. 현재 발행주식 수와는 다릅니다.");
-        if(int(y.derivativeAdjustmentWon) && int(y.interestWon) && y.derivativeAdjustmentWon<0 && y.interestWon>=0 &&
+        if(y.sameByNote==="noPotential")lines.push("당분기 희석성 잠재보통주가 없다는 주석을 확인했습니다. 이후 발행 여부는 별도입니다.");
+        if(y.sameByNote==="noEffect")lines.push("주식선택권은 있으나 당기에는 희석 효과가 없었습니다. 향후 행사 가능성은 남습니다.");
+        if(pos(y.optionShares))lines.push("희석 계산에 포함된 선택권 효과 "+n(y.optionShares)+"주"+
+          (pos(y.convertibleShares)?" · 전환가능상품 "+n(y.convertibleShares)+"주":"")+".");
+        if(pos(y.afterTaxInterestWon) && x.numeratorWon+y.afterTaxInterestWon===y.numeratorWon)
+          lines.push("전환사채·신주인수권부사채의 세후 이자 "+amt(y.afterTaxInterestWon)+"을 더해 희석 EPS를 검산했습니다.");
+        if(int(y.derivativeAdjustmentWon) && y.derivativeAdjustmentWon<0 && int(y.interestWon) &&
+           x.numeratorWon+y.derivativeAdjustmentWon+y.interestWon===y.numeratorWon && ev.derivativeWon>=-y.derivativeAdjustmentWon)
+          lines.push("희석 EPS 계산에서 이자 "+amt(y.interestWon)+"을 더하고 평가이익 "+amt(-y.derivativeAdjustmentWon)+
+            "을 뺐습니다. 파생상품평가이익 전액을 중복 차감하지 않습니다.");
+        if(int(y.derivativeAdjustmentWon) && int(y.interestWon) && !y.unitWon && y.derivativeAdjustmentWon<0 && y.interestWon>=0 &&
            x.numeratorWon+y.derivativeAdjustmentWon+y.interestWon===y.numeratorWon)
           lines.push("희석 EPS 분자: "+amt(x.numeratorWon)+" + 이자 "+amt(y.interestWon)+" − 평가이익 조정 "+
             amt(-y.derivativeAdjustmentWon)+" = "+amt(y.numeratorWon)+". 세전 평가이익을 다시 빼지 않습니다.");
       }
     }
     const pending=[];
+    if(!eps)pending.push("기본·희석 주당이익 표의 단위와 누적 열");
+    if(!note.gains && !ev.derivativeWon && !int(ev.saleWon))
+      pending.push("처분·평가손익과 환입 항목의 세후 영향");
+    if(note.epsBasis==="statementOnly" && !weights){
+      lines.push("손익계산서의 EPS만 확인했습니다. 주석에서 희석 계산의 이익과 가중평균 주식 수를 함께 검산하지 못했습니다.");
+      pending.push("희석 EPS 산출표와 잠재 주식 수");
+    }
+    if(note.awardLots && pos(note.awardLots.lots) && pos(note.awardLots.companyCount)){
+      const grants=note.awardLots;
+      if(!pos(grants.parentAwards)||!pos(grants.parentOptions)||grants.parentAwards>=grants.lots)return [];
+      lines.push("선택권 부여 "+n(grants.lots)+"건 중 모회사 "+n(grants.parentAwards)+"건의 잔량 "+
+        n(grants.parentOptions)+"주. 종속회사 물량은 제외했습니다. 전량이 당기 희석 주식 수는 아닙니다.");
+      pending.push("모회사 선택권의 기간별 가중치와 전환상품별 조정액");
+    }
     if(options && pos(options.unexercised) && pos(options.strikeWon) && options.exercisable===0 && options.firstDate>f.periodEnd){
       lines.push("기말 미행사 주식선택권 "+n(options.unexercised)+"주 · 행사 시작 "+options.firstDate+" · 행사가 "+n(options.strikeWon)+"원.");
       pending.push("선택권 소멸·행사와 상장 주식 수 변동");
@@ -1275,7 +1338,16 @@
       lines.push("기말 신주인수권부사채 액면 "+amt(bw.faceWon)+" · 공시 행사가 "+n(bw.strikeWon)+"원.");
       pending.push("신주인수권 잔량·행사가 조정 및 행사 내역");
     }
-    const next=note.scopeAddition?"인수 전후 같은 범위의 이익과 세후 귀속액":
+    if(weights?.diluted?.sameByNote==="noEffect" || weights?.diluted?.optionShares)
+      pending.push("선택권 행사·소멸과 실제 상장 주식 변동");
+    if(weights?.diluted?.convertibleShares || weights?.diluted?.afterTaxInterestWon)
+      pending.push("전환·행사가 조정과 추가 상장");
+    if(weights?.diluted?.derivativeAdjustmentWon && ev.derivativeWon)pending.push("우선주 전환·평가손익과 세후 조정");
+    if(note.gains?.["파생상품자산평가이익"])pending.push("매출채권·재고 회수와 평가손실 상계");
+    if(weights?.diluted?.sameByNote==="noPotential")pending.push("보고기간 말 이후 발행·부여 공시");
+    const next=ev.previousSaleWon?"처분이익 제외 후 세금과 지배주주 귀속액":
+      ev.derivativeWon || note.gains?.["파생상품자산평가이익"]?"평가손익을 제외한 세후 이익과 현금 회수":
+      note.scopeAddition?"인수 전후 같은 범위의 이익과 세후 귀속액":
       note.gains?.["파생상품평가이익"]?"평가손익을 제외한 세후 이익과 영업현금":"세금 효과를 분리한 이익과 현금의 지속 여부";
     lines.push("남은 확인: "+[next,...pending].join(" · ")+".");
     return lines;

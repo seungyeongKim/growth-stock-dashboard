@@ -3804,6 +3804,7 @@
           "basicWon": 506,
           "dilutedWon": 506
         },
+        "epsBasis": "statementOnly",
         "executionEnabled": false,
         "options": {
           "exercisable": 0,
@@ -12357,6 +12358,94 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "profitNoteCheck": {
+        "amounts": {
+          "comparative": {
+            "operatingWon": 21240520980,
+            "ownerWon": 24348305570,
+            "pretaxWon": 29714230948,
+            "salesWon": 99912734444
+          },
+          "current": {
+            "operatingWon": 26887785449,
+            "ownerWon": 16120785949,
+            "pretaxWon": 25728142465,
+            "salesWon": 108124475078
+          },
+          "priorQuarter": {
+            "operatingWon": 8315286025,
+            "ownerWon": 6203558415,
+            "pretaxWon": 8005765526,
+            "salesWon": 33158846101
+          },
+          "quarter": {
+            "operatingWon": 9224618895,
+            "ownerWon": 4642371945,
+            "pretaxWon": 8169941894,
+            "salesWon": 35656610105
+          }
+        },
+        "asOf": "2026-12-28",
+        "code": "053300",
+        "documents": {
+          "notes": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000895&dcmNo=11654588&eleId=24&offset=670141&length=433607&dtd=dart4.xsd",
+            "sha256": "b1d1ef1c50547b6b28b92384c57806ebe2b545af3b5c9472f4fd5f1cd79f7538",
+            "versions": [
+              "20261113000895"
+            ]
+          },
+          "prior": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000551&dcmNo=10875804&eleId=21&offset=561889&length=61530&dtd=dart4.xsd",
+            "sha256": "166dcb1e925e8bce5115e6c27eab748290407b114bc189f5e8e28ddc831ce91d",
+            "versions": [
+              "20251113000551"
+            ]
+          },
+          "recent": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000895&dcmNo=11654588&eleId=21&offset=500489&length=60464&dtd=dart4.xsd",
+            "sha256": "00e7fd54d4fbdc4ad72f01e3af4548c9208ccfc10e5d2862b1d45fea40635e69",
+            "versions": [
+              "20261113000895"
+            ]
+          }
+        },
+        "eps": {
+          "basicWon": 408,
+          "dilutedWon": 408
+        },
+        "executionEnabled": false,
+        "incomeEvents": {
+          "previousSaleWon": 11411242569,
+          "saleWon": 181153330
+        },
+        "periodEnd": "2026-09-30",
+        "receipts": {
+          "annual": "20260318001623",
+          "prior": "20251113000551",
+          "recent": "20261113000895"
+        },
+        "scope": "CFS",
+        "usedForValuation": false,
+        "weights": {
+          "basic": {
+            "numeratorWon": 16120785949,
+            "shares": 39465936,
+            "table": 178,
+            "unitWon": 1
+          },
+          "diluted": {
+            "numeratorWon": 16120785949,
+            "sameByNote": "noPotential",
+            "shares": 39465936,
+            "table": 178,
+            "unitWon": 1
+          }
+        }
+      },
       "quarterCheck": {
         "quality": 0,
         "source": {
@@ -14797,6 +14886,88 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "profitNoteCheck": {
+        "amounts": {
+          "comparative": {
+            "operatingWon": 80344171873,
+            "ownerWon": 15443843886,
+            "pretaxWon": 39746031160,
+            "salesWon": 1084347445506
+          },
+          "current": {
+            "operatingWon": 285743874564,
+            "ownerWon": 145841313676,
+            "pretaxWon": 205620379744,
+            "salesWon": 1707885203253
+          },
+          "priorQuarter": {
+            "operatingWon": 38389842914,
+            "ownerWon": 15705583412,
+            "pretaxWon": 27889914656,
+            "salesWon": 432396038428
+          },
+          "quarter": {
+            "operatingWon": 71381169267,
+            "ownerWon": 13060636973,
+            "pretaxWon": 27146484675,
+            "salesWon": 517049745925
+          }
+        },
+        "asOf": "2026-12-28",
+        "awardLots": {
+          "companyCount": 3,
+          "lots": 5,
+          "parentAwards": 3,
+          "parentOptions": 314788,
+          "table": 371
+        },
+        "code": "067310",
+        "documents": {
+          "notes": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001529&dcmNo=11656301&eleId=24&offset=467762&length=1681514&dtd=dart4.xsd",
+            "sha256": "9ef3000d363208b097333f5fadfde0af058439a99c2b2466931a9884059e4838",
+            "versions": [
+              "20261113001529"
+            ]
+          },
+          "prior": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001943&dcmNo=10881929&eleId=21&offset=291260&length=38818&dtd=dart4.xsd",
+            "sha256": "776d01184a930d07d86f164c3cf4fcbf48afff506d04794b99597d91385dfe80",
+            "versions": [
+              "20251114001943"
+            ]
+          },
+          "recent": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001529&dcmNo=11656301&eleId=21&offset=275738&length=36917&dtd=dart4.xsd",
+            "sha256": "79262fdc92a65e39e8c7055ab63b0cf53e05cb8089402b23ce419bb4582dff2f",
+            "versions": [
+              "20261113001529"
+            ]
+          }
+        },
+        "eps": {
+          "basicWon": 2432,
+          "dilutedWon": 2429
+        },
+        "epsBasis": "statementOnly",
+        "executionEnabled": false,
+        "periodEnd": "2026-09-30",
+        "receipts": {
+          "annual": "20260319000032",
+          "prior": "20251114001943",
+          "recent": "20261113001529"
+        },
+        "scope": "CFS",
+        "statementOwnerOnly": [
+          "recent",
+          "prior",
+          "directPrior"
+        ],
+        "usedForValuation": false
+      },
       "quarterCheck": {
         "quality": 0,
         "source": {
@@ -17222,6 +17393,98 @@
         "usedForValuation": false
       },
       "periodEnd": "2026-09-30",
+      "profitNoteCheck": {
+        "amounts": {
+          "comparative": {
+            "operatingWon": 21939153135,
+            "ownerWon": 24427289625,
+            "pretaxWon": 21343427584,
+            "salesWon": 210458327548
+          },
+          "current": {
+            "operatingWon": 348867044018,
+            "ownerWon": 260160506520,
+            "pretaxWon": 347468794356,
+            "salesWon": 816540661494
+          },
+          "priorQuarter": {
+            "operatingWon": 13901794568,
+            "ownerWon": 22713448683,
+            "pretaxWon": 18933952371,
+            "salesWon": 110951148841
+          },
+          "quarter": {
+            "operatingWon": 159882519960,
+            "ownerWon": 67258900131,
+            "pretaxWon": 89974035053,
+            "salesWon": 346130681010
+          }
+        },
+        "asOf": "2026-12-28",
+        "code": "080220",
+        "documents": {
+          "notes": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000183&dcmNo=11652897&eleId=24&offset=365911&length=292962&dtd=dart4.xsd",
+            "sha256": "f14486b59efab27fd3a531d8ddac4f001fe47a9cc4077644d5600ab446b13c60",
+            "versions": [
+              "20261113000183"
+            ]
+          },
+          "prior": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000739&dcmNo=10876263&eleId=21&offset=204122&length=47922&dtd=dart4.xsd",
+            "sha256": "e546e7716b8e13193dbb5b9a2cc9585984b3684b42135bdb5fa08bd464344d0d",
+            "versions": [
+              "20251113000739"
+            ]
+          },
+          "recent": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000183&dcmNo=11652897&eleId=21&offset=268435&length=37674&dtd=dart4.xsd",
+            "sha256": "57a1efcd7567ca9c0e12085908f3e0b946407c613f614fef8a2b0cb7a0fa1d29",
+            "versions": [
+              "20261113000183"
+            ]
+          }
+        },
+        "eps": {
+          "basicWon": 7724,
+          "dilutedWon": 7364
+        },
+        "executionEnabled": false,
+        "gains": {
+          "파생상품자산평가이익": {
+            "amountWon": 32638131000,
+            "priorWon": 0,
+            "table": 152,
+            "unitWon": 1000
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "receipts": {
+          "annual": "20260323001029",
+          "prior": "20251113000739",
+          "recent": "20261113000183"
+        },
+        "scope": "CFS",
+        "usedForValuation": false,
+        "weights": {
+          "basic": {
+            "numeratorWon": 260160507000,
+            "shares": 33683104,
+            "table": 131,
+            "unitWon": 1000
+          },
+          "diluted": {
+            "afterTaxInterestWon": 3783681000,
+            "numeratorWon": 263944188000,
+            "shares": 35843784,
+            "table": 135,
+            "unitWon": 1000
+          }
+        }
+      },
       "quarterCheck": {
         "quality": 0,
         "source": {
@@ -27934,6 +28197,108 @@
         "usedForValuation": false
       },
       "periodEnd": "2026-09-30",
+      "profitNoteCheck": {
+        "amounts": {
+          "comparative": {
+            "operatingWon": 87262114486,
+            "ownerWon": 72427694045,
+            "pretaxWon": 93468017003,
+            "salesWon": 151352074897
+          },
+          "current": {
+            "operatingWon": 152376216409,
+            "ownerWon": 143087194005,
+            "pretaxWon": 165181749383,
+            "salesWon": 260284430969
+          },
+          "priorQuarter": {
+            "operatingWon": 26670839372,
+            "ownerWon": 22344856909,
+            "pretaxWon": 30358683234,
+            "salesWon": 49012996870
+          },
+          "quarter": {
+            "operatingWon": 78895311587,
+            "ownerWon": 42971017763,
+            "pretaxWon": 48749029482,
+            "salesWon": 119791545284
+          }
+        },
+        "asOf": "2026-12-28",
+        "code": "196170",
+        "documents": {
+          "notes": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001577&dcmNo=11660917&eleId=24&offset=576555&length=1702029&dtd=dart4.xsd",
+            "sha256": "dc6843f2fbcd93f73eda8e9a1144f0b81661d1cfe1f55b54315805ff401ff1d9",
+            "versions": [
+              "20261116001577"
+            ]
+          },
+          "prior": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114000465&dcmNo=10878224&eleId=21&offset=452239&length=27406&dtd=dart4.xsd",
+            "sha256": "c470b3e09df67d61a5703fb6d079ac17b535c162c84f8f935128555b1163e801",
+            "versions": [
+              "20251114000465"
+            ]
+          },
+          "priorEquity": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114000465&dcmNo=10878224&eleId=22&offset=479645&length=43174&dtd=dart4.xsd",
+            "sha256": "dd6198b98256ea26b60baacb1251d5f391bba932861ef382a0d9c4f8c5cde808",
+            "versions": [
+              "20251114000465"
+            ]
+          },
+          "recent": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001577&dcmNo=11660917&eleId=21&offset=452616&length=33288&dtd=dart4.xsd",
+            "sha256": "2d6e63bad2c0fe06e299789e3c5e9c0193ddfeb56a12a88edfd8d33b45068732",
+            "versions": [
+              "20261116001577"
+            ]
+          }
+        },
+        "eps": {
+          "basicWon": 2056,
+          "dilutedWon": 1805
+        },
+        "executionEnabled": false,
+        "incomeEvents": {
+          "derivativeWon": 32639684444,
+          "table": 336
+        },
+        "periodEnd": "2026-09-30",
+        "receipts": {
+          "annual": "20260323001596",
+          "prior": "20251114000465",
+          "recent": "20261116001577"
+        },
+        "scope": "CFS",
+        "statementOwnerOnly": [
+          "directPrior"
+        ],
+        "usedForValuation": false,
+        "weights": {
+          "basic": {
+            "numeratorWon": 143087194005,
+            "shares": 69580112,
+            "table": 357,
+            "unitWon": 1
+          },
+          "diluted": {
+            "convertibleShares": 536445,
+            "derivativeAdjustmentWon": -24740880809,
+            "interestWon": 8438255152,
+            "numeratorWon": 126784568348,
+            "optionShares": 112935,
+            "shares": 70229492,
+            "table": 364,
+            "unitWon": 1
+          }
+        }
+      },
       "quarterAttributionGap": {
         "quality": 0,
         "source": {
@@ -30148,6 +30513,109 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "profitNoteCheck": {
+        "amounts": {
+          "comparative": {
+            "operatingWon": 7894899167,
+            "ownerWon": 8420685769,
+            "pretaxWon": 10645796751,
+            "salesWon": 33534800173
+          },
+          "current": {
+            "operatingWon": 9768468527,
+            "ownerWon": 9981603393,
+            "pretaxWon": 12772291676,
+            "salesWon": 37333858094
+          },
+          "priorQuarter": {
+            "operatingWon": 3646707645,
+            "pretaxWon": 4578125984,
+            "salesWon": 13011864186
+          },
+          "quarter": {
+            "operatingWon": 5405000721,
+            "pretaxWon": 6681318064,
+            "salesWon": 15166763321
+          }
+        },
+        "asOf": "2026-12-28",
+        "code": "216050",
+        "documents": {
+          "notes": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001555&dcmNo=11656369&eleId=24&offset=222699&length=279343&dtd=dart4.xsd",
+            "sha256": "a7b2f951e8e1113bf40ac6085abf48587c757b894ace9703e9ec9c435fcd7a70",
+            "versions": [
+              "20261113001555"
+            ]
+          },
+          "prior": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001981&dcmNo=10882027&eleId=21&offset=134065&length=28301&dtd=dart4.xsd",
+            "sha256": "afaa8643471b85ea867944629799e91351f6e2ed5a4710c2cbc51e7266cbab7b",
+            "versions": [
+              "20251114001981"
+            ]
+          },
+          "priorEquity": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001981&dcmNo=10882027&eleId=22&offset=162366&length=31238&dtd=dart4.xsd",
+            "sha256": "088fbf1739ee7458b72c90b2065bf1fc8ba012c5ca11563855dc7612d3548649",
+            "versions": [
+              "20251114001981"
+            ]
+          },
+          "recent": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001555&dcmNo=11656369&eleId=21&offset=130995&length=25537&dtd=dart4.xsd",
+            "sha256": "6d2ed6af26644d3a66de69382f07308d71b809e7c059e72d4ee7d70396df4a5b",
+            "versions": [
+              "20261113001555"
+            ]
+          },
+          "recentEquity": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001555&dcmNo=11656369&eleId=22&offset=156532&length=42781&dtd=dart4.xsd",
+            "sha256": "30b5885f88eea89b055d98f30958f3ce1b7dc06af295813fa890a2b684882ce3",
+            "versions": [
+              "20261113001555"
+            ]
+          }
+        },
+        "eps": {
+          "basicWon": 827,
+          "dilutedWon": 827
+        },
+        "executionEnabled": false,
+        "periodEnd": "2026-09-30",
+        "receipts": {
+          "annual": "20260318000011",
+          "prior": "20251114001981",
+          "recent": "20261113001555"
+        },
+        "scope": "CFS",
+        "statementOwnerOnly": [
+          "recent",
+          "prior",
+          "directPrior"
+        ],
+        "usedForValuation": false,
+        "weights": {
+          "basic": {
+            "numeratorWon": 9981603393,
+            "shares": 12070190,
+            "table": 108,
+            "unitWon": 1
+          },
+          "diluted": {
+            "numeratorWon": 9981603393,
+            "sameByNote": "noEffect",
+            "shares": 12070190,
+            "table": 108,
+            "unitWon": 1
+          }
+        }
+      },
       "quarterCheck": {
         "quality": 0,
         "source": {
@@ -42904,6 +43372,93 @@
           "unitWon": 1
         }
       },
+      "profitNoteCheck": {
+        "amounts": {
+          "comparative": {
+            "operatingWon": 1225843720,
+            "ownerWon": 1972121431,
+            "pretaxWon": 2470542297,
+            "salesWon": 9270575395
+          },
+          "current": {
+            "operatingWon": 5632471756,
+            "ownerWon": 5285292987,
+            "pretaxWon": 6756314446,
+            "salesWon": 20680423261
+          },
+          "priorQuarter": {
+            "operatingWon": 226225358,
+            "ownerWon": 518861566,
+            "pretaxWon": 649028580,
+            "salesWon": 2415066488
+          },
+          "quarter": {
+            "operatingWon": 2600179151,
+            "ownerWon": 2304510825,
+            "pretaxWon": 2949357736,
+            "salesWon": 8644010335
+          }
+        },
+        "asOf": "2026-12-28",
+        "code": "396470",
+        "documents": {
+          "notes": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261026000071&dcmNo=11626651&eleId=24&offset=252617&length=181565&dtd=dart4.xsd",
+            "sha256": "0a3f99bb29f351c0c6c61d0d76af1dc37a19e6b79863fb6b499b651013317eac",
+            "versions": [
+              "20261026000071"
+            ]
+          },
+          "prior": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251112000310&dcmNo=10873540&eleId=21&offset=191175&length=28232&dtd=dart4.xsd",
+            "sha256": "2608c7fd668e18a4ce1c8a5b3c0f4b77df6a168e39be4234f80a52d9dc1633e4",
+            "versions": [
+              "20251112000310"
+            ]
+          },
+          "recent": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261026000071&dcmNo=11626651&eleId=21&offset=179874&length=29557&dtd=dart4.xsd",
+            "sha256": "283c2bdf443aa3386455caff23d56e5dd6f77632c84a4f57314493b83948809d",
+            "versions": [
+              "20261026000071"
+            ]
+          }
+        },
+        "eps": {
+          "basicWon": 328,
+          "dilutedWon": 328
+        },
+        "executionEnabled": false,
+        "periodEnd": "2026-09-30",
+        "receipts": {
+          "annual": "20260318000059",
+          "prior": "20251112000310",
+          "recent": "20261026000071"
+        },
+        "scope": "CFS",
+        "statementOwnerOnly": [
+          "directPrior"
+        ],
+        "usedForValuation": false,
+        "weights": {
+          "basic": {
+            "numeratorWon": 5285292987,
+            "shares": 16120000,
+            "table": 87,
+            "unitWon": 1
+          },
+          "diluted": {
+            "numeratorWon": 5285292987,
+            "sameByNote": "noPotential",
+            "shares": 16120000,
+            "table": 87,
+            "unitWon": 1
+          }
+        }
+      },
       "quarterCheck": {
         "quality": 0,
         "source": {
@@ -48597,6 +49152,98 @@
         "usedForValuation": false
       },
       "periodEnd": "2026-09-30",
+      "profitNoteCheck": {
+        "amounts": {
+          "comparative": {
+            "operatingWon": 75933601257,
+            "ownerWon": 58566686099,
+            "pretaxWon": 76996737417,
+            "salesWon": 356298324020
+          },
+          "current": {
+            "operatingWon": 125755821827,
+            "ownerWon": 89179769002,
+            "pretaxWon": 118227397610,
+            "salesWon": 513694175286
+          },
+          "priorQuarter": {
+            "operatingWon": 16652191024,
+            "ownerWon": 14014411521,
+            "pretaxWon": 18713788223,
+            "salesWon": 114165748515
+          },
+          "quarter": {
+            "operatingWon": 33424483222,
+            "ownerWon": 14783045107,
+            "pretaxWon": 19975112365,
+            "salesWon": 155591234403
+          }
+        },
+        "asOf": "2026-12-28",
+        "code": "483650",
+        "documents": {
+          "notes": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000110&dcmNo=11657057&eleId=24&offset=317032&length=290714&dtd=dart4.xsd",
+            "sha256": "ecbe8e6ac8644ea34a8958c8467f245d931de28173a5747d252c7a900aa42933",
+            "versions": [
+              "20261116000110"
+            ]
+          },
+          "prior": {
+            "corrected": true,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260219001288&dcmNo=11029810&eleId=23&offset=347235&length=33814&dtd=dart4.xsd",
+            "sha256": "be839aa28e5621aacd36ebadda70a1494f48625465ab581bc025f12181d43d82",
+            "versions": [
+              "20260219001288",
+              "20251114001988"
+            ]
+          },
+          "recent": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000110&dcmNo=11657057&eleId=21&offset=173409&length=35243&dtd=dart4.xsd",
+            "sha256": "389caaf4ec5d6f2b31f1d15f32019d89f977807099f93cd0771f846f2b3f77aa",
+            "versions": [
+              "20261116000110"
+            ]
+          }
+        },
+        "eps": {
+          "basicWon": 7178,
+          "dilutedWon": 6971
+        },
+        "executionEnabled": false,
+        "periodEnd": "2026-09-30",
+        "receipts": {
+          "annual": "20260407001978",
+          "prior": "20260219001288",
+          "recent": "20261116000110"
+        },
+        "revisedPrior": true,
+        "scope": "CFS",
+        "statementOwnerOnly": [
+          "recent",
+          "prior",
+          "directPrior"
+        ],
+        "usedForValuation": false,
+        "weights": {
+          "basic": {
+            "numeratorWon": 89179769002,
+            "shares": 12424215,
+            "table": 81,
+            "unitWon": 1
+          },
+          "diluted": {
+            "numeratorWon": 89179769002,
+            "optionShares": 368867,
+            "shareTable": 86,
+            "shares": 12793082,
+            "table": 84,
+            "unitWon": 1
+          }
+        }
+      },
       "quarterCheck": {
         "quality": 0,
         "source": {
