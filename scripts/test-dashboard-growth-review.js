@@ -177,6 +177,50 @@ test("cash follow-up filters only verified cash blockers on the same published b
   }
 });
 
+test("interim profit diagnostics bind to both receipts; they never release a price",()=>{
+  const api=require("./dashboard-growth-review.js");
+  const feed=JSON.parse(fs.readFileSync(path.join(root,"data/daily-valuation-review.json"),"utf8"));
+  const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  let seen=0;
+  for (const rec of Object.values(book.records)){
+    const note=rec.profitNoteCheck, code=rec.code;
+    if(!note || note.asOf!==feed.asOf)continue;
+    const row=feed.companies[code];
+    if(row?.accountingFacts?.receipts?.recent!==rec.recentReceipt)continue;
+    const original=JSON.stringify(row);
+    const lines=api.profitNoteLines(feed,book,code,row);
+    assert.ok(lines.length>=2);
+    assert.doesNotMatch(lines.join(" "),/undefined|NaN|Infinity/);
+    assert.equal(row.status,"held");
+    assert.equal(row.reviewCeilingWon,undefined);
+    assert.equal(JSON.stringify(row),original);
+    assert.deepEqual(api.profitNoteLines({...feed,asOf:"2000-01-01"},book,code,row),[]);
+    const changed=structuredClone(row);
+    changed.accountingFacts.receipts.prior="20250101000000";
+    assert.deepEqual(api.profitNoteLines(feed,book,code,changed),[]);
+    const read=(patch)=>api.profitNoteLines(feed,{...book,records:{[code+":"+note.scope+":"+rec.recentReceipt]:
+        {...rec,profitNoteCheck:{...note,...patch}}}},code,row);
+    assert.deepEqual(read({executionEnabled:true}),[]);
+    assert.deepEqual(read({usedForValuation:true}),[]);
+    assert.deepEqual(read({documents:{...note.documents,notes:{...note.documents.notes,versions:[]}}}),[]);
+    if(note.weights){
+      const weight=note.weights.diluted;
+      assert.deepEqual(read({weights:{...note.weights,diluted:{...weight,numeratorWon:0}}}),[]);
+    }
+    if(note.debt?.settled && note.debt?.bw){
+      const body=lines.join(" ");
+      assert.match(body,/전액 상환/);
+      assert.match(body,/신주인수권부사채/);
+      assert.match(body,/다시 빼지 않습니다/);
+    }
+    if(note.options && note.eps.basicWon===note.eps.dilutedWon)assert.match(lines.join(" "),/미행사/);
+    if(note.scopeAddition)assert.match(lines.join(" "),/기존 사업/);
+    seen++;
+  }
+  if(feed.asOf==="2026-12-28" && feed.companies["005690"]?.accountingFacts?.receipts?.recent==="20261112000058")
+    assert.equal(seen,3);
+});
+
 test("report notes never clear a changed receipt, altered residual or acquisition breakdown",()=>{
   const api=require("./dashboard-growth-review.js");
   const feed=JSON.parse(fs.readFileSync(path.join(root,"data/daily-valuation-review.json"),"utf8"));

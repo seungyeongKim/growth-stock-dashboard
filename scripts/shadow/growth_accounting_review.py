@@ -767,6 +767,8 @@ def main():
         growth_owner_source.refresh(book,scan)
         import growth_cash_handoff
         growth_cash_handoff.update_supplements(book,read(FEED))
+        import growth_profit_notes
+        print(json.dumps({"stage":"profitNoteCheck",**growth_profit_notes.refresh(book,read(FEED))}),flush=True)
     tmp = args.output.with_suffix(".tmp")
     tmp.write_text(json.dumps(book, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     tmp.replace(args.output)

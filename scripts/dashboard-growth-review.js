@@ -1190,6 +1190,97 @@
     return completed;
   }
 
+  function profitNoteLines(feed,book,code,row) {
+    const f=row?.accountingFacts, refs=f?.receipts;
+    if(row?.status!=="held" || !refs || !feed?.asOf || feed.asOf!==f.observedOn ||
+       !["CFS","OFS"].includes(f.scope) || book?.usedForValuation!==false || book.executionEnabled!==false)return [];
+    const rec=book.records?.[code+":"+f.scope+":"+refs.recent], note=rec?.profitNoteCheck;
+    if(!note || note.usedForValuation!==false || note.executionEnabled!==false || note.asOf!==feed.asOf ||
+       rec.code!==code || rec.recentReceipt!==refs.recent || rec.usedForValuation!==false ||
+       rec.periodEnd!==f.periodEnd || note.code!==code || note.periodEnd!==f.periodEnd || note.scope!==f.scope ||
+       !["annual","recent","prior"].every(k=>/^\d{14}$/.test(refs[k]) && refs[k]===note.receipts?.[k])) return [];
+    for (const k of ["recent","prior","notes"]) {
+      const doc=note.documents?.[k], id=refs[k==="notes"?"recent":k];
+      if(doc?.versions?.[0]!==id || !/^[a-f0-9]{64}$/.test(doc.sha256) ||
+          typeof doc.link!=="string" || !doc.link.startsWith("https://dart.fss.or.kr/report/viewer.do?rcpNo="+id+"&"))return [];
+    }
+    const {current:a,comparative:b,quarter:q,priorQuarter:p}=note.amounts||{};
+    const int=Number.isSafeInteger, pos=x=>int(x)&&x>0;
+    for(const k of ["salesWon","operatingWon","ownerWon","pretaxWon"]){
+      if(![a,b,q,p].every(t=>int(t?.[k])) || a[k]!==f.periods?.recent?.[k] ||
+         b[k]!==f.periods?.prior?.[k] || b[k]!==f.periods?.directPrior?.[k])return [];
+    }
+    const n=v=>v.toLocaleString("ko-KR"), amt=v=>(v/1e8).toLocaleString("ko-KR",{maximumFractionDigits:2})+"억 원";
+    const pair=(x,y)=>amt(x)+" → "+amt(y);
+    const lines=[f.periodEnd+" "+(f.scope==="CFS"?"연결":"별도")+" · 전년 동기 → 당기 누적 영업이익 "+pair(b.operatingWon,a.operatingWon)+
+      " · 최근 3개월만 비교하면 "+pair(p.operatingWon,q.operatingWon)+"."];
+    const pct=x=>x.toLocaleString("ko-KR",{maximumFractionDigits:1})+"%";
+    if([a,b,q,p].every(x=>pos(x.salesWon))){
+      const margin=x=>pct(100*x.operatingWon/x.salesWon);
+      lines.push("영업이익률 · 누적 "+margin(b)+" → "+margin(a)+" · 최근 3개월 "+margin(p)+" → "+margin(q)+".");
+    }
+    const {recent,prior,directPrior}=f.periods;
+    if(int(prior.cfoWon) && prior.cfoWon===directPrior.cfoWon && int(recent.cfoWon) &&
+       f.directPriorMatchedFields?.includes("cfoWon")){
+      lines.push("누적 영업현금 "+pair(prior.cfoWon,recent.cfoWon)+
+        (a.operatingWon>0 && recent.cfoWon<0?" · 영업 흑자지만 현금이 유출됐습니다. 매출채권·재고 회수 확인이 필요합니다.":"."));
+    }
+    const improving=a.operatingWon>b.operatingWon && q.operatingWon>p.operatingWon && q.operatingWon>0 && a.operatingWon>0;
+    const checks=[];
+    if(note.scopeAddition===true)checks.push("연결 범위 변경");
+    if(a.operatingWon>0 && int(recent.cfoWon) && recent.cfoWon<0 && prior.cfoWon===directPrior.cfoWon &&
+       f.directPriorMatchedFields?.includes("cfoWon"))checks.push("영업현금 유출");
+    if(Object.keys(note.gains||{}).length)checks.push("평가·인수 이익 확인");
+    if(note.eps?.basicWon>note.eps?.dilutedWon)checks.push("기본 EPS보다 낮은 희석 EPS");
+    if(note.options?.unexercised>0)checks.push("미행사 선택권 잔존");
+    lines.unshift((improving?"누적·최근 3개월 모두 영업이익 개선":"누적·최근 3개월 동반 개선 미확인")+
+      (checks.length?" · "+checks.join(" · "):"")+" · 장기 지속성은 미확정");
+    const tax=a.pretaxWon-a.ownerWon, prev=b.pretaxWon-b.ownerWon;
+    if(f.scope==="OFS" && a.pretaxWon>0 && b.pretaxWon>0)
+      lines.push("세전이익과 순이익 차이 "+pair(prev,tax)+" · 순이익 "+pair(b.ownerWon,a.ownerWon)+".");
+    if(note.scopeAddition===true && f.scope==="CFS")lines.push("종속기업이 편입돼 기존 사업만의 성장률은 분리 확인이 필요합니다.");
+    for(const [k,v] of Object.entries(note.gains||{})){
+      if(!["염가매수차익","파생상품평가이익"].includes(k) || !pos(v?.amountWon) || !pos(v.table))return [];
+      lines.push(k+" "+amt(v.amountWon)+"만 뺄 경우 누적 세전이익 "+pair(a.pretaxWon,a.pretaxWon-v.amountWon)+
+        ". 세금과 지분 귀속을 반영한 정상 이익은 아닙니다.");
+    }
+    const {eps,weights,options,debt}=note;
+    if(eps && int(eps.basicWon) && int(eps.dilutedWon) && eps.basicWon>=eps.dilutedWon){
+      lines.push("누적 기본 EPS "+n(eps.basicWon)+"원 · 희석 EPS "+n(eps.dilutedWon)+"원"+
+        (eps.duplicateCaption?" · 본문에 같은 항목명이 반복돼 주석으로 두 값을 재계산했습니다.":""));
+      if(weights){
+        const {basic:x,diluted:y}=weights;
+        const ok=(t,v)=>pos(t?.shares) && int(t.numeratorWon) && Math.abs(t.numeratorWon-v*t.shares)*2<=t.shares+1000;
+        if(!ok(x,eps.basicWon)||!ok(y,eps.dilutedWon)||x.shares>y.shares||Math.abs(x.numeratorWon-a.ownerWon)>500)return [];
+        lines.push("가중평균 주식 수 "+n(x.shares)+"주 → "+n(y.shares)+"주. 현재 발행주식 수와는 다릅니다.");
+        if(int(y.derivativeAdjustmentWon) && int(y.interestWon) && y.derivativeAdjustmentWon<0 && y.interestWon>=0 &&
+           x.numeratorWon+y.derivativeAdjustmentWon+y.interestWon===y.numeratorWon)
+          lines.push("희석 EPS 분자: "+amt(x.numeratorWon)+" + 이자 "+amt(y.interestWon)+" − 평가이익 조정 "+
+            amt(-y.derivativeAdjustmentWon)+" = "+amt(y.numeratorWon)+". 세전 평가이익을 다시 빼지 않습니다.");
+      }
+    }
+    const pending=[];
+    if(options && pos(options.unexercised) && pos(options.strikeWon) && options.exercisable===0 && options.firstDate>f.periodEnd){
+      lines.push("기말 미행사 주식선택권 "+n(options.unexercised)+"주 · 행사 시작 "+options.firstDate+" · 행사가 "+n(options.strikeWon)+"원.");
+      pending.push("선택권 소멸·행사와 상장 주식 수 변동");
+    }
+    const {cb,bw,settled}=debt||{};
+    if(cb && pos(cb.faceWon) && pos(cb.strikeWon) && cb.issuedOn<=f.periodEnd && cb.firstDate>cb.issuedOn){
+      lines.push("기말 전환사채 액면 "+amt(cb.faceWon)+" · 공시 전환가 "+n(cb.strikeWon)+"원 · 전환 청구 시작 "+cb.firstDate+".");
+      pending.push("전환가 조정·상환 및 추가 상장");
+    }
+    if(settled && pos(settled.series) && pos(settled.principalWon) && settled.date>f.periodEnd && settled.date<=feed.asOf)
+      lines.push(settled.date+" 제"+settled.series+"회 전환사채 원금 "+amt(settled.principalWon)+" 전액 상환. 당기 희석 EPS는 공시값을 유지합니다.");
+    if(bw && pos(bw.faceWon) && pos(bw.strikeWon)){
+      lines.push("기말 신주인수권부사채 액면 "+amt(bw.faceWon)+" · 공시 행사가 "+n(bw.strikeWon)+"원.");
+      pending.push("신주인수권 잔량·행사가 조정 및 행사 내역");
+    }
+    const next=note.scopeAddition?"인수 전후 같은 범위의 이익과 세후 귀속액":
+      note.gains?.["파생상품평가이익"]?"평가손익을 제외한 세후 이익과 영업현금":"세금 효과를 분리한 이익과 현금의 지속 여부";
+    lines.push("남은 확인: "+[next,...pending].join(" · ")+".");
+    return lines;
+  }
+
   function cashFollowup(feed,book,code,r) {
     const f=r?.accountingFacts, ref=f?.receipts, key="autoCashReconciliationPending";
     if (r?.status!=="held" || !r.reasonCodes?.includes(key) || !ref || !feed?.asOf ||
@@ -1598,6 +1689,17 @@
 
   function fill(detail, r, code) {
     r=reviewWithCash(current,accountingBook,code,r);
+    const profitLines=profitNoteLines(current,accountingBook,code,r);
+    if(profitLines.length){
+      detail.append(el("p","이익 지속성·주식 희석 · 공시 대조 결과","review-strong"));
+      for(const line of profitLines)detail.append(el("p",line));
+      const refs=r.accountingFacts.receipts, links=el("div",null,"link-list");
+      for(const k of ["recent","prior"]){
+        const a=sourceLink("https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+refs[k],k==="recent"?"당기 손익·주석":"전년 동기 손익");
+        if(a)links.append(a);
+      }
+      detail.append(links);
+    }
     const proof=r.cashFollowup?.proof || r.viewerCashProof || r.discovery?.automaticReview?.viewerCashProof;
     if (proof?.rows?.length && proof.executionEnabled===false) {
       detail.append(el("p",`DART 원문 추가 확인 ${proof.rows.length}건 · ${r.cashFollowup?.remaining===0 || r.viewerCashMatched===true || r.discovery?.automaticReview?.checks?.cash===true ? "현금흐름 대조 완료" : "일부 항목 대조 완료"}`,"review-strong"));
@@ -3031,7 +3133,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     salesHurdle, hurdleLines, marginDurability, marginFollowup, originalAttribution, attributionLines, recheckEvidence, recheckLines, reviewStage,
-    cashFollowup, reviewWithCash, verifiedCashNotes, comparisonBasis,
+    profitNoteLines, cashFollowup, reviewWithCash, verifiedCashNotes, comparisonBasis,
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
     validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines, accountingRecord, accountingStatus, accountingInterpretationLines, normalizationLines, earningsCashLines,
   };
