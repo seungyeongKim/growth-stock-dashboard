@@ -1116,6 +1116,81 @@
     }
   }
 
+  function cashFollowup(feed,book,code,r) {
+    const f=r?.accountingFacts, ref=f?.receipts, key="autoCashReconciliationPending";
+    if (r?.status!=="held" || !r.reasonCodes?.includes(key) || !ref || !feed?.asOf ||
+        feed.asOf!==f.observedOn || !book || book.executionEnabled!==false || book.usedForValuation!==false) return null;
+    const row=book.records?.[code+":"+f.scope+":"+ref.recent], note=row?.dailyCashFollowup;
+    if(!note || note.executionEnabled!==false || note.usedForValuation!==false || note.asOf!==feed.asOf ||
+       (r.discovery?.automaticReview && r.discovery.automaticReview.checks?.cash!==false) ||
+       note.scope!==f.scope || note.periodEnd!==f.periodEnd || note.code!==code || row.code!==code ||
+       row.scope!==f.scope || row.periodEnd!==f.periodEnd || row.usedForValuation!==false ||
+       !Number.isSafeInteger(note.remaining) || note.remaining<0 || !Number.isSafeInteger(note.originalCount) ||
+       !Array.isArray(note.gaps) || note.originalCount!==note.remaining+note.gaps.length ||
+       (note.remaining ? !note.nextCheck?.startsWith("현금흐름 재확인:") : note.nextCheck!==null))return null;
+    const ledger=r.filingEvidenceLedger?.topics?.cash;
+    if(!ledger || ledger.unverifiedRows+ledger.differences?.length+ledger.priorDifferences?.length!==note.originalCount)return null;
+    for(const k of ["annual","recent","prior"]) {
+      const src=row["matched"+k[0].toUpperCase()+k.slice(1)], doc=src?.value;
+      if(!/^\d{14}$/.test(ref[k]) || ref[k]!==note.receipts?.[k] || doc?.receipt!==ref[k] ||
+          !/^[a-f0-9]{64}$/.test(doc?.documentSha256) || doc.documentSha256!==note.documentHashes?.[k] ||
+          src.source?.observedOn!==feed.asOf)return null;
+    }
+    const proof=note.proof;
+    if (!note.gaps.length) return note.remaining ? note : null;
+    if (!proof || proof.executionEnabled!==false || proof.scope!==f.scope || proof.periodEnd!==f.periodEnd ||
+        !Array.isArray(proof.rows) || proof.rows.length!==note.gaps.length || new Set(note.gaps).size!==note.gaps.length) return null;
+    if (new Set(proof.rows.map(hit=>hit?.period+":"+hit?.field)).size!==proof.rows.length ||
+        !["recent","annual","prior"].every(k=>proof.receipts?.[k]===ref[k])) return null;
+    const signed=proof.taxSubtotals;
+    for(const hit of proof.rows){
+      const {period:p,field:k,won:v}=hit, signedTax=k==="cashTaxPaidWon" && signed?.recent;
+      const doc=proof.documents?.[p+":"+(k==="pretaxWon"?"income":"cash")];
+      if(!note.gaps.includes(p+":"+k) || !doc || !Number.isSafeInteger(v) || proof.receipts?.[p]!==ref[p] ||
+         doc.receipt!==ref[p] || doc.source!=="https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+ref[p] ||
+         !/^[a-f0-9]{64}$/.test(doc.sha256) || doc.versions?.[0]!==ref[p] ||
+         ![1,1000,1000000].includes(hit.unitWon) || (signedTax?-v:v)!==f.periods?.[p]?.[k] ||
+         (p==="prior" && !signedTax && (hit.comparison?.comparativeWon!==v || f.periods?.directPrior?.[k]!==v))) return null;
+    }
+    if(signed?.recent){
+      if (!["annual","prior","recent"].every(k=>note.gaps.includes(k+":cashTaxPaidWon")))return null;
+      for (const [p,period] of Object.entries({annual:"annual",prior:"directPrior",recent:"recent",comparative:"prior"})){
+        const part=signed[p], a=f.periods?.[period];
+        if(!Array.isArray(part)||part.length!==5||!part.every(Number.isSafeInteger)||part[4]>=0||
+           part[4]!==a?.cashTaxPaidWon||part[0]!==a?.cfoWon||part[0]!==part.slice(1).reduce((x,y)=>x+y,0))return null;
+      }
+      if(!signed.prior.every((n,i)=>n===signed.comparative[i])) return null;
+    }
+    if(note.remaining===0){
+      for(const k of ["cfoWon","tangibleSpendWon","intangibleSpendWon","leaseSpendWon","cashTaxPaidWon","pretaxWon"]){
+        if(!["annual","recent","prior","directPrior"].every(p=>Number.isSafeInteger(f.periods?.[p]?.[k])) ||
+            f.periods.prior[k]!==f.periods.directPrior[k]) return null;
+      }
+    }
+    return note;
+  }
+
+  function reviewWithCash(feed,book,code,r) {
+    const note=cashFollowup(feed,book,code,r);
+    if(!note)return r;
+    const key="autoCashReconciliationPending", closed=note.remaining===0;
+    const financial="periodFinancialsUnreconciled", basis=r.accountingFacts;
+    const original=Object.values(r.holdDiagnostics||{}).flat();
+    const old=new Set(original.filter(x=>x.code===key).map(x=>x.nextCheck));
+    const missing=Object.entries({ownerWon:"지배주주순이익",cfoWon:"영업현금",tangibleSpendWon:"유형자산 취득",intangibleSpendWon:"무형자산 취득"})
+      .filter(([k])=>!basis.directPriorMatchedFields?.includes(k) || !Number.isSafeInteger(basis.periods?.recent?.[k]) ||
+                       !Number.isSafeInteger(basis.periods?.annual?.[k])).map(([,v])=>v);
+    const gap=r.reasonCodes.includes(financial) && missing.length ? "최근 12개월 재구성: "+missing.join(" · ")+" 확인." : null;
+    if(gap) for(const x of original) if(x.code===financial)old.add(x.nextCheck);
+    const revised={...r,cashFollowup:note,reasonCodes:r.reasonCodes.filter(k=>!closed||k!==key),
+      nextChecks:r.nextChecks.filter(x=>!old.has(x)),holdDiagnostics:Object.fromEntries(
+        Object.entries(r.holdDiagnostics||{}).map(([group,entries])=>[group,entries.filter(x=>!closed||x.code!==key)
+          .map(x=>x.code===key?{...x,nextCheck:note.nextCheck}:gap && x.code===financial?{...x,nextCheck:gap}:x)]))};
+    if(gap)revised.nextChecks.push(gap);
+    if(!closed)revised.nextChecks.push(note.nextCheck);
+    return revised;
+  }
+
   function renderHold(detail, categories) {
     if (!categories) return false;
     for (const [key, title] of Object.entries(holdGroups)) {
@@ -1142,7 +1217,9 @@
   function filingEvidenceLines(record) {
     const e = record.filingEvidenceLedger;
     if (!e || e.schema !== 1 || e.executionEnabled !== false || e.valuationStatus !== record.status) return [];
-    const rows = Object.entries(evidenceTopics).map(([key, label]) => ({ label, entry: e.topics?.[key] }));
+    const rows = Object.entries(evidenceTopics).map(([key, label]) => ({ label, entry:
+      key==="cash" && record.cashFollowup && e.topics?.cash ? {...e.topics.cash,
+        state:record.cashFollowup.remaining ? "observed" : "reconciled", nextCheck:record.cashFollowup.nextCheck} : e.topics?.[key] }));
     if (rows.some(({ entry }) => !entry || !Object.hasOwn(evidenceStates, entry.state) ||
       (entry.state === "usedByValuation" && record.status !== "calculated"))) return [];
     return rows.map(({ label, entry }) => ({ label, state: evidenceStates[entry.state],
@@ -1408,7 +1485,23 @@
     detail.append(group);
   }
 
-  function fill(detail, r) {
+  function fill(detail, r, code) {
+    r=reviewWithCash(current,accountingBook,code,r);
+    const proof=r.cashFollowup?.proof || r.discovery?.automaticReview?.viewerCashProof;
+    if (proof?.rows?.length && proof.executionEnabled===false) {
+      detail.append(el("p",`DART 원문 추가 확인 ${proof.rows.length}건 · ${r.cashFollowup?.remaining===0 || r.discovery?.automaticReview?.checks?.cash===true ? "현금흐름 대조 완료" : "일부 항목 대조 완료"}`,"review-strong"));
+      if(proof.taxSubtotals?.recent) detail.append(el("p","법인세 납부 "+accountingAmount(-proof.taxSubtotals.recent[4])+" · 영업현금 소계와 전년 비교열 검산 일치. 영업현금에서 다시 차감하지 않습니다."));
+      const confirmed=new Set(proof.rows.map(x=>x.field==="cashTaxPaidWon"?"법인세 납부·환급":accountingFields[x.field]).filter(Boolean));
+      if(confirmed.size)detail.append(el("p","확인한 항목: "+[...confirmed].join(" · ")));
+      const links=el("div",null,"link-list");
+      for(const [label,receipt] of Object.entries(proof.receipts || {})){
+        if(!/^\d{14}$/.test(receipt)) continue;
+        const anchor=sourceLink("https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+receipt,
+          ({annual:"연간",prior:"전년 동기",recent:"당기"})[label]+" "+receipt);
+        if(anchor) links.append(anchor);
+      }
+      detail.append(links);
+    }
     if (r.discovery) {
       const info = r.discovery;
       const tracks = { verified: "매출·이익률", profitLed: "이익률 중심", salesImproving: "매출 성장·마진 개선" };
@@ -1539,7 +1632,7 @@
       summary.append(group);
       const body = el("div", null, "review-row-content");
       if (watches.has(code) && r.status === "calculated" && !approved) renderWatchDetail(body, watches.get(code), current.asOf);
-      else fill(body, r);
+      else fill(body, r, code);
       row.append(summary, body);
       target.append(row);
     }
@@ -2011,7 +2104,7 @@
     body.append(el("p", timeLabel(), "review-time"));
     const showPrimary = r && (!watch || active || r.status !== "calculated");
     if (watch) renderWatchDetail(body, watch, current.asOf, true, !(active && scenarioEvidenceLines(r?.valuationScenarios).length), !showPrimary);
-    if (showPrimary) fill(body, r);
+    if (showPrimary) fill(body, r, target.dataset.code);
     else if (current && !watch) body.append(el("p", "일일 정밀 검토 목록에 포함되지 않아 가격을 산정하지 않았습니다."));
     panel.append(body);
     target.append(panel);
@@ -2055,7 +2148,8 @@
     else if (Number.isSafeInteger(s.apiCashChangeWon)) comparison = `${accountingAmount(old.apiPostInvestmentWon)} → ${accountingAmount(c.apiPostInvestmentWon)} (재무표만)`;
     const checks = [];
     if (s.earningsCashQuality?.operatingUpCashDown === true) checks.push("영업이익 증가 · 영업현금 감소");
-    if (s.taxPaymentConflict === true) checks.push("법인세 납부·환급 부호 불일치: 차액 계산 보류");
+    if (s.taxPaymentConflict === true) checks.push(taxOutflowConfirmed(record) ?
+      "법인세 납부 방향 확인 · 세금 비용의 귀속 별도 검토" : "법인세 납부·환급 부호 불일치: 차액 계산 보류");
     const currentCash = c.matchedPostInvestmentWon ?? c.originalReplayPostInvestmentWon ?? c.apiPostInvestmentWon ?? c.upperBoundWon;
     if (Number.isSafeInteger(currentCash) && currentCash < 0) checks.push("투자 후 현금 적자 또는 적자 상한: 자금 회수 확인");
     if (Number.isSafeInteger(s.matchedCashChangeWon) && s.matchedCashChangeWon < 0 && a.operatingWon > p.operatingWon) checks.push("영업이익 증가에도 투자 후 현금 감소");
@@ -2102,7 +2196,9 @@
   function normalizationLines(r) {
     const s = r?.summary, lines = [], a = accountingAmount;
     const tax = s?.taxCashDifference;
-    if (s?.taxPaymentConflict === true) lines.push("법인세 현금 방향이 원문과 재무표에서 다릅니다. 지급·환급과 비용 차이는 대조 전까지 보류합니다.");
+    if (s?.taxPaymentConflict === true) lines.push(taxOutflowConfirmed(r) ?
+      "법인세 납부 방향은 영업현금 소계로 확인했습니다. 법인세비용의 귀속이 불명확해 정상화 조정은 보류합니다." :
+      "법인세 현금 방향이 원문과 재무표에서 다릅니다. 지급·환급과 비용 차이는 대조 전까지 보류합니다.");
     else if (tax?.usedForValuation === false && [tax.expenseWon,tax.paidNetRefundWon,tax.expenseLessPaidWon].every(Number.isSafeInteger)) {
       const source = {originalAndApi:"원문·재무표 대조",archivedOriginal:"보관 원문",reportedApi:"기존 재무표"};
       const cash = tax.paidNetRefundWon < 0 ? `순환급 ${a(-tax.paidNetRefundWon)}` : `순납부 ${a(tax.paidNetRefundWon)}`;
@@ -2497,7 +2593,7 @@
       }
       if (ctx.cashCollectedByRegionWon===null) checks.push("지역별 매출 증가분의 실제 수금");
     }
-    if (r.summary.taxPaymentConflict) checks.push("현금 세금 부호 대조");
+    if (r.summary.taxPaymentConflict && !taxOutflowConfirmed(r)) checks.push("현금 세금 부호 대조");
     lines.push("다음 공시: "+[...new Set([...checks,"같은 범위의 분기 이익률 재확인"])].join(" · "));
     lines.push("단기 실적과 현금 근거의 대조입니다. 계절성·영업외손익·세율이 바뀔 수 있어 3년 지속이나 회복을 확정하지 않습니다.");
     return {label,goal,target,flip,lines,neededRate,required,ownerRate,quarterOperating:q?op(q):null,neededOp,cfo,opFell,usedForValuation:false,executionEnabled:false};
@@ -2555,6 +2651,19 @@
     if (h.cash!=null) lines.push(`같은 12개월 투자 후 현금 ${a(h.cash)}. 주주에게 배분 가능한 현금은 아닙니다.`);
     lines.push("보고 이익 기준이라 일회성 손익과 세금 효과가 포함됩니다. 음수 성장률은 가정상 매출 감소 여지를 뜻하며, 저평가나 미래 성장의 증거가 아닙니다. 희석과 이익의 반복성을 검증하기 전이므로 매수 가격에 반영하지 않습니다.");
     return lines;
+  }
+
+  function taxOutflowConfirmed(row) {
+    const e=row?.screenRecheck, refs=e?.receipts, docs=e?.documents;
+    if(e?.taxSign!=="paymentConfirmedApiUsesFlowSign" || e.executionEnabled!==false || e.usedForValuation!==false ||
+       e.code!==row.code || e.scope!==row.scope || e.periodEnd!==row.periodEnd || !refs || !docs ||
+       refs.recent!==row.recentReceipt || refs.prior!==row.summary?.cash?.prior?.receipt || refs.annual!==row.summary?.annualReceipt) return false;
+    const now=docs.recent?.values, prior=docs.prior?.values, comp=docs.recent?.comparison;
+    return [now,prior,comp].every(a=>Array.isArray(a?.taxBridgeWon) && a.taxBridgeWon.length===4 &&
+      a.taxBridgeWon.every(Number.isSafeInteger) && a.taxFlowWon<0 && a.taxBridgeWon[3]===a.taxFlowWon &&
+      a.taxBridgeWon.reduce((x,y)=>x+y,0)===a.cfoWon) && comp.taxFlowWon===prior.taxFlowWon &&
+      ["recent","prior"].every(p=>docs[p].receipt===refs[p] && docs[p].values.taxFlowWon===row.summary.cash[p]?.apiAmounts?.cashTaxPaidWon &&
+        docs[p].values.cfoWon===row.summary.cash[p]?.apiAmounts?.cfoWon);
   }
 
   function recheckEvidence(r,c) {
@@ -2626,7 +2735,7 @@
     const v=feed.companies[c.code] || supplementalEntries(feed)?.find(([code])=>code===c.code)?.[1];
     if (!v) return "선별만 · 일일 정밀 검토 밖";
     if (v.status!=="held" && v.status!=="calculated") return "일일 검토 상태 확인 필요";
-    return v.status==="held" ? "검토 가격 보류 · "+reason(v) : "검토 가격 산출 · 매수 승인 아님";
+    return v.status==="held" ? "검토 가격 보류 · "+reason(reviewWithCash(feed,accountingBook,c.code,v)) : "검토 가격 산출 · 매수 승인 아님";
   }
 
   function renderAccountingLines(target, r, candidate) {
@@ -2797,6 +2906,7 @@
       } catch { /* Retain an explicit unavailable state. */ }
     }
     renderAccountingCandidates();
+    renderList();
     renderCompany();
     observations = await loadObservations(preferRemote);
     if (observations) renderList();
@@ -2804,6 +2914,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     salesHurdle, hurdleLines, marginDurability, marginFollowup, originalAttribution, attributionLines, recheckEvidence, recheckLines, reviewStage,
+    cashFollowup, reviewWithCash,
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
     validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines, accountingRecord, accountingStatus, accountingInterpretationLines, normalizationLines, earningsCashLines,
   };

@@ -324,7 +324,10 @@ def build(session, result, facts=None, *, issuer_name=None, audit=None, progress
         issue = CHECKS[k]
         if k == "cash":
             diffs = deep["cash"]["differences"] + deep["cash"]["priorDifferences"]
-            if diffs:
+            if checks.get("cash") is False:
+                import growth_cash_handoff
+                issue=growth_cash_handoff.pending_text(gaps)
+            elif diffs:
                 issue = "금액 불일치: " + "·".join(dict.fromkeys(FIELDS.get(r["field"], r["field"]) for r in diffs)) + " 원문과 재무표 재대조."
         elif k == "earnings" and derivative:
             issue = "파생상품 세전 순액은 확인. 대응 계약 손익과 개별 세금 효과·비지배지분을 대조해 세후 귀속액을 확인."

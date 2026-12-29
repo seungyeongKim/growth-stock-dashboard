@@ -232,6 +232,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         except (OSError, RuntimeError, ValueError, TypeError, KeyError):
             print(json.dumps({"stage": "valuationWatchFinancialsUnavailable", "session": session_date}), flush=True)
     when = cutoff or datetime.now(scan.KST)
+    import growth_cash_handoff
+    viewer = growth_cash_handoff.session() if target.date()==start.date() else None
     if target.date() != when.date() or not annual:
         raise ValueError("No comparable OpenDART annual capture for the target session.")
     reserve_rows = {}
@@ -381,7 +383,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if c in pinned_due and results[c]["status"] == "held":
             continuation = advance_notes(c, capture.get(c), facts)
             # Recheck the evidence while retaining the pre-existing qualitative hold.
-            _, audit = auto_review.build(facts, capture.get(c), quote_basis, when, paper, filings, checkpoint=note_ledger.get(c))
+            _, audit = auto_review.build(facts, capture.get(c), quote_basis, when, paper, filings,
+                                         checkpoint=note_ledger.get(c), viewer=viewer, issuer=names[c])
             for k in ("reasonCodes", "nextChecks", "sources"):
                 results[c][k] = list(dict.fromkeys([*results[c].get(k, []), *audit.get(k, [])]))
         results[c]["holdDiagnostics"] = holds.categorize(results[c], facts, capture.get(c), audit)
@@ -409,7 +412,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
             results[c] = discovery.result_for(draft, facts, classifications[c], close, when, policy, paper)
             valuation_proofs[c] = classifications[c]
         else:
-            proof, audit = auto_review.build(facts, new_raw.get(c), close, when, paper, filings, checkpoint=note_ledger.get(c))
+            proof, audit = auto_review.build(facts, new_raw.get(c), close, when, paper, filings,
+                                             checkpoint=note_ledger.get(c), viewer=viewer, issuer=names.get(c) or row.get("name"))
             valuation_proofs[c] = proof
             if proof:
                 results[c] = review.evaluate(facts, proof, close, when, policy, paper)
@@ -456,7 +460,8 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         proof = candidate if result["status"] == "calculated" else None
         audit = None
         if result["status"] != "calculated" and (not candidate or candidate.get("status") == "reviewed"):
-            proof, audit = auto_review.build(facts, capture, quote_basis, when, paper, filings, checkpoint=note_ledger.get(c))
+            proof, audit = auto_review.build(facts, capture, quote_basis, when, paper, filings,
+                                             checkpoint=note_ledger.get(c), viewer=viewer, issuer=names.get(c) or row.get("name"))
             if proof:
                 result = review.evaluate(facts, proof, quote_basis, when, policy, paper)
             elif audit:

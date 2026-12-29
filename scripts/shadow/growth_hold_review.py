@@ -34,6 +34,11 @@ def categorize(result, facts, raw, audit):
         item = {"code": code, "nextCheck": NEXT.get(code) or auto.CHECKS.get(code) or prices.NEXT.get(code)}
         if not item["nextCheck"]:
             return
+        if code=="autoCashReconciliationPending" and code in audit.get("reasonCodes",[]):
+            import growth_cash_handoff
+            item["nextCheck"]=growth_cash_handoff.pending_text(audit.get("comparisonGaps",{}))
+        if code=="periodFinancialsUnreconciled":
+            item["nextCheck"]=next((s for s in result.get("nextChecks",[]) if s.startswith("최근 12개월 재구성:")),item["nextCheck"])
         groups[group].append(item | proof)
 
     documents = (raw.get("originalDocuments") or {}) | (raw.get("materialEventDocuments") or {})

@@ -186,7 +186,7 @@ def put_audit(book, code, audit, source):
             continue
         matched = {}
         for k, v in (doc.get("cashRows") or {}).items():
-            if (k in FIELDS and (doc.get("cashMatch") or {}).get(k) is True and history.signed(v.get("won")) and
+            if (k in FIELDS and not v.get("flowSignVerified") and (doc.get("cashMatch") or {}).get(k) is True and history.signed(v.get("won")) and
                     (k not in CASH[1:] or v["won"] >= 0) and type(v.get("block")) is int and v["block"] > 0):
                 matched[k] = v
         if matched:
@@ -596,6 +596,15 @@ def summarize(row, annual_book, annual_hint=None):
     as_filed = {k: v for k, v in kind.get("periods", {}).get("priorFiled", {}).items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")}
     if field_sources.get("ownerWon") == "reportedStatementSnapshot" and history.signed(snapshot.get("priorAsFiledOwnerWon")):
         as_filed.setdefault("ownerWon", snapshot["priorAsFiledOwnerWon"])
+    # A new API capture can fill current earnings without a direct prior-period attribution.
+    # Preserve the separately corroborated comparative, never promote it to priorDirect.
+    if (api and snapshot and snapshot.get("scope")==row["scope"] and
+            snapshot.get("receipt")==row["recentReceipt"]==api["receipts"]["recent"] and
+            snapshot.get("periodEnd")==row["periodEnd"]==api["periodEnd"] and
+            snapshot.get("ownerWon")==recent.get("ownerWon") and
+            history.signed(snapshot.get("priorAsFiledOwnerWon")) and
+            snapshot["priorAsFiledOwnerWon"]==api["periods"]["prior"].get("ownerWon")):
+        as_filed.setdefault("ownerWon",snapshot["priorAsFiledOwnerWon"])
     reported = {"recent": {k: v for k, v in recent.items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
                 "priorDirect": {k: v for k, v in prior.items() if k in ("salesWon", "operatingWon", "ownerWon", "pretaxWon")},
                 "priorAsFiled": as_filed,
@@ -756,6 +765,8 @@ def main():
     if args.verify_owner_originals:
         import growth_owner_source
         growth_owner_source.refresh(book,scan)
+        import growth_cash_handoff
+        growth_cash_handoff.update_supplements(book,read(FEED))
     tmp = args.output.with_suffix(".tmp")
     tmp.write_text(json.dumps(book, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     tmp.replace(args.output)

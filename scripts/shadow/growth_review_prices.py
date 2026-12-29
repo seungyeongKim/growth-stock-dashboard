@@ -131,7 +131,14 @@ def cash_bridge(facts, review, base, links):
             if not isinstance(data, dict) or any(data.get(k) is not None and data[k] != item[k] for k in CASH_FIELDS):
                 raise value.InputGap("cashTaxOrLeaseUnreconciled")
         reported[p] = row["cfoWon"] - row["tangibleSpendWon"] - row["intangibleSpendWon"] - item["leaseSpendWon"]
-        taxes[p], pretax[p] = item["cashTaxPaidWon"], item["pretaxWon"]
+        taxes[p] = item["cashTaxPaidWon"]
+        if any("paymentProof" in v for v in fields.values()):
+            try:
+                import growth_cash_handoff
+                taxes[p] = growth_cash_handoff.paid_amount(fields,facts,p)
+            except (TypeError,ValueError,LookupError):
+                raise value.InputGap("cashTaxOrLeaseUnreconciled") from None
+        pretax[p] = item["pretaxWon"]
     interim = len(base) > 1
     # Apply the stress rate to each completed horizon, never add back an already higher paid tax.
     if interim:
@@ -255,7 +262,14 @@ def evaluate(facts, review, quote, when, policy, engine, *, ready=True, retrospe
             blockers.append("shareBasisUnreconciled")
         if facts.get("eventFlags") is None:
             blockers.append("capitalEventCoverageMissing")
-        return held(blockers)
+        result = held(blockers)
+        if "periodFinancialsUnreconciled" in blockers:
+            labels = {"ownerWon":"지배주주순이익","cfoWon":"영업현금","tangibleSpendWon":"유형자산 취득",
+                      "intangibleSpendWon":"무형자산 취득"}
+            absent = [label for k,label in labels.items() if ttm.get(k) is None]
+            result["nextChecks"] = [("최근 12개월 재구성: "+" · ".join(absent)+" 확인.")
+                                    if s==NEXT["periodFinancialsUnreconciled"] else s for s in result["nextChecks"]]
+        return result
     try:
         links = support(review, engine)
         if review.get("accountingOnly") is True:

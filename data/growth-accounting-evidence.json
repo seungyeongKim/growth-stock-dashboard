@@ -2873,6 +2873,29 @@
           "usedForValuation": false
         }
       },
+      "dailyCashFollowup": {
+        "asOf": "2026-12-28",
+        "code": "005690",
+        "documentHashes": {
+          "annual": "21c6fc34342e759933a37c785df14602bb85661673ea1027221aff3b130b3533",
+          "prior": "602f4b578bb612db63a98e5c42206c5439d5ee9687c4816f83c3f6cc074d6dee",
+          "recent": "649fca250802bd56f0a9f6fba3d9ef2b09f40143f5c0f8add8b5f50956965682"
+        },
+        "executionEnabled": false,
+        "gaps": [],
+        "nextCheck": "현금흐름 재확인: 리스 원금(전년 동기, 전년 비교열).",
+        "originalCount": 2,
+        "periodEnd": "2026-09-30",
+        "proof": null,
+        "receipts": {
+          "annual": "20260318000243",
+          "prior": "20251113000199",
+          "recent": "20261112000058"
+        },
+        "remaining": 2,
+        "scope": "OFS",
+        "usedForValuation": false
+      },
       "historicalAdjustment": {
         "quality": 0,
         "source": {
@@ -4721,6 +4744,29 @@
         }
       },
       "code": "025560",
+      "dailyCashFollowup": {
+        "asOf": "2026-12-28",
+        "code": "025560",
+        "documentHashes": {
+          "annual": "e00f39e58330f9a6bd85413b585a6dc437170f6f4b0ef18a5a52ced091c9e2d8",
+          "prior": "9710e15e08b204d12b7fa8b13597594825155d0c1e08c41785a8322b1ec6fa6d",
+          "recent": "3dae930c11ae3bc376205adc7f6f179e53d77867012e4943ff6864b7dc1c2906"
+        },
+        "executionEnabled": false,
+        "gaps": [],
+        "nextCheck": "현금흐름 재확인: 유형자산 취득(연간, 당기, 전년 동기, 전년 비교열) · 무형자산 취득(연간, 당기, 전년 동기, 전년 비교열).",
+        "originalCount": 8,
+        "periodEnd": "2026-09-30",
+        "proof": null,
+        "receipts": {
+          "annual": "20260319001166",
+          "prior": "20251112000133",
+          "recent": "20261113000612"
+        },
+        "remaining": 8,
+        "scope": "CFS",
+        "usedForValuation": false
+      },
       "earningsNotes": {
         "quality": 0,
         "source": {
@@ -11178,6 +11224,181 @@
         }
       },
       "code": "053300",
+      "dailyCashFollowup": {
+        "asOf": "2026-12-28",
+        "code": "053300",
+        "documentHashes": {
+          "annual": "4d996caab340878d7bc8e511edc9edec93b966fa5b77bf5d50646cf6483359f1",
+          "prior": "0339fe247342f1c995a883c29cd469ecd39d2c2c91d3833bf0b2b6c80a3ab276",
+          "recent": "ed93ed3dc3a9eda4c2a54ee1af8c049ca3abfee124822e198f9a78a149472916"
+        },
+        "executionEnabled": false,
+        "gaps": [
+          "annual:cashTaxPaidWon",
+          "prior:cfoWon",
+          "prior:pretaxWon",
+          "recent:cashTaxPaidWon"
+        ],
+        "nextCheck": null,
+        "originalCount": 4,
+        "periodEnd": "2026-09-30",
+        "proof": {
+          "documents": {
+            "annual:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318001623&dcmNo=11144277&eleId=23&offset=994693&length=57420&dtd=dart4.xsd",
+              "periodEnd": "2025-12-31",
+              "receipt": "20260318001623",
+              "sha256": "c92560d3c8efa8267b4aa8241635b97d3d5835c55bc219a612894f6d5d2c4483",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001623",
+              "versions": [
+                "20260318001623"
+              ]
+            },
+            "prior:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000551&dcmNo=10875804&eleId=23&offset=680381&length=39666&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251113000551",
+              "sha256": "2c9267638e0f5780af1356c27aeddcc57265354442afc6f1f8074ba98afa738f",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000551",
+              "versions": [
+                "20251113000551"
+              ]
+            },
+            "prior:income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000551&dcmNo=10875804&eleId=21&offset=561889&length=61530&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251113000551",
+              "sha256": "166dcb1e925e8bce5115e6c27eab748290407b114bc189f5e8e28ddc831ce91d",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000551",
+              "versions": [
+                "20251113000551"
+              ]
+            },
+            "recent:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000895&dcmNo=11654588&eleId=23&offset=630926&length=39215&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261113000895",
+              "sha256": "7bd2f08e30969d5dcd8026a99130ef84f48043a01064c90a05c5f58318837e55",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000895",
+              "versions": [
+                "20261113000895"
+              ]
+            },
+            "recent:income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000895&dcmNo=11654588&eleId=21&offset=500489&length=60464&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261113000895",
+              "sha256": "00e7fd54d4fbdc4ad72f01e3af4548c9208ccfc10e5d2862b1d45fea40635e69",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000895",
+              "versions": [
+                "20261113000895"
+              ]
+            }
+          },
+          "executionEnabled": false,
+          "periodEnd": "2026-09-30",
+          "receipts": {
+            "annual": "20260318001623",
+            "prior": "20251113000551",
+            "recent": "20261113000895"
+          },
+          "rows": [
+            {
+              "field": "cashTaxPaidWon",
+              "period": "annual",
+              "printed": [
+                "영업활동으로분류된법인세납부(환급)",
+                "(11,168,127,224)",
+                "(5,356,237,931)",
+                "(3,973,769,860)"
+              ],
+              "row": 9,
+              "unitWon": 1,
+              "won": 11168127224
+            },
+            {
+              "comparativeWon": 20331198704,
+              "comparison": {
+                "comparativeWon": 21428608233,
+                "printed": [
+                  "영업활동현금흐름",
+                  "29,746,994,270",
+                  "21,428,608,233"
+                ],
+                "row": 1,
+                "unitWon": 1,
+                "won": 29746994270
+              },
+              "field": "cfoWon",
+              "period": "prior",
+              "printed": [
+                "Ⅰ.영업활동으로인한현금흐름",
+                "21,428,608,233",
+                "20,331,198,704"
+              ],
+              "row": 1,
+              "unitWon": 1,
+              "won": 21428608233
+            },
+            {
+              "comparativeWon": 24382594480,
+              "comparison": {
+                "comparativeWon": 29714230948,
+                "printed": [
+                  "법인세비용차감전순이익(손실)",
+                  "8,169,941,894",
+                  "25,728,142,465",
+                  "8,005,765,526",
+                  "29,714,230,948"
+                ],
+                "row": 30,
+                "unitWon": 1,
+                "won": 25728142465
+              },
+              "field": "pretaxWon",
+              "period": "prior",
+              "printed": [
+                "IV.법인세비용차감전순이익",
+                "8,005,765,526",
+                "29,714,230,948",
+                "5,153,486,278",
+                "24,382,594,480"
+              ],
+              "row": 30,
+              "unitWon": 1,
+              "won": 29714230948
+            },
+            {
+              "comparativeWon": 8579599826,
+              "field": "cashTaxPaidWon",
+              "period": "recent",
+              "printed": [
+                "영업활동으로분류된법인세환급(납부)",
+                "(6,494,137,605)",
+                "(8,579,599,826)"
+              ],
+              "row": 8,
+              "unitWon": 1,
+              "won": 6494137605
+            }
+          ],
+          "scope": "CFS",
+          "taxSubtotals": {}
+        },
+        "receipts": {
+          "annual": "20260318001623",
+          "prior": "20251113000551",
+          "recent": "20261113000895"
+        },
+        "remaining": 0,
+        "scope": "CFS",
+        "usedForValuation": false
+      },
       "matchedAnnual": {
         "quality": 5,
         "source": {
@@ -13461,6 +13682,142 @@
         }
       },
       "code": "067310",
+      "dailyCashFollowup": {
+        "asOf": "2026-12-28",
+        "code": "067310",
+        "documentHashes": {
+          "annual": "a13e90a1df384b6dab7829322a3b651f1bd2a54ac5a8a072049a4de78dbe1c3c",
+          "prior": "1b8f22fbbcd9905b9e29b301a75a1c11fb9771b75be1da90bc2e52cbe0d6d225",
+          "recent": "88a60d28006b0c9593f4f1734bb14b8cd229a3b06c5f96a7a55a1d6f0794e854"
+        },
+        "executionEnabled": false,
+        "gaps": [
+          "prior:cfoWon",
+          "prior:pretaxWon"
+        ],
+        "nextCheck": null,
+        "originalCount": 2,
+        "periodEnd": "2026-09-30",
+        "proof": {
+          "documents": {
+            "prior:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001943&dcmNo=10881929&eleId=23&offset=486310&length=45974&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251114001943",
+              "sha256": "b65abf18aabbca661eed2fd3ef39769a1adc27805598dd0de01002a859964188",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001943",
+              "versions": [
+                "20251114001943"
+              ]
+            },
+            "prior:income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001943&dcmNo=10881929&eleId=21&offset=291260&length=38818&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251114001943",
+              "sha256": "776d01184a930d07d86f164c3cf4fcbf48afff506d04794b99597d91385dfe80",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001943",
+              "versions": [
+                "20251114001943"
+              ]
+            },
+            "recent:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001529&dcmNo=11656301&eleId=23&offset=425405&length=42357&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261113001529",
+              "sha256": "f16af245cc2659c33b1ced33bf0f76303e18cfac3a960c6c3dfac1bec7f623c1",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001529",
+              "versions": [
+                "20261113001529"
+              ]
+            },
+            "recent:income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001529&dcmNo=11656301&eleId=21&offset=275738&length=36917&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261113001529",
+              "sha256": "79262fdc92a65e39e8c7055ab63b0cf53e05cb8089402b23ce419bb4582dff2f",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001529",
+              "versions": [
+                "20261113001529"
+              ]
+            }
+          },
+          "executionEnabled": false,
+          "periodEnd": "2026-09-30",
+          "receipts": {
+            "annual": "20260319000032",
+            "prior": "20251114001943",
+            "recent": "20261113001529"
+          },
+          "rows": [
+            {
+              "comparativeWon": 31481698648,
+              "comparison": {
+                "comparativeWon": 108389053336,
+                "printed": [
+                  "영업활동으로인한현금흐름",
+                  "240,070,647,121",
+                  "108,389,053,336"
+                ],
+                "row": 1,
+                "unitWon": 1,
+                "won": 240070647121
+              },
+              "field": "cfoWon",
+              "period": "prior",
+              "printed": [
+                "Ⅰ.영업활동으로인한현금흐름",
+                "108,389,053,336",
+                "31,481,698,648"
+              ],
+              "row": 1,
+              "unitWon": 1,
+              "won": 108389053336
+            },
+            {
+              "comparativeWon": -27878732842,
+              "comparison": {
+                "comparativeWon": 39746031160,
+                "printed": [
+                  "법인세차감전순이익",
+                  "27,146,484,675",
+                  "205,620,379,744",
+                  "27,889,914,656",
+                  "39,746,031,160"
+                ],
+                "row": 14,
+                "unitWon": 1,
+                "won": 205620379744
+              },
+              "field": "pretaxWon",
+              "period": "prior",
+              "printed": [
+                "Ⅵ.법인세비용차감전순이익(손실)",
+                "27,889,914,656",
+                "39,746,031,160",
+                "5,546,083,830",
+                "(27,878,732,842)"
+              ],
+              "row": 14,
+              "unitWon": 1,
+              "won": 39746031160
+            }
+          ],
+          "scope": "CFS",
+          "taxSubtotals": {}
+        },
+        "receipts": {
+          "annual": "20260319000032",
+          "prior": "20251114001943",
+          "recent": "20261113001529"
+        },
+        "remaining": 0,
+        "scope": "CFS",
+        "usedForValuation": false
+      },
       "matchedAnnual": {
         "quality": 6,
         "source": {
@@ -27451,6 +27808,7 @@
         "reported": {
           "priorAsFiled": {
             "operatingWon": 87262114486,
+            "ownerWon": 72427694045,
             "salesWon": 151352074897
           },
           "priorDirect": {
@@ -29945,6 +30303,29 @@
         }
       },
       "code": "220260",
+      "dailyCashFollowup": {
+        "asOf": "2026-12-28",
+        "code": "220260",
+        "documentHashes": {
+          "annual": "6180b6bd612293583538080f660c4658da9319bedfaddec6f479fb0d798ec65a",
+          "prior": "fe75d062b6e785a0f567c4b6642679ebb6d03ce7d685952fd399c26b04526fbc",
+          "recent": "f9bfabfafb731b7107bbb5856041aed2f259925a036b7116e6dbc1cc42e8e984"
+        },
+        "executionEnabled": false,
+        "gaps": [],
+        "nextCheck": "현금흐름 재확인: 무형자산 취득(전년 동기, 전년 비교열).",
+        "originalCount": 2,
+        "periodEnd": "2026-09-30",
+        "proof": null,
+        "receipts": {
+          "annual": "20260323001177",
+          "prior": "20251114001528",
+          "recent": "20261113000015"
+        },
+        "remaining": 2,
+        "scope": "OFS",
+        "usedForValuation": false
+      },
       "earningsNotes": {
         "quality": 0,
         "source": {
@@ -46582,6 +46963,189 @@
           "source": "https://kind.krx.co.kr/external/2026/11/16/000186/20261116000372/11013.htm",
           "usedForValuation": false
         }
+      },
+      "dailyCashFollowup": {
+        "asOf": "2026-12-28",
+        "code": "483650",
+        "documentHashes": {
+          "annual": "1bbed59facb3cb970bf9f437d2c0a70d5c2ebb9ea35aad1c474ca459a6085a22",
+          "prior": "acc267ac92bf1fd776c7204cc62dd5138dd281f7ee43ca72858540a9cb76fae2",
+          "recent": "27b79a2b385c985448e8867e6f4e513e8e2414c640338c50607f944c6105e47c"
+        },
+        "executionEnabled": false,
+        "gaps": [
+          "annual:cashTaxPaidWon",
+          "annual:cfoWon",
+          "prior:cashTaxPaidWon",
+          "prior:cfoWon",
+          "recent:cashTaxPaidWon"
+        ],
+        "nextCheck": null,
+        "originalCount": 5,
+        "periodEnd": "2026-09-30",
+        "proof": {
+          "documents": {
+            "annual:cash": {
+              "corrected": true,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260407001978&dcmNo=11274616&eleId=25&offset=484220&length=36034&dtd=dart4.xsd",
+              "periodEnd": "2025-12-31",
+              "receipt": "20260407001978",
+              "sha256": "c5864295bea76408b5b7761cd98a9acccd4d858cb9c24d38e00085553c12a4b3",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260407001978",
+              "versions": [
+                "20260407001978",
+                "20260323000282"
+              ]
+            },
+            "prior:cash": {
+              "corrected": true,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260219001288&dcmNo=11029810&eleId=25&offset=442905&length=23364&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20260219001288",
+              "sha256": "542ce4cc727f0db60096a4af1dafa2ad8461c52db669bdc19c3d435483ebef66",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219001288",
+              "versions": [
+                "20260219001288",
+                "20251114001988"
+              ]
+            },
+            "recent:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000110&dcmNo=11657057&eleId=23&offset=289223&length=27809&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261116000110",
+              "sha256": "7632c04366137f122039d5a00fa5f0c06fcbc0ccd9a01c3beb5cb186c57f5da6",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000110",
+              "versions": [
+                "20261116000110"
+              ]
+            }
+          },
+          "executionEnabled": false,
+          "periodEnd": "2026-09-30",
+          "receipts": {
+            "annual": "20260407001978",
+            "prior": "20260219001288",
+            "recent": "20261116000110"
+          },
+          "rows": [
+            {
+              "field": "cashTaxPaidWon",
+              "period": "annual",
+              "printed": [
+                "4.법인세의납부",
+                "(18,317,029,526)",
+                "(5,130,414,220)",
+                "(2,664,214,796)"
+              ],
+              "row": 5,
+              "unitWon": 1,
+              "won": 18317029526
+            },
+            {
+              "field": "cfoWon",
+              "period": "annual",
+              "printed": [
+                "Ⅰ.영업활동으로인한현금흐름",
+                "68,482,449,044",
+                "15,809,001,299",
+                "24,301,463,412"
+              ],
+              "row": 1,
+              "unitWon": 1,
+              "won": 68482449044
+            },
+            {
+              "comparativeWon": 4352033428,
+              "field": "cashTaxPaidWon",
+              "period": "prior",
+              "printed": [
+                "4.법인세의납부",
+                "(14,955,319,847)",
+                "(4,352,033,428)"
+              ],
+              "row": 5,
+              "unitWon": 1,
+              "won": 14955319847
+            },
+            {
+              "comparativeWon": 15760503076,
+              "comparison": {
+                "comparativeWon": 53237648882,
+                "printed": [
+                  "영업활동으로인한현금흐름",
+                  "100,034,194,736",
+                  "53,237,648,882"
+                ],
+                "row": 1,
+                "unitWon": 1,
+                "won": 100034194736
+              },
+              "field": "cfoWon",
+              "period": "prior",
+              "printed": [
+                "Ⅰ.영업활동으로인한현금흐름",
+                "53,237,648,882",
+                "15,760,503,076"
+              ],
+              "row": 1,
+              "unitWon": 1,
+              "won": 53237648882
+            },
+            {
+              "comparativeWon": 14955319847,
+              "field": "cashTaxPaidWon",
+              "period": "recent",
+              "printed": [
+                "법인세의납부",
+                "(24,485,697,741)",
+                "(14,955,319,847)"
+              ],
+              "row": 5,
+              "unitWon": 1,
+              "won": 24485697741
+            }
+          ],
+          "scope": "CFS",
+          "taxSubtotals": {
+            "annual": [
+              68482449044,
+              85131752239,
+              1903102817,
+              -235376486,
+              -18317029526
+            ],
+            "comparative": [
+              53237648882,
+              66740197318,
+              1623343101,
+              -170571690,
+              -14955319847
+            ],
+            "prior": [
+              53237648882,
+              66740197318,
+              1623343101,
+              -170571690,
+              -14955319847
+            ],
+            "recent": [
+              100034194736,
+              123433262344,
+              1346833626,
+              -260203493,
+              -24485697741
+            ]
+          }
+        },
+        "receipts": {
+          "annual": "20260407001978",
+          "prior": "20260219001288",
+          "recent": "20261116000110"
+        },
+        "remaining": 0,
+        "scope": "CFS",
+        "usedForValuation": false
       },
       "kindReview": {
         "quality": 10,

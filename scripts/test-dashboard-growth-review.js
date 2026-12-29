@@ -137,6 +137,42 @@ test("archived filings explain margin-sensitive cases, without approving the sce
   }
 });
 
+test("cash follow-up filters only verified cash blockers on the same published basis",()=>{
+  const {cashFollowup, reviewWithCash}=require("./dashboard-growth-review.js");
+  const daily=JSON.parse(fs.readFileSync(path.join(root,"data/daily-valuation-review.json"),"utf8"));
+  const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  let closed=0,partial=0;
+  for (const [code,company] of Object.entries(daily.companies)) {
+    const key="autoCashReconciliationPending", f=company.accountingFacts;
+    if(!f || !company.reasonCodes.includes(key)) continue;
+    const note=cashFollowup(daily,book,code,company);
+    if(!note)continue;
+    const before=JSON.stringify(company), updated=reviewWithCash(daily,book,code,company);
+    assert.equal(updated.status,"held");
+    assert.equal(updated.reviewCeilingWon,undefined);
+    assert.equal(JSON.stringify(company),before);
+    assert.deepEqual(updated.reasonCodes.filter(x=>x!==key),company.reasonCodes.filter(x=>x!==key));
+    assert.equal(updated.reasonCodes.includes(key),note.remaining>0);
+    assert.equal(cashFollowup({...daily,asOf:"2000-01-01"},book,code,company),null);
+    let copy=structuredClone(company);
+    copy.accountingFacts.receipts.annual="20250101000000";
+    assert.equal(cashFollowup(daily,book,code,copy),null);
+    if(note.remaining){ partial++; assert.ok(updated.nextChecks.includes(note.nextCheck)); }
+    else {
+      closed++;
+      assert.ok(!Object.values(updated.holdDiagnostics).flat().some(x=>x.code===key));
+      const hit=note.proof.rows[0];
+      copy=structuredClone(company);
+      copy.accountingFacts.periods[hit.period][hit.field]++;
+      assert.equal(cashFollowup(daily,book,code,copy),null);
+    }
+  }
+  if(daily.asOf==="2026-12-28" && daily.companies["483650"]?.accountingFacts?.receipts?.recent==="20261116000110"){
+    assert.equal(closed,3);
+    assert.equal(partial,3);
+  }
+});
+
 test("screen supplements are receipt-bound, independent of daily review and fail closed",()=>{
   const {accountingRecord,recheckEvidence,recheckLines,reviewStage}=require("./dashboard-growth-review.js");
   const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));

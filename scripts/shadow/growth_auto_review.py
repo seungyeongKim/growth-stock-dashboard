@@ -5,6 +5,7 @@ import re
 import growth_filing_notes as notes
 import growth_note_progress as progress
 import growth_review_prices as prices
+import growth_cash_handoff as handoff
 import growth_business_drivers as drivers
 import growth_joint_requirements as joint
 
@@ -227,7 +228,9 @@ def comparison_gaps(facts, docs, quote, checks):
             statement = (facts.get(period) or {}).get(field)
             row = doc["cashRows"].get(field) or {}
             original = row.get("won")
-            if type(statement) is int and type(original) is int and statement == original:
+            if type(statement) is int and type(original) is int and (statement == original or
+                    field=="cashTaxPaidWon" and row.get("flowSignVerified") is True and
+                    doc["cashMatch"].get(field) is True and statement==-original<0):
                 continue
             state = ("bothAmountsUnverified" if type(original) is not int and type(statement) is not int else
                      "originalRowUnverified" if type(original) is not int else
@@ -276,7 +279,7 @@ def comparison_gaps(facts, docs, quote, checks):
             "shareBasis": share_basis, "clearanceImplied": False}
 
 
-def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
+def build(facts, raw, quote, when, engine, filing, *, checkpoint=None, viewer=None, issuer=None):
     audit = {"version": VERSION, "status": "held", "receiptBasis": {}, "checks": {}, "sources": []}
     reasons = []
     if not facts or not all(k in facts for k in prices.BINDING) or facts.get("hasInterim") is not True:
@@ -313,6 +316,9 @@ def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
         docs["prior"]["cashRows"]["cashTaxPaidWon"]["won"] = tax_proof["paymentWon"]
         docs["prior"]["cashMatch"]["cashTaxPaidWon"] = True
         audit["cashTaxPresentation"] = tax_proof
+    replay = handoff.reconcile(docs,facts,viewer,issuer)
+    if replay:
+        audit["viewerCashProof"] = replay
     has_sources = all(d.get("statementNotesLocated") for d in docs.values())
     has_originals = has_sources and all(d["resolutionProgress"]["indexComplete"] for d in docs.values())
     # Truncated qualitative notes do not invalidate independently reconciled statement amounts.
@@ -342,6 +348,10 @@ def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
     audit["checks"] = dict(originals=has_originals, cash=cash_ok, earnings=earnings_ok, scope=scope_ok,
                            dilution=dilution_ok, events=events_ok)
     audit["comparisonGaps"] = comparison_gaps(facts, docs, quote, audit["checks"])
+    def cash_evidence():
+        fields={p:{"receipt":facts[k],"source":filing.PUBLIC_DOC+facts[k]} |
+                {key:facts[p][key] for key in prices.CASH_FIELDS} for p,k in periods.items()}
+        return handoff.bind_tax(fields,replay,facts)
     if observed_cash := cash_trend(audit):
         if alignment := joint.observed_cash_alignment(drivers.reported(facts, when), observed_cash):
             observed_cash["growthAlignment"] = alignment
@@ -354,21 +364,20 @@ def build(facts, raw, quote, when, engine, filing, *, checkpoint=None):
             "scopeComparable":True,"earningsReviewed":True,"checkedEventReceipts":[],
             "financialBasisSha256":engine.shadow.fingerprint(prices.financial_basis(facts)),
             "sources":list(dict.fromkeys(audit["sources"])), "earningsAdjustments":{},
-            "cashEvidence":{p:{"receipt":facts[k],"source":filing.PUBLIC_DOC+facts[k]} |
-                            {key:facts[p][key] for key in prices.CASH_FIELDS} for p,k in periods.items()},
+            "cashEvidence":cash_evidence(),
             "cashTaxStressBps":2500,
             "cashTaxRationale":"보고 현금세와 세전이익의 25% 중 큰 값을 사용하는 스트레스 가정."
         }
     reasons.extend(CHECK_CODES[topic] for topic, passed in audit["checks"].items() if not passed)
     if reasons:
-        return None, audit | {"reasonCodes": reasons, "nextChecks": [CHECKS[c] for c in reasons]}
+        return None, audit | {"reasonCodes": reasons, "nextChecks": [handoff.pending_text(audit["comparisonGaps"])
+                              if c==handoff.CASH else CHECKS[c] for c in reasons]}
     review = {k: facts[k] for k in prices.BINDING} | {
         "status": "reviewed", "reviewedAt": when.isoformat(), "sources": list(dict.fromkeys(audit["sources"])),
         "nextChecks": ["다음 정기·정정 공시에서 원문의 기간·현금흐름·발행주식 수를 재검증."],
         "scopeComparable": True, "earningsReviewed": True, "capitalReviewed": True,
         "checkedEventReceipts": [], "financialBasisSha256": engine.shadow.fingerprint(prices.financial_basis(facts)),
-        "cashEvidence": {p: {"receipt": facts[k], "source": filing.PUBLIC_DOC + facts[k]} |
-                              {key: facts[p][key] for key in prices.CASH_FIELDS} for p, k in periods.items()},
+        "cashEvidence": cash_evidence(),
         "earningsAdjustments": {}, "issuedShares": issued, "dilutedShares": issued, "capitalInstruments": {},
         "shareSources": [filing.PUBLIC_DOC + facts[periods[current]]], "cashTaxStressBps": 2500,
         "cashTaxRationale": "보고된 현금세와 세전이익의 25% 중 큰 값을 사용하는 스트레스 가정. 법정세율 추정이 아님.",
