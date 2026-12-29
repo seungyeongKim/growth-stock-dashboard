@@ -22,7 +22,7 @@ class CashHandoffTest(unittest.TestCase):
             self.assertFalse(extra["executionEnabled"] or extra["usedForValuation"])
             self.assertEqual(extra["periodEnd"],f["periodEnd"])
             self.assertEqual(extra["receipts"],f["receipts"])
-            self.assertEqual(len(extra["gaps"])+extra["remaining"],extra["originalCount"])
+            self.assertEqual(len(extra["gaps"])+len(extra.get("verifiedComparisons",[]))+extra["remaining"],extra["originalCount"])
             self.assertEqual(bool(extra["remaining"]),bool(extra["nextCheck"]))
             copyrow=copy.deepcopy(row)
             copyrow["scope"]="unknown"
@@ -37,6 +37,25 @@ class CashHandoffTest(unittest.TestCase):
                 self.assertEqual(len(doc["sha256"]),64)
                 self.assertEqual(h.source.public(doc["receipt"]),doc["source"])
             facts=f|f["periods"]|{v:f["receipts"][k] for k,v in h.REFS.items()}
+            if proof.get("verifiedNotes"):
+                import growth_cash_notes as notes
+                verified=proof["verifiedNotes"]
+                self.assertEqual(verified["receipts"],proof["receipts"])
+                self.assertFalse(verified["independentApproval"] or verified["executionEnabled"])
+                richer=notes.enrich(facts,verified)
+                for hit in proof["rows"]:
+                    self.assertEqual(hit["won"],richer[hit["period"]][hit["field"]])
+                    if hit["period"]=="prior":
+                        self.assertEqual(hit["won"],richer["directPrior"][hit["field"]])
+                self.assertEqual(facts["periods"],item["accountingFacts"]["periods"])
+                self.assertEqual(set(extra["verifiedComparisons"]),{x["field"]for x in row["cashGaps"]["value"]["prior"]})
+                mutated=copy.deepcopy(facts)
+                p=next(iter(verified["supplements"]))
+                k=next(iter(verified["supplements"][p]))
+                mutated[p][k]=1
+                with self.assertRaises(ValueError):
+                    notes.enrich(mutated,verified)
+                continue
             audit=(item["discovery"]["automaticReview"])
             docs=copy.deepcopy(audit["receiptBasis"])
             proof=h.reconcile(docs,facts,lambda *_:proof,item["name"])

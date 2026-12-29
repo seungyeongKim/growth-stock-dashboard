@@ -151,7 +151,11 @@ test("cash follow-up filters only verified cash blockers on the same published b
     assert.equal(updated.status,"held");
     assert.equal(updated.reviewCeilingWon,undefined);
     assert.equal(JSON.stringify(company),before);
-    assert.deepEqual(updated.reasonCodes.filter(x=>x!==key),company.reasonCodes.filter(x=>x!==key));
+    const restored=note.proof.verifiedNotes?.method==="zero" && note.remaining===0 &&
+      note.verifiedComparisons?.includes("intangibleSpendWon") &&
+      ["ownerWon","cfoWon","tangibleSpendWon"].every(k=>f.directPriorMatchedFields.includes(k));
+    const expected=company.reasonCodes.filter(x=>x!==key && !(restored && x==="periodFinancialsUnreconciled"));
+    assert.deepEqual(updated.reasonCodes.filter(x=>x!==key),expected);
     assert.equal(updated.reasonCodes.includes(key),note.remaining>0);
     assert.equal(cashFollowup({...daily,asOf:"2000-01-01"},book,code,company),null);
     let copy=structuredClone(company);
@@ -168,9 +172,47 @@ test("cash follow-up filters only verified cash blockers on the same published b
     }
   }
   if(daily.asOf==="2026-12-28" && daily.companies["483650"]?.accountingFacts?.receipts?.recent==="20261116000110"){
-    assert.equal(closed,3);
-    assert.equal(partial,3);
+    assert.equal(closed,6);
+    assert.equal(partial,0);
   }
+});
+
+test("report notes never clear a changed receipt, altered residual or acquisition breakdown",()=>{
+  const api=require("./dashboard-growth-review.js");
+  const feed=JSON.parse(fs.readFileSync(path.join(root,"data/daily-valuation-review.json"),"utf8"));
+  const book=JSON.parse(fs.readFileSync(path.join(root,"data/growth-accounting-evidence.json"),"utf8"));
+  const methods=[];
+  for(const [code,row] of Object.entries(feed.companies)){
+    const note=api.cashFollowup(feed,book,code,row), compare=note?.proof?.verifiedNotes;
+    if(!compare)continue;
+    methods.push(compare.method);
+    const before=structuredClone(row);
+    const updated=api.reviewWithCash(feed,book,code,row);
+    assert.equal(updated.status,"held");
+    assert.ok(!updated.reasonCodes.includes("autoCashReconciliationPending"));
+    assert.equal(updated.reviewCeilingWon,undefined);
+    assert.deepEqual(row,before);
+    const lines=api.comparisonBasis(compare).join(" ");
+    assert.doesNotMatch(lines,/undefined|NaN|null/);
+    assert.equal(api.verifiedCashNotes({...compare,scope:"invalid"},row.accountingFacts),null);
+    const wrong=structuredClone(compare);
+    wrong.documents["prior:notes"].versions.unshift("29990101000001");
+    assert.equal(api.verifiedCashNotes(wrong,row.accountingFacts),null);
+    const incorrect=structuredClone(compare);
+    if(compare.method==="zero"){
+      assert.match(lines,/0원/);
+      incorrect.periods.annual.won=1;
+    }else if(compare.method==="lease"){
+      assert.match(lines,/리스/);
+      incorrect.periods.prior.noteThousand++;
+    }else if(compare.method==="components"){
+      assert.match(lines,/유형자산.*무형자산/);
+      incorrect.periods.annual.rightOfUseWon++;
+    }
+    assert.equal(api.verifiedCashNotes(incorrect,row.accountingFacts),null);
+  }
+  if(feed.asOf==="2026-12-28" && feed.companies["005690"]?.accountingFacts?.receipts?.recent==="20261112000058")
+    assert.deepEqual(methods.sort(),["components","lease","zero"]);
 });
 
 test("screen supplements are receipt-bound, independent of daily review and fail closed",()=>{

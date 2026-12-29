@@ -70,9 +70,9 @@ def node(main,receipt,kind,scope="CFS"):
            "notes":"연결재무제표주석","restatement":"기타재무에관한사항","cash":"연결현금흐름표"}[kind]
     heading={"notes":r"3\.", "restatement":r"8\."}.get(kind,r"2-\d+\.")
     if scope=="OFS":
-        require(kind in ("income","cash"),"standaloneSectionUnsupported")
+        require(kind in ("income","cash","notes"),"standaloneSectionUnsupported")
         title=title.removeprefix("연결")
-        heading=r"4-\d+\."
+        heading=r"5\." if kind=="notes" else r"4-\d+\."
     else:
         require(scope=="CFS","scopeMismatch")
     blocks=re.split(r"var\s+node\d+\s*=\s*\{\}",main)

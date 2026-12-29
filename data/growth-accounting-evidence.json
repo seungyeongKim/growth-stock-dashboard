@@ -2882,19 +2882,239 @@
           "recent": "649fca250802bd56f0a9f6fba3d9ef2b09f40143f5c0f8add8b5f50956965682"
         },
         "executionEnabled": false,
-        "gaps": [],
-        "nextCheck": "현금흐름 재확인: 리스 원금(전년 동기, 전년 비교열).",
+        "gaps": [
+          "prior:leaseSpendWon"
+        ],
+        "nextCheck": null,
         "originalCount": 2,
         "periodEnd": "2026-09-30",
-        "proof": null,
+        "proof": {
+          "documents": {
+            "annual:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000243&dcmNo=11135054&eleId=25&offset=324260&length=31052&dtd=dart4.xsd",
+              "periodEnd": "2025-12-31",
+              "receipt": "20260318000243",
+              "sha256": "450e091c65683c6df79cd4de92d7c74514ffb7c2d3d74a6dfa820790afe39505",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000243",
+              "versions": [
+                "20260318000243"
+              ]
+            },
+            "annual:notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000243&dcmNo=11135054&eleId=26&offset=355312&length=307635&dtd=dart4.xsd",
+              "periodEnd": "2025-12-31",
+              "receipt": "20260318000243",
+              "sha256": "278b894968f13bfa74223611cab3d2302f43141be2759b4aa860756846538027",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000243",
+              "versions": [
+                "20260318000243"
+              ]
+            },
+            "prior:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000199&dcmNo=10874976&eleId=25&offset=295909&length=21085&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251113000199",
+              "sha256": "50550c35f0982f5fe7e000f6620a660b343fe3431b26903ee9a4e8efa23e6c1f",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000199",
+              "versions": [
+                "20251113000199"
+              ]
+            },
+            "prior:notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000199&dcmNo=10874976&eleId=26&offset=316994&length=127299&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251113000199",
+              "sha256": "665638dd18b0440126f6a756e300d2bf857301b485f30f126931e3e700b05a63",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000199",
+              "versions": [
+                "20251113000199"
+              ]
+            },
+            "recent:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000058&dcmNo=11650481&eleId=25&offset=244837&length=21855&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261112000058",
+              "sha256": "e5da9c11396d72b038d0c37657fe7fcb63e64fad7cc4122b4e49dcfc0db04a75",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000058",
+              "versions": [
+                "20261112000058"
+              ]
+            },
+            "recent:notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000058&dcmNo=11650481&eleId=26&offset=266692&length=176177&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261112000058",
+              "sha256": "9f076b0e53080c134cf6fa9a9681f0581fef819f756ba095274f2e613a6c18d4",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000058",
+              "versions": [
+                "20261112000058"
+              ]
+            }
+          },
+          "executionEnabled": false,
+          "periodEnd": "2026-09-30",
+          "receipts": {
+            "annual": "20260318000243",
+            "prior": "20251113000199",
+            "recent": "20261112000058"
+          },
+          "rows": [
+            {
+              "comparison": {
+                "comparativeWon": 271560125
+              },
+              "field": "leaseSpendWon",
+              "method": "lease",
+              "origin": "originalAndNotes",
+              "period": "prior",
+              "unitWon": 1,
+              "won": 271560125
+            }
+          ],
+          "scope": "OFS",
+          "taxSubtotals": {},
+          "verifiedNotes": {
+            "documents": {
+              "annual:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000243&dcmNo=11135054&eleId=25&offset=324260&length=31052&dtd=dart4.xsd",
+                "periodEnd": "2025-12-31",
+                "receipt": "20260318000243",
+                "sha256": "450e091c65683c6df79cd4de92d7c74514ffb7c2d3d74a6dfa820790afe39505",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000243",
+                "versions": [
+                  "20260318000243"
+                ]
+              },
+              "annual:notes": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000243&dcmNo=11135054&eleId=26&offset=355312&length=307635&dtd=dart4.xsd",
+                "periodEnd": "2025-12-31",
+                "receipt": "20260318000243",
+                "sha256": "278b894968f13bfa74223611cab3d2302f43141be2759b4aa860756846538027",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000243",
+                "versions": [
+                  "20260318000243"
+                ]
+              },
+              "prior:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000199&dcmNo=10874976&eleId=25&offset=295909&length=21085&dtd=dart4.xsd",
+                "periodEnd": "2025-09-30",
+                "receipt": "20251113000199",
+                "sha256": "50550c35f0982f5fe7e000f6620a660b343fe3431b26903ee9a4e8efa23e6c1f",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000199",
+                "versions": [
+                  "20251113000199"
+                ]
+              },
+              "prior:notes": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000199&dcmNo=10874976&eleId=26&offset=316994&length=127299&dtd=dart4.xsd",
+                "periodEnd": "2025-09-30",
+                "receipt": "20251113000199",
+                "sha256": "665638dd18b0440126f6a756e300d2bf857301b485f30f126931e3e700b05a63",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000199",
+                "versions": [
+                  "20251113000199"
+                ]
+              },
+              "recent:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000058&dcmNo=11650481&eleId=25&offset=244837&length=21855&dtd=dart4.xsd",
+                "periodEnd": "2026-09-30",
+                "receipt": "20261112000058",
+                "sha256": "e5da9c11396d72b038d0c37657fe7fcb63e64fad7cc4122b4e49dcfc0db04a75",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000058",
+                "versions": [
+                  "20261112000058"
+                ]
+              },
+              "recent:notes": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000058&dcmNo=11650481&eleId=26&offset=266692&length=176177&dtd=dart4.xsd",
+                "periodEnd": "2026-09-30",
+                "receipt": "20261112000058",
+                "sha256": "9f076b0e53080c134cf6fa9a9681f0581fef819f756ba095274f2e613a6c18d4",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000058",
+                "versions": [
+                  "20261112000058"
+                ]
+              }
+            },
+            "executionEnabled": false,
+            "independentApproval": false,
+            "issuer": "파미셀",
+            "method": "lease",
+            "periodEnd": "2026-09-30",
+            "periods": {
+              "annual": {
+                "cashRow": "금융리스부채의지급",
+                "method": "financingLease",
+                "noteTable": 178,
+                "noteThousand": 323372,
+                "roundingDifferenceWon": -188,
+                "sectionWon": 12476547908,
+                "won": 323371812
+              },
+              "comparison": {
+                "cashRow": "금융리스부채의지급",
+                "method": "financingLease",
+                "noteTable": 90,
+                "noteThousand": 271560,
+                "roundingDifferenceWon": 125,
+                "sectionWon": 6528359595,
+                "won": 271560125
+              },
+              "prior": {
+                "cashRow": "금융리스부채의상환",
+                "method": "financingLease",
+                "noteTable": 72,
+                "noteThousand": 271560,
+                "roundingDifferenceWon": 125,
+                "sectionWon": 6528359595,
+                "won": 271560125
+              },
+              "recent": {
+                "cashRow": "금융리스부채의지급",
+                "method": "financingLease",
+                "noteTable": 88,
+                "noteThousand": 163972,
+                "roundingDifferenceWon": 463,
+                "sectionWon": 12398377237,
+                "won": 163972463
+              }
+            },
+            "receipts": {
+              "annual": "20260318000243",
+              "prior": "20251113000199",
+              "recent": "20261112000058"
+            },
+            "scope": "OFS",
+            "supplements": {
+              "directPrior": {
+                "leaseSpendWon": 271560125
+              }
+            }
+          }
+        },
         "receipts": {
           "annual": "20260318000243",
           "prior": "20251113000199",
           "recent": "20261112000058"
         },
-        "remaining": 2,
+        "remaining": 0,
         "scope": "OFS",
-        "usedForValuation": false
+        "usedForValuation": false,
+        "verifiedComparisons": [
+          "leaseSpendWon"
+        ]
       },
       "historicalAdjustment": {
         "quality": 0,
@@ -4753,19 +4973,395 @@
           "recent": "3dae930c11ae3bc376205adc7f6f179e53d77867012e4943ff6864b7dc1c2906"
         },
         "executionEnabled": false,
-        "gaps": [],
-        "nextCheck": "현금흐름 재확인: 유형자산 취득(연간, 당기, 전년 동기, 전년 비교열) · 무형자산 취득(연간, 당기, 전년 동기, 전년 비교열).",
+        "gaps": [
+          "annual:intangibleSpendWon",
+          "annual:tangibleSpendWon",
+          "prior:intangibleSpendWon",
+          "prior:tangibleSpendWon",
+          "recent:intangibleSpendWon",
+          "recent:tangibleSpendWon"
+        ],
+        "nextCheck": null,
         "originalCount": 8,
         "periodEnd": "2026-09-30",
-        "proof": null,
+        "proof": {
+          "documents": {
+            "annual:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260319001166&dcmNo=11151939&eleId=23&offset=415237&length=114307&dtd=dart4.xsd",
+              "periodEnd": "2025-12-31",
+              "receipt": "20260319001166",
+              "sha256": "89586f28fd3a5f0ac625055a3b89260c865b7849599cafe5f3247d1b42915955",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319001166",
+              "versions": [
+                "20260319001166"
+              ]
+            },
+            "annual:notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260319001166&dcmNo=11151939&eleId=24&offset=529544&length=426399&dtd=dart4.xsd",
+              "periodEnd": "2025-12-31",
+              "receipt": "20260319001166",
+              "sha256": "64f5ffbdeac1398c5c182ed989e96a4a574bdc4d9fbd7c66f9e6810aeb7c2b6a",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319001166",
+              "versions": [
+                "20260319001166"
+              ]
+            },
+            "prior:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251112000133&dcmNo=10873037&eleId=23&offset=348498&length=73044&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251112000133",
+              "sha256": "64c2317e53d8781ebbb6d22ff2fdadd736dddbb3c8548f7e166a47a33e41272b",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000133",
+              "versions": [
+                "20251112000133"
+              ]
+            },
+            "prior:notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251112000133&dcmNo=10873037&eleId=24&offset=421542&length=355271&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251112000133",
+              "sha256": "b933be0d02b20f213862afc94d0f360be09339b0a451aba63592a544af8db95f",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000133",
+              "versions": [
+                "20251112000133"
+              ]
+            },
+            "recent:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000612&dcmNo=11653900&eleId=23&offset=265684&length=74128&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261113000612",
+              "sha256": "3f9357a5acb58985c7536dd691168dfc64e5005033629567dfc27374fd42d2c2",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000612",
+              "versions": [
+                "20261113000612"
+              ]
+            },
+            "recent:notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000612&dcmNo=11653900&eleId=24&offset=339812&length=399774&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261113000612",
+              "sha256": "7afa65ac9de09820c3f8158763fc167cc96fde11f590e72cf1c696d7ce885e54",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000612",
+              "versions": [
+                "20261113000612"
+              ]
+            }
+          },
+          "executionEnabled": false,
+          "periodEnd": "2026-09-30",
+          "receipts": {
+            "annual": "20260319001166",
+            "prior": "20251112000133",
+            "recent": "20261113000612"
+          },
+          "rows": [
+            {
+              "comparison": {},
+              "field": "intangibleSpendWon",
+              "method": "components",
+              "origin": "originalAndNotes",
+              "period": "annual",
+              "unitWon": 1,
+              "won": 70730449
+            },
+            {
+              "comparison": {},
+              "field": "tangibleSpendWon",
+              "method": "components",
+              "origin": "originalAndNotes",
+              "period": "annual",
+              "unitWon": 1,
+              "won": 16913227057
+            },
+            {
+              "comparison": {
+                "comparativeWon": 58645699
+              },
+              "field": "intangibleSpendWon",
+              "method": "components",
+              "origin": "originalAndNotes",
+              "period": "prior",
+              "unitWon": 1,
+              "won": 58645699
+            },
+            {
+              "comparison": {
+                "comparativeWon": 16863167057
+              },
+              "field": "tangibleSpendWon",
+              "method": "components",
+              "origin": "originalAndNotes",
+              "period": "prior",
+              "unitWon": 1,
+              "won": 16863167057
+            },
+            {
+              "comparison": {},
+              "field": "intangibleSpendWon",
+              "method": "components",
+              "origin": "originalAndNotes",
+              "period": "recent",
+              "unitWon": 1,
+              "won": 1394080606
+            },
+            {
+              "comparison": {},
+              "field": "tangibleSpendWon",
+              "method": "components",
+              "origin": "originalAndNotes",
+              "period": "recent",
+              "unitWon": 1,
+              "won": 18428325209
+            }
+          ],
+          "scope": "CFS",
+          "taxSubtotals": {},
+          "verifiedNotes": {
+            "documents": {
+              "annual:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260319001166&dcmNo=11151939&eleId=23&offset=415237&length=114307&dtd=dart4.xsd",
+                "periodEnd": "2025-12-31",
+                "receipt": "20260319001166",
+                "sha256": "89586f28fd3a5f0ac625055a3b89260c865b7849599cafe5f3247d1b42915955",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319001166",
+                "versions": [
+                  "20260319001166"
+                ]
+              },
+              "annual:notes": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260319001166&dcmNo=11151939&eleId=24&offset=529544&length=426399&dtd=dart4.xsd",
+                "periodEnd": "2025-12-31",
+                "receipt": "20260319001166",
+                "sha256": "64f5ffbdeac1398c5c182ed989e96a4a574bdc4d9fbd7c66f9e6810aeb7c2b6a",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319001166",
+                "versions": [
+                  "20260319001166"
+                ]
+              },
+              "prior:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251112000133&dcmNo=10873037&eleId=23&offset=348498&length=73044&dtd=dart4.xsd",
+                "periodEnd": "2025-09-30",
+                "receipt": "20251112000133",
+                "sha256": "64c2317e53d8781ebbb6d22ff2fdadd736dddbb3c8548f7e166a47a33e41272b",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000133",
+                "versions": [
+                  "20251112000133"
+                ]
+              },
+              "prior:notes": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251112000133&dcmNo=10873037&eleId=24&offset=421542&length=355271&dtd=dart4.xsd",
+                "periodEnd": "2025-09-30",
+                "receipt": "20251112000133",
+                "sha256": "b933be0d02b20f213862afc94d0f360be09339b0a451aba63592a544af8db95f",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000133",
+                "versions": [
+                  "20251112000133"
+                ]
+              },
+              "recent:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000612&dcmNo=11653900&eleId=23&offset=265684&length=74128&dtd=dart4.xsd",
+                "periodEnd": "2026-09-30",
+                "receipt": "20261113000612",
+                "sha256": "3f9357a5acb58985c7536dd691168dfc64e5005033629567dfc27374fd42d2c2",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000612",
+                "versions": [
+                  "20261113000612"
+                ]
+              },
+              "recent:notes": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000612&dcmNo=11653900&eleId=24&offset=339812&length=399774&dtd=dart4.xsd",
+                "periodEnd": "2026-09-30",
+                "receipt": "20261113000612",
+                "sha256": "7afa65ac9de09820c3f8158763fc167cc96fde11f590e72cf1c696d7ce885e54",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000612",
+                "versions": [
+                  "20261113000612"
+                ]
+              }
+            },
+            "executionEnabled": false,
+            "independentApproval": false,
+            "issuer": "미래산업",
+            "method": "components",
+            "periodEnd": "2026-09-30",
+            "periods": {
+              "annual": {
+                "components": {
+                  "intangibleSpendWon": {
+                    "기타무형자산의증가": 2968182,
+                    "산업재산권의증가": 67762267
+                  },
+                  "tangibleSpendWon": {
+                    "건설중인자산의증가": 16497489935,
+                    "공구와기구의취득": 94690000,
+                    "기계장치의취득": 111630000,
+                    "기타의유형자산의취득": null,
+                    "비품의취득": 38359245,
+                    "차량운반구의취득": 171057877
+                  }
+                },
+                "grossPpeWon": 17150507771,
+                "intangibleNoteWon": 70730449,
+                "intangibleTable": 81,
+                "method": "cashAcquisitionBreakdown",
+                "payablesMovementWon": 24460000,
+                "payablesTable": 228,
+                "paymentDifferenceWon": -24460000,
+                "ppeTable": 65,
+                "rightOfUseWon": 212820714,
+                "sectionWon": -6823913408,
+                "spendWon": {
+                  "intangibleSpendWon": 70730449,
+                  "tangibleSpendWon": 16913227057
+                }
+              },
+              "comparison": {
+                "components": {
+                  "intangibleSpendWon": {
+                    "기타무형자산의증가": 368182,
+                    "산업재산권의증가": 58277517
+                  },
+                  "tangibleSpendWon": {
+                    "건물의취득": null,
+                    "건설중인자산의증가": 16497489935,
+                    "공구와기구의취득": 60250000,
+                    "구축물의취득": null,
+                    "기계장치의취득": 111630000,
+                    "비품의취득": 22739245,
+                    "시설장치의취득": null,
+                    "차량운반구의취득": 171057877,
+                    "토지의취득": null
+                  }
+                },
+                "grossPpeWon": 17051198090,
+                "intangibleNoteWon": 58645699,
+                "intangibleTable": 82,
+                "method": "cashAcquisitionBreakdown",
+                "payablesMovementWon": 28300000,
+                "payablesTable": 200,
+                "paymentDifferenceWon": -28300000,
+                "ppeTable": 66,
+                "rightOfUseWon": 159731033,
+                "sectionWon": -12318413978,
+                "spendWon": {
+                  "intangibleSpendWon": 58645699,
+                  "tangibleSpendWon": 16863167057
+                }
+              },
+              "prior": {
+                "components": {
+                  "intangibleSpendWon": {
+                    "기타무형자산의증가": 368182,
+                    "산업재산권의증가": 58277517
+                  },
+                  "tangibleSpendWon": {
+                    "건설중인자산의증가": 16497489935,
+                    "공구와기구의취득": 60250000,
+                    "기계장치의취득": 111630000,
+                    "기타유형자산의취득": null,
+                    "비품의취득": 22739245,
+                    "차량운반구의취득": 171057877
+                  }
+                },
+                "grossPpeWon": 17051198090,
+                "intangibleNoteWon": 58645699,
+                "intangibleTable": 74,
+                "method": "cashAcquisitionBreakdown",
+                "payablesMovementWon": 28300000,
+                "payablesTable": 198,
+                "paymentDifferenceWon": -28300000,
+                "ppeTable": 58,
+                "rightOfUseWon": 159731033,
+                "sectionWon": -12318413978,
+                "spendWon": {
+                  "intangibleSpendWon": 58645699,
+                  "tangibleSpendWon": 16863167057
+                }
+              },
+              "recent": {
+                "components": {
+                  "intangibleSpendWon": {
+                    "기타무형자산의증가": 1390433626,
+                    "산업재산권의증가": 3646980
+                  },
+                  "tangibleSpendWon": {
+                    "건물의취득": 4432988003,
+                    "건설중인자산의증가": 1290900000,
+                    "공구와기구의취득": 94130000,
+                    "구축물의취득": 40340000,
+                    "기계장치의취득": 541400000,
+                    "비품의취득": 254363665,
+                    "시설장치의취득": 4380000,
+                    "차량운반구의취득": 283631419,
+                    "토지의취득": 11486192122
+                  }
+                },
+                "grossPpeWon": 18563145655,
+                "intangibleNoteWon": 1394080606,
+                "intangibleTable": 80,
+                "method": "cashAcquisitionBreakdown",
+                "payablesMovementWon": -770000,
+                "payablesTable": 200,
+                "paymentDifferenceWon": -770000,
+                "ppeTable": 64,
+                "rightOfUseWon": 134050446,
+                "sectionWon": -26909116529,
+                "spendWon": {
+                  "intangibleSpendWon": 1394080606,
+                  "tangibleSpendWon": 18428325209
+                }
+              }
+            },
+            "receipts": {
+              "annual": "20260319001166",
+              "prior": "20251112000133",
+              "recent": "20261113000612"
+            },
+            "scope": "CFS",
+            "supplements": {
+              "annual": {
+                "intangibleSpendWon": 70730449,
+                "tangibleSpendWon": 16913227057
+              },
+              "directPrior": {
+                "intangibleSpendWon": 58645699,
+                "tangibleSpendWon": 16863167057
+              },
+              "prior": {
+                "intangibleSpendWon": 58645699,
+                "tangibleSpendWon": 16863167057
+              },
+              "recent": {
+                "intangibleSpendWon": 1394080606,
+                "tangibleSpendWon": 18428325209
+              }
+            }
+          }
+        },
         "receipts": {
           "annual": "20260319001166",
           "prior": "20251112000133",
           "recent": "20261113000612"
         },
-        "remaining": 8,
+        "remaining": 0,
         "scope": "CFS",
-        "usedForValuation": false
+        "usedForValuation": false,
+        "verifiedComparisons": [
+          "intangibleSpendWon",
+          "tangibleSpendWon"
+        ]
       },
       "earningsNotes": {
         "quality": 0,
@@ -30312,19 +30908,218 @@
           "recent": "f9bfabfafb731b7107bbb5856041aed2f259925a036b7116e6dbc1cc42e8e984"
         },
         "executionEnabled": false,
-        "gaps": [],
-        "nextCheck": "현금흐름 재확인: 무형자산 취득(전년 동기, 전년 비교열).",
+        "gaps": [
+          "prior:intangibleSpendWon"
+        ],
+        "nextCheck": null,
         "originalCount": 2,
         "periodEnd": "2026-09-30",
-        "proof": null,
+        "proof": {
+          "documents": {
+            "annual:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260323001177&dcmNo=11166103&eleId=25&offset=351636&length=35973&dtd=dart4.xsd",
+              "periodEnd": "2025-12-31",
+              "receipt": "20260323001177",
+              "sha256": "07164bdecab847e241bbbc370e43cec61080ec5cdea4a9599d5aee422ff667cf",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001177",
+              "versions": [
+                "20260323001177"
+              ]
+            },
+            "prior:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001528&dcmNo=10880838&eleId=25&offset=288494&length=24030&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251114001528",
+              "sha256": "bf18f4a27d25e6ca93c7003218062c368b8c6d5aba894c42ae3774883ad94962",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001528",
+              "versions": [
+                "20251114001528"
+              ]
+            },
+            "prior:notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001528&dcmNo=10880838&eleId=26&offset=312524&length=220384&dtd=dart4.xsd",
+              "periodEnd": "2025-09-30",
+              "receipt": "20251114001528",
+              "sha256": "7c1e11f58a67cf367491026d85ccf93c805b566ea7af9e71062983f07605fa78",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001528",
+              "versions": [
+                "20251114001528"
+              ]
+            },
+            "recent:cash": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000015&dcmNo=11652564&eleId=25&offset=324242&length=20803&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261113000015",
+              "sha256": "f633d0a4a144d7e6b3a88cd337f7019de5308e33e39fcbe6aa983f11333b7287",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000015",
+              "versions": [
+                "20261113000015"
+              ]
+            },
+            "recent:notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000015&dcmNo=11652564&eleId=26&offset=345045&length=239783&dtd=dart4.xsd",
+              "periodEnd": "2026-09-30",
+              "receipt": "20261113000015",
+              "sha256": "ca3166863e7f623dc2635e108b84b795ee15adbd0fc80c5d756fad48eeebe143",
+              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000015",
+              "versions": [
+                "20261113000015"
+              ]
+            }
+          },
+          "executionEnabled": false,
+          "periodEnd": "2026-09-30",
+          "receipts": {
+            "annual": "20260323001177",
+            "prior": "20251114001528",
+            "recent": "20261113000015"
+          },
+          "rows": [
+            {
+              "comparison": {
+                "comparativeWon": 0
+              },
+              "field": "intangibleSpendWon",
+              "method": "zero",
+              "origin": "originalAndNotes",
+              "period": "prior",
+              "unitWon": 1,
+              "won": 0
+            }
+          ],
+          "scope": "OFS",
+          "taxSubtotals": {},
+          "verifiedNotes": {
+            "documents": {
+              "annual:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260323001177&dcmNo=11166103&eleId=25&offset=351636&length=35973&dtd=dart4.xsd",
+                "periodEnd": "2025-12-31",
+                "receipt": "20260323001177",
+                "sha256": "07164bdecab847e241bbbc370e43cec61080ec5cdea4a9599d5aee422ff667cf",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001177",
+                "versions": [
+                  "20260323001177"
+                ]
+              },
+              "prior:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001528&dcmNo=10880838&eleId=25&offset=288494&length=24030&dtd=dart4.xsd",
+                "periodEnd": "2025-09-30",
+                "receipt": "20251114001528",
+                "sha256": "bf18f4a27d25e6ca93c7003218062c368b8c6d5aba894c42ae3774883ad94962",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001528",
+                "versions": [
+                  "20251114001528"
+                ]
+              },
+              "prior:notes": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001528&dcmNo=10880838&eleId=26&offset=312524&length=220384&dtd=dart4.xsd",
+                "periodEnd": "2025-09-30",
+                "receipt": "20251114001528",
+                "sha256": "7c1e11f58a67cf367491026d85ccf93c805b566ea7af9e71062983f07605fa78",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001528",
+                "versions": [
+                  "20251114001528"
+                ]
+              },
+              "recent:cash": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000015&dcmNo=11652564&eleId=25&offset=324242&length=20803&dtd=dart4.xsd",
+                "periodEnd": "2026-09-30",
+                "receipt": "20261113000015",
+                "sha256": "f633d0a4a144d7e6b3a88cd337f7019de5308e33e39fcbe6aa983f11333b7287",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000015",
+                "versions": [
+                  "20261113000015"
+                ]
+              },
+              "recent:notes": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000015&dcmNo=11652564&eleId=26&offset=345045&length=239783&dtd=dart4.xsd",
+                "periodEnd": "2026-09-30",
+                "receipt": "20261113000015",
+                "sha256": "ca3166863e7f623dc2635e108b84b795ee15adbd0fc80c5d756fad48eeebe143",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000015",
+                "versions": [
+                  "20261113000015"
+                ]
+              }
+            },
+            "executionEnabled": false,
+            "independentApproval": false,
+            "issuer": "켐트로스",
+            "method": "zero",
+            "periodEnd": "2026-09-30",
+            "periods": {
+              "annual": {
+                "method": "explicitAnnualZero",
+                "won": 0
+              },
+              "comparison": {
+                "assetEndingThousand": 714689,
+                "assetNames": [
+                  "회원권",
+                  "소프트웨어",
+                  "산업재산권",
+                  "기타무형자산"
+                ],
+                "assetOpeningThousand": 748788,
+                "method": "zeroResidual",
+                "movementThousand": -34099,
+                "noteTable": 59,
+                "sectionWon": -20319216994,
+                "won": 0
+              },
+              "prior": {
+                "assetEndingThousand": 714689,
+                "assetNames": [
+                  "회원권",
+                  "소프트웨어",
+                  "산업재산권",
+                  "기타무형자산"
+                ],
+                "assetOpeningThousand": 748788,
+                "method": "zeroResidual",
+                "movementThousand": -34099,
+                "noteTable": 56,
+                "sectionWon": -20319216994,
+                "won": 0
+              }
+            },
+            "receipts": {
+              "annual": "20260323001177",
+              "prior": "20251114001528",
+              "recent": "20261113000015"
+            },
+            "scope": "OFS",
+            "supplements": {
+              "directPrior": {
+                "intangibleSpendWon": 0
+              },
+              "prior": {
+                "intangibleSpendWon": 0
+              }
+            }
+          }
+        },
         "receipts": {
           "annual": "20260323001177",
           "prior": "20251114001528",
           "recent": "20261113000015"
         },
-        "remaining": 2,
+        "remaining": 0,
         "scope": "OFS",
-        "usedForValuation": false
+        "usedForValuation": false,
+        "verifiedComparisons": [
+          "intangibleSpendWon"
+        ]
       },
       "earningsNotes": {
         "quality": 0,

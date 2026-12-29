@@ -292,7 +292,10 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         if issue := bundles[c].get("issue"):
             return {"status": issue}
         try:
-            return filings.reconcile(rows[c], bundles[c], period, when)
+            reported = filings.reconcile(rows[c], bundles[c], period, when)
+            if c in explicit_hold or not bundles[c].get("originalDocuments"):
+                return reported
+            return growth_cash_handoff.recover(reported, rows[c].get("name") or names.get(c), viewer)
         except filings.Gap as exc:
             return {"status": str(exc)}
         except (KeyError, TypeError, ValueError, AttributeError):
@@ -766,10 +769,21 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
     # Retain the source statement observations even when valuation is held.
     # These fields are display/research only; they never enter review.evaluate.
     for code, row in out["companies"].items():
-        packet = accounting_review.fact_packet(valuation_facts.get(code), session_date)
+        basis=valuation_facts.get(code)
+        report=(basis or {}).get("verifiedCashNotes")
+        if report:
+            # Preserve raw API gaps in the archive instead of reporting inferred API matches.
+            basis=basis|{period:{k:v for k,v in basis[period].items() if k not in fields}
+                         for period,fields in report["supplements"].items()}
+        packet = accounting_review.fact_packet(basis, session_date)
         if packet:
             row["accountingFacts"] = packet
+            if report:
+                row["verifiedCashNotes"]=report
         audit = (note_audits | watch_audits).get(code)
+        if audit and audit.get("viewerCashProof") and not (row.get("discovery") or {}).get("automaticReview"):
+            row["viewerCashProof"]=audit["viewerCashProof"]
+            row["viewerCashMatched"]=(audit.get("checks") or {}).get("cash") is True
         if audit and not (row.get("discovery") or {}).get("automaticReview"):
             row["accountingAudit"] = {"receiptBasis": {period: {k: doc[k] for k in
                 ("receipt", "source", "documentSha256", "cashMatch", "cashRows") if k in doc}

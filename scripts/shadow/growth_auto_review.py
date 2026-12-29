@@ -317,12 +317,22 @@ def build(facts, raw, quote, when, engine, filing, *, checkpoint=None, viewer=No
         docs["prior"]["cashMatch"]["cashTaxPaidWon"] = True
         audit["cashTaxPresentation"] = tax_proof
     replay = handoff.reconcile(docs,facts,viewer,issuer)
+    if facts.get("verifiedCashNotes") and viewer and issuer:
+        supplemental=handoff.auto_notes(docs,facts,issuer,viewer)
+        if supplemental:
+            audit["verifiedCashNotes"]=supplemental
+            replay = supplemental if replay is None else replay | {
+                "rows":replay["rows"]+supplemental["rows"],
+                "documents":replay["documents"] | supplemental["documents"],
+                "verifiedNotes":supplemental["verifiedNotes"]}
     if replay:
         audit["viewerCashProof"] = replay
     has_sources = all(d.get("statementNotesLocated") for d in docs.values())
     has_originals = has_sources and all(d["resolutionProgress"]["indexComplete"] for d in docs.values())
     # Truncated qualitative notes do not invalidate independently reconciled statement amounts.
     cash_ok = all(all(d.get("cashMatch", {}).get(key) is True for key in CASH_KEYS) for d in docs.values())
+    if facts.get("verifiedCashNotes"):
+        cash_ok = cash_ok and bool(audit.get("verifiedCashNotes"))
     if facts["hasInterim"]:
         cash_ok = cash_ok and all(type((facts["prior"] or {}).get(k)) is int and facts["prior"][k] == (facts["directPrior"] or {}).get(k)
                                   for k in CASH_KEYS)

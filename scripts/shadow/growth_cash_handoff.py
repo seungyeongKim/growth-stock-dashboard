@@ -149,6 +149,28 @@ def verify(name,facts,pairs,read):
             "taxSubtotals":flows,"executionEnabled":False}
 
 
+def recover(facts,name,fetch):
+    """The API statement remains immutable. Supplement an absent cell, never an explicit zero."""
+    import growth_cash_notes as notes
+    if not fetch or not facts or not name or not isinstance(facts.get("directPrior"),dict):
+        return facts
+    if not any((facts.get(p) or {}).get(k) is None for k in notes.ROW_KEYS for p in (*REFS,"directPrior")):
+        return facts
+    try:
+        packet=fetch(name,facts,{("prior","notes")})
+        if not packet:
+            return facts
+        verified=packet.get("originalComparison")
+        if not verified:
+            return facts
+        require(verified.get("issuer")==source.clean(name),"issuerChanged")
+        enriched=notes.enrich(facts,verified)
+        enriched["verifiedCashNotes"]=verified
+        return enriched
+    except (LookupError,TypeError,ValueError,OSError):
+        return facts
+
+
 def session(read=source.read_url,seconds=65):
     """Share only within one collection. Offline tests, prior-session replays and errors stay held."""
     cache={}
@@ -164,10 +186,89 @@ def session(read=source.read_url,seconds=65):
         return cache[url]
     def fetch(name,facts,pairs):
         try:
+            if pairs=={("prior","notes")}:
+                import growth_cash_notes as notes
+                return {"originalComparison":notes.consult(name,facts,load)}
             return verify(name,facts,pairs,load)
         except (LookupError,TypeError,ValueError,OSError):
             return None
     return fetch
+
+
+def note_packet(details,accepted,facts):
+    """Preserve a distinction between viewer aggregates and values printed in a single XML cell."""
+    rows=[]
+    method=details["method"]
+    for p,k in sorted(accepted):
+        rows.append({"period":p,"field":k,"won":facts[p][k],"unitWon":1,"origin":"originalAndNotes",
+                     "comparison":{"comparativeWon":facts[p][k]} if p=="prior" else {},"method":method})
+    return {"scope":details["scope"],"periodEnd":details["periodEnd"],"receipts":details["receipts"],
+            "rows":rows,"documents":details["documents"],"verifiedNotes":details,
+            "taxSubtotals":{},"executionEnabled":False}
+
+
+def from_notes(details,documents,facts,pending,prior):
+    from growth_cash_notes import ROW_KEYS
+    require(set(documents)==set(REFS) and details["executionEnabled"] is False and
+            details["independentApproval"] is False and details["periodEnd"]==facts["periodEnd"] and
+            details["scope"]==facts["scope"] and details["receipts"]=={p:facts[k] for p,k in REFS.items()},"scopeOrRefs")
+    for p,doc in documents.items():
+        require(not doc.get("issue") and doc["receipt"]==details["receipts"][p] and doc["source"]==source.public(doc["receipt"])
+                and re.fullmatch("[a-f0-9]{64}",doc["documentSha256"]),"wrongOwnerXml")
+    periodRows=details["periods"]
+    staged={}
+    for v in pending:
+        p,k=v["period"],v["field"]
+        fields=details["supplements"]
+        supplied=k in fields.get(p,{}) or (p=="prior" and k in fields.get("directPrior",{}))
+        if k not in ROW_KEYS or not supplied:
+            continue
+        def amount(period):
+            target=periodRows[period]
+            return target["spendWon"][k] if details["method"]=="components" else target["won"]
+        n=amount(p)
+        require(type(n) is int and n>=0 and facts[p][k]==n and
+                (p!="prior" or n==amount("comparison")==facts["directPrior"][k]),"basisDiffers")
+        old=documents[p]["cashRows"].get(k)
+        require(not old or type(old["won"]) is int and old["won"]==n,"statementConflict")
+        staged[p,k]=n
+    remaining=[]
+    for v in prior:
+        k=v["field"]
+        if ("prior",k) not in staged:
+            remaining.append(v)
+            continue
+        require(v["directReceipt"]==facts["priorPeriodReceipt"] and v["comparativeReceipt"]==facts["recentReceipt"] and
+                (v["directWon"] is None or v["directWon"]==staged["prior",k]) and
+                (v["comparativeWon"] is None or v["comparativeWon"]==staged["prior",k]),"changedComparative")
+    for (p,k),n in staged.items():
+        documents[p]["cashRows"].setdefault(k,{"won":n,"origin":"originalAndNotes","unitWon":1,
+            "method":details["method"],"statementSha256":details["documents"][p+":cash"]["sha256"]})
+        documents[p]["cashMatch"][k]=True
+    return set(staged),remaining
+
+
+def auto_notes(docs,facts,issuer,viewer):
+    import growth_cash_notes as notes
+    try:
+        recorded=facts["verifiedCashNotes"]
+        if not all(doc.get("cashRows") for doc in docs.values()):
+            return None
+        raw={p:dict(facts[p]) for p in (*REFS,"directPrior")}
+        for p,added in recorded["supplements"].items():
+            for field,n in added.items():
+                require(raw[p][field]==n,"inputChanged")
+                raw[p][field]=None
+        # Read through this session's bounded cache; never trust a saved assertion of completion.
+        repeated=viewer(issuer,facts|raw,{("prior","notes")})
+        require(repeated and repeated.get("originalComparison")==recorded,"cashNotesChanged")
+        pairs=[{"period":p,"field":k} for p in REFS for k in notes.ROW_KEYS
+               if k in recorded["supplements"].get(p,{}) or
+               (p=="prior" and k in recorded["supplements"].get("directPrior",{}))]
+        accepted,_=from_notes(recorded,docs,facts,pairs,[])
+        return note_packet(recorded,accepted,facts) if accepted else None
+    except (ValueError,LookupError,TypeError,OSError):
+        return None
 
 
 def reconcile(documents,facts,fetch,name):
@@ -181,8 +282,10 @@ def reconcile(documents,facts,fetch,name):
     if (any(not isinstance(facts.get(k),dict) for k in (*REFS,"directPrior")) or
             facts.get("scope") not in ("CFS","OFS") or facts.get("hasInterim") is False):
         return None
+    support=facts.get("verifiedCashNotes",{}).get("supplements",{})
     pairs={(p,k) for p,doc in documents.items() for k in FIELDS
-           if not doc["cashMatch"].get(k) and type(facts[p].get(k)) is int and
+           if k not in support.get(p,{}) and (p!="prior" or k not in support.get("directPrior",{}))
+           and not doc["cashMatch"].get(k) and type(facts[p].get(k)) is int and
            (not doc["cashRows"].get(k) or k==TAX)}
     if not pairs:
         return None
@@ -300,10 +403,18 @@ def followup(row,company,day,fetch):
                         for k in FIELDS if not any(z["field"]==k for z in need)),"missingAudit")
             docs[p]={"receipt":rc,"source":source.public(rc),"documentSha256":raw["documentSha256"],
                      "cashRows":deepcopy(raw["rows"]),"cashMatch":{k:True for k in raw["rows"]}}
-    proof=reconcile(docs,facts,fetch,company["name"])
+    # Supply the receipt references that the daily publisher already checked.
+    facts["sources"]=company.get("sources") or []
+    facts=recover(facts,company["name"],fetch)
+    proof=None if facts.get("verifiedCashNotes") else reconcile(docs,facts,fetch,company["name"])
     accepted={(v["period"],v["field"]) for v in (proof or {}).get("rows",[])}
     remaining=[v for v in pending if (v["period"],v["field"]) not in accepted]
     prior=gaps["value"]["prior"]
+    if facts.get("verifiedCashNotes"):
+        details=facts["verifiedCashNotes"]
+        accepted,prior=from_notes(details,docs,facts,pending,prior)
+        remaining=[x for x in pending if (x["period"],x["field"]) not in accepted]
+        proof=note_packet(details,accepted,facts)
     require(accepted<=set((v["period"],v["field"]) for v in pending),"unrelatedField")
     require(len(pending)==len({(v["period"],v["field"]) for v in pending}) and
             all(v["period"] in REFS and v["field"] in FIELDS for v in pending) and
@@ -320,7 +431,8 @@ def followup(row,company,day,fetch):
                     facts["prior"][k]==facts["directPrior"].get(k)
                     for k in FIELDS),"partialPacket")
     return {"asOf":day,"receipts":refs,"code":row["code"],"scope":row["scope"],"periodEnd":row["periodEnd"],
-            "originalCount":len(pending)+len(prior),"gaps":sorted(p+":"+k for p,k in accepted),
+            "originalCount":len(pending)+len(gaps["value"]["prior"]),"gaps":sorted(p+":"+k for p,k in accepted),
+            "verifiedComparisons":sorted({v["field"] for v in gaps["value"]["prior"] if v not in prior}),
             "usedForValuation":False,"executionEnabled":False,"remaining":len(remaining)+len(prior),
             "nextCheck":next_cash({"scope":row["scope"],"cashRowsNeedingReview":remaining,
                                     "priorComparisonsNeedingReview":prior}),

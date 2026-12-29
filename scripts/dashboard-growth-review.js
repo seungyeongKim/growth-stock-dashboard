@@ -1116,6 +1116,80 @@
     }
   }
 
+  function verifiedCashNotes(x,f){
+    const allowed=["tangibleSpendWon","intangibleSpendWon","leaseSpendWon"], totals=new Map();
+    if(!x || x.executionEnabled!==false || x.independentApproval!==false || x.periodEnd!==f.periodEnd ||
+       x.scope!==f.scope || !x.periods || !x.supplements)return null;
+    for (const p of ["annual","prior","recent"]){
+      const rc=f.receipts[p], year=Number(f.periodEnd.slice(0,4))-1;
+      const end=p==="annual"?year+"-12-31":p==="prior"?year+f.periodEnd.slice(4):f.periodEnd;
+      if(rc!==x.receipts?.[p] || !/^\d{14}$/.test(rc)) return null;
+      for(const part of ["cash","notes"]){
+        if(x.method==="zero" && p==="annual" && part==="notes")continue;
+        const a=x.documents?.[p+":"+part];
+        if(!a || a.receipt!==rc || a.periodEnd!==end || !/^[a-f0-9]{64}$/.test(a.sha256) ||
+           a.source!=="https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+rc ||
+           !Array.isArray(a.versions) || a.versions[0]!==rc || new Set(a.versions).size!==a.versions.length ||
+           a.versions.some(v=>!/^\d{14}$/.test(v)||v>rc) || a.corrected!==(a.versions.length>1))return null;
+      }
+    }
+    const n=Number.isSafeInteger, first=x.periods.prior, compare=x.periods.comparison;
+    if(!first || !compare || first.sectionWon!==compare.sectionWon || !n(first.sectionWon))return null;
+    const pairs={prior:"prior",comparison:"prior",annual:"annual",recent:"recent"};
+    if(x.method==="lease"){
+      for(const [p,term]of Object.entries(pairs)){
+        const v=x.periods[p];
+        if(!v || v.method!=="financingLease" || !n(v.won)||v.won<=0||!n(v.noteThousand) ||
+           !n(v.roundingDifferenceWon)||Math.abs(v.roundingDifferenceWon)>500 ||
+           v.won!==v.noteThousand*1000+v.roundingDifferenceWon ||
+           !/^금융리스부채의(지급|상환|원금지급)$/.test(v.cashRow) && !/^리스부채의(지급|상환|원금지급)$/.test(v.cashRow))return null;
+        if(p==="comparison" && first.won!==v.won)return null;
+        totals.set(term+":leaseSpendWon",v.won);
+      }
+    }else if(x.method==="components"){
+      for(const [p,term] of Object.entries(pairs)){
+        const v=x.periods[p];
+        if(!v || !v.components || !n(v.sectionWon) || ![v.grossPpeWon,v.rightOfUseWon,v.payablesMovementWon,
+          v.paymentDifferenceWon,v.intangibleNoteWon].every(n))return null;
+        for(const k of allowed.slice(0,2)){
+          const amt=v.spendWon?.[k], components=Object.entries(v.components[k] || {}).filter(([,z])=>z!=null);
+          if(!n(amt)||amt<0||!components.length||!components.every(([,z])=>n(z)&&z>=0)||
+             components.reduce((sum,[,z])=>sum+z,0)!==amt || p==="comparison" && first.spendWon?.[k]!==amt)return null;
+          if(p==="comparison" && JSON.stringify(components.sort())!==JSON.stringify(Object.entries(first.components?.[k]||{}).filter(([,z])=>z!=null).sort()))return null;
+          totals.set(term+":"+k,amt);
+        }
+        if(v.grossPpeWon-v.rightOfUseWon+v.paymentDifferenceWon!==v.spendWon.tangibleSpendWon ||
+           Math.abs(v.paymentDifferenceWon)!==Math.abs(v.payablesMovementWon) ||
+           v.intangibleNoteWon!==v.spendWon.intangibleSpendWon)return null;
+      }
+    }else if(x.method==="zero"){
+      if(x.periods.annual?.method!=="explicitAnnualZero" || x.periods.annual.won!==0) return null;
+      for(const v of [first,compare]){
+        if (v.method!=="zeroResidual" || v.won!==0 ||
+            ![v.assetOpeningThousand,v.assetEndingThousand,v.movementThousand].every(n) ||
+            v.assetOpeningThousand+v.movementThousand!==v.assetEndingThousand ||
+            v.assetOpeningThousand!==first.assetOpeningThousand || v.assetEndingThousand!==first.assetEndingThousand)return null;
+      }
+      totals.set("prior:intangibleSpendWon",0);
+    }else return null;
+    const completed={};
+    for(const [p,entries] of Object.entries(x.supplements)){
+      if(!["annual","recent","prior","directPrior"].includes(p))return null;
+      for(const [k,v] of Object.entries(entries)){
+        if(!allowed.includes(k)||!n(v)||v<0 || f.periods?.[p]?.[k]!=null ||
+           totals.get((p==="directPrior"?"prior":p)+":"+k)!==v)return null;
+      }
+    }
+    for(const p of ["annual","recent","prior","directPrior"]){
+      completed[p]={...f.periods?.[p],...x.supplements[p]};
+      for(const k of allowed){
+        const v=totals.get((p==="directPrior"?"prior":p)+":"+k);
+        if(v!==undefined && v!==completed[p][k])return null;
+      }
+    }
+    return completed;
+  }
+
   function cashFollowup(feed,book,code,r) {
     const f=r?.accountingFacts, ref=f?.receipts, key="autoCashReconciliationPending";
     if (r?.status!=="held" || !r.reasonCodes?.includes(key) || !ref || !feed?.asOf ||
@@ -1126,7 +1200,8 @@
        note.scope!==f.scope || note.periodEnd!==f.periodEnd || note.code!==code || row.code!==code ||
        row.scope!==f.scope || row.periodEnd!==f.periodEnd || row.usedForValuation!==false ||
        !Number.isSafeInteger(note.remaining) || note.remaining<0 || !Number.isSafeInteger(note.originalCount) ||
-       !Array.isArray(note.gaps) || note.originalCount!==note.remaining+note.gaps.length ||
+       !Array.isArray(note.gaps) || !Array.isArray(note.verifiedComparisons??[]) ||
+       note.originalCount!==note.remaining+note.gaps.length+(note.verifiedComparisons?.length??0) ||
        (note.remaining ? !note.nextCheck?.startsWith("현금흐름 재확인:") : note.nextCheck!==null))return null;
     const ledger=r.filingEvidenceLedger?.topics?.cash;
     if(!ledger || ledger.unverifiedRows+ledger.differences?.length+ledger.priorDifferences?.length!==note.originalCount)return null;
@@ -1143,14 +1218,22 @@
     if (new Set(proof.rows.map(hit=>hit?.period+":"+hit?.field)).size!==proof.rows.length ||
         !["recent","annual","prior"].every(k=>proof.receipts?.[k]===ref[k])) return null;
     const signed=proof.taxSubtotals;
+    const notes=proof.verifiedNotes, basis=notes?verifiedCashNotes(notes,f):f.periods;
+    if(!basis)return null;
+    if(note.verifiedComparisons?.length && (!notes ||
+       new Set(note.verifiedComparisons).size!==note.verifiedComparisons.length ||
+       note.verifiedComparisons.some(k=>!note.gaps.includes("prior:"+k) || proof.verifiedNotes.supplements?.directPrior?.[k]!==basis.prior?.[k] ||
+          basis.prior?.[k]!==basis.directPrior?.[k])))return null;
     for(const hit of proof.rows){
       const {period:p,field:k,won:v}=hit, signedTax=k==="cashTaxPaidWon" && signed?.recent;
       const doc=proof.documents?.[p+":"+(k==="pretaxWon"?"income":"cash")];
       if(!note.gaps.includes(p+":"+k) || !doc || !Number.isSafeInteger(v) || proof.receipts?.[p]!==ref[p] ||
          doc.receipt!==ref[p] || doc.source!=="https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+ref[p] ||
          !/^[a-f0-9]{64}$/.test(doc.sha256) || doc.versions?.[0]!==ref[p] ||
-         ![1,1000,1000000].includes(hit.unitWon) || (signedTax?-v:v)!==f.periods?.[p]?.[k] ||
-         (p==="prior" && !signedTax && (hit.comparison?.comparativeWon!==v || f.periods?.directPrior?.[k]!==v))) return null;
+         ![1,1000,1000000].includes(hit.unitWon) || (signedTax?-v:v)!==basis?.[p]?.[k] ||
+         (notes && (hit.origin!=="originalAndNotes" || hit.method!==notes.method ||
+           (notes.supplements[p]?.[k]??(p==="prior"?notes.supplements.directPrior?.[k]:null))!==v)) ||
+         (p==="prior" && !signedTax && (hit.comparison?.comparativeWon!==v || basis?.directPrior?.[k]!==v))) return null;
     }
     if(signed?.recent){
       if (!["annual","prior","recent"].every(k=>note.gaps.includes(k+":cashTaxPaidWon")))return null;
@@ -1163,11 +1246,29 @@
     }
     if(note.remaining===0){
       for(const k of ["cfoWon","tangibleSpendWon","intangibleSpendWon","leaseSpendWon","cashTaxPaidWon","pretaxWon"]){
-        if(!["annual","recent","prior","directPrior"].every(p=>Number.isSafeInteger(f.periods?.[p]?.[k])) ||
-            f.periods.prior[k]!==f.periods.directPrior[k]) return null;
+        if(!["annual","recent","prior","directPrior"].every(p=>Number.isSafeInteger(basis[p]?.[k])) ||
+            basis.prior[k]!==basis.directPrior[k]) return null;
       }
     }
     return note;
+  }
+
+  function comparisonBasis(proof){
+    if(!proof?.periods)return [];
+    const p=proof.periods, a=accountingAmount, recent=p.recent, old=p.prior, y=p.annual;
+    const won=n=>Number.isSafeInteger(n)?n.toLocaleString("ko-KR")+"원":"검산 대기";
+    if(proof.method==="lease")return [
+      "전년 동기 리스 원금 "+won(old.won)+" · 전년 원문의 상환과 당기 비교열의 지급 금액 일치",
+      "리스부채 주석 합계 "+old.noteThousand.toLocaleString("ko-KR")+"천원 · 원 단위 현금 지급액과 "+Math.abs(old.roundingDifferenceWon)+"원 차이(표시 단위 검산). 이자비용 제외."];
+    if(proof.method==="zero")return [
+      "전년 동기 무형자산 취득 0원 · 공란만으로 판단하지 않았습니다.",
+      "전년 원문과 당기 비교열의 투자현금 소계에 남는 차액이 모두 0원입니다. 두 무형자산 주석에 취득이 없고 전년 연간 현금흐름표도 0원을 명시했습니다."];
+    if(proof.method==="components")return [
+      ...[["당기 누적",recent],["전년 동기",old],["전년 연간",y]].map(([label,x])=>
+        label+" · 유형자산 "+a(x.spendWon.tangibleSpendWon)+" / 무형자산 "+a(x.spendWon.intangibleSpendWon)),
+      "취득·증가 행의 현금 지출을 투자활동 소계와 검산했습니다. 사용권자산, 투자부동산, 사업결합 지출은 취득액과 구분했습니다.",
+      "당기 유형자산 취득 중 사용권자산 제외 후 주석과의 차이 "+won(Math.abs(recent.paymentDifferenceWon))+" · 취득 관련 미지급금 변동의 크기와 일치합니다."];
+    return [];
   }
 
   function reviewWithCash(feed,book,code,r) {
@@ -1177,17 +1278,27 @@
     const financial="periodFinancialsUnreconciled", basis=r.accountingFacts;
     const original=Object.values(r.holdDiagnostics||{}).flat();
     const old=new Set(original.filter(x=>x.code===key).map(x=>x.nextCheck));
+    const values=note.proof?.verifiedNotes?verifiedCashNotes(note.proof.verifiedNotes,basis):basis.periods;
     const missing=Object.entries({ownerWon:"지배주주순이익",cfoWon:"영업현금",tangibleSpendWon:"유형자산 취득",intangibleSpendWon:"무형자산 취득"})
-      .filter(([k])=>!basis.directPriorMatchedFields?.includes(k) || !Number.isSafeInteger(basis.periods?.recent?.[k]) ||
-                       !Number.isSafeInteger(basis.periods?.annual?.[k])).map(([,v])=>v);
+      .filter(([k])=>!["annual","recent","prior","directPrior"].every(p=>Number.isSafeInteger(values?.[p]?.[k])) ||
+            values.prior[k]!==values.directPrior[k]).map(([,v])=>v);
     const gap=r.reasonCodes.includes(financial) && missing.length ? "최근 12개월 재구성: "+missing.join(" · ")+" 확인." : null;
-    if(gap) for(const x of original) if(x.code===financial)old.add(x.nextCheck);
+    const restored=closed && !!note.proof?.verifiedNotes && r.reasonCodes.includes(financial) &&
+      !missing.length && ["ownerWon","cfoWon","tangibleSpendWon","intangibleSpendWon"].every(k=>
+          Number.isSafeInteger(values.annual[k]+values.recent[k]-values.prior[k]) &&
+          (basis.directPriorMatchedFields?.includes(k) || note.verifiedComparisons?.includes(k)));
+    if(gap || restored) for(const x of original) if(x.code===financial)old.add(x.nextCheck);
     const revised={...r,cashFollowup:note,reasonCodes:r.reasonCodes.filter(k=>!closed||k!==key),
       nextChecks:r.nextChecks.filter(x=>!old.has(x)),holdDiagnostics:Object.fromEntries(
         Object.entries(r.holdDiagnostics||{}).map(([group,entries])=>[group,entries.filter(x=>!closed||x.code!==key)
           .map(x=>x.code===key?{...x,nextCheck:note.nextCheck}:gap && x.code===financial?{...x,nextCheck:gap}:x)]))};
     if(gap)revised.nextChecks.push(gap);
     if(!closed)revised.nextChecks.push(note.nextCheck);
+    if(restored){
+      revised.reasonCodes=revised.reasonCodes.filter(k=>k!==financial);
+      for(const [group,entries]of Object.entries(revised.holdDiagnostics))
+        revised.holdDiagnostics[group]=entries.filter(x=>x.code!==financial);
+    }
     return revised;
   }
 
@@ -1487,10 +1598,12 @@
 
   function fill(detail, r, code) {
     r=reviewWithCash(current,accountingBook,code,r);
-    const proof=r.cashFollowup?.proof || r.discovery?.automaticReview?.viewerCashProof;
+    const proof=r.cashFollowup?.proof || r.viewerCashProof || r.discovery?.automaticReview?.viewerCashProof;
     if (proof?.rows?.length && proof.executionEnabled===false) {
-      detail.append(el("p",`DART 원문 추가 확인 ${proof.rows.length}건 · ${r.cashFollowup?.remaining===0 || r.discovery?.automaticReview?.checks?.cash===true ? "현금흐름 대조 완료" : "일부 항목 대조 완료"}`,"review-strong"));
+      detail.append(el("p",`DART 원문 추가 확인 ${proof.rows.length}건 · ${r.cashFollowup?.remaining===0 || r.viewerCashMatched===true || r.discovery?.automaticReview?.checks?.cash===true ? "현금흐름 대조 완료" : "일부 항목 대조 완료"}`,"review-strong"));
       if(proof.taxSubtotals?.recent) detail.append(el("p","법인세 납부 "+accountingAmount(-proof.taxSubtotals.recent[4])+" · 영업현금 소계와 전년 비교열 검산 일치. 영업현금에서 다시 차감하지 않습니다."));
+      for (const line of comparisonBasis(proof.verifiedNotes)) detail.append(el("p",line));
+      if(proof.verifiedNotes)detail.append(el("p","정정 이력: "+(Object.values(proof.documents).some(x=>x.corrected)?"최신 정정본 대조":"보고서별 추가 정정본 없음"),"data-caption"));
       const confirmed=new Set(proof.rows.map(x=>x.field==="cashTaxPaidWon"?"법인세 납부·환급":accountingFields[x.field]).filter(Boolean));
       if(confirmed.size)detail.append(el("p","확인한 항목: "+[...confirmed].join(" · ")));
       const links=el("div",null,"link-list");
@@ -2157,7 +2270,11 @@
     if (record.kindInterpretation?.value?.decisionChangeCondition) checks.push(record.kindInterpretation.value.decisionChangeCondition);
     if (normal && normal.periods.recent.stressedCashWon < normal.periods.prior.stressedCashWon) checks.push("과거 검토: 조정 이익과 달리 세금 스트레스 후 현금 감소");
     if (!normal) checks.push(s.normalizationNextCheck || "일회성 손익·세후 귀속액 및 반복성 미확정");
-    if (c.missingMatchedFields?.length) checks.push(`원문 추가 대조: ${c.missingMatchedFields.map(k => accountingFields[k] || k).join(" · ")}`);
+    const review=current?.companies?.[record.code];
+    const checked=review && cashFollowup(current,accountingBook,record.code,review);
+    const proved=new Set(checked?.remaining===0?checked.proof.rows.filter(x=>x.period==="recent").map(x=>x.field):[]);
+    const missing=(c.missingMatchedFields||[]).filter(k=>!proved.has(k));
+    if(missing.length) checks.push("원문 추가 대조: "+missing.map(k=>accountingFields[k]||k).join(" · "));
     if (!s.directCashComparison) checks.push("전년 동기 직접 비교 확인");
     if (record.earningsNotes?.value?.groups?.derivativeValuation) checks.push("파생상품 평가손익의 헤지 대응·세후 귀속 확인");
     if (record.profitBridge?.value?.comparisonState === "directMismatch") checks.push("손익 비교 원문 불일치 해결");
@@ -2914,7 +3031,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     salesHurdle, hurdleLines, marginDurability, marginFollowup, originalAttribution, attributionLines, recheckEvidence, recheckLines, reviewStage,
-    cashFollowup, reviewWithCash,
+    cashFollowup, reviewWithCash, verifiedCashNotes, comparisonBasis,
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
     validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines, accountingRecord, accountingStatus, accountingInterpretationLines, normalizationLines, earningsCashLines,
   };
