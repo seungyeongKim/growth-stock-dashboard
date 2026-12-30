@@ -3868,7 +3868,46 @@
           "basicWon": 506,
           "dilutedWon": 506
         },
-        "epsBasis": "statementOnly",
+        "epsBasis": "annualOnly",
+        "epsTie": {
+          "annual": {
+            "calculation": {
+              "baseTable": 92,
+              "basicShares": 60004014,
+              "basicWon": 671,
+              "closing": 60004014,
+              "dilutedWon": 671,
+              "method": "cancelled",
+              "movement": 12950,
+              "opening": 60016964,
+              "profitWon": 40288986397
+            },
+            "end": "2025-12-31",
+            "income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000243&dcmNo=11135054&eleId=23&offset=263629&length=17600&dtd=dart4.xsd",
+              "sha256": "636ad8b2f543d8fa1aea064c7edad7c745c9d858d8a935916ca85466893f9231",
+              "versions": [
+                "20260318000243"
+              ]
+            },
+            "notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260318000243&dcmNo=11135054&eleId=26&offset=355312&length=307635&dtd=dart4.xsd",
+              "sha256": "278b894968f13bfa74223611cab3d2302f43141be2759b4aa860756846538027",
+              "versions": [
+                "20260318000243"
+              ]
+            },
+            "receipt": "20260318000243"
+          },
+          "end": "2026-09-30",
+          "executionEnabled": false,
+          "receipt": "20261112000058",
+          "scope": "OFS",
+          "status": "annualOnly",
+          "usedForValuation": false
+        },
         "executionEnabled": false,
         "options": {
           "exercisable": 0,
@@ -15480,7 +15519,58 @@
           "basicWon": 6420,
           "dilutedWon": 6420
         },
-        "epsBasis": "statementOnly",
+        "epsTie": {
+          "current": {
+            "addedShares": 0,
+            "adjustmentTable": 274,
+            "adjustmentWon": 0,
+            "baseTable": 267,
+            "basicShares": 11179416,
+            "basicWon": 6420,
+            "dilutedShares": 11179416,
+            "dilutedWon": 6420,
+            "method": "noPotential",
+            "profitWon": 71769805401
+          },
+          "end": "2026-09-30",
+          "executionEnabled": false,
+          "half": {
+            "calculation": {
+              "addedShares": 0,
+              "adjustmentTable": 274,
+              "adjustmentWon": 0,
+              "baseTable": 267,
+              "basicShares": 11179416,
+              "basicWon": 4362,
+              "dilutedShares": 11179416,
+              "dilutedWon": 4362,
+              "method": "noPotential",
+              "profitWon": 48763300047
+            },
+            "end": "2026-06-30",
+            "income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814001689&dcmNo=11530690&eleId=23&offset=217301&length=25318&dtd=dart4.xsd",
+              "sha256": "7ffc27c548b69847859cf000fe7b420abb625b2c2f56583d0bf753b7ffbfacad",
+              "versions": [
+                "20260814001689"
+              ]
+            },
+            "notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814001689&dcmNo=11530690&eleId=26&offset=301266&length=780895&dtd=dart4.xsd",
+              "sha256": "c48da9b6ef59191f2cd3b766bec8c048397c03b47062dad791eaa2ce2c10d8a3",
+              "versions": [
+                "20260814001689"
+              ]
+            },
+            "receipt": "20260814001689"
+          },
+          "receipt": "20261112000558",
+          "scope": "OFS",
+          "status": "matched",
+          "usedForValuation": false
+        },
         "executionEnabled": false,
         "periodEnd": "2026-09-30",
         "receipts": {
@@ -20148,7 +20238,46 @@
           "basicWon": 842,
           "dilutedWon": 842
         },
-        "epsBasis": "statementOnly",
+        "epsBasis": "annualOnly",
+        "epsTie": {
+          "annual": {
+            "calculation": {
+              "baseTable": 183,
+              "basicShares": 18260234,
+              "basicWon": 424,
+              "closing": 21090955,
+              "dilutedWon": 424,
+              "method": "issued",
+              "movement": 509779,
+              "opening": 20581176,
+              "profitWon": 7743504583
+            },
+            "end": "2025-12-31",
+            "income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260319000615&dcmNo=11148146&eleId=21&offset=362068&length=22847&dtd=dart4.xsd",
+              "sha256": "fc6fe26f50d786718aa1664951d7a8c387b8b8e9faedd7ea8655cc98e0e8473e",
+              "versions": [
+                "20260319000615"
+              ]
+            },
+            "notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260319000615&dcmNo=11148146&eleId=24&offset=542908&length=441516&dtd=dart4.xsd",
+              "sha256": "c282031f14b80a9f57aecda8bb93a7ae9459ed513c32880a420a6703c403ab86",
+              "versions": [
+                "20260319000615"
+              ]
+            },
+            "receipt": "20260319000615"
+          },
+          "end": "2026-09-30",
+          "executionEnabled": false,
+          "receipt": "20261116000105",
+          "scope": "CFS",
+          "status": "annualOnly",
+          "usedForValuation": false
+        },
         "executionEnabled": false,
         "periodEnd": "2026-09-30",
         "receipts": {
@@ -23357,7 +23486,58 @@
           "basicWon": 404,
           "dilutedWon": 404
         },
-        "epsBasis": "statementOnly",
+        "epsTie": {
+          "current": {
+            "addedShares": 0,
+            "adjustmentTable": 65,
+            "adjustmentWon": 0,
+            "baseTable": 64,
+            "basicShares": 13946055,
+            "basicWon": 404,
+            "dilutedShares": 13946055,
+            "dilutedWon": 404,
+            "method": "noSecurities",
+            "profitWon": 5630463514
+          },
+          "end": "2026-09-30",
+          "executionEnabled": false,
+          "half": {
+            "calculation": {
+              "addedShares": 0,
+              "adjustmentTable": 65,
+              "adjustmentWon": 0,
+              "baseTable": 64,
+              "basicShares": 13946055,
+              "basicWon": 306,
+              "dilutedShares": 13946055,
+              "dilutedWon": 306,
+              "method": "noSecurities",
+              "profitWon": 4263988491
+            },
+            "end": "2026-06-30",
+            "income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814000007&dcmNo=11526463&eleId=23&offset=225366&length=23865&dtd=dart4.xsd",
+              "sha256": "ccbbb88c2420e08e1ff79c3fd926b06170c59f6c9eb51b7690150ac36bf418de",
+              "versions": [
+                "20260814000007"
+              ]
+            },
+            "notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814000007&dcmNo=11526463&eleId=26&offset=303810&length=241603&dtd=dart4.xsd",
+              "sha256": "12c0641cbcaea9c00d788dca8cf5ff70228eee42eaf93d37d0111eb954f37037",
+              "versions": [
+                "20260814000007"
+              ]
+            },
+            "receipt": "20260814000007"
+          },
+          "receipt": "20261113001507",
+          "scope": "OFS",
+          "status": "matched",
+          "usedForValuation": false
+        },
         "executionEnabled": false,
         "periodEnd": "2026-09-30",
         "receipts": {
@@ -38527,7 +38707,58 @@
           "basicWon": 3816,
           "dilutedWon": 3395
         },
-        "epsBasis": "statementOnly",
+        "epsTie": {
+          "current": {
+            "addedShares": 2576048,
+            "adjustmentTable": 45,
+            "adjustmentWon": 2680190570,
+            "baseTable": 44,
+            "basicShares": 14438000,
+            "basicWon": 3816,
+            "dilutedShares": 17014048,
+            "dilutedWon": 3395,
+            "method": "bond",
+            "profitWon": 55089959960
+          },
+          "end": "2026-09-30",
+          "executionEnabled": false,
+          "half": {
+            "calculation": {
+              "addedShares": 2576048,
+              "adjustmentTable": 45,
+              "adjustmentWon": 1747740930,
+              "baseTable": 44,
+              "basicShares": 14438000,
+              "basicWon": 2935,
+              "dilutedShares": 17014048,
+              "dilutedWon": 2593,
+              "method": "bond",
+              "profitWon": 42378129760
+            },
+            "end": "2026-06-30",
+            "income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260813000868&dcmNo=11523711&eleId=23&offset=169895&length=25055&dtd=dart4.xsd",
+              "sha256": "25e77de67ba61fc0b44b7fbe5dba2ca95ece448fb2e2c061b127767bc28c4225",
+              "versions": [
+                "20260813000868"
+              ]
+            },
+            "notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260813000868&dcmNo=11523711&eleId=26&offset=242548&length=187447&dtd=dart4.xsd",
+              "sha256": "26518e1d67cc8330c134cba9de589caa443caafc4cf048e482abeec865ecab31",
+              "versions": [
+                "20260813000868"
+              ]
+            },
+            "receipt": "20260813000868"
+          },
+          "receipt": "20261113001596",
+          "scope": "OFS",
+          "status": "matched",
+          "usedForValuation": false
+        },
         "executionEnabled": false,
         "periodEnd": "2026-09-30",
         "receipts": {
@@ -48846,7 +49077,59 @@
           "basicWon": 191,
           "dilutedWon": 191
         },
-        "epsBasis": "statementOnly",
+        "epsBasis": "adjustmentUnknown",
+        "epsTie": {
+          "current": {
+            "addedShares": 0,
+            "adjustmentTable": 95,
+            "adjustmentWon": 1659838,
+            "baseTable": 93,
+            "basicShares": 14375130,
+            "basicWon": 191,
+            "dilutedShares": 14375130,
+            "dilutedWon": 191,
+            "method": "owner",
+            "profitWon": 2744340366
+          },
+          "end": "2026-09-30",
+          "executionEnabled": false,
+          "half": {
+            "calculation": {
+              "addedShares": 0,
+              "adjustmentTable": 95,
+              "adjustmentWon": 0,
+              "baseTable": 93,
+              "basicShares": 14452410,
+              "basicWon": 96,
+              "dilutedShares": 14452410,
+              "dilutedWon": 96,
+              "method": "owner",
+              "profitWon": 1394079827
+            },
+            "end": "2026-06-30",
+            "income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814000109&dcmNo=11526452&eleId=21&offset=251174&length=30595&dtd=dart4.xsd",
+              "sha256": "288b4d0c6aa56793a791316ab7c310599afeee10d0fa3b002a7699da5f71ab7e",
+              "versions": [
+                "20260814000109"
+              ]
+            },
+            "notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260814000109&dcmNo=11526452&eleId=24&offset=342350&length=214730&dtd=dart4.xsd",
+              "sha256": "fd4a5ccdffeb542bf4b233ef9b85db206b22c2cb70531109a8ac5bfaee1cf46c",
+              "versions": [
+                "20260814000109"
+              ]
+            },
+            "receipt": "20260814000109"
+          },
+          "receipt": "20261112000039",
+          "scope": "CFS",
+          "status": "adjustmentUnknown",
+          "usedForValuation": false
+        },
         "executionEnabled": false,
         "periodEnd": "2026-09-30",
         "receipts": {
@@ -50612,7 +50895,63 @@
           "basicWon": 5,
           "dilutedWon": 5
         },
-        "epsBasis": "statementOnly",
+        "epsBasis": "basicConflict",
+        "epsTie": {
+          "current": {
+            "addedShares": 93003,
+            "adjustmentTable": 47,
+            "adjustmentWon": 0,
+            "baseTable": 45,
+            "basicShares": 8239129,
+            "basicWon": 5,
+            "conflictingBasicWon": -50,
+            "conflictingProfitWon": -407869629,
+            "dilutedShares": 8332132,
+            "dilutedWon": 5,
+            "method": "options",
+            "noteQuarterWon": -875372678,
+            "profitWon": 42130371,
+            "quarterWon": -425372678
+          },
+          "end": "2026-09-30",
+          "executionEnabled": false,
+          "half": {
+            "calculation": {
+              "addedShares": 108260,
+              "adjustmentTable": 48,
+              "adjustmentWon": 0,
+              "baseTable": 46,
+              "basicShares": 8230848,
+              "basicWon": 57,
+              "dilutedShares": 8339108,
+              "dilutedWon": 56,
+              "method": "options",
+              "profitWon": 467503049
+            },
+            "end": "2026-06-30",
+            "income": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260812000701&dcmNo=11521217&eleId=23&offset=183731&length=19605&dtd=dart4.xsd",
+              "sha256": "df009e7bc03b6269fd32a05a392e45798532945cc108aa1af240bdf3fbfd2c50",
+              "versions": [
+                "20260812000701"
+              ]
+            },
+            "notes": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260812000701&dcmNo=11521217&eleId=26&offset=238239&length=170206&dtd=dart4.xsd",
+              "sha256": "6a0c0ca8811cc04a16e9cd9de76f7cf8ddcf7a0106a340168fc88fbbb145031c",
+              "versions": [
+                "20260812000701"
+              ]
+            },
+            "receipt": "20260812000701"
+          },
+          "receipt": "20261112000051",
+          "scope": "OFS",
+          "status": "basicConflict",
+          "usedForValuation": false
+        },
         "executionEnabled": false,
         "periodEnd": "2026-09-30",
         "receipts": {

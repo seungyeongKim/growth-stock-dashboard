@@ -1326,6 +1326,75 @@
       });
       return !!ids[0] && ids.every(id=>id===ids[0]) && new Set(keys.map(k=>source[k].link)).size===keys.length;
     }
+    const tie=note.epsTie;
+    if(tie){
+      const {current:t,annual,half,status}=tie;
+      const basis=tie.halfMissing?"halfPending":status==="matched"?undefined:status;
+      if(note.epsBasis!==basis)return [];
+      if(!eps || weights || note.cumulativeEPS || tie.usedForValuation!==false || tie.executionEnabled!==false ||
+         tie.receipt!==refs.recent || tie.end!==f.periodEnd || tie.scope!==f.scope || !tie.end.endsWith("-09-30"))return [];
+      const fits=(p,s,v)=>int(p)&&pos(s)&&int(v)&&2*Math.abs(p-s*v)<s;
+      function valid(x){
+        if(!pos(x?.baseTable)||!pos(x.adjustmentTable)||x.baseTable===x.adjustmentTable ||
+           ![x.basicWon,x.dilutedWon,x.profitWon,x.basicShares,x.dilutedShares].every(pos) ||
+           !int(x.addedShares)||x.addedShares<0||!int(x.adjustmentWon)||
+           x.basicShares+x.addedShares!==x.dilutedShares||x.basicWon<x.dilutedWon||
+           !fits(x.profitWon,x.basicShares,x.basicWon)||!fits(x.profitWon+x.adjustmentWon,x.dilutedShares,x.dilutedWon))return false;
+        if(x.method==="bond")return x.addedShares>0&&x.adjustmentWon>0;
+        if(x.method==="options")return !x.adjustmentWon;
+        if(x.method==="owner")return !x.addedShares;
+        return ["noSecurities","noPotential"].includes(x.method)&&!x.adjustmentWon&&!x.addedShares;
+      }
+      if(status==="annualOnly"){
+        const y=annual?.calculation;
+        if(t||half||!filing(annual,yr+"-12-31",["income","notes"])||annual.receipt!==refs.annual||
+           ![y?.profitWon,y?.basicShares,y?.basicWon,y?.opening,y?.closing,y?.movement,y?.baseTable].every(pos)||
+           y.basicWon!==y.dilutedWon || !fits(y.profitWon,y.basicShares,y.basicWon) ||
+           !["cancelled","issued"].includes(y.method) ||
+           (y.method==="cancelled"?y.opening-y.movement!==y.closing||y.closing!==y.basicShares:
+             y.opening+y.movement!==y.closing))return [];
+        lines.push(yr+"년 사업보고서 · "+n(y.profitWon)+"원 ÷ "+n(y.basicShares)+"주 = "+n(y.basicWon)+
+          "원. 당시 희석 효과가 없다는 주석과 일치합니다. 올해 누적 희석 EPS는 별도 보류입니다.");
+        lines.push("올해 발행주식 "+n(y.opening)+"주 → "+n(y.closing)+"주 · "+
+          (y.method==="cancelled"?"자기주식 소각 ":"전환권 행사로 발행 ")+n(y.movement)+"주. 기말 수량은 기간 평균이 아닙니다.");
+        pending.push(y.method==="cancelled"?"당기 가중평균 주식 수와 선택권의 희석 효과":"전환일·자기주식 처분일별 가중치와 전환 전 이자");
+      }else{
+        if(annual||!valid(t)||t.profitWon!==a.ownerWon||t.basicWon!==eps.basicWon||t.dilutedWon!==eps.dilutedWon)return [];
+        if(half){
+          const h=half.calculation;
+          if(tie.halfMissing||!filing(half,(yr+1)+"-06-30",["income","notes"])||!valid(h)||h.method!==t.method||
+             h.conflictingProfitWon!=null||(h.method==="owner"&&h.adjustmentWon)||
+             (int(q.ownerWon)&&h.profitWon+q.ownerWon!==t.profitWon))return [];
+          const diff=int(q.ownerWon)?" · 반기 이익 + 3분기 단독 이익 = 9개월 누적 이익":"";
+          lines.push("반기보고서 대조 · 상반기 희석 EPS "+n(h.dilutedWon)+"원 검산 일치"+diff+".");
+        }else if(tie.halfMissing===true)pending.push("반기 손익과 주당이익 주석 재대조");
+        else return [];
+        const conflict=t.conflictingProfitWon!=null, adjustment=t.method==="owner"&&t.adjustmentWon!==0;
+        if((t.noteQuarterWon!=null)!==conflict || (half && t.method==="options" && !int(q.ownerWon)))return [];
+        if(status!==(conflict?"basicConflict":adjustment?"adjustmentUnknown":"matched"))return [];
+        if(conflict){
+          if(t.method!=="options"||t.quarterWon!==q.ownerWon||!int(t.noteQuarterWon)||t.conflictingProfitWon>=0||
+             !fits(t.conflictingProfitWon,t.basicShares,t.conflictingBasicWon)||t.conflictingBasicWon>=0||
+             t.noteQuarterWon-t.quarterWon!==t.conflictingProfitWon-t.profitWon)return [];
+          lines.push("기본 EPS 주석 불일치 · 누적 "+n(t.conflictingProfitWon)+"원("+n(t.conflictingBasicWon)+
+            "원/주), 손익계산서 "+n(t.profitWon)+"원("+n(t.basicWon)+"원/주). 3개월과 누적의 차이가 각각 "+
+            n(Math.abs(t.conflictingProfitWon-t.profitWon))+"원으로 같습니다. 원문은 유지했습니다.");
+          pending.push("기본 주당이익 주석 정정 또는 회사 설명");
+        }
+        if(adjustment){
+          lines.push("희석 이익 "+n(t.profitWon+t.adjustmentWon)+"원과 기본 이익 "+n(t.profitWon)+
+            "원의 차이 "+n(t.adjustmentWon)+"원. 같은 EPS로 반올림되지만 조정 사유는 미확인입니다.");
+          pending.push("희석 이익 조정액의 세부 내역");
+        }
+        const how={noPotential:"잠재적 보통주 미발행",noSecurities:"희석증권 없음",bond:"전환사채 세후 이자 "+
+          n(t.adjustmentWon)+"원 가산 · 전환 가정 "+n(t.addedShares)+"주",owner:"선택권 추가 주식 0주",
+          options:"선택권 반영 "+n(t.addedShares)+"주"};
+        lines.push((status==="matched"?"누적 희석 EPS 검산 일치":"누적 희석 EPS 산술 일치 · 해석 보류")+" · "+
+          n(t.profitWon+t.adjustmentWon)+"원 ÷ "+n(t.dilutedShares)+"주 = "+n(t.dilutedWon)+"원(반올림). "+how[t.method]+".");
+        if(t.method==="bond")pending.push("전환가 조정 및 추가 상장");
+        if(t.method==="options"||t.method==="owner")pending.push("선택권 행사와 소멸 내역");
+      }
+    }
     if(year || interim){
       if(f.scope!=="CFS" || !f.periodEnd.endsWith("-09-30") || weights || !eps ||
          (!note.cumulativeEPS && !note.priorQuarterHold))return [];
@@ -1430,8 +1499,9 @@
     if(!eps)pending.push("기본·희석 주당이익 표의 단위와 누적 열");
     if(!note.gains && !ev.derivativeWon && !int(ev.saleWon))
       pending.push("처분·평가손익과 환입 항목의 세후 영향");
-    if(eps && !note.cumulativeEPS && !weights){
+    if(eps && !note.cumulativeEPS && !weights && !tie){
       lines.push("손익계산서의 EPS만 확인했습니다. 주석에서 희석 계산의 이익과 가중평균 주식 수를 함께 검산하지 못했습니다.");
+      if(note.unverified?.epsTie)pending.push("반기·사업보고서와 당기 주석의 기간 및 산출표 재대조");
       pending.push("희석 EPS 산출표와 잠재 주식 수");
     }
     if(note.awardLots && pos(note.awardLots.lots) && pos(note.awardLots.companyCount)){
@@ -1886,7 +1956,7 @@
       const refs=r.accountingFacts.receipts, links=el("div",null,"link-list");
       const note=accountingBook.records[code+":"+r.accountingFacts.scope+":"+refs.recent].profitNoteCheck;
       for(const [no,label] of [[refs.recent,"당기 손익·주석"],[refs.prior,"전년 동기 손익"],
-          [note.annualTie?.receipt,"전년 사업보고서"],[note.interimTie?.half?.receipt,"당기 반기보고서"],
+          [note.annualTie?.receipt||note.epsTie?.annual?.receipt,"전년 사업보고서"],[note.interimTie?.half?.receipt||note.epsTie?.half?.receipt,"당기 반기보고서"],
           [note.interimTie?.priorHalf?.receipt,"전년 반기보고서"]]){
         if(!no)continue;
         const a=sourceLink("https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+no,label);

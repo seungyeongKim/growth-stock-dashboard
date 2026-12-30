@@ -350,7 +350,7 @@ def share_rollforward(tables,text):
     return proof
 
 
-def collect(row,company,asof,read):
+def collect(row,company,asof,read,extras=None):
     f=company["accountingFacts"]
     end,scope,refs=f["periodEnd"],f["scope"],f["receipts"]
     require(src.date.fromisoformat(asof)>=src.date.fromisoformat(end) and
@@ -488,6 +488,13 @@ def collect(row,company,asof,read):
             except (LookupError,TypeError,ValueError,OSError,AttributeError) as exc:
                 reason=str(exc) if isinstance(exc,src.Gap) else type(exc).__name__
                 result.setdefault("unverified",{})[label]=reason if re.fullmatch("[a-zA-Z]+",reason) else "unconfirmed"
+    if end.endswith("-09-30") and result.get("eps") and not any(
+            result.get(key) for key in ("weights","cumulativeEPS","priorQuarterHold")):
+        args=(company,f,result,read,tables,text)
+        if extras is None:
+            check_additional_eps(*args)
+        else:
+            extras.append(args)
     if len(docs["prior"]["versions"])>1:
         result["revisedPrior"]=True
     debt=result.get("debt",{})
@@ -497,6 +504,19 @@ def collect(row,company,asof,read):
     return result
 
 
+def check_additional_eps(company,f,result,read,tables,text):
+    import growth_eps_evidence
+    try:
+        result["epsTie"]=growth_eps_evidence.reconcile(company,f,result,read,tables,text)
+        tie=result["epsTie"]
+        if tie["status"]=="matched" and tie.get("half"):
+            result.pop("epsBasis",None)
+        else:
+            result["epsBasis"]=tie["status"] if not tie.get("halfMissing") else "halfPending"
+    except (LookupError,TypeError,ValueError,OSError,AttributeError) as exc:
+        result.setdefault("unverified",{})["epsTie"]=str(exc) if isinstance(exc,src.Gap) else type(exc).__name__
+
+
 def refresh(book,feed,read=src.read_url,seconds=64):
     import growth_accounting_review as accounting
     until=monotonic()+seconds
@@ -504,8 +524,8 @@ def refresh(book,feed,read=src.read_url,seconds=64):
     partial=0
     cache={}
     def limited(url):
-        require(monotonic()<until,"profitBudget")
         if url not in cache:
+            require(monotonic()<until,"profitBudget")
             cache[url]=read(url)
         return cache[url]
     def rank(code):
@@ -514,6 +534,8 @@ def refresh(book,feed,read=src.read_url,seconds=64):
         r=book["records"].get(accounting.identity(code,f.get("scope"),ref),{})
         return (not bool(r.get("dailyCashFollowup")),code)
     companies=feed.get("companies",{})
+    extras=[]
+    reports=[]
     for code in sorted(companies,key=rank):
         company=companies[code]
         if not company.get("accountingFacts"):
@@ -525,20 +547,9 @@ def refresh(book,feed,read=src.read_url,seconds=64):
             if not {"autoEarningsUnresolved","autoDilutionUnresolved"}.intersection(company["reasonCodes"]):
                 continue
             require(row["code"]==code,"issuerMismatch")
-            report=collect(row,company,feed["asOf"],limited)
+            report=collect(row,company,feed["asOf"],limited,extras)
             row["profitNoteCheck"]=report
-            if "annualTie" in report or "interimTie" in report or "unverified" in report:
-                print(json.dumps({"stage":"dilutionNoteTie","code":code,"receipt":f["receipts"]["recent"],
-                      "annualRecomputed":"annualTie" in report,"interimRecomputed":"weights" in report,
-                      "ownerBridge":"bridge" in report.get("interimTie",{}),
-                      "awardBridge":"awards" in report.get("interimTie",{}),
-                      "missingEvidence":report.get("unverified",{}),"executionEnabled":False}),flush=True)
-            if report.get("priorQuarterHold") or report.get("statementOwnerOnly") or report.get("epsBasis"):
-                partial+=1
-                print(json.dumps({"stage":"profitNoteEvidence","code":code,"receipt":f["receipts"]["recent"],
-                      "status":"partial","epsBasis":report.get("epsBasis","recomputed"),
-                      "priorQuarterHold":bool(report.get("priorQuarterHold")),
-                      "statementOwnerOnly":report.get("statementOwnerOnly",[]),"executionEnabled":False}),flush=True)
+            reports.append((code,f,report))
             stats["checked"]+=1
         except (ValueError,LookupError,TypeError,OSError,AttributeError) as err:
             stats["missing"]+=1
@@ -548,5 +559,24 @@ def refresh(book,feed,read=src.read_url,seconds=64):
             if monotonic()>=until:
                 stats["timedOut"]+=1
             continue
+    # Optional comparisons share the time limit and must not starve primary filings.
+    for args in extras:
+        check_additional_eps(*args)
+    for code,f,report in reports:
+        tie=report.get("epsTie",{})
+        if tie or "annualTie" in report or "interimTie" in report or "unverified" in report:
+            print(json.dumps({"stage":"dilutionNoteTie","code":code,"receipt":f["receipts"]["recent"],
+                  "annualRecomputed":"annualTie" in report or bool(tie.get("annual")),
+                  "interimRecomputed":"weights" in report or (tie.get("status")=="matched" and "half" in tie),
+                  "epsComparison":tie.get("status"),"halfMissing":bool(tie.get("halfMissing")),
+                  "ownerBridge":"bridge" in report.get("interimTie",{}),
+                  "awardBridge":"awards" in report.get("interimTie",{}),
+                  "missingEvidence":report.get("unverified",{}),"executionEnabled":False}),flush=True)
+        if report.get("priorQuarterHold") or report.get("statementOwnerOnly") or report.get("epsBasis"):
+            partial+=1
+            print(json.dumps({"stage":"profitNoteEvidence","code":code,"receipt":f["receipts"]["recent"],
+                  "status":"partial","epsBasis":report.get("epsBasis","recomputed"),
+                  "priorQuarterHold":bool(report.get("priorQuarterHold")),
+                  "statementOwnerOnly":report.get("statementOwnerOnly",[]),"executionEnabled":False}),flush=True)
     stats["partial"]=partial
     return stats

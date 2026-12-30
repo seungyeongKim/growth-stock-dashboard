@@ -271,6 +271,35 @@ test("interim profit diagnostics bind to both receipts; they never release a pri
     }
     if(note.revisedPrior)assert.match(lines.join(" "),/정정/);
     if(note.epsBasis==="statementOnly")assert.match(lines.join(" "),/검산하지/);
+    if(note.epsTie){
+      const y=note.epsTie, t=y.current, output=lines.join(" ");
+      const reject=(patch)=>assert.deepEqual(read({epsTie:{...y,...patch}}),[]);
+      reject({usedForValuation:true});
+      reject({executionEnabled:true});
+      reject({receipt:note.receipts.prior});
+      reject({scope:"invalid"});
+      reject({status:"released"});
+      if(y.annual){
+        assert.match(output,/사업보고서/);
+        assert.doesNotMatch(output,/누적 희석 EPS 검산 일치/);
+        reject({annual:{...y.annual,receipt:note.receipts.recent}});
+        reject({annual:{...y.annual,calculation:{...y.annual.calculation,movement:0}}});
+      }else{
+        assert.match(output,y.status==="matched"?/누적 희석 EPS 검산 일치/:/산술 일치 · 해석 보류/);
+        reject({current:{...t,profitWon:t.profitWon+1}});
+        reject({current:{...t,dilutedShares:t.dilutedShares-1}});
+        if(y.half){
+          assert.match(output,/반기보고서 대조/);
+          reject({half:{...y.half,end:note.periodEnd}});
+          reject({half:{...y.half,notes:{...y.half.notes,sha256:""}}});
+        }
+        if(t.conflictingProfitWon){
+          assert.match(output,/기본 EPS 주석 불일치/);
+          reject({current:{...t,noteQuarterWon:t.quarterWon}});
+        }
+        if(y.status!=="matched")reject({status:"matched"});
+      }
+    }
     if(note.incomeEvents?.previousSaleWon)assert.match(lines.join(" "),/처분이익/);
     if(note.weights?.diluted?.derivativeAdjustmentWon && note.incomeEvents?.derivativeWon){
       assert.match(lines.join(" "),/중복 차감/);
