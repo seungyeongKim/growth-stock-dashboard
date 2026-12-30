@@ -181,6 +181,24 @@ test("cash follow-up filters only verified cash blockers on the same published b
   }
 });
 
+test("missing DART attachments are receipt bound and never marked reconciled by a viewer link",()=>{
+  const {missingFilingLinks}=require("./dashboard-growth-review.js");
+  const receipt="20261229000208",source="https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+receipt;
+  const event={receipt,source,title:"[첨부정정]주요사항보고서"};
+  const info={missingOriginalReceipts:[receipt],originalReceipts:[],automaticReview:{unresolvedEvents:[event]},
+    originalDiagnostics:{[receipt]:{sourceAttempts:["ko","en"].map(endpoint=>({
+      endpoint,issue:"originalDocumentApiRejected",dartStatus:"014"}))}}};
+  const docs=missingFilingLinks(info);
+  assert.equal(docs.length,1);
+  assert.equal(docs[0].source,source);
+  assert.match(docs[0].reason,/014/);
+  assert.deepEqual(missingFilingLinks({...info,originalReceipts:[receipt]}),[]);
+  for(const x of [[event,event],[{...event,source:source+"1"}],[{...event,source:"javascript:void(0)"}]]){
+    assert.deepEqual(missingFilingLinks({...info,automaticReview:{unresolvedEvents:x}}),[]);
+  }
+  assert.doesNotMatch(missingFilingLinks({...info,originalDiagnostics:{}})[0].reason,/014/);
+});
+
 test("interim profit diagnostics bind to both receipts; they never release a price",()=>{
   const api=require("./dashboard-growth-review.js");
   const feed=JSON.parse(fs.readFileSync(path.join(root,"data/daily-valuation-review.json"),"utf8"));

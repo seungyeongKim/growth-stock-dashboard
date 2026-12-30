@@ -5,6 +5,20 @@ import growth_profit_notes as p
 
 
 class ProfitCheckTests(unittest.TestCase):
+    def test_mixed_roman_headings_and_numbered_eps_keep_period_and_uniqueness(self):
+        self.assertEqual(p.normalize_title("XⅡ.당기순이익(손실)"),"당기순이익(손실)")
+        self.assertEqual(p.normalize_title("XⅢ.당기순이익(손실)의귀속"),"당기순이익(손실)의귀속")
+        self.assertEqual(p.normalize_title("(1)지배기업소유주지분"),"지배기업소유주지분")
+        self.assertEqual(p.normalize_title("(2)비지배지분"),"비지배지분")
+        self.assertEqual(p.normalize_title("(2)중단영업희석주당이익"),"(2)중단영업희석주당이익")
+        basic=["(1)기본주당이익(손실)(단위:원)","200","3,366","120","3010"]
+        diluted=["(2)희석주당이익(손실)(단위:원)","200","3,366","120","3010"]
+        self.assertEqual(p.eps([basic,diluted]),{"basicWon":3366,"dilutedWon":3366})
+        with self.assertRaises(ValueError):
+            p.eps([basic,diluted,diluted])
+        with self.assertRaises(ValueError):
+            p.eps([basic])
+
     def test_prior_as_filed_must_match_both_quarter_and_ytd(self):
         period = {k: 11 for k in p.METRICS}
         columns = {k: period.copy() for k in ("quarter","priorQuarter","current","comparative")}

@@ -19,7 +19,9 @@ def single(seq):
 
 def normalize_title(name):
     # Used only by the receipt-bound diagnostic, not the pricing parser.
-    name = re.sub(r"^[Ⅰ-Ⅻ]+\.", "", name)
+    # DART can mix ASCII and Unicode Roman glyphs in the same heading (XⅡ.).
+    name = re.sub(r"^[IVXⅠ-Ⅻ]+\.", "", name)
+    name = re.sub(r"^\([12]\)(?=지배기업소유주지분$|비지배지분$|(?:기본|희석)주당이익)", "", name)
     name = re.sub(r"\(주(?:석)?\d+(?:,\d+)*\)$", "", name)
     return {"매출":"매출액", "비지배기업소유지분":"비지배지분"}.get(src.label(name),name)
 

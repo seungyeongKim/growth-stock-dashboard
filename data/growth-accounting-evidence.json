@@ -4785,6 +4785,88 @@
       },
       "code": "013030",
       "periodEnd": "2026-09-30",
+      "profitNoteCheck": {
+        "amounts": {
+          "comparative": {
+            "operatingWon": 43330091353,
+            "ownerWon": 36119150403,
+            "pretaxWon": 47412268422,
+            "salesWon": 157213627570
+          },
+          "current": {
+            "operatingWon": 49474370050,
+            "ownerWon": 39607889746,
+            "pretaxWon": 52089109977,
+            "salesWon": 172776669042
+          },
+          "priorQuarter": {
+            "operatingWon": 14198193395,
+            "ownerWon": 13445128528,
+            "pretaxWon": 17742548722,
+            "salesWon": 53845106823
+          },
+          "quarter": {
+            "operatingWon": 17208137711,
+            "ownerWon": 10045169353,
+            "pretaxWon": 12962244582,
+            "salesWon": 59379988286
+          }
+        },
+        "asOf": "2026-12-30",
+        "code": "013030",
+        "documents": {
+          "notes": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000401&dcmNo=11657739&eleId=25&offset=286468&length=566360&dtd=dart4.xsd",
+            "sha256": "ec25c2d4bac3bdbf48e820e972a0ee1008110a1d2a5cc1dd659350335992ebd2",
+            "versions": [
+              "20261116000401"
+            ]
+          },
+          "prior": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001009&dcmNo=10879506&eleId=21&offset=186223&length=23450&dtd=dart4.xsd",
+            "sha256": "ba5b58dfee03d7c3240872ce56678d0904240ef458557e49599035fd88598e27",
+            "versions": [
+              "20251114001009"
+            ]
+          },
+          "recent": {
+            "corrected": false,
+            "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000401&dcmNo=11657739&eleId=21&offset=186910&length=23447&dtd=dart4.xsd",
+            "sha256": "6437c670513c06269e9c9da24f07a1454902335a9255426fb9d9413bcfcba3d5",
+            "versions": [
+              "20261116000401"
+            ]
+          }
+        },
+        "eps": {
+          "basicWon": 3366,
+          "dilutedWon": 3366
+        },
+        "epsBasis": "statementOnly",
+        "executionEnabled": false,
+        "incomeStatementPeriods": [
+          "recent",
+          "prior"
+        ],
+        "periodEnd": "2026-09-30",
+        "receipts": {
+          "annual": "20260312001217",
+          "prior": "20251114001009",
+          "recent": "20261116000401"
+        },
+        "scope": "CFS",
+        "statementOwnerOnly": [
+          "recent",
+          "prior",
+          "directPrior"
+        ],
+        "unverified": {
+          "epsTie": "ambiguousBridge"
+        },
+        "usedForValuation": false
+      },
       "quarterCheck": {
         "quality": 0,
         "source": {

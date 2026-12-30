@@ -1190,6 +1190,24 @@
     return completed;
   }
 
+  function missingFilingLinks(info) {
+    const missing=info?.missingOriginalReceipts, events=info?.automaticReview?.unresolvedEvents;
+    if(!Array.isArray(missing) || !Array.isArray(events))return [];
+    const result=[];
+    for(const id of new Set(missing)){
+      if(typeof id!=="string"||!/^\d{14}$/.test(id)||info.originalReceipts?.includes(id))continue;
+      const source="https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+id;
+      const hits=events.filter(x=>x?.receipt===id&&x.source===source);
+      if(hits.length!==1||typeof hits[0].title!=="string"||!hits[0].title.trim())continue;
+      const attempts=info.originalDiagnostics?.[id]?.sourceAttempts;
+      const absent=Array.isArray(attempts)&&["ko","en"].every(lang=>attempts.some(x=>
+        x?.endpoint===lang&&x.issue==="originalDocumentApiRejected"&&x.dartStatus==="014"));
+      result.push({source,label:hits[0].title.trim().slice(0,100)+" · "+id,
+        reason:absent?"국문·영문 API 모두 원문 파일 미제공(014). 원문 대조 보류.":"공시 원문 확보 전까지 보류."});
+    }
+    return result;
+  }
+
   function profitNoteLines(feed,book,code,row) {
     const f=row?.accountingFacts, refs=f?.receipts;
     if(row?.status!=="held" || !refs || !feed?.asOf || feed.asOf!==f.observedOn ||
@@ -1989,6 +2007,14 @@
       detail.append(el("p", `시장 선별 · ${route}${info.newInTop ? " · 신규 진입" : ""}`));
       detail.append(el("p", info.statementStatus === "notCollected" ? "정밀 공시 미수집" :
         `공시 원문 확인 ${info.originalReceipts.length}건 · 추가 확보 ${info.missingOriginalReceipts.length}건`));
+      for(const doc of missingFilingLinks(info)){
+        const link=sourceLink(doc.source,doc.label);
+        if(link){
+          const line=el("p","원문 미확인 · ");
+          line.append(link,document.createTextNode(" · "+doc.reason));
+          detail.append(line);
+        }
+      }
       const m = info.manifestCoverage;
       if (m && Number.isSafeInteger(m.automaticallyResolvedCount) && m.automaticallyResolvedCount >= 0 &&
           Number.isSafeInteger(m.interpretationPendingCount) && m.interpretationPendingCount >= 0) {
@@ -3397,7 +3423,7 @@
 
   if (typeof module === "object" && module.exports) module.exports = {
     salesHurdle, hurdleLines, marginDurability, marginFollowup, originalAttribution, attributionLines, recheckEvidence, recheckLines, reviewStage,
-    profitNoteLines, cashFollowup, reviewWithCash, verifiedCashNotes, comparisonBasis,
+    profitNoteLines, missingFilingLinks, cashFollowup, reviewWithCash, verifiedCashNotes, comparisonBasis,
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
     validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines, accountingRecord, accountingStatus, accountingInterpretationLines, normalizationLines, earningsCashLines,
   };
