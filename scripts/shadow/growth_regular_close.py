@@ -60,13 +60,25 @@ def daum_bar(data, code, day):
     return ohlcv([rows[0].get(k) for k in fields]), int(shares)
 
 
-def yahoo_bar(data, code, board, observed, *, historical=False, instrument="EQUITY", window=False):
+def yahoo_bar(data, code, board, observed, *, historical=False, instrument="EQUITY", window=False, trace=None):
     suffix, exchange = MARKETS[board]
+    trace = {} if trace is None else trace
     chart = data["chart"]
+    if not isinstance(chart,dict):
+        raise QuoteGap("yahooDailyBarUnavailable")
+    if isinstance(chart.get("error"),dict):
+        label = chart["error"].get("code")
+        trace["apiError"] = label if label in ("Not Found","Unauthorized","Too Many Requests","Bad Request","Forbidden") else "other"
     if chart["error"] is not None or len(chart["result"]) != 1:
         raise QuoteGap("yahooDailyBarUnavailable")
     result = chart["result"][0]
     m = result["meta"]
+    # Live metadata may be stale or malformed; it is not a dated bar.
+    if whole(m.get("regularMarketTime")):
+        try:
+            trace["regularAtKST"] = stamp(m["regularMarketTime"]).isoformat()
+        except QuoteGap:
+            trace["regularAtKST"] = "invalid"
     if (m["symbol"],m["currency"],m["instrumentType"],m["exchangeName"],m["exchangeTimezoneName"],m["dataGranularity"]) != (
         code+suffix,"KRW",instrument,exchange,"Asia/Seoul","1d"):
         raise QuoteGap("yahooRegularSeriesIdentityMismatch")
@@ -76,6 +88,8 @@ def yahoo_bar(data, code, board, observed, *, historical=False, instrument="EQUI
         if regular.date() != day or not dt.time(15,30) <= regular.time() <= dt.time(16) or regular > observed:
             raise QuoteGap("yahooRegularCloseTimeUnverified")
     visits = [stamp(x) for x in result["timestamp"]]
+    trace["returnedDaysKST"] = [t.date().isoformat() for t in visits[:7]]
+    trace["count"] = len(visits)
     bars = result["indicators"]["quote"]
     if historical and window:
         # The range query can return other sessions. Never take the last bar by position.
@@ -88,10 +102,29 @@ def yahoo_bar(data, code, board, observed, *, historical=False, instrument="EQUI
     if len(bars) != 1 or len(indexes) != 1 or not dt.time(9) <= visits[indexes[0]].time() <= dt.time(16):
         raise QuoteGap("yahooRegularDayNotUnique")
     index = indexes[0]
+    trace["selectedAtKST"] = visits[index].isoformat()
     fields = ("open", "high", "low", "close", "volume")
-    if any(len(bars[0][k]) != len(visits) for k in fields):
+    if not isinstance(bars[0],dict):
         raise QuoteGap("yahooRegularDayShapeInvalid")
-    bar = ohlcv([bars[0][k][index] for k in fields])
+    lengths={k:len(bars[0][k]) if isinstance(bars[0].get(k),list) else None for k in fields}
+    if any(v!=len(visits) for v in lengths.values()):
+        trace["fieldLengths"]=lengths
+        raise QuoteGap("yahooRegularDayShapeInvalid")
+    values=[bars[0][k][index] for k in fields]
+    def category(n):
+        if n is None:
+            return "null"
+        if type(n) not in (int,float):
+            return "wrongType"
+        if not math.isfinite(n):
+            return "notFinite"
+        if n==0:
+            return "zero"
+        return "negative" if n<0 else "fractional"
+    bad={k:category(n) for k,n in zip(fields,values) if not whole(n)}
+    if bad:
+        trace["invalidValues"]=bad
+    bar = ohlcv(values)
     if historical:
         return bar, visits[index]
     if m["regularMarketPrice"] != bar[3]:
@@ -162,19 +195,40 @@ def _inspect(row, observed, reader, *, historical, retry_source=None):
     except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError):
         return {"status":"daumDailySourceUnavailable"}
     latest = None
-    for host in YAHOO:
+    # A short dated response can contain a close without the rest of the bar.
+    # Retry a fresh pair on the other host, retaining the exact KST session.
+    hosts = YAHOO[::-1] if window else YAHOO
+    for host in hosts:
+        trace={"stage":"regularBar","source":"yahoo","code":code,"market":board,
+               "session":day.isoformat(),"historical":historical,"rangeDays":7 if window else 1,
+               "host":host.split("//")[-1]}
         try:
-            latest = yahoo_bar(reader(f"{host}/v8/finance/chart/{market}?{queries}"),code,board,observed,
-                               historical=historical, window=window)
+            response=reader(f"{host}/v8/finance/chart/{market}?{queries}")
+            latest = yahoo_bar(response,code,board,observed,historical=historical,window=window,trace=trace)
+            if retry_source:
+                print(json.dumps(trace|{"status":"recovered","pairVerified":primary[:4]==latest[0][:4]}),flush=True)
             break
         except QuoteGap as error:
+            print(json.dumps(trace|{"status":str(error),"invalidFields":getattr(error,"invalidFields",[])}),flush=True)
             return gap(error, "yahoo")
-        except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError):
+        except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError) as error:
+            cause=type(error).__name__
+            if isinstance(error,json.JSONDecodeError):
+                trace["jsonOffset"]=error.pos
+            if isinstance(error,HTTPError):
+                trace["httpStatus"]=error.code
+            elif isinstance(error,URLError):
+                cause=type(error.reason).__name__
+            elif isinstance(error,KeyError) and error.args and error.args[0] in (
+                    "chart","meta","result","timestamp","quote","indicators","error"):
+                trace["missingKey"]=error.args[0]
+            print(json.dumps(trace|{"status":"sourceUnavailable","cause":cause}),flush=True)
             continue
     if latest is None:
         return {"status":"yahooDailySourceUnavailable"}
     other, mark = latest
     if primary[:4] != other[:4]:
+        print(json.dumps(trace|{"status":"pairMismatch","daumOHLC":primary[:4],"yahooOHLC":other[:4]}),flush=True)
         return {"status":"regularDailyPricesDisagree", "daumOHLC":list(primary[:4]),"yahooOHLC":list(other[:4])}
     return {"status":"closeObserved","basis":HISTORICAL_BASIS if historical else BASIS,
             "at":mark.isoformat(),"session":"CLOSE","priceWon":primary[3],

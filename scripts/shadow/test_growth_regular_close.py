@@ -46,6 +46,44 @@ class RegularQuotes(unittest.TestCase):
         self.assertEqual(close.inspect_historical(row, OBSERVED, providers(y=250500))["status"],
                          "regularDailyPricesDisagree")
 
+    def test_partial_chart_uses_other_host_and_logs_only_selected_field_types(self):
+        from unittest.mock import patch
+        import json
+        urls=[]
+        def read(url,*args):
+            urls.append(url)
+            data=providers()(url,*args)
+            if url.startswith(close.YAHOO[0]):
+                result=data["chart"]["result"][0]
+                bar=result["indicators"]["quote"][0]
+                for k, val in zip(("open","high","low","close","volume"),(None,0,-1,"token-not-for-logs",0.5)):
+                    bar[k]=[val]
+            return data
+        with patch("builtins.print") as logged:
+            actual=close.inspect_historical(ROW,OBSERVED,read)
+        self.assertTrue(close.valid_historical(actual,CODE,"KOSDAQ",OBSERVED))
+        self.assertEqual(len(urls),4)
+        self.assertTrue(urls[3].startswith(close.YAHOO[1]))
+        docs=[json.loads(x.args[0]) for x in logged.call_args_list]
+        self.assertEqual(docs[0]["invalidValues"],dict(open="null",high="zero",low="negative",close="wrongType",volume="fractional"))
+        self.assertNotIn("token-not-for-logs",str(docs))
+        self.assertEqual(docs[0]["selectedAtKST"][:10],OBSERVED.date().isoformat())
+        self.assertEqual(docs[1]["rangeDays"],7)
+        self.assertTrue(docs[1]["pairVerified"])
+
+    def test_unauthorized_response_has_no_error_body_in_log(self):
+        from unittest.mock import patch
+        import json
+        def read(url,*args):
+            if any(url.startswith(host) for host in close.YAHOO):
+                raise close.HTTPError(url,403,"private-error",{},None)
+            return providers()(url,*args)
+        with patch("builtins.print") as logged:
+            actual=close.inspect_historical(ROW,OBSERVED,read)
+        self.assertEqual(actual["status"],"yahooDailySourceUnavailable")
+        self.assertEqual([json.loads(c.args[0])["httpStatus"]for c in logged.call_args_list],[403,403])
+        self.assertNotIn("private-error",str(logged.call_args_list))
+
     def test_dated_recovery_requires_a_unique_complete_matching_bar(self):
         def replay(mode):
             calls = []

@@ -130,20 +130,95 @@ class ListingTable(HTMLParser):
             self.row = None
 
 
+def kind_html(raw):
+    """KIND serves an HTML table as an Excel download. Never replace broken characters."""
+    lead = raw[:512].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if not lead.startswith((b"<html", b"<!doctype html", b"<table")):
+        reason = "zip" if raw.startswith(b"PK") else "notHtml"
+        raise RuntimeError("unexpectedPayload:" + reason)
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return raw.decode("utf-8-sig"), "utf-8-sig"
+    try:
+        return raw.decode("utf-8"), "utf-8"
+    except UnicodeDecodeError:
+        return raw.decode("cp949"), "cp949"
+
+
+def kind_failure(exc):
+    if isinstance(exc, UnicodeDecodeError):
+        return {"cause":"decode","encoding":exc.encoding,"offset":exc.start}
+    if isinstance(exc, HTTPError):
+        return {"cause":"http","status":exc.code}
+    if isinstance(exc, RuntimeError):
+        status=re.search(r"HTTP (\d{3})$",str(exc))
+        if status:
+            return {"cause":"http","status":int(status[1])}
+        if re.fullmatch(r"unexpectedPayload:[A-Za-z]+",str(exc)):
+            return {"cause":str(exc)}
+        coverage=re.fullmatch(r"unexpectedPayload:coverage:(KOSPI|KOSDAQ) (\d+)",str(exc))
+        if coverage:
+            return {"cause":"lowCoverage","count":int(coverage[2])}
+        if isinstance(exc.__cause__,URLError):
+            return {"cause":type(exc.__cause__.reason).__name__}
+        if "connection failed" in str(exc):
+            return {"cause":"connectionFailed"}
+    return {"cause":type(exc).__name__}
+
+
 def listings(market):
+    params={"method":"download","marketType":MARKETS[market]}
+    # Use the same official list on a different HTTP client before giving up.
+    for attempt in (1,2):
+        diag={"stage":"kindListings","market":market,"attempt":attempt,
+              "client":"node" if os.environ.get("GITHUB_ACTIONS")=="true" and attempt==1 else "urllib"}
+        try:
+            if attempt==1:
+                raw=fetch(KIND,params)
+            else:
+                request=Request(KIND+"?"+urlencode(params), headers={
+                    "User-Agent":"Mozilla/5.0","Accept":"text/html,application/vnd.ms-excel,*/*",
+                    "Referer":KIND+"?method=loadInitPage","Cache-Control":"no-cache"})
+                with urlopen(request,timeout=14) as response:
+                    if urlsplit(response.geturl()).hostname!=urlsplit(KIND).hostname:
+                        raise RuntimeError("unexpectedPayload:redirect")
+                    raw=response.read(8000001)
+            if not isinstance(raw,bytes):
+                raise RuntimeError("unexpectedPayload:nonBinary")
+            diag.update(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()[:16],
+                        utf8Bom=raw.startswith(b"\xef\xbb\xbf"))
+            if len(raw)>8000000:
+                raise RuntimeError("unexpectedPayload:size")
+            if not raw.strip():
+                raise RuntimeError("unexpectedPayload:empty")
+            html,codec=kind_html(raw)
+            diag.update(encoding=codec,htmlTable="<table" in html.lower())
+            parsed=read_kind_table(market,html)
+            print(json.dumps(diag|{"status":"verified","count":len(parsed)}),flush=True)
+            return parsed
+        except (RuntimeError,UnicodeError,OSError,URLError) as exc:
+            print(json.dumps(diag|kind_failure(exc)|{"status":"failed"}),flush=True)
+            if attempt==2:
+                raise RuntimeError(f"KIND roster not verified: {market}") from None
+            time.sleep(1)
+
+
+def read_kind_table(market,html):
     table = ListingTable()
-    table.feed(fetch(KIND, {"method": "download", "marketType": MARKETS[market]}).decode("cp949"))
+    table.feed(html)
     rows = {}
     for row in table.rows:
         if len(row) < 7 or not CODE.fullmatch(row[2]):
             continue
         name, _, code, industry, _, _, fiscal_month = row[:7]
+        if (row[1] != {"KOSPI":"유가","KOSDAQ":"코스닥"}[market] or code in rows or
+                not name or not industry or not fiscal_month):
+            raise RuntimeError("unexpectedPayload:identityOrColumns")
         excluded = "결산월 다름" if fiscal_month.replace(" ", "") != "12월" else (
             "금융·지주·스팩 등" if re.search(r"스팩|기업인수목적|리츠", name) or
             re.search(r"은행|보험|금융|신탁업", industry) else None)
         rows[code] = {"code": code, "name": name, "industry": industry, "market": market, "excluded": excluded}
     if len(rows) < (650 if market == "KOSPI" else 1400):
-        raise RuntimeError(f"KIND listing coverage unexpectedly low: {market} {len(rows)}")
+        raise RuntimeError(f"unexpectedPayload:coverage:{market} {len(rows)}")
     return rows
 
 
@@ -151,7 +226,7 @@ def try_kind():
     try:
         return dict(zip(MARKETS, parallel(listings, list(MARKETS), workers=2)))
     except (RuntimeError, UnicodeError) as error:
-        print(f"KIND unavailable: {error}. Trying Npay listings matched to OpenDART issuers.", flush=True)
+        print(f"KIND unavailable: {error}.", flush=True)
         return None
 
 
