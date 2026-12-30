@@ -193,20 +193,24 @@ def collect(registry, policy, *, market_scan=None, previous=None, scheduled_at=N
         raise ValueError("No review issuer in the official current roster")
     map_time = cutoff or datetime.now(scan.KST)
     if delayed or follow_scan:
-        def get_mark(code):
-            return code, market.inspect_historical(rows[code], map_time)
+        def get_mark(code, **kwargs):
+            return code, market.inspect_historical(rows[code], map_time, **kwargs)
         valid = market.valid_historical
     else:
         groups = dict(zip(scan.MARKETS, scan.parallel(
             lambda m: scan.market_prices(m, set(rows) & set(listings[m])), scan.MARKETS, workers=2)))
         map_time = datetime.now(scan.KST)
-        def get_mark(code):
+        def get_mark(code, **kwargs):
             row = rows[code]
             return code, market.inspect(row | {
-                "marketQuote": paper.shadow.mark(groups[row["market"]].get(code), map_time)}, map_time)
+                "marketQuote": paper.shadow.mark(groups[row["market"]].get(code), map_time)}, map_time, **kwargs)
         valid = market.valid
     initial_marks = dict(scan.parallel(get_mark, sorted(rows), workers=5))
-    marks, retried = market.recheck_marks(initial_marks, get_mark, scan.parallel)
+    def recheck(code):
+        if initial_marks[code].get("status") == "daumDailySourceUnavailable":
+            return get_mark(code, reader=market.expanded_primary_window)
+        return get_mark(code)
+    marks, retried = market.recheck_marks(initial_marks, recheck, scan.parallel)
     verified = {code: mark for code, mark in marks.items()
                 if valid(mark, code, rows[code]["market"], map_time)}
     quote_diagnostics = {code: market.diagnostic(initial_marks[code], mark, code in retried, code in verified)

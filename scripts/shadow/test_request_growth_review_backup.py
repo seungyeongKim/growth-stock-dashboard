@@ -12,6 +12,30 @@ class BackupDecision(unittest.TestCase):
     older = {"asOf": "2026-12-14", "mode": "dailyCollection", "executionEnabled": False, "schema": 1}
     now = datetime.fromisoformat("2026-12-15T21:35:00+09:00")
 
+    def test_wednesday_recovers_only_a_missing_publication_and_request(self):
+        import json
+        now = datetime.fromisoformat("2026-12-30T21:35:00+09:00")
+        run = {"createdAt":"2026-12-23T17:52:44Z","event":"schedule","status":"completed",
+               "displayTitle":"Market growth discovery"}
+        prior="2026-12-24T02:52:58+09:00"
+        def check(rows, stamp=prior, dry=False, clock=now):
+            cli=Mock(side_effect=[json.dumps(rows), stamp, ""])
+            result=backup.check_weekly_scan(clock,dry_run=dry,cli=cli)
+            return result,[c.args[:2] for c in cli.call_args_list if c.args[0]=="workflow"]
+        self.assertEqual(check([run]),("scanRequested",[("workflow","run")]))
+        self.assertEqual(check([run],dry=True),("wouldDispatchScan",[]))
+        self.assertEqual(check([run],clock=now+timedelta(days=1)),("outsideScanWindow",[]))
+        self.assertEqual(check([run],clock=now.replace(hour=20)),("outsideScanWindow",[]))
+        self.assertEqual(check([run],"2026-12-30T20:15:00+09:00"),("scanAlreadyPublished",[]))
+        self.assertEqual(check([run|{"status":"queued"}]),("scanActive",[]))
+        today=run|{"createdAt":"2026-12-30T11:15:00Z","event":"workflow_dispatch"}
+        self.assertEqual(check([today]),("scanAlreadyAttempted",[]))
+        self.assertEqual(check([today|{"displayTitle":"Growth industry read-only diagnostic"}],dry=True),
+                         ("wouldDispatchScan",[]))
+        for rows, stamp in [([],prior),([run],"unavailable"),([run],"2026-12-30T20:11:00")]:
+            with self.assertRaises((ValueError,TypeError)):
+                check(rows,stamp)
+
     def dated(self, conclusion="failure", updated="2026-12-15T21:32:00+09:00"):
         return {"event": "workflow_dispatch", "displayTitle": f"Daily growth valuation review for {self.day}",
                 "status": "completed", "conclusion": conclusion, "updatedAt": updated}

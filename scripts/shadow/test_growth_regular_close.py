@@ -23,6 +23,32 @@ def providers(d=252000,y=252000,venue="KOE",stamp=None):
 
 
 class RegularQuotes(unittest.TestCase):
+    def test_source_outage_identifies_http_without_logging_private_response(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        def down(url,*args):
+            raise HTTPError(url,503,"sensitive-error-body",{},None)
+        with patch("builtins.print") as emit:
+            missing=close.inspect(ROW,OBSERVED,down)
+        self.assertEqual(missing["status"],"daumDailySourceUnavailable")
+        self.assertEqual(missing["sourceError"]["httpStatus"],503)
+        self.assertNotIn("sensitive-error-body",str(emit.call_args))
+        self.assertNotIn("https:",str(emit.call_args))
+        proof=close.diagnostic(missing,missing,True,False)
+        self.assertFalse(proof["verified"])
+        self.assertEqual(proof["initial"]["sourceError"]["httpStatus"],503)
+
+    def test_larger_daum_window_requires_the_same_full_pair(self):
+        from unittest.mock import patch
+        for yahoo, expected in [(252000,"closeObserved"),(250500,"regularDailyPricesDisagree")]:
+            fetch=providers(y=yahoo)
+            with patch.object(close,"get_json",side_effect=fetch) as reader:
+                mark=close.inspect(ROW,OBSERVED,close.expanded_primary_window)
+                self.assertIn("&perPage=14",reader.call_args_list[0].args[0])
+                self.assertIn("query",reader.call_args_list[1].args[0])
+                self.assertEqual(mark["status"],expected)
+                self.assertEqual(close.valid(mark,CODE,ROW["market"],OBSERVED),yahoo==252000)
+
     def test_historical_bar_uses_its_own_date_not_todays_market_metadata(self):
         getter = providers()
         def dated(url,*args):

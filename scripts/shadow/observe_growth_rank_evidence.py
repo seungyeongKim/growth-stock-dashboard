@@ -144,13 +144,25 @@ def report(plan, audit, as_of, key, *, since=None, engine=publisher, now=None, r
     if rows:
         if not key:
             raise ValueError("OpenDART key unavailable for matched evidence observation")
+        period = filing_period(end)
         try:
             mapping = engine.scan.dart_codes(key)
         except RuntimeError:
-            mapping = {}
+            # The published scan can use the filing index when both ZIPs are unavailable.
+            # Use the same dated fallback here, but never substitute an unbound identity.
+            try:
+                mapping = engine.scan.filing_codes(key, period["annual"], period["interim"], cutoff.date())
+            except (RuntimeError, ValueError, TypeError, OSError, AttributeError):
+                mapping = {}
+            print(json.dumps({"stage": "rankIssuerLookup", "source": "filingIndex",
+                              "requested": len(rows), "mapped": sum(bool(mapping.get(c)) for c in rows),
+                              "executionEnabled": False}), flush=True)
         for code, row in rows.items():
             row["dartCorpCode"] = mapping.get(code)
-        sources = engine.filings.collect_raw(rows, list(rows), filing_period(end), cutoff, engine.scan, key)
+        identified = [code for code in rows if rows[code]["dartCorpCode"]]
+        sources = engine.filings.collect_raw(rows, identified, period, cutoff, engine.scan, key) if identified else {}
+        for code in rows.keys() - set(identified):
+            sources[code] = {"issue": "dartIssuerMappingUnavailable"}
     else:
         sources = {}
     results, coverage = [], Counter()

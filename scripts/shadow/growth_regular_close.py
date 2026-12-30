@@ -143,6 +143,14 @@ def get_json(url, referer=None):
         return json.loads(size)
 
 
+def expanded_primary_window(url, referer=None):
+    # Only for the existing bounded second pass. Both witnesses must still agree
+    # on the very same KST date, exchange and four regular prices.
+    if url.startswith(DAUM+"/api/quote/") and url.endswith("&perPage=7"):
+        url=url.removesuffix("&perPage=7")+"&perPage=14"
+    return get_json(url,referer)
+
+
 def inspect(row, observed, reader=get_json):
     return _inspect(row, observed, reader, historical=False)
 
@@ -192,8 +200,17 @@ def _inspect(row, observed, reader, *, historical, retry_source=None):
                                    code, day.isoformat())
     except QuoteGap as error:
         return gap(error, "daum")
-    except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError):
-        return {"status":"daumDailySourceUnavailable"}
+    except (KeyError, TypeError, ValueError, OSError, URLError, HTTPError) as error:
+        # No response text, exception messages, query strings or credentials.
+        cause=type(error.reason).__name__ if isinstance(error,URLError) else type(error).__name__
+        detail={"cause":cause}
+        if isinstance(error,HTTPError):
+            detail["httpStatus"]=error.code
+        elif isinstance(error,json.JSONDecodeError):
+            detail["jsonOffset"]=error.pos
+        print(json.dumps({"stage":"dailyBarSource","source":"daum","code":code,
+                          "session":day.isoformat(),"pageSize":size,"status":"unavailable",**detail}),flush=True)
+        return {"status":"daumDailySourceUnavailable", "source":"daum","sourceError":detail}
     latest = None
     # A short dated response can contain a close without the rest of the bar.
     # Retry a fresh pair on the other host, retaining the exact KST session.
@@ -255,7 +272,7 @@ def recheck_marks(marks, fetch, parallel):
 def diagnostic(first, last, retried, verified):
     def evidence(mark):
         # Keep the actual disputed OHLC values, not an inferred executable price.
-        return {k: mark[k] for k in ("status", "daumOHLC", "yahooOHLC", "source", "invalidFields", "datedBarRetry") if k in mark}
+        return {k: mark[k] for k in ("status", "daumOHLC", "yahooOHLC", "source","sourceError", "invalidFields", "datedBarRetry") if k in mark}
     return {"initial": evidence(first), "final": evidence(last), "retried": retried,
             "verified": verified, "usedForValuation": False}
 

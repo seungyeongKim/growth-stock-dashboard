@@ -74,7 +74,7 @@ class RankEvidenceTest(unittest.TestCase):
         plan.update(scanAt=scan["updatedAt"], auditSha256=audit["auditSha256"])
         plan["planSha256"] = digest({k:v for k,v in plan.items() if k != "planSha256"})
         now = scanned + timedelta(minutes=10)
-        with (patch.object(watch.publisher.scan, "dart_codes", return_value={}),
+        with (patch.object(watch.publisher.scan, "dart_codes", return_value={CODE:"01234567"}),
               patch.object(watch.publisher.filings, "collect_raw", return_value={}) as collect):
             result = watch.report(plan, audit, now.date(), "test", now=now, automatic_scan=scan,
                                   since=(scanned-timedelta(minutes=1)).isoformat())
@@ -98,6 +98,30 @@ class RankEvidenceTest(unittest.TestCase):
             audit = {"scanAt": scanned.isoformat(), "scanSha256": digest(scan)}
             with self.assertRaisesRegex(ValueError, "closed session"):
                 watch.observation_cutoff(scanned.date(), scanned, scanned, audit, scan)
+
+    def test_issuer_zip_failure_uses_same_period_index_without_changing_cohort(self):
+        plan, audit, peer = self.fixture()
+        with (patch.object(watch.publisher.scan, "dart_codes", side_effect=RuntimeError("offline")),
+              patch.object(watch.publisher.scan, "filing_codes", return_value={CODE:"01234567",peer:"01234567"}) as idx,
+              patch.object(watch.publisher.filings, "collect_raw", return_value={CODE:bundle(),peer:bundle()}) as collect):
+            result = watch.report(plan, audit, OBSERVED.date(), "test", now=OBSERVED)
+        rows, codes, period, cutoff = collect.call_args.args[:4]
+        idx.assert_called_once_with("test", period["annual"], period["interim"], cutoff.date())
+        self.assertEqual(set(codes), {CODE, peer})
+        self.assertEqual(rows[peer]["dartCorpCode"],"01234567")
+        self.assertEqual(result["pairedCoverage"], {"bothReconciled":1})
+        self.assertEqual(result["planSha256"],plan["planSha256"])
+        self.assertFalse(result["executionEnabled"])
+
+    def test_unavailable_index_is_not_missing_reports_or_a_losing_pair(self):
+        plan, audit, peer = self.fixture()
+        with (patch.object(watch.publisher.scan,"dart_codes", side_effect=RuntimeError()),
+              patch.object(watch.publisher.scan,"filing_codes", side_effect=RuntimeError()),
+              patch.object(watch.publisher.filings,"collect_raw",side_effect=AssertionError("unknown issuer"))):
+            result=watch.report(plan,audit,OBSERVED.date(),"test",now=OBSERVED)
+        self.assertEqual(result["pairedCoverage"], {"neitherReconciled":1})
+        for role in watch.ROLES:
+            self.assertEqual(result["results"][0][role]["issue"],"dartIssuerMappingUnavailable")
 
     def test_both_roles_use_the_same_dates_pipeline_and_no_quotes(self):
         plan, audit, peer = self.fixture()

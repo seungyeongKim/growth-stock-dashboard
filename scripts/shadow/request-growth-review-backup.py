@@ -112,10 +112,48 @@ def monitor(*, dry_run=False, clock=lambda: datetime.now(KST), read=current_stat
     return 1
 
 
+def check_weekly_scan(now, *, dry_run=False, cli=gh):
+    """One Wednesday fallback. Never repeat an existing publication or an uncertain dispatch."""
+    now = now.astimezone(KST)
+    if now.weekday() != 2 or not time(21, 30) <= now.time() < time(23, 50):
+        return "outsideScanWindow"
+    workflow = "market-growth-discovery.yml"
+    runs = json.loads(cli("run", "list", "--repo", REPO, "--workflow", workflow, "--branch", "main",
+                         "--limit", "40", "--json", "event,displayTitle,status,createdAt"))
+    if not isinstance(runs, list) or not runs:
+        raise ValueError("Scan history unavailable")
+    slot = now.replace(hour=20, minute=11, second=0, microsecond=0)
+    for run in runs:
+        if run["status"] != "completed":
+            return "scanActive"
+        if run["event"] not in ("schedule", "workflow_dispatch") or run["displayTitle"] != "Market growth discovery":
+            continue
+        started = datetime.fromisoformat(run["createdAt"])
+        if started >= slot:
+            return "scanAlreadyAttempted"
+    # Recheck main last; never issue a write after a failed or ambiguous API response.
+    stamp = cli("api", "-H", "Accept: application/vnd.github.raw+json",
+                f"repos/{REPO}/contents/data/market-growth-scan.json?ref=main", "--jq", ".updatedAt")
+    published = datetime.fromisoformat(stamp)
+    if published >= slot:
+        return "scanAlreadyPublished"
+    if dry_run:
+        return "wouldDispatchScan"
+    cli("workflow", "run", workflow, "--repo", REPO, "--ref", "main", "-f", "mode=publish")
+    return "scanRequested"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+    try:
+        status = check_weekly_scan(datetime.now(KST), dry_run=args.dry_run)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        status = "scanCheckOrDispatchUnconfirmed"
+    if status != "outsideScanWindow":
+        print(json.dumps({"stage": "weeklyBackup", "status": status, "executionEnabled": False}), flush=True)
+    # The existing daily monitor has its own independent publication check.
     return monitor(dry_run=args.dry_run)
 
 

@@ -14,6 +14,12 @@ publisher = importlib.import_module("publish-growth-review")
 
 
 class PublishReview(unittest.TestCase):
+    def setUp(self):
+        # Synthetic receipts must never reach the real DART viewer in CI.
+        import growth_cash_handoff as cash
+        offline = cash.session(read=lambda url: b"")
+        self.enterContext(patch.object(cash, "session", return_value=offline))
+
     def test_fresh_candidate_revisits_full_document_and_prices_without_registry_approval(self):
         _, _, facts, reviewed = fixture()
         facts["scope"] = "CFS"
