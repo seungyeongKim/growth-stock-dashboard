@@ -47,6 +47,19 @@ class OriginalSourceTests(unittest.TestCase):
         row["summary"]["cash"]["recent"]["apiAmounts"]={"leaseSpendWon":0}
         self.assertNotIn("afterSpendWon",screen_check.cross_cash(docs,row))
 
+    def test_cash_timeout_never_installs_an_empty_review_on_a_new_screen(self):
+        refs={"annual":"20260323000313","recent":"20261113001062","prior":"20251114001409"}
+        old={"receipts":refs,"state":"comparisonConflict","noteReconciliation":{"status":"pending"}}
+        row={"originalAttribution":deepcopy(old)}
+        proof={"state":"sourceUnavailable","schema":1,"receipts":refs,"usedForValuation":False,
+               "executionEnabled":False,"scope":"CFS","code":"123456","periodEnd":"2026-09-30"}
+        from unittest.mock import patch
+        with patch.object(screen_check,"supplement",side_effect=OSError()):
+            screen_check.attach(row,{},proof,None,"2026-12-30T23:22:17+09:00")
+            self.assertEqual(row["originalAttribution"],old)
+            self.assertEqual(row["screenRecheck"]["issue"],"cashReviewPending")
+            self.assertFalse(row["screenRecheck"]["usedForValuation"])
+
     def test_replay_public_receipts_not_inputs(self):
         book,market=accounting.read(accounting.BOOK),accounting.read(accounting.SCAN)
         for c in market["items"]:

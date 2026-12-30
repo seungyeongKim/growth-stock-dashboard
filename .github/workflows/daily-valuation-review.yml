@@ -103,10 +103,16 @@ jobs:
           if ! git diff --quiet -- data/daily-valuation-review.json "$ledger"; then
             python3 -Bu scripts/shadow/verify_growth_publication.py --previous-feed "$prior/review.json" --previous-ledger "$prior/ledger.json"
           fi
-          if python3 -Bu scripts/shadow/growth_accounting_review.py --verify-owner-originals; then
+          # A skipped supplement has no new financial inputs. Do not erase existing
+          # diagnostic notes on an unrelated DART outage or commit a supplement by accident.
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]] && git diff --quiet -- data/daily-valuation-review.json "$ledger"; then
+            echo "No review changes: preserving the published accounting book."
+          elif python3 -Bu scripts/shadow/growth_accounting_review.py --verify-owner-originals &&
+               node --test scripts/test-dashboard-growth-review.js; then
             git add -- data/growth-accounting-evidence.json
           else
-            echo "::warning::Accounting evidence refresh failed; retained the previous verified accounting book."
+            echo "::warning::Accounting refresh or dashboard evidence contract failed; not publishing partial book."
+            git restore --worktree -- data/growth-accounting-evidence.json
           fi
           git add -- data/daily-valuation-review.json "$ledger"
           if git diff --cached --quiet; then exit 0; fi

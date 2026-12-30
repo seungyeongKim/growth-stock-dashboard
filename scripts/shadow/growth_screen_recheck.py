@@ -192,7 +192,7 @@ def attach(row,c,proof,read,at):
     old=row.get("originalAttribution",{})
     if (proof["state"]=="sourceUnavailable" and old.get("receipts")==proof["receipts"] and
             old.get("state") in ("matched","comparisonConflict")):
-        if old.get("noteReconciliation"):
+        if previous and previous.get("receipts")==proof["receipts"] and old.get("noteReconciliation"):
             row["screenRecheck"]=previous
         return
     if proof["state"] in ("matched","comparisonConflict") or old:
