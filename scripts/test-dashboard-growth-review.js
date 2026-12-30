@@ -221,6 +221,31 @@ test("interim profit diagnostics bind to both receipts; they never release a pri
       const doc=note.documents.prior;
       assert.deepEqual(read({documents:{...note.documents,prior:{...doc,versions:[...doc.versions].reverse()}}}),[]);
     }
+    if(note.annualTie){
+      const y=note.annualTie, eps=y.annualEPS;
+      assert.match(lines.join(" "),/연간 희석 EPS 검산 일치/);
+      for(const patch of [{carriedForward:true},{receipt:note.receipts.prior},{usedForValuation:true},
+          {annualEPS:{...eps,effectShares:eps.effectShares+1}},{annualEPS:{...eps,dilutedWon:eps.dilutedWon+1}},
+          {notes:{...y.notes,versions:[]}}]){
+        assert.deepEqual(read({annualTie:{...y,...patch}}),[]);
+      }
+      if(y.priorAward)assert.deepEqual(read({annualTie:{...y,priorAward:null}}),[]);
+    }
+    if(note.interimTie){
+      const t=note.interimTie;
+      assert.deepEqual(read({interimTie:{...t,currentDilutedRecomputed:true}}),[]);
+      assert.deepEqual(read({interimTie:{...t,half:{...t.half,end:"2001-06-30"}}}),[]);
+      if(t.bridge){
+        assert.match(lines.join(" "),/3개월 역산/);
+        for(const patch of [{officialCorrectionConfirmed:true},{priorHalf:{...t.bridge.priorHalf,ownerWon:1}},
+            {reportedLessImplied:{...t.bridge.reportedLessImplied,minorityWon:0}}])
+          assert.deepEqual(read({interimTie:{...t,bridge:{...t.bridge,...patch}}}),[]);
+      }
+      if(t.awards){
+        assert.match(lines.join(" "),/양도제한주식/);
+        assert.deepEqual(read({interimTie:{...t,awards:{...t.awards,zeroDilutionAssumed:true}}}),[]);
+      }
+    }
     if(note.cumulativeEPS){
       const proof=note.cumulativeEPS;
       assert.match(lines.join(" "),new RegExp(proof.current.shares.toLocaleString("ko-KR")));

@@ -478,6 +478,16 @@ def collect(row,company,asof,read):
         result["epsBasis"]="basicRecomputed"
     if issue:
         result["reviewScope"]="cumulativeOnly"
+    if end.endswith("-09-30") and scope=="CFS" and (issue or result.get("cumulativeEPS")):
+        # Attempt each source independently. Never transfer annual inputs to an interim period.
+        import growth_interim_bridge as bridge
+        for label,load in (("interimTie",lambda:bridge.crosscheck(company,f,result,read,tables,parsed)),
+                           ("annualTie",lambda:bridge.annual_check(company,f,result,read))):
+            try:
+                result[label]=load()
+            except (LookupError,TypeError,ValueError,OSError,AttributeError) as exc:
+                reason=str(exc) if isinstance(exc,src.Gap) else type(exc).__name__
+                result.setdefault("unverified",{})[label]=reason if re.fullmatch("[a-zA-Z]+",reason) else "unconfirmed"
     if len(docs["prior"]["versions"])>1:
         result["revisedPrior"]=True
     debt=result.get("debt",{})
@@ -492,9 +502,12 @@ def refresh(book,feed,read=src.read_url,seconds=64):
     until=monotonic()+seconds
     stats={"checked":0,"missing":0,"timedOut":0}
     partial=0
+    cache={}
     def limited(url):
         require(monotonic()<until,"profitBudget")
-        return read(url)
+        if url not in cache:
+            cache[url]=read(url)
+        return cache[url]
     def rank(code):
         f=companies[code].get("accountingFacts") or {}
         ref=(f.get("receipts") or {}).get("recent")
@@ -514,6 +527,12 @@ def refresh(book,feed,read=src.read_url,seconds=64):
             require(row["code"]==code,"issuerMismatch")
             report=collect(row,company,feed["asOf"],limited)
             row["profitNoteCheck"]=report
+            if "annualTie" in report or "interimTie" in report or "unverified" in report:
+                print(json.dumps({"stage":"dilutionNoteTie","code":code,"receipt":f["receipts"]["recent"],
+                      "annualRecomputed":"annualTie" in report,"interimRecomputed":"weights" in report,
+                      "ownerBridge":"bridge" in report.get("interimTie",{}),
+                      "awardBridge":"awards" in report.get("interimTie",{}),
+                      "missingEvidence":report.get("unverified",{}),"executionEnabled":False}),flush=True)
             if report.get("priorQuarterHold") or report.get("statementOwnerOnly") or report.get("epsBasis"):
                 partial+=1
                 print(json.dumps({"stage":"profitNoteEvidence","code":code,"receipt":f["receipts"]["recent"],
