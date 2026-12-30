@@ -1,5 +1,5 @@
 {
-  "priceAsOf": "2026-12-30T03:16:44",
+  "priceAsOf": "2026-12-31T02:59:17",
   "financialAsOf": "2026-12-29T06:10:54",
   "assumptions": {
     "years": 2,
@@ -14,9 +14,9 @@
     "145020": {
       "name": "휴젤",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 204000,
-      "marketCap": 2553095292000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 206000,
+      "marketCap": 2578125638000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -33,7 +33,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 20.5,
+      "actualPer": 20.7,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113000357",
@@ -43,18 +43,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 213506848952,
-          "requiredCagr": 30.9
+          "requiredNet": 215600053354,
+          "requiredCagr": 31.6
         },
         {
           "multiple": 20,
-          "requiredNet": 160130136714,
-          "requiredCagr": 13.4
+          "requiredNet": 161700040015,
+          "requiredCagr": 14
         },
         {
           "multiple": 25,
-          "requiredNet": 128104109371,
-          "requiredCagr": 1.4
+          "requiredNet": 129360032012,
+          "requiredCagr": 1.9
         }
       ],
       "notes": [
@@ -70,9 +70,9 @@
     "192080": {
       "name": "더블유게임즈",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 62700,
-      "marketCap": 1327576443600,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 55200,
+      "marketCap": 1168775433600,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -89,7 +89,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 9.1,
+      "actualPer": 8,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261116001237",
@@ -99,18 +99,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 111020792723,
-          "requiredCagr": -12.6
+          "requiredNet": 97740793594,
+          "requiredCagr": -18
         },
         {
           "multiple": 20,
-          "requiredNet": 83265594543,
-          "requiredCagr": -24.3
+          "requiredNet": 73305595195,
+          "requiredCagr": -29
         },
         {
           "multiple": 25,
-          "requiredNet": 66612475634,
-          "requiredCagr": -32.3
+          "requiredNet": 58644476156,
+          "requiredCagr": -36.5
         }
       ],
       "notes": [
@@ -124,9 +124,9 @@
     "196170": {
       "name": "알테오젠",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 189100,
-      "marketCap": 13171785650300,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 191200,
+      "marketCap": 13318061429600,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -143,7 +143,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 62,
+      "actualPer": 62.7,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261116001577",
@@ -153,18 +153,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 1101512527982,
-          "requiredCagr": 127.8
+          "requiredNet": 1113745083819,
+          "requiredCagr": 129
         },
         {
           "multiple": 20,
-          "requiredNet": 826134395987,
-          "requiredCagr": 97.3
+          "requiredNet": 835308812865,
+          "requiredCagr": 98.3
         },
         {
           "multiple": 25,
-          "requiredNet": 660907516789,
-          "requiredCagr": 76.4
+          "requiredNet": 668247050292,
+          "requiredCagr": 77.4
         }
       ],
       "notes": [
@@ -178,9 +178,9 @@
     "206640": {
       "name": "바디텍메드",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 12080,
-      "marketCap": 282021745680,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 12190,
+      "marketCap": 284589824490,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -197,7 +197,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 13.9,
+      "actualPer": 14.1,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261117000126",
@@ -207,18 +207,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 23584538519,
-          "requiredCagr": 8
+          "requiredNet": 23799298389,
+          "requiredCagr": 8.4
         },
         {
           "multiple": 20,
-          "requiredNet": 17688403889,
-          "requiredCagr": -6.5
+          "requiredNet": 17849473792,
+          "requiredCagr": -6.1
         },
         {
           "multiple": 25,
-          "requiredNet": 14150723111,
-          "requiredCagr": -16.4
+          "requiredNet": 14279579034,
+          "requiredCagr": -16
         }
       ],
       "notes": [
@@ -233,9 +233,9 @@
     "207940": {
       "name": "삼성바이오로직스",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 1465000,
-      "marketCap": 67816243215000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 1588000,
+      "marketCap": 73510030188000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -258,17 +258,17 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 5671246365926,
+          "requiredNet": 6147398791188,
           "requiredCagr": null
         },
         {
           "multiple": 20,
-          "requiredNet": 4253434774445,
+          "requiredNet": 4610549093391,
           "requiredCagr": null
         },
         {
           "multiple": 25,
-          "requiredNet": 3402747819556,
+          "requiredNet": 3688439274713,
           "requiredCagr": null
         }
       ],
@@ -288,9 +288,9 @@
     "214150": {
       "name": "클래시스",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 26500,
-      "marketCap": 1735899963500,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 26550,
+      "marketCap": 1739175246450,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -317,18 +317,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 145167527614,
-          "requiredCagr": 14.4
+          "requiredNet": 145441428610,
+          "requiredCagr": 14.5
         },
         {
           "multiple": 20,
-          "requiredNet": 108875645711,
-          "requiredCagr": -0.9
+          "requiredNet": 109081071457,
+          "requiredCagr": -0.8
         },
         {
           "multiple": 25,
-          "requiredNet": 87100516569,
-          "requiredCagr": -11.4
+          "requiredNet": 87264857166,
+          "requiredCagr": -11.3
         }
       ],
       "notes": [
@@ -344,9 +344,9 @@
     "214450": {
       "name": "파마리서치",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 231000,
-      "marketCap": 2400008688000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 237000,
+      "marketCap": 2462346576000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -363,7 +363,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 14.4,
+      "actualPer": 14.8,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113001686",
@@ -373,18 +373,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 200704726548,
-          "requiredCagr": 9.7
+          "requiredNet": 205917836329,
+          "requiredCagr": 11.2
         },
         {
           "multiple": 20,
-          "requiredNet": 150528544911,
-          "requiredCagr": -5
+          "requiredNet": 154438377247,
+          "requiredCagr": -3.7
         },
         {
           "multiple": 25,
-          "requiredNet": 120422835929,
-          "requiredCagr": -15
+          "requiredNet": 123550701797,
+          "requiredCagr": -13.9
         }
       ],
       "notes": [
@@ -399,9 +399,9 @@
     "251970": {
       "name": "펌텍코리아",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 73600,
-      "marketCap": 912640000000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 77400,
+      "marketCap": 959760000000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -418,7 +418,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 18.1,
+      "actualPer": 19,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261116001860",
@@ -428,18 +428,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 76321041067,
-          "requiredCagr": 22.9
+          "requiredNet": 80261529600,
+          "requiredCagr": 26.1
         },
         {
           "multiple": 20,
-          "requiredNet": 57240780800,
-          "requiredCagr": 6.5
+          "requiredNet": 60196147200,
+          "requiredCagr": 9.2
         },
         {
           "multiple": 25,
-          "requiredNet": 45792624640,
-          "requiredCagr": -4.8
+          "requiredNet": 48156917760,
+          "requiredCagr": -2.3
         }
       ],
       "notes": [],
@@ -451,9 +451,9 @@
     "257720": {
       "name": "실리콘투",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 28500,
-      "marketCap": 1868900000000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 28700,
+      "marketCap": 1882000000000,
       "marketCapSource": "Npay 증권 표시 시가총액 (별도 조회·반올림)",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -470,7 +470,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 10.9,
+      "actualPer": 11,
       "shareCountAsOf": null,
       "receipts": [
         "20261113000882",
@@ -480,18 +480,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 156289877333,
-          "requiredCagr": -4.5
+          "requiredNet": 157385386667,
+          "requiredCagr": -4.1
         },
         {
           "multiple": 20,
-          "requiredNet": 117217408000,
-          "requiredCagr": -17.3
+          "requiredNet": 118039040000,
+          "requiredCagr": -17
         },
         {
           "multiple": 25,
-          "requiredNet": 93773926400,
-          "requiredCagr": -26
+          "requiredNet": 94431232000,
+          "requiredCagr": -25.7
         }
       ],
       "notes": [
@@ -508,9 +508,9 @@
     "267260": {
       "name": "HD현대일렉트릭",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 580000,
-      "marketCap": 20907338300000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 574000,
+      "marketCap": 20691055490000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -527,7 +527,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 24.8,
+      "actualPer": 24.5,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261116001028",
@@ -537,18 +537,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 1748411010901,
-          "requiredCagr": 44
+          "requiredNet": 1730324000444,
+          "requiredCagr": 43.3
         },
         {
           "multiple": 20,
-          "requiredNet": 1311308258176,
-          "requiredCagr": 24.7
+          "requiredNet": 1297743000333,
+          "requiredCagr": 24.1
         },
         {
           "multiple": 25,
-          "requiredNet": 1049046606541,
-          "requiredCagr": 11.6
+          "requiredNet": 1038194400266,
+          "requiredCagr": 11
         }
       ],
       "notes": [
@@ -562,9 +562,9 @@
     "278470": {
       "name": "에이피알",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 291500,
-      "marketCap": 10913222182500,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 303000,
+      "marketCap": 11343760965000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -581,7 +581,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 23.3,
+      "actualPer": 24.3,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113001366",
@@ -591,18 +591,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 912636393715,
-          "requiredCagr": 39.7
+          "requiredNet": 948640916966,
+          "requiredCagr": 42.4
         },
         {
           "multiple": 20,
-          "requiredNet": 684477295286,
-          "requiredCagr": 21
+          "requiredNet": 711480687725,
+          "requiredCagr": 23.3
         },
         {
           "multiple": 25,
-          "requiredNet": 547581836229,
-          "requiredCagr": 8.2
+          "requiredNet": 569184550180,
+          "requiredCagr": 10.3
         }
       ],
       "notes": [
@@ -616,9 +616,9 @@
     "000660": {
       "name": "SK하이닉스",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 1156000,
-      "marketCap": 844449173940000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 1129000,
+      "marketCap": 824725880085000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -635,7 +635,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 4.5,
+      "actualPer": 4.4,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261116001715",
@@ -645,18 +645,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 70618469586022,
-          "requiredCagr": -38.9
+          "requiredNet": 68969076265242,
+          "requiredCagr": -39.6
         },
         {
           "multiple": 20,
-          "requiredNet": 52963852189517,
-          "requiredCagr": -47
+          "requiredNet": 51726807198931,
+          "requiredCagr": -47.7
         },
         {
           "multiple": 25,
-          "requiredNet": 42371081751613,
-          "requiredCagr": -52.6
+          "requiredNet": 41381445759145,
+          "requiredCagr": -53.2
         }
       ],
       "notes": [
@@ -670,9 +670,9 @@
     "003230": {
       "name": "삼양식품",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 1115000,
-      "marketCap": 8399311725000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 1117000,
+      "marketCap": 8414377755000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -699,18 +699,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 702406441856,
-          "requiredCagr": 22.6
+          "requiredNet": 703666363725,
+          "requiredCagr": 22.7
         },
         {
           "multiple": 20,
-          "requiredNet": 526804831392,
-          "requiredCagr": 6.2
+          "requiredNet": 527749772794,
+          "requiredCagr": 6.3
         },
         {
           "multiple": 25,
-          "requiredNet": 421443865114,
-          "requiredCagr": -5
+          "requiredNet": 422199818235,
+          "requiredCagr": -4.9
         }
       ],
       "notes": [
@@ -725,9 +725,9 @@
     "062040": {
       "name": "산일전기",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 141800,
-      "marketCap": 4317129360000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 141100,
+      "marketCap": 4295817720000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -744,7 +744,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 23.4,
+      "actualPer": 23.3,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261116001322",
@@ -754,18 +754,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 361027137946,
-          "requiredCagr": 39.9
+          "requiredNet": 359244916531,
+          "requiredCagr": 39.5
         },
         {
           "multiple": 20,
-          "requiredNet": 270770353459,
-          "requiredCagr": 21.1
+          "requiredNet": 269433687398,
+          "requiredCagr": 20.8
         },
         {
           "multiple": 25,
-          "requiredNet": 216616282767,
-          "requiredCagr": 8.3
+          "requiredNet": 215546949919,
+          "requiredCagr": 8.1
         }
       ],
       "notes": [
@@ -779,9 +779,9 @@
     "064760": {
       "name": "티씨케이",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 173200,
-      "marketCap": 1936274851200,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 175400,
+      "marketCap": 1960869566400,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "OFS",
@@ -798,7 +798,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "OFS"
       },
-      "actualPer": 21.7,
+      "actualPer": 22,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261112000558",
@@ -808,18 +808,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 161924211556,
-          "requiredCagr": 34.9
+          "requiredNet": 163980985606,
+          "requiredCagr": 35.7
         },
         {
           "multiple": 20,
-          "requiredNet": 121443158667,
-          "requiredCagr": 16.8
+          "requiredNet": 122985739205,
+          "requiredCagr": 17.5
         },
         {
           "multiple": 25,
-          "requiredNet": 97154526934,
-          "requiredCagr": 4.5
+          "requiredNet": 98388591364,
+          "requiredCagr": 5.1
         }
       ],
       "notes": [],
@@ -831,9 +831,9 @@
     "018290": {
       "name": "브이티",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 11540,
-      "marketCap": 403228810520,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 12040,
+      "marketCap": 420699729520,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -850,7 +850,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 10.7,
+      "actualPer": 11.1,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113000876",
@@ -860,18 +860,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 33720681328,
-          "requiredCagr": -5.5
+          "requiredNet": 35181716047,
+          "requiredCagr": -3.4
         },
         {
           "multiple": 20,
-          "requiredNet": 25290510996,
-          "requiredCagr": -18.1
+          "requiredNet": 26386287035,
+          "requiredCagr": -16.4
         },
         {
           "multiple": 25,
-          "requiredNet": 20232408797,
-          "requiredCagr": -26.8
+          "requiredNet": 21109029628,
+          "requiredCagr": -25.2
         }
       ],
       "notes": [
@@ -885,9 +885,9 @@
     "053800": {
       "name": "안랩",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 379500,
-      "marketCap": 4222509027000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 383000,
+      "marketCap": 4261451798000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -904,7 +904,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 94.3,
+      "actualPer": 95.2,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261113000391",
@@ -914,18 +914,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 353114354898,
-          "requiredCagr": 180.9
+          "requiredNet": 356371009027,
+          "requiredCagr": 182.2
         },
         {
           "multiple": 20,
-          "requiredNet": 264835766173,
-          "requiredCagr": 143.3
+          "requiredNet": 267278256771,
+          "requiredCagr": 144.4
         },
         {
           "multiple": 25,
-          "requiredNet": 211868612939,
-          "requiredCagr": 117.6
+          "requiredNet": 213822605416,
+          "requiredCagr": 118.6
         }
       ],
       "notes": [
@@ -939,9 +939,9 @@
     "058470": {
       "name": "리노공업",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 52600,
-      "marketCap": 4008743310000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 53600,
+      "marketCap": 4084955160000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "OFS",
@@ -958,7 +958,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "OFS"
       },
-      "actualPer": 23.8,
+      "actualPer": 24.2,
       "shareCountAsOf": "2025 FY",
       "receipts": [
         "20261113000396",
@@ -968,18 +968,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 335237840538,
-          "requiredCagr": 41
+          "requiredNet": 341611183514,
+          "requiredCagr": 42.4
         },
         {
           "multiple": 20,
-          "requiredNet": 251428380403,
-          "requiredCagr": 22.1
+          "requiredNet": 256208387635,
+          "requiredCagr": 23.3
         },
         {
           "multiple": 25,
-          "requiredNet": 201142704323,
-          "requiredCagr": 9.2
+          "requiredNet": 204966710108,
+          "requiredCagr": 10.3
         }
       ],
       "notes": [
@@ -995,9 +995,9 @@
     "010120": {
       "name": "LS ELECTRIC",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 160900,
-      "marketCap": 24135000000000,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 157000,
+      "marketCap": 23550000000000,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -1014,7 +1014,7 @@
         "label": "2026 Q3 TTM",
         "fsDiv": "CFS"
       },
-      "actualPer": 52.1,
+      "actualPer": 50.8,
       "shareCountAsOf": "2026 Q3",
       "receipts": [
         "20261116002011",
@@ -1024,18 +1024,18 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 2018329600000,
-          "requiredCagr": 108.7
+          "requiredNet": 1969408000000,
+          "requiredCagr": 106.1
         },
         {
           "multiple": 20,
-          "requiredNet": 1513747200000,
-          "requiredCagr": 80.7
+          "requiredNet": 1477056000000,
+          "requiredCagr": 78.5
         },
         {
           "multiple": 25,
-          "requiredNet": 1210997760000,
-          "requiredCagr": 61.6
+          "requiredNet": 1181644800000,
+          "requiredCagr": 59.7
         }
       ],
       "notes": [],
@@ -1047,9 +1047,9 @@
     "051360": {
       "name": "토비스",
       "financialAsOf": "2026-12-29T06:10:54",
-      "priceAsOf": "2026-12-30T03:16:44",
-      "price": 10250,
-      "marketCap": 162227344500,
+      "priceAsOf": "2026-12-31T02:59:17",
+      "price": 10130,
+      "marketCap": 160328097540,
       "marketCapSource": "네이버 시세 × OpenDART 보통주 수",
       "period": "2026 Q3",
       "scope": "CFS",
@@ -1072,17 +1072,17 @@
       "scenarios": [
         {
           "multiple": 15,
-          "requiredNet": 13566532063,
+          "requiredNet": 13407704370,
           "requiredCagr": null
         },
         {
           "multiple": 20,
-          "requiredNet": 10174899047,
+          "requiredNet": 10055778278,
           "requiredCagr": null
         },
         {
           "multiple": 25,
-          "requiredNet": 8139919238,
+          "requiredNet": 8044622622,
           "requiredCagr": null
         }
       ],
