@@ -7485,8 +7485,8 @@
       "auditApiCash": {
         "quality": 18,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "directCashMatched": true,
@@ -7523,11 +7523,48 @@
           }
         }
       },
+      "cashDrivers": {
+        "quality": 4,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "changeWon": {
+            "cfoWon": 687552000000,
+            "generatedCashWon": 730884000000
+          },
+          "comparativeAmounts": {
+            "cfoWon": 663969000000,
+            "financialCashEffectsWon": {
+              "법인세의납부": -357542000000
+            },
+            "generatedCashWon": 1021511000000
+          },
+          "comparisonState": "directMatched",
+          "currentAmounts": {
+            "cfoWon": 1351521000000,
+            "financialCashEffectsWon": {
+              "법인세의납부": -400874000000
+            },
+            "generatedCashWon": 1752395000000
+          },
+          "documentSha256": "434532a09044f74a0017682139f547efee50339a37545ed3cbc5fb6266b6cc2f",
+          "followupChecks": [
+            "assetLiabilitySubtotalPending"
+          ],
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "b321ba5a1dda4809b481181bd6746e82dc6d7b63217664c5dc909d9dca22b03d",
+          "priorReceipt": "20251114002334",
+          "receipt": "20261113001553",
+          "scope": "CFS"
+        }
+      },
       "cashGaps": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": [],
@@ -7537,8 +7574,8 @@
       "cashTrend": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "basis": "matchedReportedInterimCash",
@@ -7591,11 +7628,149 @@
         }
       },
       "code": "033780",
+      "earningsNotes": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "allEarningsAdjustmentsVerified": false,
+          "basis": "reportedInterimPretaxComponents",
+          "documentSha256": "434532a09044f74a0017682139f547efee50339a37545ed3cbc5fb6266b6cc2f",
+          "groups": {
+            "derivativeValuation": {
+              "afterTaxOwnerAdjustmentWon": null,
+              "entries": {
+                "gain": {
+                  "caption": "파생상품평가이익",
+                  "duration": "yearToDate",
+                  "printed": "27,191",
+                  "printedWon": 27191000000,
+                  "reportedEffectWon": 27191000000,
+                  "sourceBlock": 1915,
+                  "tableIdentity": 378,
+                  "unitWon": 1000000
+                },
+                "loss": {
+                  "caption": "파생상품평가손실",
+                  "duration": "yearToDate",
+                  "printed": "31,639",
+                  "printedWon": 31639000000,
+                  "reportedEffectWon": -31639000000,
+                  "sourceBlock": 1930,
+                  "tableIdentity": 378,
+                  "unitWon": 1000000
+                }
+              },
+              "grossGainPctOfReportedPretax": 2.32,
+              "grossGainStressCandidateWon": null,
+              "reportedNetPretaxWon": -4448000000,
+              "treatment": "hedgeAndAttributionNeeded"
+            },
+            "intangibleDisposal": {
+              "afterTaxOwnerAdjustmentWon": null,
+              "entries": {
+                "gain": {
+                  "caption": "무형자산처분이익",
+                  "duration": "yearToDate",
+                  "printed": "105",
+                  "printedWon": 105000000,
+                  "reportedEffectWon": 105000000,
+                  "sourceBlock": 1919,
+                  "tableIdentity": 378,
+                  "unitWon": 1000000
+                },
+                "loss": {
+                  "caption": "무형자산처분손실",
+                  "duration": "yearToDate",
+                  "printed": "185",
+                  "printedWon": 185000000,
+                  "reportedEffectWon": -185000000,
+                  "sourceBlock": 1934,
+                  "tableIdentity": 378,
+                  "unitWon": 1000000
+                }
+              },
+              "grossGainPctOfReportedPretax": 0.01,
+              "grossGainStressCandidateWon": 105000000,
+              "reportedNetPretaxWon": -80000000,
+              "treatment": "disposalGainReviewNoLossAddback"
+            },
+            "investmentPropertyDisposal": {
+              "afterTaxOwnerAdjustmentWon": null,
+              "entries": {
+                "gain": {
+                  "caption": "투자부동산처분이익",
+                  "duration": "yearToDate",
+                  "printed": "0",
+                  "printedWon": 0,
+                  "reportedEffectWon": 0,
+                  "sourceBlock": 1920,
+                  "tableIdentity": 378,
+                  "unitWon": 1000000
+                },
+                "loss": {
+                  "caption": "투자부동산처분손실",
+                  "duration": "yearToDate",
+                  "printed": "902",
+                  "printedWon": 902000000,
+                  "reportedEffectWon": -902000000,
+                  "sourceBlock": 1936,
+                  "tableIdentity": 378,
+                  "unitWon": 1000000
+                }
+              },
+              "grossGainPctOfReportedPretax": 0.0,
+              "grossGainStressCandidateWon": 0,
+              "reportedNetPretaxWon": -902000000,
+              "treatment": "disposalGainReviewNoLossAddback"
+            },
+            "tangibleDisposal": {
+              "afterTaxOwnerAdjustmentWon": null,
+              "entries": {
+                "gain": {
+                  "caption": "유형자산처분이익",
+                  "duration": "yearToDate",
+                  "printed": "5,256",
+                  "printedWon": 5256000000,
+                  "reportedEffectWon": 5256000000,
+                  "sourceBlock": 1917,
+                  "tableIdentity": 378,
+                  "unitWon": 1000000
+                },
+                "loss": {
+                  "caption": "유형자산처분손실",
+                  "duration": "yearToDate",
+                  "printed": "1,521",
+                  "printedWon": 1521000000,
+                  "reportedEffectWon": -1521000000,
+                  "sourceBlock": 1932,
+                  "tableIdentity": 378,
+                  "unitWon": 1000000
+                }
+              },
+              "grossGainPctOfReportedPretax": 0.45,
+              "grossGainStressCandidateWon": 5256000000,
+              "reportedNetPretaxWon": 3735000000,
+              "treatment": "disposalGainReviewNoLossAddback"
+            }
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113001553",
+          "reportedPretaxWon": 1171217000000,
+          "schema": 1,
+          "scope": "CFS",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001553",
+          "unclassifiedDurationOrSign": [],
+          "usedForValuation": false
+        }
+      },
       "matchedAnnual": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "2a177ae5adf2bea9a33bbba6e3c8ff92dc4442a58438ef4e5794bfa71d226d5b",
@@ -7673,8 +7848,8 @@
       "matchedPrior": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "b321ba5a1dda4809b481181bd6746e82dc6d7b63217664c5dc909d9dca22b03d",
@@ -7748,8 +7923,8 @@
       "matchedRecent": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "434532a09044f74a0017682139f547efee50339a37545ed3cbc5fb6266b6cc2f",
@@ -7821,15 +7996,232 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 1309072000000,
+              "salesWon": 5310330000000
+            },
+            "prior": {
+              "operatingWon": 1100731000000,
+              "salesWon": 4865907000000
+            }
+          },
+          "current": {
+            "operatingWon": 530084000000,
+            "salesWon": 1905175000000
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 465289000000,
+            "salesWon": 1826896000000
+          },
+          "priorReceipt": "20251114002334",
+          "recentReceipt": "20261113001553",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "quarterCumulative": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "current": {
+            "operatingWon": 1309072000000,
+            "salesWon": 5310330000000
+          },
+          "prior": {
+            "operatingWon": 1100731000000,
+            "salesWon": 4865907000000
+          },
+          "priorReceipt": "20251114002334"
+        }
+      },
       "recentReceipt": "20261113001553",
+      "reportedApi": {
+        "quality": 32,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedDartStatementRows",
+          "directPriorMatchedFields": [
+            "salesWon",
+            "operatingWon",
+            "pretaxWon",
+            "cfoWon",
+            "tangibleSpendWon",
+            "intangibleSpendWon",
+            "leaseSpendWon",
+            "cashTaxPaidWon"
+          ],
+          "observedOn": "2026-12-30",
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "annual": {
+              "cashTaxPaidWon": 386259000000,
+              "cfoWon": 582875000000,
+              "intangibleSpendWon": 34946000000,
+              "leaseSpendWon": 26587000000,
+              "operatingWon": 1343666000000,
+              "pretaxWon": 1455291000000,
+              "salesWon": 6579707000000,
+              "tangibleSpendWon": 639535000000
+            },
+            "directPrior": {
+              "cashTaxPaidWon": 357542000000,
+              "cfoWon": 663969000000,
+              "intangibleSpendWon": 25973000000,
+              "leaseSpendWon": 19478000000,
+              "operatingWon": 1100731000000,
+              "pretaxWon": 1070616000000,
+              "salesWon": 4865907000000,
+              "tangibleSpendWon": 500827000000
+            },
+            "prior": {
+              "cashTaxPaidWon": 357542000000,
+              "cfoWon": 663969000000,
+              "intangibleSpendWon": 25973000000,
+              "leaseSpendWon": 19478000000,
+              "operatingWon": 1100731000000,
+              "pretaxWon": 1070616000000,
+              "salesWon": 4865907000000,
+              "tangibleSpendWon": 500827000000
+            },
+            "recent": {
+              "cashTaxPaidWon": 400874000000,
+              "cfoWon": 1351521000000,
+              "intangibleSpendWon": 32511000000,
+              "leaseSpendWon": 23512000000,
+              "operatingWon": 1309072000000,
+              "pretaxWon": 1171217000000,
+              "salesWon": 5310330000000,
+              "tangibleSpendWon": 318236000000
+            }
+          },
+          "receipts": {
+            "annual": "20260318001422",
+            "prior": "20251114002334",
+            "recent": "20261113001553"
+          },
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "reportedGrowth": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedYtdOperatingBridge",
+          "operating": {
+            "classification": "marginLed",
+            "currentOperatingWon": 1309072000000,
+            "currentSalesWon": 5310330000000,
+            "marginEffectWon": 107806778279,
+            "operatingChangeWon": 208341000000,
+            "priorOperatingWon": 1100731000000,
+            "priorSalesWon": 4865907000000,
+            "salesEffectWon": 100534221721
+          },
+          "organicGrowthVerified": false,
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114002334",
+          "recentReceipt": "20261113001553",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "reviewNotes": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": {
+            "cashTrend": {
+              "basis": "matchedReportedInterimCash",
+              "changesWon": {
+                "cashAfterInvestmentAndFinancingLeaseWon": 859571000000,
+                "cfoWon": 687552000000,
+                "investmentAndFinancingLeaseWon": -172019000000
+              },
+              "growthAlignment": {
+                "basis": "matchedReportedSalesOperatingAndPostInvestmentCash",
+                "cashChangeWon": 859571000000,
+                "cfoChangeWon": 687552000000,
+                "investmentAndLeaseChangeWon": -172019000000,
+                "normalizedFutureCashVerified": false,
+                "periodEnd": "2026-09-30",
+                "priorCashToSalesBps": 241,
+                "priorOperatingWon": 1100731000000,
+                "priorReceipt": "20251114002334",
+                "priorSalesWon": 4865907000000,
+                "recentCashToSalesBps": 1840,
+                "recentOperatingWon": 1309072000000,
+                "recentReceipt": "20261113001553",
+                "recentSalesWon": 5310330000000,
+                "schema": 1,
+                "scope": "CFS",
+                "state": "growthWithHigherResidualCash",
+                "usedForValuation": false
+              },
+              "periodEnd": "2026-09-30",
+              "periods": {
+                "prior": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": 117691000000,
+                  "cfoWon": 663969000000,
+                  "documentSha256": "b321ba5a1dda4809b481181bd6746e82dc6d7b63217664c5dc909d9dca22b03d",
+                  "intangibleSpendWon": 25973000000,
+                  "investmentAndFinancingLeaseWon": 546278000000,
+                  "leaseSpendWon": 19478000000,
+                  "receipt": "20251114002334",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002334",
+                  "sourceBlocks": {
+                    "cfoWon": 1022,
+                    "intangibleSpendWon": 1046,
+                    "leaseSpendWon": 1056,
+                    "tangibleSpendWon": 1045
+                  },
+                  "tangibleSpendWon": 500827000000
+                },
+                "recent": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": 977262000000,
+                  "cfoWon": 1351521000000,
+                  "documentSha256": "434532a09044f74a0017682139f547efee50339a37545ed3cbc5fb6266b6cc2f",
+                  "intangibleSpendWon": 32511000000,
+                  "investmentAndFinancingLeaseWon": 374259000000,
+                  "leaseSpendWon": 23512000000,
+                  "receipt": "20261113001553",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001553",
+                  "sourceBlocks": {
+                    "cfoWon": 1009,
+                    "intangibleSpendWon": 1033,
+                    "leaseSpendWon": 1043,
+                    "tangibleSpendWon": 1032
+                  },
+                  "tangibleSpendWon": 318236000000
+                }
+              },
+              "schema": 1,
+              "scope": "CFS",
+              "state": "surplusImproved",
+              "usedForValuation": false
+            },
             "differences": [],
             "nextCheck": null,
             "priorDifferences": [],
@@ -7838,27 +8230,23 @@
           },
           "earningsNextCheck": "일회성 손익을 해당 누적 기간의 세후 지배주주 귀속 금액으로 재무제표와 대조.",
           "nextChecks": [
-            "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
             "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
             "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
             "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
             "최근 보고서 이후 발행·정정·상환·사업범위 변경 공시를 전부 검토하고 효력을 확인.",
-            "확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.",
             "미행사 옵션·전환증권의 기말 잔액, 최저 전환가와 현금 상환액을 원문과 대조.",
             "일회성 매출·처분·평가손익의 금액, 귀속 기간과 세후 주주 귀속 효과를 원문과 대조.",
             "합병·인수·연결 범위 변동 전후의 비교 손익과 현금을 대조.",
             "후속 주요공시의 발행·정정·상환 효력을 확인.",
             "공시 원문에서 일회성 손익·연결범위·현금세금·잠재 희석을 기간별로 검토.",
-            "지배주주순이익·영업현금·투자지출을 전년 같은 기간 공시와 재대조.",
+            "최근 12개월 재구성: 지배주주순이익 확인.",
             "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조."
           ],
           "reasonCodes": [
-            "autoStatementProofMissing",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
             "autoEventCoveragePending",
-            "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "discoveryUnresolvedEvents",
             "issuerReviewMissing",
@@ -7883,7 +8271,7 @@
               "tangibleSpendWon": 639535000000
             },
             "apiPostInvestmentWon": -118193000000,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -7908,16 +8296,24 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedAnnual": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -7933,7 +8329,7 @@
               "tangibleSpendWon": 500827000000
             },
             "apiPostInvestmentWon": 117691000000,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -7954,16 +8350,24 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedPrior": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -7979,7 +8383,7 @@
               "tangibleSpendWon": 318236000000
             },
             "apiPostInvestmentWon": 977262000000,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -7997,19 +8401,27 @@
             "originalReplayAmounts": {},
             "originalReplayPostInvestmentWon": null,
             "receipt": "20261113001553",
-            "reportedOriginalCfoWon": null,
+            "reportedOriginalCfoWon": 1351521000000,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedRecent": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -8017,17 +8429,57 @@
           }
         },
         "directCashComparison": true,
-        "earningsCashQuality": null,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": 42449000000,
+          "cfoWon": 1351521000000,
+          "changeWon": {
+            "cfoWon": 687552000000,
+            "operatingWon": 208341000000,
+            "salesWon": 444423000000
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 1309072000000,
+          "salesWon": 5310330000000,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": 859571000000,
         "matchedTrailingCashWon": 741378000000,
         "normalizationNextCheck": null,
         "reported": {
           "priorAsFiled": {},
-          "priorDirect": {},
-          "recent": {},
-          "recentFieldSources": {},
-          "sources": {}
+          "priorDirect": {
+            "operatingWon": 1100731000000,
+            "pretaxWon": 1070616000000,
+            "salesWon": 4865907000000
+          },
+          "recent": {
+            "operatingWon": 1309072000000,
+            "pretaxWon": 1171217000000,
+            "salesWon": 5310330000000
+          },
+          "recentFieldSources": {
+            "operatingWon": "reportedApi",
+            "pretaxWon": "reportedApi",
+            "salesWon": "reportedApi"
+          },
+          "sources": {
+            "quarterCumulative": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedApi": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedGrowth": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            }
+          }
         },
         "taxCashDifference": null,
         "taxPaymentConflict": false,
@@ -11148,8 +11600,8 @@
       "auditApiCash": {
         "quality": 9,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "directCashMatched": false,
@@ -11180,8 +11632,8 @@
       "cashGaps": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": [
@@ -11395,45 +11847,231 @@
         }
       },
       "code": "049630",
+      "earningsNotes": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "allEarningsAdjustmentsVerified": false,
+          "basis": "reportedInterimPretaxComponents",
+          "documentSha256": "bcf2ef1767b9feebe77db303c0753678bc335cadff38e0709df6d5a29b1107a3",
+          "groups": {
+            "tangibleDisposal": {
+              "afterTaxOwnerAdjustmentWon": null,
+              "entries": {
+                "loss": {
+                  "caption": "유형자산처분손실",
+                  "duration": "yearToDate",
+                  "printed": "20,712",
+                  "printedWon": 20712000,
+                  "reportedEffectWon": -20712000,
+                  "sourceBlock": 1322,
+                  "tableIdentity": 130,
+                  "unitWon": 1000
+                }
+              },
+              "grossGainStressCandidateWon": null,
+              "reportedNetPretaxWon": null,
+              "treatment": "disposalGainReviewNoLossAddback"
+            }
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261111000099",
+          "reportedPretaxWon": null,
+          "schema": 1,
+          "scope": "CFS",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111000099",
+          "unclassifiedDurationOrSign": [],
+          "usedForValuation": false
+        }
+      },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 26293883575,
+              "salesWon": 162763426495
+            },
+            "prior": {
+              "operatingWon": 4126717473,
+              "salesWon": 116139015677
+            }
+          },
+          "current": {
+            "operatingWon": 9198920086,
+            "salesWon": 55722107134
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 3856260392,
+            "salesWon": 44421894182
+          },
+          "priorReceipt": "20251112000008",
+          "recentReceipt": "20261111000099",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "quarterCumulative": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "current": {
+            "operatingWon": 26293883575,
+            "salesWon": 162763426495
+          },
+          "prior": {
+            "operatingWon": 4126717473,
+            "salesWon": 116139015677
+          },
+          "priorReceipt": "20251112000008"
+        }
+      },
       "recentReceipt": "20261111000099",
+      "reportedApi": {
+        "quality": 24,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedDartStatementRows",
+          "directPriorMatchedFields": [
+            "salesWon",
+            "operatingWon",
+            "ownerWon",
+            "pretaxWon",
+            "cfoWon",
+            "cashTaxPaidWon"
+          ],
+          "observedOn": "2026-12-30",
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "annual": {
+              "cashTaxPaidWon": 1197142990,
+              "cfoWon": 9358891363,
+              "operatingWon": 10742804736,
+              "ownerWon": 10574034380,
+              "pretaxWon": 7184402057,
+              "salesWon": 164545576680
+            },
+            "directPrior": {
+              "cashTaxPaidWon": 368757666,
+              "cfoWon": -915868879,
+              "operatingWon": 4126717473,
+              "ownerWon": 1723502088,
+              "pretaxWon": -133354028,
+              "salesWon": 116139015677
+            },
+            "prior": {
+              "cashTaxPaidWon": 368757666,
+              "cfoWon": -915868879,
+              "operatingWon": 4126717473,
+              "ownerWon": 1723502088,
+              "pretaxWon": -133354028,
+              "salesWon": 116139015677
+            },
+            "recent": {
+              "cashTaxPaidWon": 3376805182,
+              "cfoWon": 37102622365,
+              "operatingWon": 26293883575,
+              "ownerWon": 17225810795,
+              "pretaxWon": 21720494779,
+              "salesWon": 162763426495
+            }
+          },
+          "receipts": {
+            "annual": "20260319001116",
+            "prior": "20251112000008",
+            "recent": "20261111000099"
+          },
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "reportedGrowth": {
+        "quality": 10,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedYtdOperatingBridge",
+          "operating": {
+            "classification": "marginLed",
+            "currentOperatingWon": 26293883575,
+            "currentSalesWon": 162763426495,
+            "marginEffectWon": 20510481054,
+            "operatingChangeWon": 22167166102,
+            "priorOperatingWon": 4126717473,
+            "priorSalesWon": 116139015677,
+            "salesEffectWon": 1656685048
+          },
+          "organicGrowthVerified": false,
+          "ownerBridge": {
+            "currentOwnerWon": 17225810795,
+            "currentPretaxWon": 21720494779,
+            "normalizedOwnerGrowthVerified": false,
+            "ownerChangeWon": 15502308707,
+            "ownerLessOperatingChangeWon": -6664857395,
+            "ownerLessPretaxChangeWon": -6351540100,
+            "pretaxChangeWon": 21853848807,
+            "pretaxLessOperatingChangeWon": -313317295,
+            "priorOwnerWon": 1723502088,
+            "priorPretaxWon": -133354028
+          },
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251112000008",
+          "recentReceipt": "20261111000099",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "reviewNotes": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": {
             "differences": [],
-            "nextCheck": "같은 회계 범위의 영업현금·투자지출·현금세·리스 지급액을 원문과 대조.",
+            "nextCheck": "현금흐름 재확인: 영업현금(연간, 당기, 전년 동기) · 유형자산 취득(연간, 당기, 전년 동기, 전년 비교열) · 무형자산 취득(연간, 당기, 전년 동기, 전년 비교열) · 리스 원금(연간, 당기, 전년 동기, 전년 비교열) · 세전이익(연간, 당기, 전년 동기) · 법인세 납부·환급(연간, 당기, 전년 동기).",
             "priorDifferences": [],
             "state": "notVerified",
             "unverifiedRows": 21
           },
           "earningsNextCheck": "일회성 손익을 해당 누적 기간의 세후 지배주주 귀속 금액으로 재무제표와 대조.",
           "nextChecks": [
-            "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
-            "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 재무활동 리스 지급액 및 세전이익의 원문 행과 금액 확인.",
+            "현금흐름 재확인: 영업현금(연간, 당기, 전년 동기) · 유형자산 취득(연간, 당기, 전년 동기, 전년 비교열) · 무형자산 취득(연간, 당기, 전년 동기, 전년 비교열) · 리스 원금(연간, 당기, 전년 동기, 전년 비교열) · 세전이익(연간, 당기, 전년 동기) · 법인세 납부·환급(연간, 당기, 전년 동기).",
             "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
             "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
             "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
-            "확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.",
             "미행사 옵션·전환증권의 기말 잔액, 최저 전환가와 현금 상환액을 원문과 대조.",
             "일회성 매출·처분·평가손익의 금액, 귀속 기간과 세후 주주 귀속 효과를 원문과 대조.",
             "합병·인수·연결 범위 변동 전후의 비교 손익과 현금을 대조.",
             "공시 원문에서 일회성 손익·연결범위·현금세금·잠재 희석을 기간별로 검토.",
-            "지배주주순이익·영업현금·투자지출을 전년 같은 기간 공시와 재대조.",
+            "최근 12개월 재구성: 유형자산 취득 · 무형자산 취득 확인.",
             "현금흐름표의 세금 납부·재무활동 리스 지급액과 손익계산서의 세전이익을 기간별로 확인.",
             "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조."
           ],
           "reasonCodes": [
-            "autoStatementProofMissing",
             "autoCashReconciliationPending",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
-            "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "issuerReviewMissing",
             "periodFinancialsUnreconciled",
@@ -11455,7 +12093,7 @@
               "pretaxWon": 7184402057
             },
             "apiPostInvestmentWon": null,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -11476,8 +12114,12 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "apiOnly",
@@ -11490,7 +12132,7 @@
               "pretaxWon": -133354028
             },
             "apiPostInvestmentWon": null,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -11511,8 +12153,12 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "apiOnly",
@@ -11525,7 +12171,7 @@
               "pretaxWon": 21720494779
             },
             "apiPostInvestmentWon": null,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -11546,8 +12192,12 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "apiOnly",
@@ -11555,17 +12205,60 @@
           }
         },
         "directCashComparison": false,
-        "earningsCashQuality": null,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": 10808738790,
+          "cfoWon": 37102622365,
+          "changeWon": {
+            "cfoWon": 38018491244,
+            "operatingWon": 22167166102,
+            "salesWon": 46624410818
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 26293883575,
+          "salesWon": 162763426495,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
         "normalizationNextCheck": null,
         "reported": {
           "priorAsFiled": {},
-          "priorDirect": {},
-          "recent": {},
-          "recentFieldSources": {},
-          "sources": {}
+          "priorDirect": {
+            "operatingWon": 4126717473,
+            "ownerWon": 1723502088,
+            "pretaxWon": -133354028,
+            "salesWon": 116139015677
+          },
+          "recent": {
+            "operatingWon": 26293883575,
+            "ownerWon": 17225810795,
+            "pretaxWon": 21720494779,
+            "salesWon": 162763426495
+          },
+          "recentFieldSources": {
+            "operatingWon": "reportedApi",
+            "ownerWon": "reportedApi",
+            "pretaxWon": "reportedApi",
+            "salesWon": "reportedApi"
+          },
+          "sources": {
+            "quarterCumulative": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedApi": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedGrowth": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            }
+          }
         },
         "taxCashDifference": null,
         "taxPaymentConflict": false,
@@ -21818,8 +22511,8 @@
       "auditApiCash": {
         "quality": 18,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "directCashMatched": true,
@@ -21920,8 +22613,8 @@
       "cashGaps": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": [
@@ -21951,8 +22644,8 @@
       "cashTrend": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "basis": "matchedReportedInterimCash",
@@ -22102,8 +22795,8 @@
       "matchedAnnual": {
         "quality": 5,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "e592a5e03f1fca24e3899f32de68a5daa1285cc56291d8745a394fc35de89b44",
@@ -22170,8 +22863,8 @@
       "matchedPrior": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "f28d8704ccb9aeacc6b2f1dae6bd76524c94d49d28e18675a1e769ded72cef8d",
@@ -22245,8 +22938,8 @@
       "matchedRecent": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "b60eda805a94c818192f78cac52655b3ec50ed9b82cee6b767e2ed570c95c692",
@@ -22319,16 +23012,137 @@
       },
       "periodEnd": "2026-09-30",
       "recentReceipt": "20261113000301",
+      "reportedApi": {
+        "quality": 34,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedDartStatementRows",
+          "directPriorMatchedFields": [
+            "salesWon",
+            "operatingWon",
+            "pretaxWon",
+            "cfoWon",
+            "tangibleSpendWon",
+            "intangibleSpendWon",
+            "leaseSpendWon"
+          ],
+          "observedOn": "2026-12-30",
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "annual": {
+              "cashTaxPaidWon": 202004497,
+              "cfoWon": 18311472375,
+              "intangibleSpendWon": 808515105,
+              "leaseSpendWon": 566177723,
+              "operatingWon": 24673087730,
+              "pretaxWon": 27252405741,
+              "salesWon": 144411787537,
+              "tangibleSpendWon": 8168017671
+            },
+            "directPrior": {
+              "cashTaxPaidWon": -60004569,
+              "cfoWon": 19206719890,
+              "intangibleSpendWon": 582966180,
+              "leaseSpendWon": 408647238,
+              "operatingWon": 15346003645,
+              "pretaxWon": 15026597539,
+              "salesWon": 93567286671,
+              "tangibleSpendWon": 4285188144
+            },
+            "prior": {
+              "cashTaxPaidWon": 60004569,
+              "cfoWon": 19206719890,
+              "intangibleSpendWon": 582966180,
+              "leaseSpendWon": 408647238,
+              "operatingWon": 15346003645,
+              "ownerWon": 14970745514,
+              "pretaxWon": 15026597539,
+              "salesWon": 93567286671,
+              "tangibleSpendWon": 4285188144
+            },
+            "recent": {
+              "cashTaxPaidWon": 4313863495,
+              "cfoWon": 86347274192,
+              "intangibleSpendWon": 83252800,
+              "leaseSpendWon": 488014582,
+              "operatingWon": 80091969132,
+              "ownerWon": 61250737244,
+              "pretaxWon": 81273725295,
+              "salesWon": 246086250578,
+              "tangibleSpendWon": 293938720
+            }
+          },
+          "receipts": {
+            "annual": "20260320000666",
+            "prior": "20251114000122",
+            "recent": "20261113000301"
+          },
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "reviewNotes": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": {
+            "cashTrend": {
+              "basis": "matchedReportedInterimCash",
+              "changesWon": {
+                "cashAfterInvestmentAndFinancingLeaseWon": 71552149762,
+                "cfoWon": 67140554302,
+                "investmentAndFinancingLeaseWon": -4411595460
+              },
+              "periodEnd": "2026-09-30",
+              "periods": {
+                "prior": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": 13929918328,
+                  "cfoWon": 19206719890,
+                  "documentSha256": "f28d8704ccb9aeacc6b2f1dae6bd76524c94d49d28e18675a1e769ded72cef8d",
+                  "intangibleSpendWon": 582966180,
+                  "investmentAndFinancingLeaseWon": 5276801562,
+                  "leaseSpendWon": 408647238,
+                  "receipt": "20251114000122",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114000122",
+                  "sourceBlocks": {
+                    "cfoWon": 749,
+                    "intangibleSpendWon": 759,
+                    "leaseSpendWon": 763,
+                    "tangibleSpendWon": 757
+                  },
+                  "tangibleSpendWon": 4285188144
+                },
+                "recent": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": 85482068090,
+                  "cfoWon": 86347274192,
+                  "documentSha256": "b60eda805a94c818192f78cac52655b3ec50ed9b82cee6b767e2ed570c95c692",
+                  "intangibleSpendWon": 83252800,
+                  "investmentAndFinancingLeaseWon": 865206102,
+                  "leaseSpendWon": 488014582,
+                  "receipt": "20261113000301",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113000301",
+                  "sourceBlocks": {
+                    "cfoWon": 707,
+                    "intangibleSpendWon": 718,
+                    "leaseSpendWon": 722,
+                    "tangibleSpendWon": 716
+                  },
+                  "tangibleSpendWon": 293938720
+                }
+              },
+              "schema": 1,
+              "scope": "CFS",
+              "state": "surplusImproved",
+              "usedForValuation": false
+            },
             "differences": [],
-            "nextCheck": "금액 불일치: 납부 법인세 원문과 재무표 재대조.",
+            "nextCheck": "현금흐름 재확인: 법인세 납부·환급(연간, 전년 비교열).",
             "priorDifferences": [
               {
                 "comparativeReceipt": "20261113000301",
@@ -22344,29 +23158,25 @@
           },
           "earningsNextCheck": "일회성 손익을 해당 누적 기간의 세후 지배주주 귀속 금액으로 재무제표와 대조.",
           "nextChecks": [
-            "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
-            "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 재무활동 리스 지급액 및 세전이익의 원문 행과 금액 확인.",
+            "현금흐름 재확인: 법인세 납부·환급(연간, 전년 비교열).",
             "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
             "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
             "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
             "최근 보고서 이후 발행·정정·상환·사업범위 변경 공시를 전부 검토하고 효력을 확인.",
-            "확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.",
             "미행사 옵션·전환증권의 기말 잔액, 최저 전환가와 현금 상환액을 원문과 대조.",
             "일회성 매출·처분·평가손익의 금액, 귀속 기간과 세후 주주 귀속 효과를 원문과 대조.",
             "최근 정기보고서 이후 자본·범위 변경 공시의 전체 페이지와 정정을 확인.",
             "공시 원문에서 일회성 손익·연결범위·현금세금·잠재 희석을 기간별로 검토.",
-            "지배주주순이익·영업현금·투자지출을 전년 같은 기간 공시와 재대조.",
+            "최근 12개월 재구성: 지배주주순이익 확인.",
             "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조.",
             "최근 정기보고서 이후 공시 목록의 페이지 및 정정을 누락 없이 확보."
           ],
           "reasonCodes": [
-            "autoStatementProofMissing",
             "autoCashReconciliationPending",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
             "autoEventCoveragePending",
-            "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "discoveryEventWindowMissing",
             "issuerReviewMissing",
@@ -22580,7 +23390,7 @@
               "tangibleSpendWon": 8168017671
             },
             "apiPostInvestmentWon": 8768761876,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": 18311472375,
             "kindTangibleOnlyWon": 10143454704,
@@ -22606,12 +23416,12 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -22628,8 +23438,12 @@
                 "observedOn": "2026-12-10"
               },
               "matchedAnnual": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -22645,7 +23459,7 @@
               "tangibleSpendWon": 4285188144
             },
             "apiPostInvestmentWon": 13929918328,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": 19206719890,
             "kindTangibleOnlyWon": 14921531746,
@@ -22666,12 +23480,12 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -22688,8 +23502,12 @@
                 "observedOn": "2026-12-10"
               },
               "matchedPrior": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -22705,7 +23523,7 @@
               "tangibleSpendWon": 293938720
             },
             "apiPostInvestmentWon": 85482068090,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": 86347274192,
             "kindTangibleOnlyWon": 86053335472,
@@ -22726,12 +23544,12 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -22748,8 +23566,12 @@
                 "observedOn": "2026-12-10"
               },
               "matchedRecent": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -22806,7 +23628,11 @@
             "pretaxWon": 15026597539,
             "salesWon": 93567286671
           },
-          "priorDirect": {},
+          "priorDirect": {
+            "operatingWon": 15346003645,
+            "pretaxWon": 15026597539,
+            "salesWon": 93567286671
+          },
           "recent": {
             "operatingWon": 80091969132,
             "ownerWon": 61250737244,
@@ -22814,10 +23640,10 @@
             "salesWon": 246086250578
           },
           "recentFieldSources": {
-            "operatingWon": "kindReview",
-            "ownerWon": "kindReview",
-            "pretaxWon": "kindReview",
-            "salesWon": "kindReview"
+            "operatingWon": "reportedApi",
+            "ownerWon": "reportedApi",
+            "pretaxWon": "reportedApi",
+            "salesWon": "reportedApi"
           },
           "sources": {
             "kindReview": {
@@ -22833,6 +23659,10 @@
               "localArtifact": "growth-shortlist-decision-results.json",
               "marketLinkageSha256": "5c1c363c78513d3cc22a2fa1fb4f1bac98cf993ca5d12b15bd516f7193535ea5",
               "observedOn": "2026-12-10"
+            },
+            "reportedApi": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
             }
           }
         },
@@ -27643,8 +28473,8 @@
       "auditApiCash": {
         "quality": 18,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "directCashMatched": true,
@@ -27681,11 +28511,54 @@
           }
         }
       },
+      "cashDrivers": {
+        "quality": 4,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "changeWon": {
+            "cfoWon": 28654517325,
+            "generatedCashWon": 28368738092
+          },
+          "comparativeAmounts": {
+            "cfoWon": 25884810874,
+            "financialCashEffectsWon": {
+              "배당금수취": 81340856,
+              "법인세의납부": -16333463304,
+              "이자의수취": 1428171169,
+              "이자의지급": -1244532797
+            },
+            "generatedCashWon": 41953294950
+          },
+          "comparisonState": "directMatched",
+          "currentAmounts": {
+            "cfoWon": 54539328199,
+            "financialCashEffectsWon": {
+              "배당금수취": 92563564,
+              "법인세의납부": -16010208401,
+              "이자의수취": 1379813294,
+              "이자의지급": -1244873300
+            },
+            "generatedCashWon": 70322033042
+          },
+          "documentSha256": "ea887a3d98e93e76fd35852aba63b902d7652cc811b2a35435f55fe8a6776b8d",
+          "followupChecks": [
+            "assetLiabilitySubtotalPending"
+          ],
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": "180c2a7a3b95ef15bcb03faa77ca719065c526960c8da5698a51b6245e621858",
+          "priorReceipt": "20251114001720",
+          "receipt": "20261116001006",
+          "scope": "CFS"
+        }
+      },
       "cashGaps": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": [],
@@ -27695,8 +28568,8 @@
       "cashTrend": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "basis": "matchedReportedInterimCash",
@@ -27752,8 +28625,8 @@
       "matchedAnnual": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "454d765e7d0ab7200db1593a35aca98c44a91b560d8a6ec6f916b852ba86cb83",
@@ -27831,8 +28704,8 @@
       "matchedPrior": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "180c2a7a3b95ef15bcb03faa77ca719065c526960c8da5698a51b6245e621858",
@@ -27906,8 +28779,8 @@
       "matchedRecent": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "ea887a3d98e93e76fd35852aba63b902d7652cc811b2a35435f55fe8a6776b8d",
@@ -27979,15 +28852,249 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 147234693880,
+              "salesWon": 556857519831
+            },
+            "prior": {
+              "operatingWon": 29401504848,
+              "salesWon": 305044730727
+            }
+          },
+          "current": {
+            "operatingWon": 52739757419,
+            "salesWon": 217409430444
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 11481525703,
+            "salesWon": 104399326045
+          },
+          "priorReceipt": "20251114001720",
+          "recentReceipt": "20261116001006",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "quarterCumulative": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "current": {
+            "operatingWon": 147234693880,
+            "salesWon": 556857519831
+          },
+          "prior": {
+            "operatingWon": 29401504848,
+            "salesWon": 305044730727
+          },
+          "priorReceipt": "20251114001720"
+        }
+      },
       "recentReceipt": "20261116001006",
+      "reportedApi": {
+        "quality": 36,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedDartStatementRows",
+          "directPriorMatchedFields": [
+            "salesWon",
+            "operatingWon",
+            "ownerWon",
+            "pretaxWon",
+            "cfoWon",
+            "tangibleSpendWon",
+            "intangibleSpendWon",
+            "leaseSpendWon",
+            "cashTaxPaidWon"
+          ],
+          "observedOn": "2026-12-30",
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "annual": {
+              "cashTaxPaidWon": 18326002273,
+              "cfoWon": 48569539234,
+              "intangibleSpendWon": 3664472769,
+              "leaseSpendWon": 770475704,
+              "operatingWon": 49172057097,
+              "ownerWon": 38229673563,
+              "pretaxWon": 47662101763,
+              "salesWon": 428900789083,
+              "tangibleSpendWon": 47145605208
+            },
+            "directPrior": {
+              "cashTaxPaidWon": 16333463304,
+              "cfoWon": 25884810874,
+              "intangibleSpendWon": 2750239590,
+              "leaseSpendWon": 652181813,
+              "operatingWon": 29401504848,
+              "ownerWon": 18757746224,
+              "pretaxWon": 24180355021,
+              "salesWon": 305044730727,
+              "tangibleSpendWon": 35883551016
+            },
+            "prior": {
+              "cashTaxPaidWon": 16333463304,
+              "cfoWon": 25884810874,
+              "intangibleSpendWon": 2750239590,
+              "leaseSpendWon": 652181813,
+              "operatingWon": 29401504848,
+              "ownerWon": 18757746224,
+              "pretaxWon": 24180355021,
+              "salesWon": 305044730727,
+              "tangibleSpendWon": 35883551016
+            },
+            "recent": {
+              "cashTaxPaidWon": 16010208401,
+              "cfoWon": 54539328199,
+              "intangibleSpendWon": 5141329547,
+              "leaseSpendWon": 665510051,
+              "operatingWon": 147234693880,
+              "ownerWon": 91560315336,
+              "pretaxWon": 133598367804,
+              "salesWon": 556857519831,
+              "tangibleSpendWon": 71766316879
+            }
+          },
+          "receipts": {
+            "annual": "20260318000738",
+            "prior": "20251114001720",
+            "recent": "20261116001006"
+          },
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "reportedGrowth": {
+        "quality": 10,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedYtdOperatingBridge",
+          "operating": {
+            "classification": "marginLed",
+            "currentOperatingWon": 147234693880,
+            "currentSalesWon": 556857519831,
+            "marginEffectWon": 93562404475,
+            "operatingChangeWon": 117833189032,
+            "priorOperatingWon": 29401504848,
+            "priorSalesWon": 305044730727,
+            "salesEffectWon": 24270784557
+          },
+          "organicGrowthVerified": false,
+          "ownerBridge": {
+            "currentOwnerWon": 91560315336,
+            "currentPretaxWon": 133598367804,
+            "normalizedOwnerGrowthVerified": false,
+            "ownerChangeWon": 72802569112,
+            "ownerLessOperatingChangeWon": -45030619920,
+            "ownerLessPretaxChangeWon": -36615443671,
+            "pretaxChangeWon": 109418012783,
+            "pretaxLessOperatingChangeWon": -8415176249,
+            "priorOwnerWon": 18757746224,
+            "priorPretaxWon": 24180355021
+          },
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114001720",
+          "recentReceipt": "20261116001006",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "reviewNotes": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": {
+            "cashTrend": {
+              "basis": "matchedReportedInterimCash",
+              "changesWon": {
+                "cashAfterInvestmentAndFinancingLeaseWon": -9632666733,
+                "cfoWon": 28654517325,
+                "investmentAndFinancingLeaseWon": 38287184058
+              },
+              "growthAlignment": {
+                "basis": "matchedReportedSalesOperatingAndPostInvestmentCash",
+                "cashChangeWon": -9632666733,
+                "cfoChangeWon": 28654517325,
+                "investmentAndLeaseChangeWon": 38287184058,
+                "normalizedFutureCashVerified": false,
+                "periodEnd": "2026-09-30",
+                "priorCashToSalesBps": -440,
+                "priorOperatingWon": 29401504848,
+                "priorReceipt": "20251114001720",
+                "priorSalesWon": 305044730727,
+                "recentCashToSalesBps": -414,
+                "recentOperatingWon": 147234693880,
+                "recentReceipt": "20261116001006",
+                "recentSalesWon": 556857519831,
+                "schema": 1,
+                "scope": "CFS",
+                "state": "growthWithCashDeficit",
+                "usedForValuation": false
+              },
+              "periodEnd": "2026-09-30",
+              "periods": {
+                "prior": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": -13401161545,
+                  "cfoWon": 25884810874,
+                  "documentSha256": "180c2a7a3b95ef15bcb03faa77ca719065c526960c8da5698a51b6245e621858",
+                  "intangibleSpendWon": 2750239590,
+                  "investmentAndFinancingLeaseWon": 39285972419,
+                  "leaseSpendWon": 652181813,
+                  "receipt": "20251114001720",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114001720",
+                  "sourceBlocks": {
+                    "cfoWon": 1220,
+                    "intangibleSpendWon": 1236,
+                    "leaseSpendWon": 1246,
+                    "tangibleSpendWon": 1235
+                  },
+                  "tangibleSpendWon": 35883551016
+                },
+                "recent": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": -23033828278,
+                  "cfoWon": 54539328199,
+                  "documentSha256": "ea887a3d98e93e76fd35852aba63b902d7652cc811b2a35435f55fe8a6776b8d",
+                  "intangibleSpendWon": 5141329547,
+                  "investmentAndFinancingLeaseWon": 77573156477,
+                  "leaseSpendWon": 665510051,
+                  "receipt": "20261116001006",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001006",
+                  "sourceBlocks": {
+                    "cfoWon": 1203,
+                    "intangibleSpendWon": 1221,
+                    "leaseSpendWon": 1230,
+                    "tangibleSpendWon": 1220
+                  },
+                  "tangibleSpendWon": 71766316879
+                }
+              },
+              "schema": 1,
+              "scope": "CFS",
+              "state": "deficitWidened",
+              "usedForValuation": false
+            },
             "differences": [],
             "nextCheck": null,
             "priorDifferences": [],
@@ -27996,11 +29103,9 @@
           },
           "earningsNextCheck": "일회성 손익을 해당 누적 기간의 세후 지배주주 귀속 금액으로 재무제표와 대조.",
           "nextChecks": [
-            "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
             "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
             "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
             "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
-            "확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.",
             "미행사 옵션·전환증권의 기말 잔액, 최저 전환가와 현금 상환액을 원문과 대조.",
             "일회성 매출·처분·평가손익의 금액, 귀속 기간과 세후 주주 귀속 효과를 원문과 대조.",
             "합병·인수·연결 범위 변동 전후의 비교 손익과 현금을 대조.",
@@ -28008,11 +29113,9 @@
             "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조."
           ],
           "reasonCodes": [
-            "autoStatementProofMissing",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
-            "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "issuerReviewMissing",
             "shareBasisUnreconciled"
@@ -28035,7 +29138,7 @@
               "tangibleSpendWon": 47145605208
             },
             "apiPostInvestmentWon": -3011014447,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -28060,16 +29163,24 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedAnnual": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -28085,7 +29196,7 @@
               "tangibleSpendWon": 35883551016
             },
             "apiPostInvestmentWon": -13401161545,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -28106,16 +29217,24 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedPrior": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -28131,7 +29250,7 @@
               "tangibleSpendWon": 71766316879
             },
             "apiPostInvestmentWon": -23033828278,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -28149,19 +29268,27 @@
             "originalReplayAmounts": {},
             "originalReplayPostInvestmentWon": null,
             "receipt": "20261116001006",
-            "reportedOriginalCfoWon": null,
+            "reportedOriginalCfoWon": 54539328199,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedRecent": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -28169,17 +29296,60 @@
           }
         },
         "directCashComparison": true,
-        "earningsCashQuality": null,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": -92695365681,
+          "cfoWon": 54539328199,
+          "changeWon": {
+            "cfoWon": 28654517325,
+            "operatingWon": 117833189032,
+            "salesWon": 251812789104
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 147234693880,
+          "salesWon": 556857519831,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": -9632666733,
         "matchedTrailingCashWon": -12643681180,
         "normalizationNextCheck": null,
         "reported": {
           "priorAsFiled": {},
-          "priorDirect": {},
-          "recent": {},
-          "recentFieldSources": {},
-          "sources": {}
+          "priorDirect": {
+            "operatingWon": 29401504848,
+            "ownerWon": 18757746224,
+            "pretaxWon": 24180355021,
+            "salesWon": 305044730727
+          },
+          "recent": {
+            "operatingWon": 147234693880,
+            "ownerWon": 91560315336,
+            "pretaxWon": 133598367804,
+            "salesWon": 556857519831
+          },
+          "recentFieldSources": {
+            "operatingWon": "reportedApi",
+            "ownerWon": "reportedApi",
+            "pretaxWon": "reportedApi",
+            "salesWon": "reportedApi"
+          },
+          "sources": {
+            "quarterCumulative": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedApi": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedGrowth": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            }
+          }
         },
         "taxCashDifference": null,
         "taxPaymentConflict": false,
@@ -29855,8 +31025,8 @@
       "auditApiCash": {
         "quality": 18,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "directCashMatched": true,
@@ -29896,8 +31066,8 @@
       "cashGaps": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": [],
@@ -29907,8 +31077,8 @@
       "cashTrend": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "basis": "matchedReportedInterimCash",
@@ -29964,8 +31134,8 @@
       "matchedAnnual": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "6fa201b70c53f23fd8de2535abcdb2be5b6fcea9900af60f63ebb7b87ce402c8",
@@ -30043,8 +31213,8 @@
       "matchedPrior": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "c4b958abcff0335b60dd5a273a0cd490ed43fefa4bd1e492e5ddce6c8609efa1",
@@ -30118,8 +31288,8 @@
       "matchedRecent": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "eb8279ae6fa92501444a37975b2d7569310cfd10ffc9f3261353702fbbd306d5",
@@ -30191,15 +31361,249 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 74415910871,
+              "salesWon": 278347183259
+            },
+            "prior": {
+              "operatingWon": 29214246558,
+              "salesWon": 192561115866
+            }
+          },
+          "current": {
+            "operatingWon": 27102382761,
+            "salesWon": 94859437263
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 11998187219,
+            "salesWon": 69836435716
+          },
+          "priorReceipt": "20251113000756",
+          "recentReceipt": "20261112000566",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "quarterCumulative": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "current": {
+            "operatingWon": 74415910871,
+            "salesWon": 278347183259
+          },
+          "prior": {
+            "operatingWon": 29214246558,
+            "salesWon": 192561115866
+          },
+          "priorReceipt": "20251113000756"
+        }
+      },
       "recentReceipt": "20261112000566",
+      "reportedApi": {
+        "quality": 36,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedDartStatementRows",
+          "directPriorMatchedFields": [
+            "salesWon",
+            "operatingWon",
+            "ownerWon",
+            "pretaxWon",
+            "cfoWon",
+            "tangibleSpendWon",
+            "intangibleSpendWon",
+            "leaseSpendWon",
+            "cashTaxPaidWon"
+          ],
+          "observedOn": "2026-12-30",
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "annual": {
+              "cashTaxPaidWon": 11792803401,
+              "cfoWon": 68543052519,
+              "intangibleSpendWon": 298170674,
+              "leaseSpendWon": 1656804961,
+              "operatingWon": 50081056398,
+              "ownerWon": 38375641020,
+              "pretaxWon": 50832567913,
+              "salesWon": 273481969679,
+              "tangibleSpendWon": 20022518828
+            },
+            "directPrior": {
+              "cashTaxPaidWon": 11776350211,
+              "cfoWon": 38683161096,
+              "intangibleSpendWon": 291480674,
+              "leaseSpendWon": 1092931150,
+              "operatingWon": 29214246558,
+              "ownerWon": 20787142349,
+              "pretaxWon": 26725199512,
+              "salesWon": 192561115866,
+              "tangibleSpendWon": 13771915495
+            },
+            "prior": {
+              "cashTaxPaidWon": 11776350211,
+              "cfoWon": 38683161096,
+              "intangibleSpendWon": 291480674,
+              "leaseSpendWon": 1092931150,
+              "operatingWon": 29214246558,
+              "ownerWon": 20787142349,
+              "pretaxWon": 26725199512,
+              "salesWon": 192561115866,
+              "tangibleSpendWon": 13771915495
+            },
+            "recent": {
+              "cashTaxPaidWon": 15016295000,
+              "cfoWon": 68582202458,
+              "intangibleSpendWon": 66923577,
+              "leaseSpendWon": 1027750651,
+              "operatingWon": 74415910871,
+              "ownerWon": 30746432032,
+              "pretaxWon": 41611794795,
+              "salesWon": 278347183259,
+              "tangibleSpendWon": 26083426747
+            }
+          },
+          "receipts": {
+            "annual": "20260313001351",
+            "prior": "20251113000756",
+            "recent": "20261112000566"
+          },
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "reportedGrowth": {
+        "quality": 10,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedYtdOperatingBridge",
+          "operating": {
+            "classification": "marginLed",
+            "currentOperatingWon": 74415910871,
+            "currentSalesWon": 278347183259,
+            "marginEffectWon": 32186703775,
+            "operatingChangeWon": 45201664313,
+            "priorOperatingWon": 29214246558,
+            "priorSalesWon": 192561115866,
+            "salesEffectWon": 13014960538
+          },
+          "organicGrowthVerified": false,
+          "ownerBridge": {
+            "currentOwnerWon": 30746432032,
+            "currentPretaxWon": 41611794795,
+            "normalizedOwnerGrowthVerified": false,
+            "ownerChangeWon": 9959289683,
+            "ownerLessOperatingChangeWon": -35242374630,
+            "ownerLessPretaxChangeWon": -4927305600,
+            "pretaxChangeWon": 14886595283,
+            "pretaxLessOperatingChangeWon": -30315069030,
+            "priorOwnerWon": 20787142349,
+            "priorPretaxWon": 26725199512
+          },
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251113000756",
+          "recentReceipt": "20261112000566",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "reviewNotes": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-18",
-          "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": {
+            "cashTrend": {
+              "basis": "matchedReportedInterimCash",
+              "changesWon": {
+                "cashAfterInvestmentAndFinancingLeaseWon": 17877267706,
+                "cfoWon": 29899041362,
+                "investmentAndFinancingLeaseWon": 12021773656
+              },
+              "growthAlignment": {
+                "basis": "matchedReportedSalesOperatingAndPostInvestmentCash",
+                "cashChangeWon": 17877267706,
+                "cfoChangeWon": 29899041362,
+                "investmentAndLeaseChangeWon": 12021773656,
+                "normalizedFutureCashVerified": false,
+                "periodEnd": "2026-09-30",
+                "priorCashToSalesBps": 1221,
+                "priorOperatingWon": 29214246558,
+                "priorReceipt": "20251113000756",
+                "priorSalesWon": 192561115866,
+                "recentCashToSalesBps": 1487,
+                "recentOperatingWon": 74415910871,
+                "recentReceipt": "20261112000566",
+                "recentSalesWon": 278347183259,
+                "schema": 1,
+                "scope": "CFS",
+                "state": "growthWithHigherResidualCash",
+                "usedForValuation": false
+              },
+              "periodEnd": "2026-09-30",
+              "periods": {
+                "prior": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": 23526833777,
+                  "cfoWon": 38683161096,
+                  "documentSha256": "c4b958abcff0335b60dd5a273a0cd490ed43fefa4bd1e492e5ddce6c8609efa1",
+                  "intangibleSpendWon": 291480674,
+                  "investmentAndFinancingLeaseWon": 15156327319,
+                  "leaseSpendWon": 1092931150,
+                  "receipt": "20251113000756",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251113000756",
+                  "sourceBlocks": {
+                    "cfoWon": 728,
+                    "intangibleSpendWon": 750,
+                    "leaseSpendWon": 763,
+                    "tangibleSpendWon": 749
+                  },
+                  "tangibleSpendWon": 13771915495
+                },
+                "recent": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": 41404101483,
+                  "cfoWon": 68582202458,
+                  "documentSha256": "eb8279ae6fa92501444a37975b2d7569310cfd10ffc9f3261353702fbbd306d5",
+                  "intangibleSpendWon": 66923577,
+                  "investmentAndFinancingLeaseWon": 27178100975,
+                  "leaseSpendWon": 1027750651,
+                  "receipt": "20261112000566",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000566",
+                  "sourceBlocks": {
+                    "cfoWon": 819,
+                    "intangibleSpendWon": 837,
+                    "leaseSpendWon": 845,
+                    "tangibleSpendWon": 836
+                  },
+                  "tangibleSpendWon": 26083426747
+                }
+              },
+              "schema": 1,
+              "scope": "CFS",
+              "state": "surplusImproved",
+              "usedForValuation": false
+            },
             "differences": [],
             "nextCheck": null,
             "priorDifferences": [],
@@ -30208,12 +31612,10 @@
           },
           "earningsNextCheck": "일회성 손익을 해당 누적 기간의 세후 지배주주 귀속 금액으로 재무제표와 대조.",
           "nextChecks": [
-            "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
             "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
             "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
             "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
             "최근 보고서 이후 발행·정정·상환·사업범위 변경 공시를 전부 검토하고 효력을 확인.",
-            "확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.",
             "미행사 옵션·전환증권의 기말 잔액, 최저 전환가와 현금 상환액을 원문과 대조.",
             "일회성 매출·처분·평가손익의 금액, 귀속 기간과 세후 주주 귀속 효과를 원문과 대조.",
             "합병·인수·연결 범위 변동 전후의 비교 손익과 현금을 대조.",
@@ -30222,12 +31624,10 @@
             "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조."
           ],
           "reasonCodes": [
-            "autoStatementProofMissing",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
             "autoEventCoveragePending",
-            "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "discoveryUnresolvedEvents",
             "issuerReviewMissing",
@@ -30251,7 +31651,7 @@
               "tangibleSpendWon": 20022518828
             },
             "apiPostInvestmentWon": 46565558056,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -30276,16 +31676,20 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedAnnual": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -30301,7 +31705,7 @@
               "tangibleSpendWon": 13771915495
             },
             "apiPostInvestmentWon": 23526833777,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -30322,16 +31726,20 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedPrior": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -30347,7 +31755,7 @@
               "tangibleSpendWon": 26083426747
             },
             "apiPostInvestmentWon": 41404101483,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -30368,16 +31776,20 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedRecent": {
-                "observedOn": "2026-12-18",
-                "revision": "e0b38589949d4b2c8eb5279ca978ddaaba23bf7d"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -30385,17 +31797,60 @@
           }
         },
         "directCashComparison": true,
-        "earningsCashQuality": null,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": -5833708413,
+          "cfoWon": 68582202458,
+          "changeWon": {
+            "cfoWon": 29899041362,
+            "operatingWon": 45201664313,
+            "salesWon": 85786067393
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 74415910871,
+          "salesWon": 278347183259,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": 17877267706,
         "matchedTrailingCashWon": 64442825762,
         "normalizationNextCheck": null,
         "reported": {
           "priorAsFiled": {},
-          "priorDirect": {},
-          "recent": {},
-          "recentFieldSources": {},
-          "sources": {}
+          "priorDirect": {
+            "operatingWon": 29214246558,
+            "ownerWon": 20787142349,
+            "pretaxWon": 26725199512,
+            "salesWon": 192561115866
+          },
+          "recent": {
+            "operatingWon": 74415910871,
+            "ownerWon": 30746432032,
+            "pretaxWon": 41611794795,
+            "salesWon": 278347183259
+          },
+          "recentFieldSources": {
+            "operatingWon": "reportedApi",
+            "ownerWon": "reportedApi",
+            "pretaxWon": "reportedApi",
+            "salesWon": "reportedApi"
+          },
+          "sources": {
+            "quarterCumulative": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedApi": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedGrowth": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            }
+          }
         },
         "taxCashDifference": null,
         "taxPaymentConflict": false,
@@ -32852,8 +34307,8 @@
       "auditApiCash": {
         "quality": 18,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "directCashMatched": true,
@@ -32893,8 +34348,8 @@
       "cashDrivers": {
         "quality": 4,
         "source": {
-          "file": "research/growth-cash-drivers-originals-2026-12-24.json",
-          "observedOn": "2026-12-24"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "changeWon": {
@@ -32953,8 +34408,8 @@
       "cashGaps": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": [
@@ -32993,6 +34448,75 @@
         }
       },
       "code": "214450",
+      "earningsNotes": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "allEarningsAdjustmentsVerified": false,
+          "basis": "reportedInterimPretaxComponents",
+          "documentSha256": "43802958014132ff518e624b913f2a4cabe61ad02e1e95630b2390f3790d246f",
+          "groups": {
+            "intangibleDisposal": {
+              "afterTaxOwnerAdjustmentWon": null,
+              "entries": {
+                "loss": {
+                  "caption": "무형자산처분손실",
+                  "duration": "yearToDate",
+                  "printed": "0",
+                  "printedWon": 0,
+                  "reportedEffectWon": 0,
+                  "sourceBlock": 1569,
+                  "tableIdentity": 444,
+                  "unitWon": 1
+                }
+              },
+              "grossGainStressCandidateWon": null,
+              "reportedNetPretaxWon": null,
+              "treatment": "disposalGainReviewNoLossAddback"
+            },
+            "tangibleDisposal": {
+              "afterTaxOwnerAdjustmentWon": null,
+              "entries": {
+                "gain": {
+                  "caption": "유형자산처분이익",
+                  "duration": "yearToDate",
+                  "printed": "48,266,057",
+                  "printedWon": 48266057,
+                  "reportedEffectWon": 48266057,
+                  "sourceBlock": 1560,
+                  "tableIdentity": 444,
+                  "unitWon": 1
+                },
+                "loss": {
+                  "caption": "유형자산처분손실",
+                  "duration": "yearToDate",
+                  "printed": "15,966,739",
+                  "printedWon": 15966739,
+                  "reportedEffectWon": -15966739,
+                  "sourceBlock": 1568,
+                  "tableIdentity": 444,
+                  "unitWon": 1
+                }
+              },
+              "grossGainPctOfReportedPretax": 0.03,
+              "grossGainStressCandidateWon": 48266057,
+              "reportedNetPretaxWon": 32299318,
+              "treatment": "disposalGainReviewNoLossAddback"
+            }
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261113001686",
+          "reportedPretaxWon": 186220697659,
+          "schema": 1,
+          "scope": "CFS",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001686",
+          "unclassifiedDurationOrSign": [],
+          "usedForValuation": false
+        }
+      },
       "kindOperatingContext": {
         "quality": 0,
         "source": {
@@ -33086,8 +34610,8 @@
       "matchedAnnual": {
         "quality": 5,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "4e6cbebdd0b0366328823d3caa1243069cf388cee1fd3abb26b30343090cb679",
@@ -33154,8 +34678,8 @@
       "matchedPrior": {
         "quality": 5,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "95dd11bf618a65f606cccd0c82840f1b759bb2bc6aa4985119a5a2af72e8e10c",
@@ -33219,8 +34743,8 @@
       "matchedRecent": {
         "quality": 5,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "43802958014132ff518e624b913f2a4cabe61ad02e1e95630b2390f3790d246f",
@@ -33282,7 +34806,7 @@
         }
       },
       "originalAttribution": {
-        "attempts": 1,
+        "attempts": 2,
         "code": "214450",
         "differences": {},
         "documents": {
@@ -33410,15 +34934,15 @@
         },
         "schema": 1,
         "scope": "CFS",
-        "screenedOn": "2026-12-24",
+        "screenedOn": "2026-12-31",
         "state": "matched",
         "usedForValuation": false
       },
       "originalQuarterProfit": {
         "quality": 2,
         "source": {
-          "file": "research/growth-profit-bridge-originals-2026-12-24.json",
-          "observedOn": "2026-12-24"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cumulativeOwnerWon": 134099083875,
@@ -33436,8 +34960,8 @@
       "profitBridge": {
         "quality": 2,
         "source": {
-          "file": "research/growth-profit-bridge-originals-2026-12-24.json",
-          "observedOn": "2026-12-24"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "changes": {
@@ -33499,9 +35023,174 @@
           "unitWon": 1
         }
       },
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 186389299055,
+              "salesWon": 496347154830
+            },
+            "prior": {
+              "operatingWon": 162481833161,
+              "salesWon": 392943828772
+            }
+          },
+          "current": {
+            "operatingWon": 62627294301,
+            "salesWon": 171542095037
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 61870558180,
+            "salesWon": 135426410999
+          },
+          "priorReceipt": "20251114000932",
+          "recentReceipt": "20261113001686",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "quarterCumulative": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "current": {
+            "operatingWon": 186389299055,
+            "salesWon": 496347154830
+          },
+          "prior": {
+            "operatingWon": 162481833161,
+            "salesWon": 392943828772
+          },
+          "priorReceipt": "20251114000932"
+        }
+      },
       "recentReceipt": "20261113001686",
+      "reportedApi": {
+        "quality": 36,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedDartStatementRows",
+          "directPriorMatchedFields": [
+            "salesWon",
+            "operatingWon",
+            "ownerWon",
+            "pretaxWon",
+            "cfoWon",
+            "tangibleSpendWon",
+            "intangibleSpendWon",
+            "leaseSpendWon",
+            "cashTaxPaidWon"
+          ],
+          "observedOn": "2026-12-30",
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "annual": {
+              "cashTaxPaidWon": 39615627871,
+              "cfoWon": 183162279104,
+              "intangibleSpendWon": 6054904414,
+              "leaseSpendWon": 2388840604,
+              "operatingWon": 214395758571,
+              "ownerWon": 165120956459,
+              "pretaxWon": 216513993298,
+              "salesWon": 536289118812,
+              "tangibleSpendWon": 29727158506
+            },
+            "directPrior": {
+              "cashTaxPaidWon": 38698205722,
+              "cfoWon": 121634698705,
+              "intangibleSpendWon": 5956271275,
+              "leaseSpendWon": 1708802374,
+              "operatingWon": 162481833161,
+              "ownerWon": 132550035527,
+              "pretaxWon": 166599244513,
+              "salesWon": 392943828772,
+              "tangibleSpendWon": 22038693396
+            },
+            "prior": {
+              "cashTaxPaidWon": 38698205722,
+              "cfoWon": 121634698705,
+              "intangibleSpendWon": 5956271275,
+              "leaseSpendWon": 1708802374,
+              "operatingWon": 162481833161,
+              "ownerWon": 132550035527,
+              "pretaxWon": 166599244513,
+              "salesWon": 392943828772,
+              "tangibleSpendWon": 22038693396
+            },
+            "recent": {
+              "cashTaxPaidWon": 64819734092,
+              "cfoWon": 92047603354,
+              "intangibleSpendWon": 2945581727,
+              "leaseSpendWon": 1961880987,
+              "operatingWon": 186389299055,
+              "ownerWon": 134099083875,
+              "pretaxWon": 186220697659,
+              "salesWon": 496347154830,
+              "tangibleSpendWon": 41583825858
+            }
+          },
+          "receipts": {
+            "annual": "20260319001417",
+            "prior": "20251114000932",
+            "recent": "20261113001686"
+          },
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "reportedGrowth": {
+        "quality": 10,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedYtdOperatingBridge",
+          "operating": {
+            "classification": "salesLed",
+            "currentOperatingWon": 186389299055,
+            "currentSalesWon": 496347154830,
+            "marginEffectWon": -18849693635,
+            "operatingChangeWon": 23907465894,
+            "priorOperatingWon": 162481833161,
+            "priorSalesWon": 392943828772,
+            "salesEffectWon": 42757159529
+          },
+          "organicGrowthVerified": false,
+          "ownerBridge": {
+            "currentOwnerWon": 134099083875,
+            "currentPretaxWon": 186220697659,
+            "normalizedOwnerGrowthVerified": false,
+            "ownerChangeWon": 1549048348,
+            "ownerLessOperatingChangeWon": -22358417546,
+            "ownerLessPretaxChangeWon": -18072404798,
+            "pretaxChangeWon": 19621453146,
+            "pretaxLessOperatingChangeWon": -4286012748,
+            "priorOwnerWon": 132550035527,
+            "priorPretaxWon": 166599244513
+          },
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114000932",
+          "recentReceipt": "20261113001686",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "reportedStatementSnapshot": {
-        "quality": 1,
+        "quality": 2,
         "source": {
           "artifactSha256": "9d9f4cd200850eae1ae01f7036c726a59ac16260582d3cbd5563f4bbd7f9edcd",
           "file": "data/financial-snapshots.json",
@@ -33519,9 +35208,19 @@
           "ownerWon": 134099083875,
           "periodEnd": "2026-09-30",
           "priorAsFiledOwnerWon": 132550035527,
+          "priorComparableQuarter": {
+            "operatingWon": 61870558180,
+            "ownerWon": 48971947197,
+            "salesWon": 135426410999
+          },
           "receipt": "20261113001686",
           "reportCode": "11014",
           "scope": "CFS",
+          "singleQuarter": {
+            "operatingWon": 62627294301,
+            "ownerWon": 29952406795,
+            "salesWon": 171542095037
+          },
           "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001686",
           "usedForValuation": false
         }
@@ -33529,25 +35228,23 @@
       "reviewNotes": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": {
             "differences": [],
-            "nextCheck": "같은 회계 범위의 영업현금·투자지출·현금세·리스 지급액을 원문과 대조.",
+            "nextCheck": "현금흐름 재확인: 영업현금(연간, 당기, 전년 동기).",
             "priorDifferences": [],
             "state": "observed",
             "unverifiedRows": 3
           },
           "earningsNextCheck": "일회성 손익을 해당 누적 기간의 세후 지배주주 귀속 금액으로 재무제표와 대조.",
           "nextChecks": [
-            "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
-            "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 재무활동 리스 지급액 및 세전이익의 원문 행과 금액 확인.",
+            "현금흐름 재확인: 영업현금(연간, 당기, 전년 동기).",
             "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
             "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
             "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
-            "확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.",
             "미행사 옵션·전환증권의 기말 잔액, 최저 전환가와 현금 상환액을 원문과 대조.",
             "일회성 매출·처분·평가손익의 금액, 귀속 기간과 세후 주주 귀속 효과를 원문과 대조.",
             "합병·인수·연결 범위 변동 전후의 비교 손익과 현금을 대조.",
@@ -33555,12 +35252,10 @@
             "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조."
           ],
           "reasonCodes": [
-            "autoStatementProofMissing",
             "autoCashReconciliationPending",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
-            "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "issuerReviewMissing",
             "shareBasisUnreconciled"
@@ -33571,7 +35266,7 @@
       "scope": "CFS",
       "screenRecheck": {
         "afterSpendWon": 45556314782,
-        "attempts": 1,
+        "attempts": 2,
         "code": "214450",
         "conflicts": [],
         "documents": {
@@ -33633,7 +35328,7 @@
         },
         "schema": 1,
         "scope": "CFS",
-        "screenAt": "2026-12-24T02:52:58+09:00",
+        "screenAt": "2026-12-31T03:25:08+09:00",
         "usedForValuation": false,
         "verified": [
           "cfoWon",
@@ -33689,7 +35384,7 @@
               "tangibleSpendWon": 29727158506
             },
             "apiPostInvestmentWon": 144991375580,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": 183162279104,
             "kindTangibleOnlyWon": 153435120598,
@@ -33711,12 +35406,12 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashDrivers": {
-                "file": "research/growth-cash-drivers-originals-2026-12-24.json",
-                "observedOn": "2026-12-24"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -33733,8 +35428,12 @@
                 "observedOn": "2026-12-10"
               },
               "matchedAnnual": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "apiOnly",
@@ -33750,7 +35449,7 @@
               "tangibleSpendWon": 22038693396
             },
             "apiPostInvestmentWon": 91930931660,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": true,
             "kindCfoWon": 121634698705,
             "kindTangibleOnlyWon": 99596005309,
@@ -33771,12 +35470,12 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashDrivers": {
-                "file": "research/growth-cash-drivers-originals-2026-12-24.json",
-                "observedOn": "2026-12-24"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -33793,8 +35492,12 @@
                 "observedOn": "2026-12-10"
               },
               "matchedPrior": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -33810,7 +35513,7 @@
               "tangibleSpendWon": 41583825858
             },
             "apiPostInvestmentWon": 45556314782,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": true,
             "kindCfoWon": 92047603354,
             "kindTangibleOnlyWon": 50463777496,
@@ -33831,12 +35534,12 @@
             "reportedOriginalCfoWon": 92047603354,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashDrivers": {
-                "file": "research/growth-cash-drivers-originals-2026-12-24.json",
-                "observedOn": "2026-12-24"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "kindReview": {
                 "artifactSha256": "3ce7f68f7b1f5ea7f0cff97dd1d69794cd444e008a8ca42c5b6dba80c69d2351",
@@ -33853,8 +35556,12 @@
                 "observedOn": "2026-12-10"
               },
               "matchedRecent": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -33918,7 +35625,8 @@
           "priorDirect": {
             "operatingWon": 162481833161,
             "ownerWon": 132550035527,
-            "pretaxWon": 166599244513
+            "pretaxWon": 166599244513,
+            "salesWon": 392943828772
           },
           "recent": {
             "operatingWon": 186389299055,
@@ -33927,10 +35635,10 @@
             "salesWon": 496347154830
           },
           "recentFieldSources": {
-            "operatingWon": "profitBridge",
-            "ownerWon": "profitBridge",
-            "pretaxWon": "profitBridge",
-            "salesWon": "profitBridge"
+            "operatingWon": "reportedApi",
+            "ownerWon": "reportedApi",
+            "pretaxWon": "reportedApi",
+            "salesWon": "reportedApi"
           },
           "sources": {
             "kindReview": {
@@ -33948,8 +35656,20 @@
               "observedOn": "2026-12-10"
             },
             "profitBridge": {
-              "file": "research/growth-profit-bridge-originals-2026-12-24.json",
-              "observedOn": "2026-12-24"
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "quarterCumulative": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedApi": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedGrowth": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
             },
             "reportedStatementSnapshot": {
               "artifactSha256": "9d9f4cd200850eae1ae01f7036c726a59ac16260582d3cbd5563f4bbd7f9edcd",
@@ -38229,7 +39949,7 @@
         }
       },
       "originalAttribution": {
-        "attempts": 1,
+        "attempts": 2,
         "code": "252990",
         "differences": {},
         "documents": {
@@ -38357,7 +40077,7 @@
         },
         "schema": 1,
         "scope": "OFS",
-        "screenedOn": "2026-12-24",
+        "screenedOn": "2026-12-31",
         "state": "matched",
         "usedForValuation": false
       },
@@ -38722,7 +40442,7 @@
       "scope": "OFS",
       "screenRecheck": {
         "afterSpendWon": 16329276265,
-        "attempts": 1,
+        "attempts": 2,
         "code": "252990",
         "conflicts": [],
         "documents": {
@@ -38802,7 +40522,7 @@
         },
         "schema": 1,
         "scope": "OFS",
-        "screenAt": "2026-12-24T02:52:58+09:00",
+        "screenAt": "2026-12-31T03:25:08+09:00",
         "taxSign": "subtotalVerified",
         "usedForValuation": false,
         "verified": [
@@ -40769,7 +42489,7 @@
         }
       },
       "originalAttribution": {
-        "attempts": 1,
+        "attempts": 2,
         "code": "257720",
         "differences": {},
         "documents": {
@@ -40897,7 +42617,7 @@
         },
         "schema": 1,
         "scope": "CFS",
-        "screenedOn": "2026-12-24",
+        "screenedOn": "2026-12-31",
         "state": "matched",
         "usedForValuation": false
       },
@@ -41417,7 +43137,7 @@
       },
       "scope": "CFS",
       "screenRecheck": {
-        "attempts": 1,
+        "attempts": 2,
         "code": "257720",
         "conflicts": [],
         "documents": {
@@ -41477,7 +43197,7 @@
         },
         "schema": 1,
         "scope": "CFS",
-        "screenAt": "2026-12-24T02:52:58+09:00",
+        "screenAt": "2026-12-31T03:25:08+09:00",
         "usedForValuation": false,
         "verified": [
           "cfoWon",
@@ -42827,7 +44547,7 @@
         }
       },
       "originalAttribution": {
-        "attempts": 1,
+        "attempts": 2,
         "code": "297570",
         "differences": {},
         "documents": {
@@ -42955,7 +44675,7 @@
         },
         "schema": 1,
         "scope": "CFS",
-        "screenedOn": "2026-12-24",
+        "screenedOn": "2026-12-31",
         "state": "matched",
         "usedForValuation": false
       },
@@ -43250,7 +44970,7 @@
       },
       "scope": "CFS",
       "screenRecheck": {
-        "attempts": 1,
+        "attempts": 2,
         "code": "297570",
         "conflicts": [],
         "documents": {
@@ -43306,7 +45026,7 @@
         },
         "schema": 1,
         "scope": "CFS",
-        "screenAt": "2026-12-24T02:52:58+09:00",
+        "screenAt": "2026-12-31T03:25:08+09:00",
         "usedForValuation": false,
         "verified": [
           "cfoWon",
@@ -44664,8 +46384,8 @@
       "auditApiCash": {
         "quality": 18,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "directCashMatched": true,
@@ -44702,34 +46422,64 @@
           }
         }
       },
+      "cashDrivers": {
+        "quality": 3,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "changeWon": {
+            "cfoWon": -860730197,
+            "generatedCashWon": -5480464062
+          },
+          "comparativeAmounts": {
+            "cfoWon": 57993165053,
+            "financialCashEffectsWon": {
+              "배당금수취": 270000000,
+              "법인세환급(납부)": -22204611254,
+              "이자수취": 5325660842
+            },
+            "generatedCashWon": 74602115465
+          },
+          "comparisonState": "priorOriginalPending",
+          "currentAmounts": {
+            "cfoWon": 57132434856,
+            "financialCashEffectsWon": {
+              "배당금수취": 309928500,
+              "법인세환급(납부)": -21809823750,
+              "이자수취": 9510678703
+            },
+            "generatedCashWon": 69121651403
+          },
+          "documentSha256": "9f6cc0001ee14b6acc9b613252a3bfc31cfec90b8109d1bdf463f6259bba7d49",
+          "followupChecks": [
+            "reconcileDirectPrior",
+            "assetLiabilitySubtotalPending"
+          ],
+          "periodEnd": "2026-09-30",
+          "priorDocumentSha256": null,
+          "priorReceipt": null,
+          "receipt": "20261116000964",
+          "scope": "CFS"
+        }
+      },
       "cashGaps": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
-          "cash": [
-            {
-              "documentSha256": "9a593333906e4db367fc6e49949a30e78480918742d83e3be469cb72402bdc4c",
-              "field": "cashTaxPaidWon",
-              "originalBlock": 753,
-              "originalWon": -22204611254,
-              "period": "prior",
-              "receipt": "20251112000453",
-              "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000453",
-              "state": "amountMismatch",
-              "statementWon": 22204611254
-            }
-          ],
+          "cash": [],
           "prior": []
         }
       },
       "cashTrend": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "basis": "matchedReportedInterimCash",
@@ -44782,11 +46532,62 @@
         }
       },
       "code": "317450",
+      "earningsNotes": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "allEarningsAdjustmentsVerified": false,
+          "basis": "reportedInterimPretaxComponents",
+          "documentSha256": "9f6cc0001ee14b6acc9b613252a3bfc31cfec90b8109d1bdf463f6259bba7d49",
+          "groups": {
+            "tangibleDisposal": {
+              "afterTaxOwnerAdjustmentWon": null,
+              "entries": {
+                "gain": {
+                  "caption": "유형자산처분이익",
+                  "duration": "yearToDate",
+                  "printed": "6,451",
+                  "printedWon": 6451000,
+                  "reportedEffectWon": 6451000,
+                  "sourceBlock": 1250,
+                  "tableIdentity": 350,
+                  "unitWon": 1000
+                },
+                "loss": {
+                  "caption": "유형자산처분손실",
+                  "duration": "yearToDate",
+                  "printed": "8,801",
+                  "printedWon": 8801000,
+                  "reportedEffectWon": -8801000,
+                  "sourceBlock": 1253,
+                  "tableIdentity": 350,
+                  "unitWon": 1000
+                }
+              },
+              "grossGainPctOfReportedPretax": 0.01,
+              "grossGainStressCandidateWon": 6451000,
+              "reportedNetPretaxWon": -2350000,
+              "treatment": "disposalGainReviewNoLossAddback"
+            }
+          },
+          "periodEnd": "2026-09-30",
+          "receipt": "20261116000964",
+          "reportedPretaxWon": 89965198782,
+          "schema": 1,
+          "scope": "CFS",
+          "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000964",
+          "unclassifiedDurationOrSign": [],
+          "usedForValuation": false
+        }
+      },
       "matchedAnnual": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "ddc64c3940c0cbba347efad474919b1151c7cb1c9884fb5ceca59922b2e36418",
@@ -44862,15 +46663,25 @@
         }
       },
       "matchedPrior": {
-        "quality": 5,
+        "quality": 6,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "9a593333906e4db367fc6e49949a30e78480918742d83e3be469cb72402bdc4c",
           "receipt": "20251112000453",
           "rows": {
+            "cashTaxPaidWon": {
+              "block": 753,
+              "printed": [
+                "법인세의 납부",
+                "22,204,611,254",
+                "22,483,364,095"
+              ],
+              "unitWon": 1,
+              "won": 22204611254
+            },
             "cfoWon": {
               "block": 749,
               "printed": [
@@ -44929,8 +46740,8 @@
       "matchedRecent": {
         "quality": 6,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "9f6cc0001ee14b6acc9b613252a3bfc31cfec90b8109d1bdf463f6259bba7d49",
@@ -45001,42 +46812,376 @@
           }
         }
       },
+      "originalQuarterProfit": {
+        "quality": 2,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "cumulativeOwnerWon": 68273310016,
+          "documentSha256": "9f6cc0001ee14b6acc9b613252a3bfc31cfec90b8109d1bdf463f6259bba7d49",
+          "operatingWon": 27062902673,
+          "ownerWon": 21220103611,
+          "periodEnd": "2026-09-30",
+          "pretaxWon": 28107480095,
+          "receipt": "20261116000964",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "periodEnd": "2026-09-30",
+      "profitBridge": {
+        "quality": 2,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "changes": {
+            "cumulative": {
+              "attributableNetChangeWon": 10090934697,
+              "attributionEffectChangeWon": 0,
+              "continuingNetChangeWon": 10090934697,
+              "equityMethodChangeWon": 0,
+              "netFinanceChangeWon": 2991188256,
+              "operatingChangeWon": 10956216955,
+              "otherChangeWon": 685962748,
+              "pretaxBridgeResidualWon": 0,
+              "pretaxChangeWon": 14633367959,
+              "taxEffectChangeWon": -4542433262,
+              "totalNetChangeWon": 10090934697
+            },
+            "quarter": {
+              "attributableNetChangeWon": 2671751935,
+              "attributionEffectChangeWon": 0,
+              "continuingNetChangeWon": 2671751935,
+              "equityMethodChangeWon": 0,
+              "netFinanceChangeWon": -1253288359,
+              "operatingChangeWon": 5148077699,
+              "otherChangeWon": 107676686,
+              "pretaxBridgeResidualWon": 0,
+              "pretaxChangeWon": 4002466026,
+              "taxEffectChangeWon": -1330714091,
+              "totalNetChangeWon": 2671751935
+            }
+          },
+          "comparisonState": "directMatched",
+          "documentSha256": "9f6cc0001ee14b6acc9b613252a3bfc31cfec90b8109d1bdf463f6259bba7d49",
+          "financeDetails": null,
+          "periods": {
+            "comparative": {
+              "attributableNetWon": 58182375319,
+              "equityMethodNetWon": 0,
+              "netFinanceWon": 6335348487,
+              "operatingWon": 68828222044,
+              "otherNetWon": 168260292,
+              "pretaxWon": 75331830823,
+              "salesWon": 215162686788,
+              "taxExpenseWon": 17149455504,
+              "totalNetWon": 58182375319
+            },
+            "current": {
+              "attributableNetWon": 68273310016,
+              "equityMethodNetWon": 0,
+              "netFinanceWon": 9326536743,
+              "operatingWon": 79784438999,
+              "otherNetWon": 854223040,
+              "pretaxWon": 89965198782,
+              "salesWon": 225083161499,
+              "taxExpenseWon": 21691888766,
+              "totalNetWon": 68273310016
+            }
+          },
+          "priorReceipt": "20251112000453",
+          "unitWon": 1
+        }
+      },
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 79784438999,
+              "salesWon": 225083161499
+            },
+            "prior": {
+              "operatingWon": 68828222044,
+              "salesWon": 215162686788
+            }
+          },
+          "current": {
+            "operatingWon": 27062902673,
+            "salesWon": 76841215902
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": 21914824974,
+            "salesWon": 72697477352
+          },
+          "priorReceipt": "20251112000453",
+          "recentReceipt": "20261116000964",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "quarterCumulative": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "current": {
+            "operatingWon": 79784438999,
+            "salesWon": 225083161499
+          },
+          "prior": {
+            "operatingWon": 68828222044,
+            "salesWon": 215162686788
+          },
+          "priorReceipt": "20251112000453"
+        }
+      },
       "recentReceipt": "20261116000964",
+      "reportedApi": {
+        "quality": 36,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedDartStatementRows",
+          "directPriorMatchedFields": [
+            "salesWon",
+            "operatingWon",
+            "ownerWon",
+            "pretaxWon",
+            "cfoWon",
+            "tangibleSpendWon",
+            "intangibleSpendWon",
+            "leaseSpendWon",
+            "cashTaxPaidWon"
+          ],
+          "observedOn": "2026-12-30",
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "annual": {
+              "cashTaxPaidWon": 22453871574,
+              "cfoWon": 81561053982,
+              "intangibleSpendWon": 4808293521,
+              "leaseSpendWon": 1469475906,
+              "operatingWon": 92498324556,
+              "ownerWon": 81435216634,
+              "pretaxWon": 102119633039,
+              "salesWon": 287254358952,
+              "tangibleSpendWon": 30038765734
+            },
+            "directPrior": {
+              "cashTaxPaidWon": 22204611254,
+              "cfoWon": 57993165053,
+              "intangibleSpendWon": 4718494910,
+              "leaseSpendWon": 1103636706,
+              "operatingWon": 68828222044,
+              "ownerWon": 58182375319,
+              "pretaxWon": 75331830823,
+              "salesWon": 215162686788,
+              "tangibleSpendWon": 19927609873
+            },
+            "prior": {
+              "cashTaxPaidWon": 22204611254,
+              "cfoWon": 57993165053,
+              "intangibleSpendWon": 4718494910,
+              "leaseSpendWon": 1103636706,
+              "operatingWon": 68828222044,
+              "ownerWon": 58182375319,
+              "pretaxWon": 75331830823,
+              "salesWon": 215162686788,
+              "tangibleSpendWon": 19927609873
+            },
+            "recent": {
+              "cashTaxPaidWon": 21809823750,
+              "cfoWon": 57132434856,
+              "intangibleSpendWon": 657415662,
+              "leaseSpendWon": 1139104943,
+              "operatingWon": 79784438999,
+              "ownerWon": 68273310016,
+              "pretaxWon": 89965198782,
+              "salesWon": 225083161499,
+              "tangibleSpendWon": 42375870520
+            }
+          },
+          "receipts": {
+            "annual": "20260325001031",
+            "prior": "20251112000453",
+            "recent": "20261116000964"
+          },
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "reportedGrowth": {
+        "quality": 10,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedYtdOperatingBridge",
+          "operating": {
+            "classification": "marginLed",
+            "currentOperatingWon": 79784438999,
+            "currentSalesWon": 225083161499,
+            "marginEffectWon": 7782764130,
+            "operatingChangeWon": 10956216955,
+            "priorOperatingWon": 68828222044,
+            "priorSalesWon": 215162686788,
+            "salesEffectWon": 3173452825
+          },
+          "organicGrowthVerified": false,
+          "ownerBridge": {
+            "currentOwnerWon": 68273310016,
+            "currentPretaxWon": 89965198782,
+            "normalizedOwnerGrowthVerified": false,
+            "ownerChangeWon": 10090934697,
+            "ownerLessOperatingChangeWon": -865282258,
+            "ownerLessPretaxChangeWon": -4542433262,
+            "pretaxChangeWon": 14633367959,
+            "pretaxLessOperatingChangeWon": 3677151004,
+            "priorOwnerWon": 58182375319,
+            "priorPretaxWon": 75331830823
+          },
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251112000453",
+          "recentReceipt": "20261116000964",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "reviewNotes": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": {
-            "differences": [
-              {
+            "cashTaxPresentation": {
+              "comparativeReport": {
+                "block": 626,
+                "documentSha256": "9f6cc0001ee14b6acc9b613252a3bfc31cfec90b8109d1bdf463f6259bba7d49",
+                "printed": [
+                  "법인세환급(납부)",
+                  "(21,809,823,750)",
+                  "(22,204,611,254)"
+                ],
+                "receipt": "20261116000964",
+                "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000964",
+                "unitWon": 1
+              },
+              "directReport": {
+                "block": 753,
                 "documentSha256": "9a593333906e4db367fc6e49949a30e78480918742d83e3be469cb72402bdc4c",
-                "field": "cashTaxPaidWon",
-                "originalBlock": 753,
-                "originalWon": -22204611254,
-                "period": "prior",
+                "printed": [
+                  "법인세의 납부",
+                  "22,204,611,254",
+                  "22,483,364,095"
+                ],
                 "receipt": "20251112000453",
                 "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000453",
-                "state": "amountMismatch",
-                "statementWon": 22204611254
-              }
-            ],
-            "nextCheck": "금액 불일치: 납부 법인세 원문과 재무표 재대조.",
+                "unitWon": 1
+              },
+              "field": "cashTaxPaidWon",
+              "paymentWon": 22204611254,
+              "period": "prior",
+              "previousInterpretationWon": -22204611254,
+              "state": "comparativePresentationReconciled"
+            },
+            "cashTrend": {
+              "basis": "matchedReportedInterimCash",
+              "changesWon": {
+                "cashAfterInvestmentAndFinancingLeaseWon": -19283379833,
+                "cfoWon": -860730197,
+                "investmentAndFinancingLeaseWon": 18422649636
+              },
+              "growthAlignment": {
+                "basis": "matchedReportedSalesOperatingAndPostInvestmentCash",
+                "cashChangeWon": -19283379833,
+                "cfoChangeWon": -860730197,
+                "investmentAndLeaseChangeWon": 18422649636,
+                "normalizedFutureCashVerified": false,
+                "periodEnd": "2026-09-30",
+                "priorCashToSalesBps": 1498,
+                "priorOperatingWon": 68828222044,
+                "priorReceipt": "20251112000453",
+                "priorSalesWon": 215162686788,
+                "recentCashToSalesBps": 575,
+                "recentOperatingWon": 79784438999,
+                "recentReceipt": "20261116000964",
+                "recentSalesWon": 225083161499,
+                "schema": 1,
+                "scope": "CFS",
+                "state": "growthWithLowerResidualCash",
+                "usedForValuation": false
+              },
+              "periodEnd": "2026-09-30",
+              "periods": {
+                "prior": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": 32243423564,
+                  "cfoWon": 57993165053,
+                  "documentSha256": "9a593333906e4db367fc6e49949a30e78480918742d83e3be469cb72402bdc4c",
+                  "intangibleSpendWon": 4718494910,
+                  "investmentAndFinancingLeaseWon": 25749741489,
+                  "leaseSpendWon": 1103636706,
+                  "receipt": "20251112000453",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251112000453",
+                  "sourceBlocks": {
+                    "cfoWon": 749,
+                    "intangibleSpendWon": 761,
+                    "leaseSpendWon": 764,
+                    "tangibleSpendWon": 760
+                  },
+                  "tangibleSpendWon": 19927609873
+                },
+                "recent": {
+                  "cashAfterInvestmentAndFinancingLeaseWon": 12960043731,
+                  "cfoWon": 57132434856,
+                  "documentSha256": "9f6cc0001ee14b6acc9b613252a3bfc31cfec90b8109d1bdf463f6259bba7d49",
+                  "intangibleSpendWon": 657415662,
+                  "investmentAndFinancingLeaseWon": 44172391125,
+                  "leaseSpendWon": 1139104943,
+                  "receipt": "20261116000964",
+                  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000964",
+                  "sourceBlocks": {
+                    "cfoWon": 622,
+                    "intangibleSpendWon": 633,
+                    "leaseSpendWon": 637,
+                    "tangibleSpendWon": 632
+                  },
+                  "tangibleSpendWon": 42375870520
+                }
+              },
+              "schema": 1,
+              "scope": "CFS",
+              "state": "surplusDeclined",
+              "usedForValuation": false
+            },
+            "differences": [],
+            "nextCheck": null,
             "priorDifferences": [],
-            "state": "observed",
+            "state": "reconciled",
             "unverifiedRows": 0
           },
           "earningsNextCheck": "일회성 손익을 해당 누적 기간의 세후 지배주주 귀속 금액으로 재무제표와 대조.",
           "nextChecks": [
-            "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
-            "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 재무활동 리스 지급액 및 세전이익의 원문 행과 금액 확인.",
             "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
             "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
             "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
-            "확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.",
             "미행사 옵션·전환증권의 기말 잔액, 최저 전환가와 현금 상환액을 원문과 대조.",
             "일회성 매출·처분·평가손익의 금액, 귀속 기간과 세후 주주 귀속 효과를 원문과 대조.",
             "합병·인수·연결 범위 변동 전후의 비교 손익과 현금을 대조.",
@@ -45044,12 +47189,9 @@
             "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조."
           ],
           "reasonCodes": [
-            "autoStatementProofMissing",
-            "autoCashReconciliationPending",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
-            "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "issuerReviewMissing",
             "shareBasisUnreconciled"
@@ -45072,7 +47214,7 @@
               "tangibleSpendWon": 30038765734
             },
             "apiPostInvestmentWon": 45244518821,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -45097,16 +47239,24 @@
                 "revision": "4ecfe5e33c9843c639e918e45bad6d4ee45eeefa"
               },
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedAnnual": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -45122,12 +47272,13 @@
               "tangibleSpendWon": 19927609873
             },
             "apiPostInvestmentWon": 32243423564,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
             "kindTangibleSpendWon": null,
             "matchedAmounts": {
+              "cashTaxPaidWon": 22204611254,
               "cfoWon": 57993165053,
               "intangibleSpendWon": 4718494910,
               "leaseSpendWon": 1103636706,
@@ -45135,25 +47286,31 @@
               "tangibleSpendWon": 19927609873
             },
             "matchedPostInvestmentWon": 32243423564,
-            "missingMatchedFields": [
-              "cashTaxPaidWon"
-            ],
+            "missingMatchedFields": [],
             "originalReplayAmounts": {},
             "originalReplayPostInvestmentWon": null,
             "receipt": "20251112000453",
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedPrior": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -45169,7 +47326,7 @@
               "tangibleSpendWon": 42375870520
             },
             "apiPostInvestmentWon": 12960043731,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -45187,19 +47344,27 @@
             "originalReplayAmounts": {},
             "originalReplayPostInvestmentWon": null,
             "receipt": "20261116000964",
-            "reportedOriginalCfoWon": null,
+            "reportedOriginalCfoWon": 57132434856,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "cashDrivers": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "cashTrend": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedRecent": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "originalAndApi",
@@ -45207,19 +47372,87 @@
           }
         },
         "directCashComparison": true,
-        "earningsCashQuality": null,
+        "earningsCashQuality": {
+          "afterTax": {
+            "discontinuedWon": 0,
+            "minorityWon": 0,
+            "nonOperatingNetWon": 10180759783,
+            "operatingWon": 79784438999,
+            "ownerLessOperatingWon": -11511128983,
+            "ownerWon": 68273310016,
+            "pretaxWon": 89965198782,
+            "taxExpenseWon": 21691888766,
+            "wholeNetWon": 68273310016
+          },
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": -22652004143,
+          "cfoWon": 57132434856,
+          "changeWon": {
+            "cfoWon": -860730197,
+            "operatingWon": 10956216955,
+            "salesWon": 9920474711
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingCashToNetBps": 8368,
+          "operatingUpCashDown": true,
+          "operatingWon": 79784438999,
+          "postCashBasis": "originalAndApi",
+          "postCashToNetBps": 1898,
+          "salesWon": 225083161499,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": -19283379833,
         "matchedTrailingCashWon": 25961138988,
         "normalizationNextCheck": null,
         "reported": {
           "priorAsFiled": {},
-          "priorDirect": {},
-          "recent": {},
-          "recentFieldSources": {},
-          "sources": {}
+          "priorDirect": {
+            "operatingWon": 68828222044,
+            "ownerWon": 58182375319,
+            "pretaxWon": 75331830823,
+            "salesWon": 215162686788
+          },
+          "recent": {
+            "operatingWon": 79784438999,
+            "ownerWon": 68273310016,
+            "pretaxWon": 89965198782,
+            "salesWon": 225083161499
+          },
+          "recentFieldSources": {
+            "operatingWon": "reportedApi",
+            "ownerWon": "reportedApi",
+            "pretaxWon": "reportedApi",
+            "salesWon": "reportedApi"
+          },
+          "sources": {
+            "profitBridge": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "quarterCumulative": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedApi": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedGrowth": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            }
+          }
         },
-        "taxCashDifference": null,
+        "taxCashDifference": {
+          "expenseBasis": "originalStatement",
+          "expenseLessPaidWon": -117934984,
+          "expenseWon": 21691888766,
+          "paidBasis": "originalAndApi",
+          "paidNetRefundWon": 21809823750,
+          "usedForValuation": false
+        },
         "taxPaymentConflict": false,
         "usedForValuation": false
       },
@@ -54279,8 +56512,8 @@
       "auditApiCash": {
         "quality": 18,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "directCashMatched": true,
@@ -54320,8 +56553,8 @@
       "cashGaps": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": [
@@ -54423,8 +56656,8 @@
       "matchedAnnual": {
         "quality": 3,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "6227eb2b5a6a1a31b351ac077806ea8911777409f0af84ca3d78d45d8f189f27",
@@ -54469,8 +56702,8 @@
       "matchedPrior": {
         "quality": 3,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "913dbfe5f6873f90486f3ae31304ff072df73b75ac13096de2742c294ca8b8fa",
@@ -54512,8 +56745,8 @@
       "matchedRecent": {
         "quality": 3,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "documentSha256": "b079d85eb9d8409163c813d00004a01150b28d04e23a54891c6aca6999fce443",
@@ -54553,29 +56786,192 @@
         }
       },
       "periodEnd": "2026-09-30",
+      "quarterCheck": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "cumulative": {
+            "current": {
+              "operatingWon": 7778136423,
+              "salesWon": 213406299888
+            },
+            "prior": {
+              "operatingWon": -6926960044,
+              "salesWon": 75517313721
+            }
+          },
+          "current": {
+            "operatingWon": 8764334306,
+            "salesWon": 97564815324
+          },
+          "periodEnd": "2026-09-30",
+          "prior": {
+            "operatingWon": -2177335683,
+            "salesWon": 32960548776
+          },
+          "priorReceipt": "20251114001837",
+          "recentReceipt": "20261116000001",
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "quarterCumulative": {
+        "quality": 0,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "current": {
+            "operatingWon": 7778136423,
+            "salesWon": 213406299888
+          },
+          "prior": {
+            "operatingWon": -6926960044,
+            "salesWon": 75517313721
+          },
+          "priorReceipt": "20251114001837"
+        }
+      },
       "recentReceipt": "20261116000001",
+      "reportedApi": {
+        "quality": 36,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedDartStatementRows",
+          "directPriorMatchedFields": [
+            "salesWon",
+            "operatingWon",
+            "ownerWon",
+            "pretaxWon",
+            "cfoWon",
+            "tangibleSpendWon",
+            "intangibleSpendWon",
+            "leaseSpendWon",
+            "cashTaxPaidWon"
+          ],
+          "observedOn": "2026-12-30",
+          "periodEnd": "2026-09-30",
+          "periods": {
+            "annual": {
+              "cashTaxPaidWon": 102493340,
+              "cfoWon": -6719921033,
+              "intangibleSpendWon": 38648000,
+              "leaseSpendWon": 2226747170,
+              "operatingWon": -8966649833,
+              "ownerWon": -6725713603,
+              "pretaxWon": -8952066250,
+              "salesWon": 132396372517,
+              "tangibleSpendWon": 1316398394
+            },
+            "directPrior": {
+              "cashTaxPaidWon": 71371430,
+              "cfoWon": -9060852893,
+              "intangibleSpendWon": 29600000,
+              "leaseSpendWon": 1556884017,
+              "operatingWon": -6926960044,
+              "ownerWon": -4731867342,
+              "pretaxWon": -7910550889,
+              "salesWon": 75517313721,
+              "tangibleSpendWon": 991654647
+            },
+            "prior": {
+              "cashTaxPaidWon": 71371430,
+              "cfoWon": -9060852893,
+              "intangibleSpendWon": 29600000,
+              "leaseSpendWon": 1556884017,
+              "operatingWon": -6926960044,
+              "ownerWon": -4731867342,
+              "pretaxWon": -7910550889,
+              "salesWon": 75517313721,
+              "tangibleSpendWon": 991654647
+            },
+            "recent": {
+              "cashTaxPaidWon": 102987110,
+              "cfoWon": 3617072669,
+              "intangibleSpendWon": 0,
+              "leaseSpendWon": 1829532841,
+              "operatingWon": 7778136423,
+              "ownerWon": 6321984461,
+              "pretaxWon": 6930549284,
+              "salesWon": 213406299888,
+              "tangibleSpendWon": 1388633324
+            }
+          },
+          "receipts": {
+            "annual": "20260320000986",
+            "prior": "20251114001837",
+            "recent": "20261116000001"
+          },
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
+      "reportedGrowth": {
+        "quality": 10,
+        "source": {
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
+        },
+        "value": {
+          "basis": "reportedYtdOperatingBridge",
+          "operating": {
+            "classification": "turnedProfitable",
+            "currentOperatingWon": 7778136423,
+            "currentSalesWon": 213406299888,
+            "marginEffectWon": 27353209206,
+            "operatingChangeWon": 14705096467,
+            "priorOperatingWon": -6926960044,
+            "priorSalesWon": 75517313721,
+            "salesEffectWon": -12648112739
+          },
+          "organicGrowthVerified": false,
+          "ownerBridge": {
+            "currentOwnerWon": 6321984461,
+            "currentPretaxWon": 6930549284,
+            "normalizedOwnerGrowthVerified": false,
+            "ownerChangeWon": 11053851803,
+            "ownerLessOperatingChangeWon": -3651244664,
+            "ownerLessPretaxChangeWon": -3787248370,
+            "pretaxChangeWon": 14841100173,
+            "pretaxLessOperatingChangeWon": 136003706,
+            "priorOwnerWon": -4731867342,
+            "priorPretaxWon": -7910550889
+          },
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114001837",
+          "recentReceipt": "20261116000001",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false
+        }
+      },
       "reviewNotes": {
         "quality": 0,
         "source": {
-          "observedOn": "2026-12-17",
-          "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+          "file": "data/daily-valuation-review.json",
+          "observedOn": "2026-12-30"
         },
         "value": {
           "cash": {
             "differences": [],
-            "nextCheck": "같은 회계 범위의 영업현금·투자지출·현금세·리스 지급액을 원문과 대조.",
+            "nextCheck": "현금흐름 재확인: 영업현금(연간, 당기, 전년 동기) · 세전이익(연간, 당기, 전년 동기) · 법인세 납부·환급(연간, 당기, 전년 동기).",
             "priorDifferences": [],
             "state": "observed",
             "unverifiedRows": 9
           },
           "earningsNextCheck": "일회성 손익을 해당 누적 기간의 세후 지배주주 귀속 금액으로 재무제표와 대조.",
           "nextChecks": [
-            "연간·당기·전년 동기 원문의 현금흐름표·손익계산서와 OpenDART 금액을 같은 단위와 누적 기간으로 대조.",
-            "영업현금, 설비·무형자산 취득, 법인세 실제 납부, 재무활동 리스 지급액 및 세전이익의 원문 행과 금액 확인.",
+            "현금흐름 재확인: 영업현금(연간, 당기, 전년 동기) · 세전이익(연간, 당기, 전년 동기) · 법인세 납부·환급(연간, 당기, 전년 동기).",
             "일회성 처분·평가손익, 기술료·보조금의 반영 기간과 세후 귀속액을 확인하고 조정 장부를 작성.",
             "연결범위 변동 여부와 전년 비교 재무의 동일 회계 기준을 원문 주석에서 확인.",
             "기말 발행·상장주식 수와 미행사 옵션·CB·BW 등의 잔액, 최저 전환가 및 상환 조건을 대조.",
-            "확보된 원문에서 자동 검토 한도를 넘은 주석 항목을 추가 대조.",
             "미행사 옵션·전환증권의 기말 잔액, 최저 전환가와 현금 상환액을 원문과 대조.",
             "일회성 매출·처분·평가손익의 금액, 귀속 기간과 세후 주주 귀속 효과를 원문과 대조.",
             "합병·인수·연결 범위 변동 전후의 비교 손익과 현금을 대조.",
@@ -54583,12 +56979,10 @@
             "최근 공시의 발행주식·자기주식과 당일 상장주식 수, 옵션·CB·BW 잔액을 대조."
           ],
           "reasonCodes": [
-            "autoStatementProofMissing",
             "autoCashReconciliationPending",
             "autoEarningsUnresolved",
             "autoScopeUnresolved",
             "autoDilutionUnresolved",
-            "discoveryOriginalsIncomplete",
             "discoveryUnresolvedNotes",
             "issuerReviewMissing",
             "shareBasisUnreconciled"
@@ -54611,7 +57005,7 @@
               "tangibleSpendWon": 1316398394
             },
             "apiPostInvestmentWon": -10301714597,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -54633,12 +57027,16 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedAnnual": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "apiOnly",
@@ -54654,7 +57052,7 @@
               "tangibleSpendWon": 991654647
             },
             "apiPostInvestmentWon": -11638991557,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -54676,12 +57074,16 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedPrior": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "apiOnly",
@@ -54697,7 +57099,7 @@
               "tangibleSpendWon": 1388633324
             },
             "apiPostInvestmentWon": 398906504,
-            "apiSource": "auditApiCash",
+            "apiSource": "reportedApi",
             "cfoStatementReconciled": false,
             "kindCfoWon": null,
             "kindTangibleOnlyWon": null,
@@ -54719,12 +57121,16 @@
             "reportedOriginalCfoWon": null,
             "sources": {
               "auditApiCash": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               },
               "matchedRecent": {
-                "observedOn": "2026-12-17",
-                "revision": "0c8cfa6083f11625cf5c8410be0282f83639d075"
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
+              },
+              "reportedApi": {
+                "file": "data/daily-valuation-review.json",
+                "observedOn": "2026-12-30"
               }
             },
             "upperBoundBasis": "apiOnly",
@@ -54732,17 +57138,60 @@
           }
         },
         "directCashComparison": false,
-        "earningsCashQuality": null,
+        "earningsCashQuality": {
+          "basis": "reportedDartRows",
+          "cfoLessOperatingWon": -4161063754,
+          "cfoWon": 3617072669,
+          "changeWon": {
+            "cfoWon": 12677925562,
+            "operatingWon": 14705096467,
+            "salesWon": 137888986167
+          },
+          "comparison": "directPriorApi",
+          "normalizedVerified": false,
+          "operatingUpCashDown": false,
+          "operatingWon": 7778136423,
+          "salesWon": 213406299888,
+          "usedForValuation": false
+        },
         "historicalAdjustment": null,
         "matchedCashChangeWon": null,
         "matchedTrailingCashWon": null,
         "normalizationNextCheck": null,
         "reported": {
           "priorAsFiled": {},
-          "priorDirect": {},
-          "recent": {},
-          "recentFieldSources": {},
-          "sources": {}
+          "priorDirect": {
+            "operatingWon": -6926960044,
+            "ownerWon": -4731867342,
+            "pretaxWon": -7910550889,
+            "salesWon": 75517313721
+          },
+          "recent": {
+            "operatingWon": 7778136423,
+            "ownerWon": 6321984461,
+            "pretaxWon": 6930549284,
+            "salesWon": 213406299888
+          },
+          "recentFieldSources": {
+            "operatingWon": "reportedApi",
+            "ownerWon": "reportedApi",
+            "pretaxWon": "reportedApi",
+            "salesWon": "reportedApi"
+          },
+          "sources": {
+            "quarterCumulative": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedApi": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            },
+            "reportedGrowth": {
+              "file": "data/daily-valuation-review.json",
+              "observedOn": "2026-12-30"
+            }
+          }
         },
         "taxCashDifference": null,
         "taxPaymentConflict": false,
