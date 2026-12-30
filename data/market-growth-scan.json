@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T23:22:17+09:00",
+  "updatedAt": "2026-12-31T03:25:08+09:00",
   "markets": {
     "KOSPI": 828,
     "KOSDAQ": 1839
@@ -22,7 +22,7 @@
   },
   "pricedPass": 223,
   "outsideWatchlist": 16,
-  "previousRun": "2026-12-24T02:52:58+09:00",
+  "previousRun": "2026-12-30T23:22:17+09:00",
   "removed": [],
   "items": [
     {
@@ -1194,7 +1194,7 @@
         }
       ],
       "outsideWatchlist": 16,
-      "previousRun": "2026-12-24T02:52:58+09:00",
+      "previousRun": "2026-12-30T23:22:17+09:00",
       "removed": []
     },
     "profitLed": {
@@ -1755,7 +1755,7 @@
         }
       ],
       "outsideWatchlist": 18,
-      "previousRun": "2026-12-24T02:52:58+09:00",
+      "previousRun": "2026-12-30T23:22:17+09:00",
       "removed": []
     },
     "salesImproving": {
@@ -2345,7 +2345,7 @@
         }
       ],
       "outsideWatchlist": 20,
-      "previousRun": "2026-12-24T02:52:58+09:00",
+      "previousRun": "2026-12-30T23:22:17+09:00",
       "removed": []
     },
     "salesWatch": {
@@ -2931,14 +2931,12 @@
           "annualPer": 26.2,
           "score": 75.31,
           "inWatchlist": false,
-          "newInTop": true
+          "newInTop": false
         }
       ],
       "outsideWatchlist": 20,
-      "previousRun": "2026-12-24T02:52:58+09:00",
-      "removed": [
-        "메타랩스"
-      ]
+      "previousRun": "2026-12-30T23:22:17+09:00",
+      "removed": []
     }
   },
   "industryMultipleReference": {
