@@ -151,7 +151,11 @@ test("cash follow-up filters only verified cash blockers on the same published b
     assert.equal(updated.status,"held");
     assert.equal(updated.reviewCeilingWon,undefined);
     assert.equal(JSON.stringify(company),before);
-    const restored=note.proof.verifiedNotes?.method==="zero" && note.remaining===0 &&
+    if(!note.proof){
+      assert.ok(note.remaining>0);
+      assert.ok(updated.reasonCodes.includes(key));
+    }
+    const restored=note.proof?.verifiedNotes?.method==="zero" && note.remaining===0 &&
       note.verifiedComparisons?.includes("intangibleSpendWon") &&
       ["ownerWon","cfoWon","tangibleSpendWon"].every(k=>f.directPriorMatchedFields.includes(k));
     const expected=company.reasonCodes.filter(x=>x!==key && !(restored && x==="periodFinancialsUnreconciled"));
@@ -217,6 +221,23 @@ test("interim profit diagnostics bind to both receipts; they never release a pri
       const doc=note.documents.prior;
       assert.deepEqual(read({documents:{...note.documents,prior:{...doc,versions:[...doc.versions].reverse()}}}),[]);
     }
+    if(note.cumulativeEPS){
+      const proof=note.cumulativeEPS;
+      assert.match(lines.join(" "),new RegExp(proof.current.shares.toLocaleString("ko-KR")));
+      assert.deepEqual(read({cumulativeEPS:{...proof,dilutedDenominatorVerified:true}}),[]);
+      assert.deepEqual(read({cumulativeEPS:{...proof,current:{...proof.current,shares:1}}}),[]);
+    }
+    if(note.priorQuarterHold){
+      assert.match(lines.join(" "),new RegExp(note.priorQuarterHold.differenceWon.toLocaleString("ko-KR")));
+      assert.deepEqual(read({priorQuarterHold:{...note.priorQuarterHold,resolved:true}}),[]);
+      assert.deepEqual(read({priorQuarterHold:null}),[]);
+      assert.deepEqual(read({priorQuarterHold:{...note.priorQuarterHold,differenceWon:0}}),[]);
+      assert.deepEqual(read({documents:{...note.documents,recentEquity:null}}),[]);
+    }
+    if(note.shareRoll){
+      assert.match(lines.join(" "),new RegExp(note.shareRoll.closing.toLocaleString("ko-KR")));
+      assert.deepEqual(read({shareRoll:{...note.shareRoll,closing:note.shareRoll.closing+1}}),[]);
+    }
     if(note.statementOwnerOnly?.length){
       assert.deepEqual(read({statementOwnerOnly:[]}),[]);
       const mismatch=structuredClone(row);
@@ -248,6 +269,10 @@ test("interim profit diagnostics bind to both receipts; they never release a pri
   }
   if(feed.asOf==="2026-12-28" && feed.companies["005690"]?.accountingFacts?.receipts?.recent==="20261112000058")
     assert.equal(seen,10);
+  if(feed.asOf==="2026-12-29" && feed.companies["054950"]?.accountingFacts?.receipts?.recent==="20261116000448"
+      && feed.companies["417840"]?.accountingFacts?.receipts?.recent==="20261113000008"){
+    assert.equal(seen,9);
+  }
 });
 
 test("report notes never clear a changed receipt, altered residual or acquisition breakdown",()=>{

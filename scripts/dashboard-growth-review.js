@@ -1273,6 +1273,8 @@
        a.operatingWon>b.operatingWon)
       lines.push("누적 영업이익은 증가했지만 최근 3개월 영업이익률은 전년 동기보다 낮습니다.");
     const {eps,weights,options,debt}=note;
+    if(note.incomeStatementPeriods?.length)
+      lines.push("손익계산서와 포괄손익계산서가 나뉘어 있어 연결손익계산서의 순이익을 사용했습니다.");
     if(eps && int(eps.basicWon) && int(eps.dilutedWon) && eps.basicWon>=eps.dilutedWon){
       lines.push("누적 기본 EPS "+n(eps.basicWon)+"원 · 희석 EPS "+n(eps.dilutedWon)+"원"+
         (eps.duplicateCaption?" · 본문에 같은 항목명이 반복돼 주석으로 두 값을 재계산했습니다.":""));
@@ -1309,10 +1311,49 @@
       }
     }
     const pending=[];
+    if(note.cumulativeEPS){
+      const proof=note.cumulativeEPS;
+      if(weights || note.epsBasis!=="basicRecomputed" || proof.dilutedDenominatorVerified!==false ||
+         eps?.basicWon!==eps?.dilutedWon || !note.incomeStatementPeriods?.includes("recent"))return [];
+      for(const [t,owner] of [[proof.current,a.ownerWon],[proof.comparative,b.ownerWon]]){
+        if(!pos(t?.table)||!pos(t.shareTable)||!pos(t.issued)||!int(t.treasury)||t.treasury<0||
+           !pos(t.shares)||t.issued-t.treasury!==t.shares || t.numeratorWon!==owner||
+           !int(t.printedWon)||Math.abs(owner-t.shares*t.printedWon)*2>t.shares)return [];
+      }
+      const t=proof.current;
+      if(t.printedWon!==eps.basicWon || t.table===proof.comparative.table)return [];
+      lines.push("기본 EPS 검산: 지배주주 순이익 "+n(t.numeratorWon)+"원 ÷ 가중평균 "+n(t.shares)+"주 = "+
+        n(t.printedWon)+"원(반올림). 전년 동기 "+n(proof.comparative.printedWon)+"원도 주석과 일치합니다.");
+      lines.push("주석의 희석 EPS도 기본과 같지만, 희석 계산용 주식 수가 따로 확인되지 않아 독립 재계산은 보류했습니다.");
+      pending.push("잠재 주식 변동과 희석 분모 산출 근거");
+    }else if(note.epsBasis==="basicRecomputed")return [];
+    if(note.priorQuarterHold){
+      const h=note.priorQuarterHold, old=h.priorReported, cmp=h.currentComparative;
+      if(note.reviewScope!=="cumulativeOnly" || h.basis!=="priorQuarterOnly" || h.resolved!==false ||
+         h.usedForValuation!==false || !sections.includes("recentEquity") || p.ownerWon!=null ||
+         ![old,cmp].every(t=>int(t?.ownerWon)&&int(t.minorityWon)&&int(t.totalWon)) ||
+         old.totalWon!==cmp.totalWon || !int(h.differenceWon) || !h.differenceWon ||
+         cmp.ownerWon+cmp.minorityWon!==cmp.totalWon ||
+         old.ownerWon+old.minorityWon-old.totalWon!==h.differenceWon)return [];
+      lines.push("누적 검산 통과 · 전년 동기 3개월 귀속액은 보류. 전년 원문에서 지배·비지배 합계와 순이익의 차이가 "+
+        n(h.differenceWon)+"원입니다. 당기 비교 열로 덮어쓰지 않았습니다.");
+      lines.push("전년 3개월 지배주주 순이익 · 전년 원문 "+n(old.ownerWon)+"원 / 당기 비교 열 "+n(cmp.ownerWon)+
+        "원. 누적치는 연결자본변동표와도 일치합니다.");
+      pending.push("전년 3개월 귀속액 정정 또는 회사 설명");
+    }else if(note.reviewScope==="cumulativeOnly")return [];
+    if(note.shareRoll){
+      const s=note.shareRoll;
+      if(![s.opening,s.bonus,s.converted,s.options,s.closing,s.parWon,s.table,s.capitalTable].every(pos) ||
+         s.opening+s.bonus+s.converted+s.options!==s.closing || !int(s.parWon*s.closing))return [];
+      lines.push("발행주식 수 대조 · 기초 "+n(s.opening)+"주 + 무상증자 "+n(s.bonus)+"주 + 전환사채 전환 "+
+        n(s.converted)+"주 + 선택권 행사 "+n(s.options)+"주 = 기말 "+n(s.closing)+"주. EPS에 쓰는 가중평균과는 다릅니다.");
+      if(s.issueFullyConverted)lines.push("주석에서 해당 전환사채의 전액 전환을 확인했습니다. 이미 발행한 주식은 중복 가산하지 않습니다.");
+      pending.push("무상증자 후 전년 주당이익 재표시와 미행사 선택권");
+    }
     if(!eps)pending.push("기본·희석 주당이익 표의 단위와 누적 열");
     if(!note.gains && !ev.derivativeWon && !int(ev.saleWon))
       pending.push("처분·평가손익과 환입 항목의 세후 영향");
-    if(note.epsBasis==="statementOnly" && !weights){
+    if(eps && !note.cumulativeEPS && !weights){
       lines.push("손익계산서의 EPS만 확인했습니다. 주석에서 희석 계산의 이익과 가중평균 주식 수를 함께 검산하지 못했습니다.");
       pending.push("희석 EPS 산출표와 잠재 주식 수");
     }

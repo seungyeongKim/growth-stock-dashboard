@@ -66,6 +66,10 @@ def rows(doc):
 
 
 def node(main,receipt,kind,scope="CFS"):
+    # A two-statement presentation is opt-in only in the non-pricing review.
+    review = kind == "reviewIncome"
+    if review:
+        kind = "income"
     title={"income":"연결(?:포괄)?손익계산서","equity":"연결자본변동표",
            "notes":"연결재무제표주석","restatement":"기타재무에관한사항","cash":"연결현금흐름표"}[kind]
     heading={"notes":r"3\.", "restatement":r"8\."}.get(kind,r"2-\d+\.")
@@ -81,6 +85,13 @@ def node(main,receipt,kind,scope="CFS"):
         kv=dict(re.findall(r"""node\d+\['(\w+)'\]\s*=\s*"([^"]+)";""",block))
         if re.fullmatch(heading+title,clean(kv.get("text",""))):
             matches.append(kv)
+    if review and scope=="CFS" and len(matches)==2:
+        normal=[x for x in matches if re.fullmatch(heading+"연결손익계산서",clean(x["text"]))]
+        other=[x for x in matches if re.fullmatch(heading+"연결포괄손익계산서",clean(x["text"]))]
+        require(len(normal)==len(other)==1 and normal[0].get("rcpNo")==other[0].get("rcpNo")==receipt and
+                normal[0].get("dcmNo")==other[0].get("dcmNo") and
+                normal[0].get("eleId")!=other[0].get("eleId"),"ambiguousStatementPair")
+        matches=normal
     require(len(matches)==1,"ambiguousConsolidatedSection")
     meta=matches[0]
     keys=("rcpNo","dcmNo","eleId","offset","length","dtd")

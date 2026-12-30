@@ -1,4 +1,5 @@
 """Receipt-bound interim diagnostics. No inferred fair value, approvals or execution."""
+import json
 import re
 from time import monotonic
 
@@ -283,6 +284,72 @@ def debt_events(tables, text):
     return proof
 
 
+def cumulative_eps(tables,profit,printed,comparison,comparative_eps):
+    """Bind a compact two-column EPS note to *both* cumulative earnings columns."""
+    checked=[]
+    for period,net,basic in (("당분기",profit,printed["basicWon"]),("전분기",comparison,comparative_eps)):
+        i,t,_=single((i,t,u) for i,t,u in tables if len(t)==5 and t[0]==["","보통주"] and
+                     u.endswith(period+"(단위:원)") and [r[0] for r in t[1:]]==[
+                     "지배기업소유주지분","기본주당이익계산에사용되는가중평균보통주식수","기본주당순손익","희석주당이익"])
+        j,m,_=single((j,m,u) for j,m,u in tables if len(m)==4 and m[0]==["","보통주"] and
+                     u==period and [r[0] for r in m[1:]]==["발행주식수","자기주식수",t[2][0]])
+        require(all(len(r)==2 for r in t+m) and i>j and
+                won(m[1][1])>0 and won(m[2][1])<=0 and
+                won(m[1][1])+won(m[2][1])==won(m[3][1])==won(t[2][1])>0,"epsShareTie")
+        qty=won(t[2][1])
+        require(won(t[1][1])==net and won(t[3][1])==basic==won(t[4][1]) and
+                abs(net-basic*qty)*2<=qty,"epsProfitTie")
+        checked.append(dict(table=i,shareTable=j,numeratorWon=net,shares=qty,unitWon=1,
+                            issued=won(m[1][1]),treasury=-won(m[2][1]),printedWon=basic))
+    require(checked[0]["table"]!=checked[1]["table"] and printed["basicWon"]==printed["dilutedWon"],"epsSplit")
+    # The note prints both values but provides one denominator only.
+    return {"current":checked[0],"comparative":checked[1],"dilutedDenominatorVerified":False}
+
+
+def check_direct_quarter(recent, prior):
+    """Quarantine one disputed comparative-quarter attribution, never the YTD or the original."""
+    a,b=recent["comparative"],prior["current"]
+    require(all(type(v.get(k)) is int for v in (a,b) for k in (*METRICS,"totalWon","minorityWon")),"missingPriorYtd")
+    for v in (a,b):
+        require(type(v.get("ownerWon")) is int and type(v.get("minorityWon")) is int and
+                v["ownerWon"]+v["minorityWon"]==v["totalWon"],"priorYtdAllocation")
+    require(all(a[k]==b[k] for k in (*METRICS,"totalWon","minorityWon")),"priorFilingConflict")
+    other,original=recent["priorQuarter"],prior["quarter"]
+    for x in (other,original):
+        require(all(type(x.get(k)) is int for k in ("ownerWon","minorityWon","totalWon")),"missingQuarterAttribution")
+    require(all(other[k]==original[k] for k in (*src.TERMS,"pretaxWon","totalWon")) and
+            other["ownerWon"]+other["minorityWon"]==other["totalWon"],"priorQuarterConflict")
+    difference=original["ownerWon"]+original["minorityWon"]-original["totalWon"]
+    require(difference and original["ownerWon"]!=other["ownerWon"],"notAnIsolatedQuarter")
+    return {"basis":"priorQuarterOnly","priorReported":{k:original[k] for k in ("ownerWon","minorityWon","totalWon")},
+            "currentComparative":{k:other[k] for k in ("ownerWon","minorityWon","totalWon")},
+            "differenceWon":difference,"resolved":False,"usedForValuation":False}
+
+
+def share_rollforward(tables,text):
+    """Period-end issuance, not a time-weighted EPS denominator."""
+    i,t,_=single((i,t,u) for i,t,u in tables if len(t)==7 and t[0]==["구분","당분기","전분기"] and
+                 t[1]==["발행주식수(주)","자본금","자본잉여금"]*2 and [r[0] for r in t[2:]]==
+                 ["분기초","무상증자","전환사채의전환","주식선택권행사","분기말"])
+    j,cap,u=single((j,c,u) for j,c,u in tables if len(c)==5 and c[0]==["구분","당분기말","전기말"] and
+                   c[2][0] in ("발행주식수","발행주식수(주1)") and c[3][0]=="주당금액" and c[4][0]=="보통주자본금")
+    require(u.endswith("(단위:원)") and all(len(r)==7 for r in t[2:]) and
+            all(len(r)==3 for r in cap),"issuanceUnit")
+    start,bonus,converted,options,end=[won(r[1]) for r in t[2:]]
+    require(min(start,bonus,converted,options)>0 and start+bonus+converted+options==end,"issuanceConflict")
+    par=won(cap[3][1])
+    require(par==won(cap[3][2])>0 and all(q==won(cap[2][k].removesuffix("주")) and
+            q*par==won(cap[4][k]) for k,q in ((1,end),(2,start))) and
+            all(won(r[1])*par==won(r[2]) for r in t[2:]),"shareCapitalConflict")
+    proof={"table":i,"capitalTable":j,"opening":start,"bonus":bonus,"converted":converted,"options":options,
+           "closing":end,"parWon":par}
+    paid=re.findall(r"당분기중전환권이전액행사되어보통주([\d,]+)주가발행되었습니다\.이에따라당분기말현재해당전환사채의미상환잔액은없습니다\.",text)
+    if paid:
+        require(won(single(paid))==converted,"conversionCount")
+        proof["issueFullyConverted"]=True
+    return proof
+
+
 def collect(row,company,asof,read):
     f=company["accountingFacts"]
     end,scope,refs=f["periodEnd"],f["scope"],f["receipts"]
@@ -295,15 +362,35 @@ def collect(row,company,asof,read):
     day=str(int(end[:4])-1)+end[4:]
     docs={}
     parsed={}
+    issue=None
+    separate=[]
+    plain=("연결" if scope=="CFS" else "")+"손익계산서"
     for k,dt in (("recent",end),("prior",day)):
         receipt=refs[k]
         require(src.public(receipt) in company["sources"] and receipt[:8]<=asof.replace("-","") and
                 receipt[:8]>=dt.replace("-",""),"profitSource")
         section=src.bound_sections(read,receipt,company["name"],dt,scope)
-        body,docs[k]=section("income")
+        body,docs[k]=section("reviewIncome")
+        if src.rows(body)[0][0]==[plain]:
+            separate.append(k)
         if k=="prior":
             prior_body=body
-        parsed[k]=src.parse_income(body,dt,scope=scope,review_labels=normalize_title)
+        try:
+            parsed[k]=src.parse_income(body,dt,scope=scope,review_labels=normalize_title)
+        except src.Gap as error:
+            if k!="prior" or scope!="CFS" or str(error)!="attributionMismatch":
+                raise
+            # Historical parsing is permitted only for extracting the conflicting cells.
+            # Verify the prior YTD against two statements; drop both disputed owner cells.
+            parsed[k]=src.parse_income(body,dt,historical=True,scope=scope,review_labels=normalize_title)
+            issue=check_direct_quarter(parsed["recent"],parsed["prior"])
+            for value in (parsed["prior"]["quarter"],parsed["recent"]["priorQuarter"]):
+                value.pop("ownerWon")
+                value.pop("minorityWon")
+            equity,docs["recentEquity"]=src.bound_sections(read,refs["recent"],company["name"],end,scope)("equity")
+            for col,target in (("current",end),("comparative",day)):
+                vals=parsed["recent"][col]
+                require(equity_owner(equity,end,vals["totalWon"],target)==vals["ownerWon"],"ytdCheckConflict")
         require(src.rows(body)[0][-1]==["(단위:원)"],"profitUnit")
         if scope=="CFS" and "ownerWon" not in parsed[k]["current"]:
             equity,docs[k+"Equity"]=section("equity")
@@ -325,6 +412,10 @@ def collect(row,company,asof,read):
     result={"asOf":asof,"code":row["code"],"scope":scope,"periodEnd":end,
             "receipts":refs,"documents":docs,"amounts":amounts,
             "usedForValuation":False,"executionEnabled":False}
+    if separate:
+        result["incomeStatementPeriods"]=separate
+    if issue:
+        result["priorQuarterHold"]=issue
     if missing:
         result["statementOwnerOnly"]=missing
     if scope=="CFS" and re.search(r"(?:당기중|당분기중)[^;]{0,180}종속기업으로편입하였습니다\.",text):
@@ -357,6 +448,14 @@ def collect(row,company,asof,read):
         if "weights" not in result:
             from growth_eps_recheck import read_pair
             check("weights",lambda:read_pair(tables,amounts["current"]["ownerWon"],result["eps"],text))
+    if "recent" in separate and "eps" in result and "weights" not in result:
+        def compact_note():
+            r=single(r for r in table if len(r)==5 and r[0].startswith("기본주당") and r[4])
+            require(re.fullmatch(r"기본주당(?:순)?이익(?:\(손실\))?\(단위:원\)",r[0]) ,"compactEPSBasis")
+            return cumulative_eps(tables,amounts["current"]["ownerWon"],result["eps"],
+                                  amounts["comparative"]["ownerWon"],won(r[4]))
+        check("cumulativeEPS",compact_note)
+    check("shareRoll",lambda:share_rollforward(tables,text))
     check("options",lambda:option_balance(tables,end))
     check("gains",lambda:gains(table,tables))
     check("debt",lambda:debt_events(tables,text))
@@ -375,6 +474,10 @@ def collect(row,company,asof,read):
         check("awardLots",lambda:award_lots(tables,company["name"],raw))
     if "weights" not in result:
         result["epsBasis"]="statementOnly" if "eps" in result else "unavailable"
+    if result.get("cumulativeEPS"):
+        result["epsBasis"]="basicRecomputed"
+    if issue:
+        result["reviewScope"]="cumulativeOnly"
     if len(docs["prior"]["versions"])>1:
         result["revisedPrior"]=True
     debt=result.get("debt",{})
@@ -388,6 +491,7 @@ def refresh(book,feed,read=src.read_url,seconds=64):
     import growth_accounting_review as accounting
     until=monotonic()+seconds
     stats={"checked":0,"missing":0,"timedOut":0}
+    partial=0
     def limited(url):
         require(monotonic()<until,"profitBudget")
         return read(url)
@@ -410,10 +514,20 @@ def refresh(book,feed,read=src.read_url,seconds=64):
             require(row["code"]==code,"issuerMismatch")
             report=collect(row,company,feed["asOf"],limited)
             row["profitNoteCheck"]=report
+            if report.get("priorQuarterHold") or report.get("statementOwnerOnly") or report.get("epsBasis"):
+                partial+=1
+                print(json.dumps({"stage":"profitNoteEvidence","code":code,"receipt":f["receipts"]["recent"],
+                      "status":"partial","epsBasis":report.get("epsBasis","recomputed"),
+                      "priorQuarterHold":bool(report.get("priorQuarterHold")),
+                      "statementOwnerOnly":report.get("statementOwnerOnly",[]),"executionEnabled":False}),flush=True)
             stats["checked"]+=1
-        except (ValueError,LookupError,TypeError,OSError,AttributeError):
+        except (ValueError,LookupError,TypeError,OSError,AttributeError) as err:
             stats["missing"]+=1
+            reason=str(err) if isinstance(err,src.Gap) and re.fullmatch(r"[a-zA-Z]+",str(err)) else type(err).__name__
+            print(json.dumps({"stage":"profitNoteEvidence","code":code,"status":"missing","reason":reason,
+                              "executionEnabled":False}),flush=True)
             if monotonic()>=until:
                 stats["timedOut"]+=1
             continue
+    stats["partial"]=partial
     return stats
