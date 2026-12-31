@@ -980,11 +980,40 @@
   "executionEnabled": false,
   "growthPersistence": {
     "asOf": "2026-12-30",
+    "cashGaps": {
+      "493330": "leaseNoteConflict"
+    },
     "executionEnabled": false,
     "followupAt": "2026-12-31T03:25:08+09:00",
     "items": {
       "000660": {
         "marginExpandedTwice": true,
+        "originalCash": {
+          "basis": "pairedDartCashStatements",
+          "executionEnabled": false,
+          "noteMethod": null,
+          "periods": {
+            "prior": {
+              "cashAfterInvestmentAndFinancingLeaseWon": 15730848000000,
+              "cfoWon": 32511390000000,
+              "documentSha256": "8eb2166bde4174554c57cf1d252b1c757581d295eafee3ba5c2bef55fb1d894f",
+              "intangibleSpendWon": 685237000000,
+              "leaseSpendWon": 446955000000,
+              "receipt": "20251114001805",
+              "tangibleSpendWon": 15648350000000
+            },
+            "recent": {
+              "cashAfterInvestmentAndFinancingLeaseWon": 113251145000000,
+              "cfoWon": 145634314000000,
+              "documentSha256": "11914c023bf567820ad404862f91267f111c97d6e91816011480bca74437bad4",
+              "intangibleSpendWon": 960924000000,
+              "leaseSpendWon": 423603000000,
+              "receipt": "20261116001715",
+              "tangibleSpendWon": 30998642000000
+            }
+          },
+          "usedForValuation": false
+        },
         "originalMomentum": {
           "basis": "pairedDartIncomeStatements",
           "earlierYearToDateExcludingQuarter": {
@@ -1043,13 +1072,13 @@
           }
         },
         "periodEnd": "2026-09-30",
-        "priorCashWon": null,
+        "priorCashWon": 15730848000000,
         "priorReceipt": "20251114001805",
-        "recentCashWon": null,
+        "recentCashWon": 113251145000000,
         "recentReceipt": "20261116001715",
         "scope": "CFS",
         "slowdown": false,
-        "state": "cashPending",
+        "state": "documentPending",
         "twoWindows": true,
         "ytdProfitUp": true
       },
@@ -1330,6 +1359,32 @@
       },
       "053610": {
         "marginExpandedTwice": true,
+        "originalCash": {
+          "basis": "pairedDartCashStatements",
+          "executionEnabled": false,
+          "noteMethod": null,
+          "periods": {
+            "prior": {
+              "cashAfterInvestmentAndFinancingLeaseWon": -22126943149,
+              "cfoWon": 17291694091,
+              "documentSha256": "877dc0745c9c6f793bd354eb813510239cfde52373aa27723fa6b6dc7e7dcc8d",
+              "intangibleSpendWon": 449353952,
+              "leaseSpendWon": 239618978,
+              "receipt": "20251114000077",
+              "tangibleSpendWon": 38729664310
+            },
+            "recent": {
+              "cashAfterInvestmentAndFinancingLeaseWon": 1769688619,
+              "cfoWon": 13013052986,
+              "documentSha256": "06dddb9c61f8b786b949846f742b9fd7c0825e7feac24edc3777f0a27492491f",
+              "intangibleSpendWon": 705136475,
+              "leaseSpendWon": 211253840,
+              "receipt": "20261113000134",
+              "tangibleSpendWon": 10326974052
+            }
+          },
+          "usedForValuation": false
+        },
         "originalMomentum": {
           "basis": "pairedDartIncomeStatements",
           "earlierYearToDateExcludingQuarter": {
@@ -1388,13 +1443,13 @@
           }
         },
         "periodEnd": "2026-09-30",
-        "priorCashWon": null,
+        "priorCashWon": -22126943149,
         "priorReceipt": "20251114000077",
-        "recentCashWon": null,
+        "recentCashWon": 1769688619,
         "recentReceipt": "20261113000134",
         "scope": "CFS",
         "slowdown": true,
-        "state": "cashPending",
+        "state": "documentPending",
         "twoWindows": true,
         "ytdProfitUp": true
       },
@@ -1413,6 +1468,32 @@
       },
       "089970": {
         "marginExpandedTwice": true,
+        "originalCash": {
+          "basis": "pairedDartCashStatements",
+          "executionEnabled": false,
+          "noteMethod": null,
+          "periods": {
+            "prior": {
+              "cashAfterInvestmentAndFinancingLeaseWon": 13929918328,
+              "cfoWon": 19206719890,
+              "documentSha256": "3b52d2cbf3ebe5ae3532a55004cf21d318e5cfc69a4283c93f5458c95ba7ffe5",
+              "intangibleSpendWon": 582966180,
+              "leaseSpendWon": 408647238,
+              "receipt": "20251114000122",
+              "tangibleSpendWon": 4285188144
+            },
+            "recent": {
+              "cashAfterInvestmentAndFinancingLeaseWon": 85482068090,
+              "cfoWon": 86347274192,
+              "documentSha256": "6fa1924ea95df125cc64ade8a13a5719afa779a217442fda0acc0f79834efca2",
+              "intangibleSpendWon": 83252800,
+              "leaseSpendWon": 488014582,
+              "receipt": "20261113000301",
+              "tangibleSpendWon": 293938720
+            }
+          },
+          "usedForValuation": false
+        },
         "originalMomentum": {
           "basis": "pairedDartIncomeStatements",
           "earlierYearToDateExcludingQuarter": {
@@ -1471,18 +1552,46 @@
           }
         },
         "periodEnd": "2026-09-30",
-        "priorCashWon": null,
+        "priorCashWon": 13929918328,
         "priorReceipt": "20251114000122",
-        "recentCashWon": null,
+        "recentCashWon": 85482068090,
         "recentReceipt": "20261113000301",
         "scope": "CFS",
         "slowdown": true,
-        "state": "cashPending",
+        "state": "documentPending",
         "twoWindows": true,
         "ytdProfitUp": true
       },
       "098120": {
         "marginExpandedTwice": true,
+        "originalCash": {
+          "basis": "pairedDartCashStatements",
+          "executionEnabled": false,
+          "noteMethod": null,
+          "periods": {
+            "prior": {
+              "cashAfterInvestmentAndFinancingLeaseWon": 3596818746,
+              "cfoWon": 11317587006,
+              "constructionWon": 1283464349,
+              "documentSha256": "2ad411aec959ad530fce372da3016ad59fc238f1f998fee0c5de2190fadb6bad",
+              "intangibleSpendWon": 58007300,
+              "leaseSpendWon": 136074384,
+              "receipt": "20251113000932",
+              "tangibleSpendWon": 6243222227
+            },
+            "recent": {
+              "cashAfterInvestmentAndFinancingLeaseWon": -2811071711,
+              "cfoWon": 4968755622,
+              "constructionWon": 2662250306,
+              "documentSha256": "b66e11eb521dfa23e96631decca33002cbdbb643c99ccc81a3d7814047d52fb9",
+              "intangibleSpendWon": 308864161,
+              "leaseSpendWon": 176975348,
+              "receipt": "20261116002180",
+              "tangibleSpendWon": 4631737518
+            }
+          },
+          "usedForValuation": false
+        },
         "originalMomentum": {
           "basis": "pairedDartIncomeStatements",
           "earlierYearToDateExcludingQuarter": {
@@ -1541,13 +1650,13 @@
           }
         },
         "periodEnd": "2026-09-30",
-        "priorCashWon": null,
+        "priorCashWon": 3596818746,
         "priorReceipt": "20251113000932",
-        "recentCashWon": null,
+        "recentCashWon": -2811071711,
         "recentReceipt": "20261116002180",
         "scope": "CFS",
         "slowdown": false,
-        "state": "cashPending",
+        "state": "cashDeficit",
         "twoWindows": true,
         "ytdProfitUp": true
       },
@@ -1618,6 +1727,32 @@
       },
       "219130": {
         "marginExpandedTwice": true,
+        "originalCash": {
+          "basis": "pairedDartCashStatements",
+          "executionEnabled": false,
+          "noteMethod": "flat",
+          "periods": {
+            "prior": {
+              "cashAfterInvestmentAndFinancingLeaseWon": -5079292041,
+              "cfoWon": -914942551,
+              "documentSha256": "bd887a659f6f5eea15e5f24c58f42daa609f2a4dd7826ecfd66a3845523758ee",
+              "intangibleSpendWon": 0,
+              "leaseSpendWon": 139364000,
+              "receipt": "20251114001557",
+              "tangibleSpendWon": 4024985490
+            },
+            "recent": {
+              "cashAfterInvestmentAndFinancingLeaseWon": 9489180412,
+              "cfoWon": 16752672457,
+              "documentSha256": "e6ea916645f498d506ef6b67de13731a8c3a343591553c2cce6b8dbbfe6fa6c4",
+              "intangibleSpendWon": 0,
+              "leaseSpendWon": 81131000,
+              "receipt": "20261116000909",
+              "tangibleSpendWon": 7182361045
+            }
+          },
+          "usedForValuation": false
+        },
         "originalMomentum": {
           "basis": "pairedDartIncomeStatements",
           "earlierYearToDateExcludingQuarter": {
@@ -1676,13 +1811,13 @@
           }
         },
         "periodEnd": "2026-09-30",
-        "priorCashWon": null,
+        "priorCashWon": -5079292041,
         "priorReceipt": "20251114001557",
-        "recentCashWon": null,
+        "recentCashWon": 9489180412,
         "recentReceipt": "20261116000909",
         "scope": "OFS",
         "slowdown": false,
-        "state": "cashPending",
+        "state": "documentPending",
         "twoWindows": true,
         "ytdProfitUp": true
       },
@@ -1797,6 +1932,32 @@
       },
       "389260": {
         "marginExpandedTwice": true,
+        "originalCash": {
+          "basis": "pairedDartCashStatements",
+          "executionEnabled": false,
+          "noteMethod": null,
+          "periods": {
+            "prior": {
+              "cashAfterInvestmentAndFinancingLeaseWon": -24253842178,
+              "cfoWon": -21817301092,
+              "documentSha256": "6471203f08464fa68c33bd0ed9fbec8f13c5ce9e2a0285a72347c9e65a9ec481",
+              "intangibleSpendWon": 212410000,
+              "leaseSpendWon": 749404499,
+              "receipt": "20251114000838",
+              "tangibleSpendWon": 1474726587
+            },
+            "recent": {
+              "cashAfterInvestmentAndFinancingLeaseWon": 48028095727,
+              "cfoWon": 54634552354,
+              "documentSha256": "1f6de47c2d237070e8061f650350bb40288639f75da870a0f4e93d6875d5f570",
+              "intangibleSpendWon": 43665990,
+              "leaseSpendWon": 510054906,
+              "receipt": "20261113000833",
+              "tangibleSpendWon": 6052735731
+            }
+          },
+          "usedForValuation": false
+        },
         "originalMomentum": {
           "basis": "pairedDartIncomeStatements",
           "earlierYearToDateExcludingQuarter": {
@@ -1855,13 +2016,13 @@
           }
         },
         "periodEnd": "2026-09-30",
-        "priorCashWon": null,
+        "priorCashWon": -24253842178,
         "priorReceipt": "20251114000838",
-        "recentCashWon": null,
+        "recentCashWon": 48028095727,
         "recentReceipt": "20261113000833",
         "scope": "CFS",
         "slowdown": false,
-        "state": "cashPending",
+        "state": "documentPending",
         "twoWindows": true,
         "ytdProfitUp": true
       },
@@ -2035,10 +2196,10 @@
     "observedAt": "2026-12-30T23:44:55+09:00",
     "schema": 1,
     "summary": {
-      "cashDeficit": 1,
+      "cashDeficit": 2,
       "cashLag": 2,
-      "cashPending": 11,
-      "documentPending": 3,
+      "cashPending": 5,
+      "documentPending": 8,
       "marginCheck": 3,
       "recentBreak": 1,
       "recentOnly": 1,
@@ -2267,6 +2428,345 @@
         }
       },
       "interimOriginals": {
+        "cashDocuments": {
+          "prior": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001805&dcmNo=10881599&eleId=23&offset=355176&length=30822&dtd=dart4.xsd",
+              "sha256": "8eb2166bde4174554c57cf1d252b1c757581d295eafee3ba5c2bef55fb1d894f",
+              "versions": [
+                "20251114001805"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "103,987",
+                "(7,773,740)"
+              ],
+              [
+                "차입금의차입",
+                "6,018,271",
+                "7,640,162"
+              ],
+              [
+                "차입금의상환",
+                "(4,099,968)",
+                "(14,425,050)"
+              ],
+              [
+                "리스부채의상환",
+                "(446,955)",
+                "(458,392)"
+              ],
+              [
+                "배당금의지급",
+                "(1,418,035)",
+                "(619,611)"
+              ],
+              [
+                "종속회사유상증자및소유지분변동",
+                "0",
+                "1,315"
+              ],
+              [
+                "자기주식의처분",
+                "50,666",
+                "87,836"
+              ],
+              [
+                "기타",
+                "8",
+                "0"
+              ],
+              [
+                "현금및현금성자산의환율변동효과",
+                "(91,444)",
+                "43,502"
+              ],
+              [
+                "매각예정분류",
+                "0",
+                "(104,847)"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "(32,914,535)",
+                "(9,391,319)"
+              ],
+              [
+                "단기금융상품의감소",
+                "4,460,172",
+                "1,355,964"
+              ],
+              [
+                "단기금융상품의증가",
+                "(15,415,766)",
+                "(1,362,185)"
+              ],
+              [
+                "단기투자자산의순증감",
+                "(3,005,438)",
+                "(264,582)"
+              ],
+              [
+                "기타금융자산의감소",
+                "916",
+                "0"
+              ],
+              [
+                "기타금융자산의증가",
+                "(3,463)",
+                "(4,825)"
+              ],
+              [
+                "기타수취채권의감소",
+                "28,529",
+                "28,752"
+              ],
+              [
+                "기타수취채권의증가",
+                "(15,419)",
+                "(22,989)"
+              ],
+              [
+                "장기투자자산의처분",
+                "272,150",
+                "1,846"
+              ],
+              [
+                "장기투자자산의취득",
+                "(18,370)",
+                "(10,450)"
+              ],
+              [
+                "유형자산의처분",
+                "106,445",
+                "20,734"
+              ],
+              [
+                "유형자산의취득",
+                "(15,648,350)",
+                "(8,672,460)"
+              ],
+              [
+                "무형자산의처분",
+                "2,137",
+                "19,532"
+              ],
+              [
+                "무형자산의취득",
+                "(685,237)",
+                "(525,650)"
+              ],
+              [
+                "관계기업투자주식의처분",
+                "7,726",
+                "17,367"
+              ],
+              [
+                "관계기업투자주식의취득",
+                "(6,000)",
+                "(16,678)"
+              ],
+              [
+                "매각예정자산의처분",
+                "85,216",
+                "44,305"
+              ],
+              [
+                "사업결합으로인한순현금유출(주29)",
+                "(3,079,783)",
+                "0"
+              ]
+            ],
+            "operating": [
+              "영업활동현금흐름",
+              "32,511,390",
+              "18,774,763"
+            ],
+            "receipt": "20251114001805",
+            "unitWon": 1000000
+          },
+          "recent": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001715&dcmNo=11661287&eleId=23&offset=411700&length=32791&dtd=dart4.xsd",
+              "sha256": "11914c023bf567820ad404862f91267f111c97d6e91816011480bca74437bad4",
+              "versions": [
+                "20261116001715"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "3,163,284",
+                "103,987"
+              ],
+              [
+                "차입금의차입",
+                "4,195,055",
+                "6,018,271"
+              ],
+              [
+                "차입금의상환",
+                "(9,099,161)",
+                "(4,099,968)"
+              ],
+              [
+                "리스부채의상환",
+                "(423,603)",
+                "(446,955)"
+              ],
+              [
+                "배당금의지급",
+                "(1,866,227)",
+                "(1,418,035)"
+              ],
+              [
+                "유상증자",
+                "39,142,782",
+                "0"
+              ],
+              [
+                "자기주식의취득",
+                "(28,841,739)",
+                "0"
+              ],
+              [
+                "종속회사유상증자및소유지분변동",
+                "28,305",
+                "0"
+              ],
+              [
+                "자기주식의처분",
+                "27,872",
+                "50,666"
+              ],
+              [
+                "기타",
+                "0",
+                "8"
+              ],
+              [
+                "현금및현금성자산의환율변동효과",
+                "(1,117,094)",
+                "(91,444)"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "(124,279,856)",
+                "(32,914,535)"
+              ],
+              [
+                "단기금융상품의감소",
+                "18,862,102",
+                "4,460,172"
+              ],
+              [
+                "단기금융상품의증가",
+                "(32,612,511)",
+                "(15,415,766)"
+              ],
+              [
+                "단기투자자산의순증감",
+                "(31,662,282)",
+                "(3,005,438)"
+              ],
+              [
+                "기타금융자산의감소",
+                "1,325",
+                "916"
+              ],
+              [
+                "기타금융자산의증가",
+                "(20,574,504)",
+                "(3,463)"
+              ],
+              [
+                "기타수취채권의감소",
+                "128,966",
+                "28,529"
+              ],
+              [
+                "기타수취채권의증가",
+                "(18,177)",
+                "(15,419)"
+              ],
+              [
+                "장기투자자산의처분",
+                "10,699,796",
+                "272,150"
+              ],
+              [
+                "장기투자자산의취득",
+                "(38,396,681)",
+                "(18,370)"
+              ],
+              [
+                "유형자산의처분",
+                "20,871",
+                "106,445"
+              ],
+              [
+                "유형자산의취득",
+                "(30,998,642)",
+                "(15,648,350)"
+              ],
+              [
+                "무형자산의처분",
+                "109",
+                "2,137"
+              ],
+              [
+                "무형자산의취득",
+                "(960,924)",
+                "(685,237)"
+              ],
+              [
+                "관계기업투자주식의처분",
+                "8,070",
+                "7,726"
+              ],
+              [
+                "관계기업투자주식의취득",
+                "(12,100)",
+                "(6,000)"
+              ],
+              [
+                "매각예정자산의처분",
+                "0",
+                "85,216"
+              ],
+              [
+                "사업결합으로인한현금유출",
+                "(605)",
+                "(3,079,783)"
+              ],
+              [
+                "정부보조금의수령",
+                "13,331",
+                "0"
+              ],
+              [
+                "파생상품거래로인한현금유입",
+                "1,222,000",
+                "0"
+              ]
+            ],
+            "operating": [
+              "영업활동현금흐름",
+              "145,634,314",
+              "32,511,390"
+            ],
+            "receipt": "20261116001715",
+            "unitWon": 1000000
+          }
+        },
         "checkedOn": "2026-12-31",
         "documents": {
           "prior": {
@@ -15250,6 +15750,260 @@
         }
       },
       "interimOriginals": {
+        "cashDocuments": {
+          "prior": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114000077&dcmNo=10877411&eleId=23&offset=336289&length=58030&dtd=dart4.xsd",
+              "sha256": "877dc0745c9c6f793bd354eb813510239cfde52373aa27723fa6b6dc7e7dcc8d",
+              "versions": [
+                "20251114000077"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "15,486,229,184",
+                "212,370,861"
+              ],
+              [
+                "단기차입금의증가",
+                "0",
+                "3,679,692,578"
+              ],
+              [
+                "장기차입금의증가",
+                "23,102,000,000",
+                "5,402,000,000"
+              ],
+              [
+                "장기예수금의증가",
+                "103,632,544",
+                "313,239,372"
+              ],
+              [
+                "임대보증금의증가",
+                "0",
+                "0"
+              ],
+              [
+                "단기차입금의상환",
+                "(1,850,806,959)",
+                "(5,349,819,161)"
+              ],
+              [
+                "유동성장기차입금의상환",
+                "(1,500,000,000)",
+                "0"
+              ],
+              [
+                "임대보증금의감소",
+                "0",
+                "0"
+              ],
+              [
+                "비지배지분취득",
+                "0",
+                "0"
+              ],
+              [
+                "유동성장기예수금의상환",
+                "528,977,423",
+                "0"
+              ],
+              [
+                "리스부채의지급",
+                "(239,618,978)",
+                "(232,741,928)"
+              ],
+              [
+                "배당금지급",
+                "(3,600,000,000)",
+                "(3,600,000,000)"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "(28,176,786,347)",
+                "(36,069,889,535)"
+              ],
+              [
+                "기타금융자산의처분",
+                "418,826,720,848",
+                "478,390,456,385"
+              ],
+              [
+                "당기손익-공정가치측정금융자산의처분",
+                "6,903,476,239",
+                "0"
+              ],
+              [
+                "유형자산의처분",
+                "831,000",
+                "85,161,398"
+              ],
+              [
+                "무형자산의처분",
+                "0",
+                "0"
+              ],
+              [
+                "기타금융자산의취득",
+                "(410,826,850,172)",
+                "(498,385,211,958)"
+              ],
+              [
+                "당기손익인식금융자산의취득",
+                "(3,751,946,000)",
+                "(8,710,876,830)"
+              ],
+              [
+                "관계기업투자주식의취득",
+                "(150,000,000)",
+                "0"
+              ],
+              [
+                "유형자산의취득",
+                "(38,729,664,310)",
+                "(4,528,339,928)"
+              ],
+              [
+                "무형자산의취득",
+                "(449,353,952)",
+                "(286,885,705)"
+              ],
+              [
+                "사업결합으로인한순현금흐름",
+                "0",
+                "(2,634,192,897)"
+              ]
+            ],
+            "operating": [
+              "영업활동현금흐름",
+              "17,291,694,091",
+              "4,932,214,763"
+            ],
+            "receipt": "20251114000077",
+            "unitWon": 1
+          },
+          "recent": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000134&dcmNo=11652762&eleId=23&offset=366709&length=53208&dtd=dart4.xsd",
+              "sha256": "06dddb9c61f8b786b949846f742b9fd7c0825e7feac24edc3777f0a27492491f",
+              "versions": [
+                "20261113000134"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "14,019,142,594",
+                "15,486,229,184"
+              ],
+              [
+                "장기차입금의증가",
+                "0",
+                "23,102,000,000"
+              ],
+              [
+                "주식의발행에따른현금유입",
+                "21,636,318,454",
+                "0"
+              ],
+              [
+                "장기예수금의증가",
+                "116,076,552",
+                "103,632,544"
+              ],
+              [
+                "단기차입금의상환",
+                "(817,000,000)",
+                "(1,850,806,959)"
+              ],
+              [
+                "비지배지분취득",
+                "(1,143,418,572)",
+                "0"
+              ],
+              [
+                "장기차입금의상환",
+                "(1,961,580,000)",
+                "(1,500,000,000)"
+              ],
+              [
+                "장기예수금의상환",
+                "0",
+                "(528,977,423)"
+              ],
+              [
+                "금융리스부채의지급",
+                "(211,253,840)",
+                "(239,618,978)"
+              ],
+              [
+                "배당금지급",
+                "(3,600,000,000)",
+                "(3,600,000,000)"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "14,469,541,331",
+                "(28,176,786,347)"
+              ],
+              [
+                "기타금융자산의처분",
+                "277,970,245,768",
+                "418,826,720,848"
+              ],
+              [
+                "당기손익-공정가치측정금융자산의처분",
+                "95,996,244,188",
+                "6,903,476,239"
+              ],
+              [
+                "유형자산의처분",
+                "20,659,905",
+                "831,000"
+              ],
+              [
+                "기타금융자산의취득",
+                "(270,641,739,740)",
+                "(410,826,850,172)"
+              ],
+              [
+                "당기손익-공정가치측정금융자산의취득",
+                "(75,843,758,263)",
+                "(3,751,946,000)"
+              ],
+              [
+                "관계기업투자주식의취득",
+                "(2,000,000,000)",
+                "(150,000,000)"
+              ],
+              [
+                "유형자산의취득",
+                "(10,326,974,052)",
+                "(38,729,664,310)"
+              ],
+              [
+                "무형자산의취득",
+                "(705,136,475)",
+                "(449,353,952)"
+              ]
+            ],
+            "operating": [
+              "영업활동현금흐름",
+              "13,013,052,986",
+              "17,291,694,091"
+            ],
+            "receipt": "20261113000134",
+            "unitWon": 1
+          }
+        },
         "checkedOn": "2026-12-31",
         "documents": {
           "prior": {
@@ -24119,6 +24873,170 @@
         }
       },
       "interimOriginals": {
+        "cashDocuments": {
+          "prior": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114000122&dcmNo=10877510&eleId=23&offset=329759&length=16955&dtd=dart4.xsd",
+              "sha256": "3b52d2cbf3ebe5ae3532a55004cf21d318e5cfc69a4283c93f5458c95ba7ffe5",
+              "versions": [
+                "20251114000122"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동으로인한현금흐름",
+                "21,509,876,482",
+                "1,244,275,465"
+              ],
+              [
+                "주식매입선택권행사",
+                "136,000,000",
+                "586,000,000"
+              ],
+              [
+                "리스부채의상환",
+                "(408,647,238)",
+                "(471,224,535)"
+              ],
+              [
+                "자기주식의처분",
+                "21,782,523,720",
+                "1,129,500,000"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동으로인한현금흐름",
+                "(4,735,194,820)",
+                "(4,810,319,352)"
+              ],
+              [
+                "기타비유동금융자산의증가",
+                "(188,722)",
+                ""
+              ],
+              [
+                "기타비유동금융자산의감소",
+                "61,585,651",
+                "10,000,000"
+              ],
+              [
+                "유형자산의취득",
+                "(4,285,188,144)",
+                "(5,016,822,579)"
+              ],
+              [
+                "유형자산의처분",
+                "57,209,437",
+                "92,014,000"
+              ],
+              [
+                "무형자산의취득",
+                "(582,966,180)",
+                "(61,187,150)"
+              ],
+              [
+                "정부보조금의수취(반환)",
+                "14,353,138",
+                "165,676,377"
+              ]
+            ],
+            "operating": [
+              "영업활동으로인한현금흐름",
+              "19,206,719,890",
+              "10,009,337,407"
+            ],
+            "receipt": "20251114000122",
+            "unitWon": 1
+          },
+          "recent": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=23&offset=310529&length=17713&dtd=dart4.xsd",
+              "sha256": "6fa1924ea95df125cc64ade8a13a5719afa779a217442fda0acc0f79834efca2",
+              "versions": [
+                "20261113000301"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동으로인한현금흐름",
+                "9,979,807,238",
+                "21,509,876,482"
+              ],
+              [
+                "주식매입선택권행사",
+                "10,467,821,820",
+                "136,000,000"
+              ],
+              [
+                "리스부채의상환",
+                "(488,014,582)",
+                "(408,647,238)"
+              ],
+              [
+                "자기주식의처분",
+                "",
+                "21,782,523,720"
+              ],
+              [
+                "현금및현금성자산의환율변동효과",
+                "(4,199,073,124)",
+                "(2,499,831,797)"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동으로인한현금흐름",
+                "502,818,177",
+                "(4,735,194,820)"
+              ],
+              [
+                "기타비유동금융자산의증가",
+                "(298,166,000)",
+                "(188,722)"
+              ],
+              [
+                "기타비유동금융자산의감소",
+                "",
+                "61,585,651"
+              ],
+              [
+                "당기손익-공정가치금융자산처분",
+                "30,000,000",
+                ""
+              ],
+              [
+                "유형자산의취득",
+                "(293,938,720)",
+                "(4,285,188,144)"
+              ],
+              [
+                "유형자산의처분",
+                "969,665,413",
+                "57,209,437"
+              ],
+              [
+                "무형자산의취득",
+                "(83,252,800)",
+                "(582,966,180)"
+              ],
+              [
+                "정부보조금의수취(반환)",
+                "178,510,284",
+                "14,353,138"
+              ]
+            ],
+            "operating": [
+              "영업활동으로인한현금흐름",
+              "86,347,274,192",
+              "19,206,719,890"
+            ],
+            "receipt": "20261113000301",
+            "unitWon": 1
+          }
+        },
         "checkedOn": "2026-12-31",
         "documents": {
           "prior": {
@@ -25136,6 +26054,245 @@
     "098120:CFS:20261116002180": {
       "code": "098120",
       "interimOriginals": {
+        "cashDocuments": {
+          "prior": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000932&dcmNo=10876790&eleId=23&offset=243356&length=24827&dtd=dart4.xsd",
+              "sha256": "2ad411aec959ad530fce372da3016ad59fc238f1f998fee0c5de2190fadb6bad",
+              "versions": [
+                "20251113000932"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "1,418,204,336",
+                "(1,033,740,857)"
+              ],
+              [
+                "금융리스부채의지급",
+                "(136,074,384)",
+                "(118,719,577)"
+              ],
+              [
+                "장기차입금의증가",
+                "2,199,300,000",
+                ""
+              ],
+              [
+                "임대보증금의증가",
+                "145,000,000",
+                ""
+              ],
+              [
+                "차입금의상환",
+                "(125,000,000)",
+                "(250,000,000)"
+              ],
+              [
+                "배당금지급",
+                "(665,021,280)",
+                "(665,021,280)"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "(10,730,118,399)",
+                "(1,605,305,935)"
+              ],
+              [
+                "단기금융상품의처분",
+                "28,702,700,000",
+                "26,513,931,252"
+              ],
+              [
+                "단기금융상품의취득",
+                "(29,619,700,000)",
+                "(22,743,739,486)"
+              ],
+              [
+                "단기대여금및수취채권의처분",
+                "159,661,160",
+                "174,571,528"
+              ],
+              [
+                "장기대여금및수취채권의처분",
+                "91,984,510",
+                "87,836,318"
+              ],
+              [
+                "단기대여금및수취채권의취득",
+                "(14,000,000)",
+                ""
+              ],
+              [
+                "장기대여금및수취채권의취득",
+                "(2,523,070,000)",
+                "(456,872,000)"
+              ],
+              [
+                "유형자산의처분",
+                "56,999,807",
+                "72,145,453"
+              ],
+              [
+                "유형자산의취득",
+                "(6,243,222,227)",
+                "(4,936,820,436)"
+              ],
+              [
+                "무형자산의취득",
+                "(58,007,300)",
+                "(187,906,900)"
+              ],
+              [
+                "무형자산의처분",
+                "",
+                "69,988,181"
+              ],
+              [
+                "건설중인자산의취득",
+                "(1,283,464,349)",
+                "(177,384,800)"
+              ],
+              [
+                "투자미지급채무의감소",
+                "",
+                "(21,055,045)"
+              ]
+            ],
+            "operating": [
+              "영업활동현금흐름",
+              "11,317,587,006",
+              "856,521,754"
+            ],
+            "receipt": "20251113000932",
+            "unitWon": 1
+          },
+          "recent": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116002180&dcmNo=11662564&eleId=23&offset=247803&length=25514&dtd=dart4.xsd",
+              "sha256": "b66e11eb521dfa23e96631decca33002cbdbb643c99ccc81a3d7814047d52fb9",
+              "versions": [
+                "20261116002180"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "(1,079,390,948)",
+                "1,418,204,336"
+              ],
+              [
+                "금융리스부채의지급",
+                "(176,975,348)",
+                "(136,074,384)"
+              ],
+              [
+                "장기차입금의증가",
+                "",
+                "2,199,300,000"
+              ],
+              [
+                "장기차입금의상환",
+                "(95,239,000)",
+                ""
+              ],
+              [
+                "차입금의상환",
+                "",
+                "(125,000,000)"
+              ],
+              [
+                "임대보증금의증가",
+                "24,100,000",
+                "145,000,000"
+              ],
+              [
+                "배당금지급",
+                "(831,276,600)",
+                "(665,021,280)"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "2,066,044,361",
+                "(10,730,118,399)"
+              ],
+              [
+                "단기금융상품의처분",
+                "52,336,788,273",
+                "28,702,700,000"
+              ],
+              [
+                "단기금융상품의취득",
+                "(42,236,800,000)",
+                "(29,619,700,000)"
+              ],
+              [
+                "장기대여금및수취채권의처분",
+                "18,280,000",
+                "91,984,510"
+              ],
+              [
+                "장기대여금및수취채권의취득",
+                "(622,870,000)",
+                "(2,523,070,000)"
+              ],
+              [
+                "유형자산의처분으로인한현금유입",
+                "(55,626,273)",
+                "56,999,807"
+              ],
+              [
+                "유형자산의취득",
+                "(4,631,737,518)",
+                "(6,243,222,227)"
+              ],
+              [
+                "단기대여금및수취채권의처분",
+                "250,659,710",
+                "159,661,160"
+              ],
+              [
+                "단기대여금및수취채권의취득",
+                "(85,769,000)",
+                "(14,000,000)"
+              ],
+              [
+                "무형자산의취득",
+                "(308,864,161)",
+                "(58,007,300)"
+              ],
+              [
+                "건설중인자산의취득",
+                "(2,662,250,306)",
+                "(1,283,464,349)"
+              ],
+              [
+                "건설중인자산의처분",
+                "195,300,000",
+                ""
+              ],
+              [
+                "투자미지급채무의감소",
+                "(131,066,364)",
+                ""
+              ]
+            ],
+            "operating": [
+              "영업활동현금흐름",
+              "4,968,755,622",
+              "11,317,587,006"
+            ],
+            "receipt": "20261116002180",
+            "unitWon": 1
+          }
+        },
         "checkedOn": "2026-12-31",
         "documents": {
           "prior": {
@@ -38227,6 +39384,218 @@
         }
       },
       "interimOriginals": {
+        "cashDocuments": {
+          "prior": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001557&dcmNo=10880905&eleId=26&offset=224798&length=16831&dtd=dart4.xsd",
+              "sha256": "bd887a659f6f5eea15e5f24c58f42daa609f2a4dd7826ecfd66a3845523758ee",
+              "versions": [
+                "20251114001557"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "3,460,636,000",
+                "2,913,400,000"
+              ],
+              [
+                "차입금에따른유입",
+                "3,600,000,000",
+                "3,000,000,000"
+              ],
+              [
+                "금융리스부채의지급",
+                "(139,364,000)",
+                "(86,600,000)"
+              ],
+              [
+                "금융리스부채의증가",
+                "",
+                ""
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "(405,897,360)",
+                "(942,930,855)"
+              ],
+              [
+                "기타수취채권의감소",
+                "3,651,079,403",
+                "270,774,000"
+              ],
+              [
+                "유형자산의처분",
+                "34,772,727",
+                ""
+              ],
+              [
+                "기타수취채권의증가",
+                "(66,764,000)",
+                "(8,416,665)"
+              ],
+              [
+                "유형자산의취득",
+                "(4,024,985,490)",
+                "(1,205,288,190)"
+              ],
+              [
+                "매도가능금융자산의취득",
+                "",
+                ""
+              ],
+              [
+                "지분법적용투자지분의취득",
+                "",
+                ""
+              ]
+            ],
+            "note": {
+              "balancesThousand": [
+                [
+                  535557,
+                  535557,
+                  535557
+                ],
+                [
+                  535557,
+                  535557,
+                  535557
+                ]
+              ],
+              "document": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001557&dcmNo=10880905&eleId=27&offset=241629&length=137918&dtd=dart4.xsd",
+                "sha256": "6c0d73073d3de7c65bb7dd14b775668dbd180123b74f442893ec551d4dce267b",
+                "versions": [
+                  "20251114001557"
+                ]
+              },
+              "kind": "flat",
+              "table": 39
+            },
+            "operating": [
+              "영업활동현금흐름",
+              "(914,942,551)",
+              "(1,753,091,827)"
+            ],
+            "receipt": "20251114001557",
+            "unitWon": 1
+          },
+          "recent": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000909&dcmNo=11659050&eleId=26&offset=229316&length=18030&dtd=dart4.xsd",
+              "sha256": "e6ea916645f498d506ef6b67de13731a8c3a343591553c2cce6b8dbbfe6fa6c4",
+              "versions": [
+                "20261116000909"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "20,915,112,000",
+                "3,460,636,000"
+              ],
+              [
+                "전환사채의증가",
+                "29,996,243,000",
+                ""
+              ],
+              [
+                "차입금에따른유입",
+                "",
+                "3,600,000,000"
+              ],
+              [
+                "차입금의상환",
+                "(9,000,000,000)",
+                ""
+              ],
+              [
+                "금융리스부채의지급",
+                "(81,131,000)",
+                "(139,364,000)"
+              ],
+              [
+                "금융리스부채의증가",
+                "",
+                ""
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "(13,971,482,658)",
+                "(405,897,360)"
+              ],
+              [
+                "기타수취채권의감소",
+                "867,105,660",
+                "3,651,079,403"
+              ],
+              [
+                "유형자산의처분으로인한현금유입",
+                "105,772,727",
+                "34,772,727"
+              ],
+              [
+                "기타수취채권의증가",
+                "(7,762,000,000)",
+                "(66,764,000)"
+              ],
+              [
+                "유형자산의취득",
+                "(7,182,361,045)",
+                "(4,024,985,490)"
+              ],
+              [
+                "매도가능금융자산의취득",
+                "",
+                ""
+              ],
+              [
+                "지분법적용투자지분의취득",
+                "",
+                ""
+              ]
+            ],
+            "note": {
+              "balancesThousand": [
+                [
+                  535557,
+                  535557,
+                  535557
+                ],
+                [
+                  535557,
+                  535557,
+                  535557
+                ]
+              ],
+              "document": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000909&dcmNo=11659050&eleId=27&offset=247346&length=180810&dtd=dart4.xsd",
+                "sha256": "e9af72987682b7e4b0281898f51e0aba7a388bdb5ba0c24991010529781e19e9",
+                "versions": [
+                  "20261116000909"
+                ]
+              },
+              "kind": "flat",
+              "table": 51
+            },
+            "operating": [
+              "영업활동현금흐름",
+              "16,752,672,457",
+              "(914,942,551)"
+            ],
+            "receipt": "20261116000909",
+            "unitWon": 1
+          }
+        },
         "checkedOn": "2026-12-31",
         "documents": {
           "prior": {
@@ -50711,6 +52080,325 @@
         }
       },
       "interimOriginals": {
+        "cashDocuments": {
+          "prior": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114000838&dcmNo=10879086&eleId=23&offset=307348&length=26824&dtd=dart4.xsd",
+              "sha256": "6471203f08464fa68c33bd0ed9fbec8f13c5ce9e2a0285a72347c9e65a9ec481",
+              "versions": [
+                "20251114000838"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "(11,226,356,592)",
+                "(9,436,170,934)"
+              ],
+              [
+                "재무활동으로인한현금유입액",
+                "",
+                ""
+              ],
+              [
+                "재무활동으로인한현금유출액",
+                "(11,226,356,592)",
+                "(9,436,170,934)"
+              ],
+              [
+                "리스부채의상환",
+                "749,404,499",
+                "419,248,210"
+              ],
+              [
+                "유동성장기차입금의상환",
+                "10,471,877,724",
+                "9,016,922,724"
+              ],
+              [
+                "신주발행비용",
+                "5,074,369",
+                ""
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "28,383,656,594",
+                "(73,798,471,659)"
+              ],
+              [
+                "투자활동으로인한현금유입액",
+                "71,845,762,517",
+                "39,777,667,901"
+              ],
+              [
+                "단기대여금의회수",
+                "17,500,000",
+                "9,000,000"
+              ],
+              [
+                "장기대여금의회수",
+                "",
+                "210,971,750"
+              ],
+              [
+                "보증금의회수",
+                "882,872,364",
+                "361,000,000"
+              ],
+              [
+                "리스채권의회수",
+                "",
+                "500,000,000"
+              ],
+              [
+                "단기금융상품의회수",
+                "48,552,129,943",
+                "38,696,696,151"
+              ],
+              [
+                "장기금융상품의회수",
+                "500,000,000",
+                ""
+              ],
+              [
+                "당기손익-공정가치측정금융자산의처분",
+                "21,893,260,210",
+                ""
+              ],
+              [
+                "투자활동으로인한현금유출액",
+                "(43,462,105,923)",
+                "(113,576,139,560)"
+              ],
+              [
+                "관계기업투자의취득",
+                "",
+                "354,384,000"
+              ],
+              [
+                "공동기업투자의취득",
+                "",
+                "3,400,000,000"
+              ],
+              [
+                "유형자산의취득",
+                "1,474,726,587",
+                "1,192,598,182"
+              ],
+              [
+                "무형자산의취득",
+                "212,410,000",
+                ""
+              ],
+              [
+                "보증금의증가",
+                "1,021,466,572",
+                "506,000,000"
+              ],
+              [
+                "단기금융상품의취득",
+                "37,585,988,211",
+                "65,112,886,276"
+              ],
+              [
+                "투자부동산의취득",
+                "32,101,430",
+                ""
+              ],
+              [
+                "장기대여금의증가",
+                "10,000,000",
+                "3,832,817,912"
+              ],
+              [
+                "당기손익-공정가치측정금융자산의취득",
+                "3,035,342,104",
+                "38,701,004,780"
+              ],
+              [
+                "장기선급금의증가",
+                "90,071,019",
+                "476,448,410"
+              ]
+            ],
+            "operating": [
+              "영업활동현금흐름",
+              "(21,817,301,092)",
+              "24,938,791,915"
+            ],
+            "receipt": "20251114000838",
+            "unitWon": 1
+          },
+          "recent": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000833&dcmNo=11654425&eleId=23&offset=324773&length=29651&dtd=dart4.xsd",
+              "sha256": "1f6de47c2d237070e8061f650350bb40288639f75da870a0f4e93d6875d5f570",
+              "versions": [
+                "20261113000833"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "(2,201,165,911)",
+                "(11,226,356,592)"
+              ],
+              [
+                "재무활동으로인한현금유입액",
+                "10,000,000,000",
+                ""
+              ],
+              [
+                "연결자본거래로인한현금유입",
+                "10,000,000,000",
+                ""
+              ],
+              [
+                "재무활동으로인한현금유출액",
+                "(12,201,165,911)",
+                "(11,226,356,592)"
+              ],
+              [
+                "리스부채의상환",
+                "510,054,906",
+                "749,404,499"
+              ],
+              [
+                "유동성장기차입금의상환",
+                "10,321,337,724",
+                "10,471,877,724"
+              ],
+              [
+                "장기차입금의상환",
+                "1,369,773,281",
+                ""
+              ],
+              [
+                "신주발행비용",
+                "",
+                "5,074,369"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "(43,293,526,650)",
+                "28,383,656,594"
+              ],
+              [
+                "투자활동으로인한현금유입액",
+                "172,601,575,149",
+                "71,845,762,517"
+              ],
+              [
+                "단기대여금의회수",
+                "",
+                "17,500,000"
+              ],
+              [
+                "장기대여금의회수",
+                "5,536,000,000",
+                ""
+              ],
+              [
+                "보증금의회수",
+                "2,415,499,063",
+                "882,872,364"
+              ],
+              [
+                "단기금융상품의회수",
+                "37,605,572,898",
+                "48,552,129,943"
+              ],
+              [
+                "장기금융상품의회수",
+                "",
+                "500,000,000"
+              ],
+              [
+                "당기손익-공정가치측정금융자산의처분",
+                "127,044,503,188",
+                "21,893,260,210"
+              ],
+              [
+                "투자활동으로인한현금유출액",
+                "(215,895,101,799)",
+                "(43,462,105,923)"
+              ],
+              [
+                "유형자산의취득",
+                "6,052,735,731",
+                "1,474,726,587"
+              ],
+              [
+                "무형자산의취득",
+                "43,665,990",
+                "212,410,000"
+              ],
+              [
+                "사용권자산의취득",
+                "222,000,000",
+                ""
+              ],
+              [
+                "보증금의증가",
+                "9,356,967,768",
+                "1,021,466,572"
+              ],
+              [
+                "단기금융상품의취득",
+                "34,054,711,355",
+                "37,585,988,211"
+              ],
+              [
+                "투자부동산의취득",
+                "1,244,856,199",
+                "32,101,430"
+              ],
+              [
+                "단기대여금의증가",
+                "1,381,719,274",
+                ""
+              ],
+              [
+                "장기대여금의증가",
+                "532,596,880",
+                "10,000,000"
+              ],
+              [
+                "당기손익-공정가치측정금융자산의취득",
+                "125,576,649,696",
+                "3,035,342,104"
+              ],
+              [
+                "장기선급금의증가",
+                "1,182,402,147",
+                "90,071,019"
+              ],
+              [
+                "연결범위변동으로인한순현금유출",
+                "36,195,796,759",
+                ""
+              ],
+              [
+                "기타",
+                "51,000,000",
+                ""
+              ]
+            ],
+            "operating": [
+              "영업활동현금흐름",
+              "54,634,552,354",
+              "(21,817,301,092)"
+            ],
+            "receipt": "20261113000833",
+            "unitWon": 1
+          }
+        },
         "checkedOn": "2026-12-31",
         "documents": {
           "prior": {
@@ -60667,6 +62355,295 @@
         }
       },
       "interimOriginals": {
+        "cashDocuments": {
+          "prior": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260105000149&dcmNo=10952989&eleId=23&offset=411914&length=22683&dtd=dart4.xsd",
+              "sha256": "358e6e0d603be013ebe1c1889e8ceb164f8f18bc4fdcb585698bec46bdb3ad99",
+              "versions": [
+                "20260105000149"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "(1,774,458,793)",
+                "(161,597,241)"
+              ],
+              [
+                "단기차입금의증가",
+                "82,484,279",
+                ""
+              ],
+              [
+                "주식의발행",
+                "",
+                "281,614,000"
+              ],
+              [
+                "단기차입금의상환",
+                "(1,541,760,000)",
+                ""
+              ],
+              [
+                "장기차입금의상환",
+                "(225,000,000)",
+                "(225,000,000)"
+              ],
+              [
+                "전환사채의감소",
+                "(90,183,072)",
+                "(148,176,910)"
+              ],
+              [
+                "리스부채의지급",
+                "",
+                "(70,034,331)"
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "(801,830,869)",
+                "(1,633,533,752)"
+              ],
+              [
+                "단기금융상품의처분",
+                "6,150,000,000",
+                "5,000,000,000"
+              ],
+              [
+                "비유동당기손익인식금융자산의처분",
+                "247,500,000",
+                ""
+              ],
+              [
+                "유형자산의처분",
+                "126,000,000",
+                ""
+              ],
+              [
+                "보증금의감소",
+                "21,595,000",
+                "115,038,100"
+              ],
+              [
+                "단기금융상품의취득",
+                "(6,650,000,000)",
+                "(6,356,262,600)"
+              ],
+              [
+                "비유동당기손익인식금융자산의취득",
+                "(316,200,000)",
+                ""
+              ],
+              [
+                "유형자산의취득",
+                "(231,987,090)",
+                "(166,412,684)"
+              ],
+              [
+                "무형자산의취득",
+                "(54,068,779)",
+                "(92,534,768)"
+              ],
+              [
+                "보증금의증가",
+                "(94,670,000)",
+                "(133,361,800)"
+              ]
+            ],
+            "note": {
+              "currentLeaseThousand": [
+                102733,
+                -103874,
+                13690,
+                68296,
+                62991,
+                143837
+              ],
+              "document": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260105000149&dcmNo=10952989&eleId=24&offset=434597&length=337139&dtd=dart4.xsd",
+                "sha256": "e060c6021f736364485a03041a154f56f77a609159cdb02e26feabb62fdf240f",
+                "versions": [
+                  "20260105000149"
+                ]
+              },
+              "kind": "leaseBridge",
+              "table": 89
+            },
+            "operating": [
+              "영업활동현금흐름",
+              "613,874,293",
+              "3,767,638,650"
+            ],
+            "receipt": "20260105000149",
+            "unitWon": 1
+          },
+          "recent": {
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000094&dcmNo=11650539&eleId=23&offset=477495&length=27423&dtd=dart4.xsd",
+              "sha256": "a4ce4cbb5e8f460cca26cb666f863c396578b04eb8448600a7568f524eff2b3c",
+              "versions": [
+                "20261112000094"
+              ]
+            },
+            "financing": [
+              [
+                "재무활동현금흐름",
+                "1,174,293,007",
+                "(1,774,458,793)"
+              ],
+              [
+                "단기차입금의증가",
+                "372,508,856",
+                "82,484,279"
+              ],
+              [
+                "유상증자",
+                "1,453,585,350",
+                ""
+              ],
+              [
+                "주식선택권행사",
+                "40,000,000",
+                ""
+              ],
+              [
+                "단기차입금의상환",
+                "",
+                "(1,541,760,000)"
+              ],
+              [
+                "유동성장기차입금의상환",
+                "(375,000,000)",
+                "(225,000,000)"
+              ],
+              [
+                "리스부채의지급",
+                "(126,588,810)",
+                "(90,183,072)"
+              ],
+              [
+                "자기주식의취득",
+                "(20,658,186)",
+                ""
+              ],
+              [
+                "장기차입금의상환",
+                "(150,000,000)",
+                ""
+              ],
+              [
+                "주식발행비지급",
+                "(13,254,203)",
+                ""
+              ],
+              [
+                "리스자산해지",
+                "6,300,000",
+                ""
+              ]
+            ],
+            "investing": [
+              [
+                "투자활동현금흐름",
+                "11,018,614,945",
+                "(801,830,869)"
+              ],
+              [
+                "단기금융상품의처분",
+                "57,250,000,000",
+                "6,150,000,000"
+              ],
+              [
+                "당기손익-공정가치측정금융자산의감소",
+                "",
+                "247,500,000"
+              ],
+              [
+                "유형자산의처분",
+                "(23,181,818)",
+                "(126,000,000)"
+              ],
+              [
+                "보증금의감소",
+                "56,505,000",
+                "21,595,000"
+              ],
+              [
+                "종속기업투자주식의처분",
+                "1,000,000",
+                ""
+              ],
+              [
+                "단기금융상품의취득",
+                "(42,100,000,000)",
+                "(6,650,000,000)"
+              ],
+              [
+                "종속기업투자주식의취득",
+                "(1,453,585,350)",
+                ""
+              ],
+              [
+                "당기손익-공정가치측정금융자산취득",
+                "(355,500,000)",
+                "(316,200,000)"
+              ],
+              [
+                "유형자산의취득",
+                "(2,043,352,666)",
+                "(231,987,090)"
+              ],
+              [
+                "무형자산의취득",
+                "(141,284,997)",
+                "(54,068,779)"
+              ],
+              [
+                "보증금의증가",
+                "(217,564,337)",
+                "(94,670,000)"
+              ],
+              [
+                "연결대상범위의변동",
+                "784,523",
+                ""
+              ]
+            ],
+            "note": {
+              "currentLeaseThousand": [
+                176177,
+                -137281,
+                14900,
+                97454,
+                148052,
+                299301
+              ],
+              "document": {
+                "corrected": false,
+                "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000094&dcmNo=11650539&eleId=24&offset=504918&length=406408&dtd=dart4.xsd",
+                "sha256": "fd8127d72b6b6d48c7f75c38fd497cc551297c4b9d5f717909f29f29f6d31e04",
+                "versions": [
+                  "20261112000094"
+                ]
+              },
+              "kind": "leaseBridge",
+              "table": 197
+            },
+            "operating": [
+              "영업활동현금흐름",
+              "10,366,232,498",
+              "613,874,293"
+            ],
+            "receipt": "20261112000094",
+            "unitWon": 1
+          }
+        },
         "checkedOn": "2026-12-31",
         "documents": {
           "prior": {

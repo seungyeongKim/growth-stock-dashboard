@@ -2103,7 +2103,34 @@
              docs.recent.comparisonCumulative?.[field]!==ytd || api.periods?.directPrior?.[field]!==ytd)))return null;
       }
     }
-    return {api,docs,checked:info.checkedOn};
+    return {api,docs,checked:info.checkedOn,cash:info.cashDocuments};
+  }
+
+  function cashStatementPair(signal, originals, f){
+    const proof=signal.originalCash;
+    if(proof?.basis!=="pairedDartCashStatements"||proof.executionEnabled!==false||proof.usedForValuation!==false ||
+       !originals || ![null,"flat"].includes(proof.noteMethod)) return null;
+    for(const k of ["recent","prior"]){
+      const d=originals.cash?.[k], p=proof.periods?.[k], id=f.receipts[k];
+      if(!p || !d || p.receipt!==id || d.receipt!==id || d.document?.versions?.[0]!==id ||
+         d.document?.sha256!==p.documentSha256 || ![1,1000,1000000].includes(d.unitWon) ||
+         !d.document?.link?.startsWith("https://dart.fss.or.kr/report/viewer.do?rcpNo="+id+"&"))return null;
+      if(proof.noteMethod==="flat"){
+        const note=d.note;
+        if(note?.kind!=="flat" || p.intangibleSpendWon!==0 || note.document?.versions?.[0]!==id ||
+           !/^[0-9a-f]{64}$/.test(note.document?.sha256)||note.balancesThousand?.length!==2 ||
+           !note.balancesThousand.every(t=>t.length===3 && t[0]>0 && t[0]===t[1] && t[1]===t[2]))return null;
+      }
+      for(const key of ["cfoWon","tangibleSpendWon","intangibleSpendWon","leaseSpendWon"]){
+        for(const part of k==="prior"?[k,"directPrior"]:[k]){
+          const v=f.periods[part]?.[key];
+          if(v!==p[key] && !(v==null && (key==="leaseSpendWon" || (key==="intangibleSpendWon" && proof.noteMethod==="flat"))))return null;
+        }
+      }
+    }
+    if(proof.noteMethod==="flat" && !originals.cash.recent.note.balancesThousand[1].every(
+       (x,j)=>x===originals.cash.prior.note.balancesThousand[0][j]))return null;
+    return proof.periods;
   }
 
   function persistenceView(feed, book) {
@@ -2150,7 +2177,9 @@
           s.recentReceipt!==f.receipts?.recent || s.priorReceipt!==f.receipts?.prior ||
           typeof s.slowdown!=="boolean" || typeof s.twoWindows!=="boolean" || typeof s.marginExpandedTwice!=="boolean")return null;
       const money=x=>Number.isSafeInteger(x) && Math.abs(x)<2**53;
-      const c=r.discovery?.automaticReview, pair=c?.cashTrend?.periods;
+      const c=r.discovery?.automaticReview, direct=s.originalCash;
+      const pair=direct?cashStatementPair(s,original,f):c?.cashTrend?.periods;
+      if(direct && (!pair || s.recentCashWon===null || s.priorCashWon===null))return null;
       const periods=[t.earlierYearToDateExcludingQuarter,q];
       function grew(p){
         return p.current.salesWon>p.prior.salesWon && p.current.operatingWon>p.prior.operatingWon && p.prior.operatingWon>0;
@@ -2170,8 +2199,9 @@
           if(!money(after)||p?.receipt!==f.receipts[k]||p.cashAfterInvestmentAndFinancingLeaseWon!==after ||
              !/^[a-f0-9]{64}$/.test(p.documentSha256) ||
              !["cfoWon","tangibleSpendWon","intangibleSpendWon","leaseSpendWon"].every(col=>
-               money(p[col])&&p[col]===f.periods[k][col]&&(col==="cfoWon"||p[col]>=0)) ||
-             p.cfoWon-p.tangibleSpendWon-p.intangibleSpendWon-p.leaseSpendWon!==after)return null;
+               money(p[col])&&(direct||p[col]===f.periods[k][col])&&(col==="cfoWon"||p[col]>=0)) ||
+             (p.constructionWon!=null&&(!direct||!money(p.constructionWon)||p.constructionWon<0)) ||
+             p.cfoWon-p.tangibleSpendWon-p.intangibleSpendWon-p.leaseSpendWon-(p.constructionWon??0)!==after)return null;
         }
         cash++;
       }
@@ -2184,7 +2214,7 @@
       else if(s.recentCashWon<=0)state="cashDeficit";
       else if(s.recentCashWon<=s.priorCashWon ||
           BigInt(s.recentCashWon)*BigInt(f.periods.prior.salesWon)<=BigInt(s.priorCashWon)*BigInt(f.periods.recent.salesWon))state="cashLag";
-      else if(r.discovery?.sourceEvidenceReady===true && c?.checks?.events===true)state="repeatCashConfirmed";
+      else if(!direct && r.discovery?.sourceEvidenceReady===true && c?.checks?.events===true)state="repeatCashConfirmed";
       else state="documentPending";
       if(state!==s.state)return null;
       if (s.ytdProfitUp!==grew(t.yearToDate))return null;
@@ -2195,10 +2225,27 @@
       const change=period=>period.operatingProfitGrowthPct===null?
         (period.current.operatingWon<0?"적자 지속":period.current.operatingWon>0?"흑자 전환":"손익분기"):
         number.format(period.operatingProfitGrowthPct)+"%";
-      const residual=s.recentCashWon==null?"투자 후 현금 대조 대기":
-        "누적 투자 후 현금 "+number.format(s.priorCashWon/1e8)+"억 → "+number.format(s.recentCashWon/1e8)+"억원";
+      const gap=proof.cashGaps?.[code];
+      const conflict=["leaseNoteConflict","leaseCaptionMismatch","leaseBridgeMismatch"].includes(gap);
+      const cashNotice=conflict?"리스 지급액 · 전년 분류와 당기 주석 재확인":
+        gap==="cashColumnsMismatch"?"전년 원문과 비교 열 불일치":
+        gap==="outflowSubtotal"?"현금 유출 소계 불일치":
+        gap==="movementChanged"||gap==="intangibleMovement"?"무형자산 주석 변동 재확인":
+        gap?"현금흐름표 원문·주석 대조 보류":"투자 후 현금 대조 대기";
+      const residual=s.recentCashWon==null?cashNotice:
+        "투자 후 현금(전년 동기 → 당기 누적) "+number.format(s.priorCashWon/1e8)+"억 → "+number.format(s.recentCashWon/1e8)+"억원";
+      const extraSpend=original?.cash?.recent?.investing?.filter(z=>
+        ["투자부동산의취득","사용권자산의취득","연결범위변동으로인한순현금유출"].includes(z[0]) && z[1] && z[1]!=="-")??[];
       const season=Number(s.periodEnd.slice(5,7))/3;
       list.push({code,name:r.name,state,label,question,slowdown:s.slowdown,
+        cashFiles:direct||conflict?original?.cash:null,
+        cashDetail:direct?("영업현금 "+number.format(pair.recent.cfoWon/1e8)+"억 · 유형 "+number.format(pair.recent.tangibleSpendWon/1e8)+
+          "억 · 무형 "+number.format(pair.recent.intangibleSpendWon/1e8)+"억 · 리스 "+number.format(pair.recent.leaseSpendWon/1e8)+"억"+
+          (pair.recent.constructionWon!=null?" · 건설중인자산 "+number.format(pair.recent.constructionWon/1e8)+"억 별도 차감":"")+
+          (direct.noteMethod==="flat"?" · 무형자산 취득액은 투자활동 합계와 주석 변동표로 0원 추정":"")+
+          (extraSpend.length?" · 위 계산에서 제외한 항목: "+extraSpend.map(z=>z[0]+" "+
+            number.format(Math.abs(Number(z[1].replace(/[,()]/g,"")))*original.cash.recent.unitWon/1e8)+"억").join(", "):"")):
+          conflict?"전년 재무활동 분류가 달라졌고 당기 주석으로도 리스 지급액이 맞지 않아 현금 비교를 보류합니다.":null,
         originals:original?{checked:original.checked,recent:s.recentReceipt,prior:s.priorReceipt}:null,
         text:"영업이익 전년 대비 · 누적 "+change(t.yearToDate)+" / "+(season===3?"상반기":"1분기")+" "+change(early)+
           " → "+season+"분기 단독 "+change(q)+(s.slowdown?" (증가율 둔화)":"")+
@@ -2216,6 +2263,21 @@
   function appendWindowSources(target,item){
     if(!item?.originals)return;
     const o=item.originals;
+    if(item.cashDetail)target.append(el("p",item.cashDetail));
+    const files=item.cashFiles;
+    if(files){
+      const docs=el("p","현금흐름표 · ");
+      for(const [key,label] of [["recent","당기"],["prior","전년"]]){
+        if(key==="prior")docs.append(" · ");
+        const d=files[key];
+        for(const [meta,title] of [[d?.document,label],[d?.note?.document,"주석"]]){
+          if(!meta)continue;
+          const link=sourceLink(meta.link,title);
+          if(link)docs.append(" ",link);
+        }
+      }
+      target.append(docs);
+    }
     const line=el("p","손익계산서 3개월·누적 및 전년 비교 열 대조 ("+o.checked+") · ");
     for(const [key,title] of [["recent","당기 원문"],["prior","전년 원문"]]){
       if(key==="prior")line.append(" · ");

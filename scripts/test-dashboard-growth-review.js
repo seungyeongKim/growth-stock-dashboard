@@ -208,10 +208,28 @@ test("growth persistence splits supplemental rows from daily holdings and never 
   if(feed.asOf!=="2026-12-30"||feed.scanFollowup?.scanAt!=="2026-12-31T03:25:08+09:00")return;
   const derived=view.list.filter(x=>x.originals);
   assert.deepEqual([view.total,view.repeated,view.cash,view.strong,view.reversal,view.missing],
-                   [28,13+derived.filter(x=>evidence.items[x.code].twoWindows).length,9,1,1,12-derived.length]);
+                   [28,13+derived.filter(x=>evidence.items[x.code].twoWindows).length,9+derived.filter(x=>evidence.items[x.code].originalCash).length,1,1,12-derived.length]);
   if (derived.length) {
     const {code}=derived[0], item=evidence.items[code];
     assert.equal(view.originals,derived.length);
+    const funding=derived.filter(x=>evidence.items[x.code].originalCash);
+    assert.equal(funding.length,6);
+    assert.equal(view.cash,15);
+    const build=structuredClone(evidence.items);
+    const split=build["098120"];
+    assert.equal(split.state,"cashDeficit");
+    assert.match(derived.find(x=>x.code==="098120").cashDetail,/건설중/);
+    assert.match(derived.find(x=>x.code==="493330").cashDetail,/보류/);
+    split.originalCash.periods.recent.constructionWon++;
+    assert.equal(replay({items:build}),null);
+    const stale=structuredClone(evidence.items);
+    stale["000660"].originalCash.usedForValuation=true;
+    assert.equal(replay({items:stale}),null);
+    const changed=structuredClone(book);
+    const apiRow=evidence.items["219130"];
+    const stamp="219130:"+apiRow.scope+":"+apiRow.recentReceipt;
+    changed.records[stamp].interimOriginals.cashDocuments.prior.note.balancesThousand[0][0]++;
+    assert.equal(api.persistenceView(feed,changed),null);
     assert.equal(item.originalMomentum.usedForValuation,false);
     const bad=structuredClone(book);
     const key=code+":"+item.scope+":"+item.recentReceipt;

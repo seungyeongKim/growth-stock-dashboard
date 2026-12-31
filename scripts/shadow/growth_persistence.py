@@ -73,7 +73,7 @@ def read_signal(row, day):
     return classify(row, facts, m)
 
 
-def classify(row, facts, m):
+def classify(row, facts, m, *, original_cash=None):
     q = m["latestQuarter"]
     recent, prior = m["recentReceipt"], m["priorReceipt"]
     current, old = (facts["periods"][k] for k in ("recent","prior"))
@@ -96,13 +96,16 @@ def classify(row, facts, m):
         cash = matched_cash(audit, facts)
     except (KeyError, ValueError, TypeError, AttributeError, IndexError):
         cash = None
+    if original_cash is not None:
+        # A statement-only supplement cannot attest to event coverage or release a hold.
+        cash = [original_cash["periods"][p]["cashAfterInvestmentAndFinancingLeaseWon"] for p in ("prior","recent")]
     if state == "cashPending" and cash is not None:
         a,b = cash
         if b <= 0:
             state = "cashDeficit"
         elif b <= a or b * old["salesWon"] <= a * current["salesWon"]:
             state = "cashLag"
-        elif row["discovery"].get("sourceEvidenceReady") is True and (
+        elif original_cash is None and row["discovery"].get("sourceEvidenceReady") is True and (
                 audit.get("checks") or {}).get("events") is True:
             state = JOINT
         else:

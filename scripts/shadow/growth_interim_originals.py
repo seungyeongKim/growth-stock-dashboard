@@ -159,3 +159,35 @@ def supplement(book, feed, report, *, read=None, seconds=70, today=None):
             gaps[code]="sourceUnavailable"
     if gaps:
         report["originalGaps"]=gaps
+
+    # Reuse the issuer and report checks above without changing the daily feed.
+    import growth_interim_cash as cash
+    deadline=monotonic()+seconds
+    pending={}
+    for code,signal in report["items"].items():
+        if not signal.get("originalMomentum") or signal["state"]!="cashPending":
+            continue
+        entry=book["records"][":".join((code,signal["scope"],signal["recentReceipt"]))]
+        packet=entry["interimOriginals"]
+        facts=entry["reportedApi"]["value"]
+        try:
+            if read is None:
+                if not packet.get("cashDocuments"):
+                    pending[code]="pendingCashSource"
+                    continue
+                pair=packet["cashDocuments"]
+            else:
+                pair=cash.fetch_pair(rows[code]["name"],facts,limited)
+                packet["cashDocuments"]=pair
+            result=cash.match(pair,facts,entry)
+            t=signal["originalMomentum"]
+            checked=persistence.classify(rows[code],facts,t,original_cash=result)
+            report["items"][code]=checked | {"originalMomentum":t,"originalCash":result}
+        except src.Gap as exc:
+            pending[code]=str(exc)
+        except (ValueError,LookupError,TypeError,AttributeError,ArithmeticError):
+            pending[code]="invalidCashProof"
+        except (OSError,http.client.HTTPException):
+            pending[code]="cashSourceUnavailable"
+    if pending:
+        report["cashGaps"]=pending

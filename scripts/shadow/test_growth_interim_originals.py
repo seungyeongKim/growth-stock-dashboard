@@ -60,7 +60,10 @@ class OriginalWindows(unittest.TestCase):
         recovered={k:x for k,x in proof["items"].items() if "originalMomentum" in x}
         self.assertEqual(len(recovered),12)
         self.assertEqual(sum(x["twoWindows"] for x in recovered.values()),8)
-        self.assertTrue(all(x["recentCashWon"] is None for x in recovered.values()))
+        self.assertEqual(sum("originalCash" in x for x in recovered.values()),6)
+        self.assertEqual(sum(x["recentCashWon"] is None for x in recovered.values()),6)
+        self.assertEqual(proof["cashGaps"],{"493330":"leaseNoteConflict"})
+        self.assertIsNone(recovered["493330"]["recentCashWon"])
         for code,item in baseline["items"].items():
             if code not in recovered:
                 self.assertEqual(item,proof["items"][code])
