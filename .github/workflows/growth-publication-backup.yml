@@ -1,0 +1,59 @@
+name: Growth publication backup
+run-name: ${{ github.event_name == 'schedule' && 'Check for missing KRX publications' || 'Read-only growth schedule verification' }}
+
+on:
+  schedule:
+    # 21:37 KST. One delayed check, never three independent publishing clocks.
+    - cron: "37 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      verify_day:
+        description: "Optional KST day to check. Manual runs never dispatch."
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: growth-rescue-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  rescue:
+    if: github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch
+    permissions:
+      actions: write
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 39
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Request only missing publications
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/shadow/growth_publication_clock.py --origin github
+
+  verify:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test primary, rescue, duplicate and late dispatch policies
+        run: python3 -B -m unittest discover -s scripts/shadow -p 'test_growth_publication_clock.py'
+      - name: Check actual remote publications without starting any collectors
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ inputs.verify_day }}
+        run: |
+          python3 -B scripts/shadow/growth_publication_clock.py --origin github --dry-run
+          if [[ -n "$DAY" ]]; then
+            python3 -B scripts/shadow/growth_publication_clock.py --origin github --verify-day "$DAY"
+          fi

@@ -2,10 +2,11 @@ name: Market growth discovery
 run-name: ${{ inputs.mode == 'verify-observation' && 'Growth observation read-only diagnostic' || inputs.mode == 'verify-industry' && 'Growth industry read-only diagnostic' || inputs.mode == 'verify-peer-basis' && 'Growth peer basis read-only diagnostic' || 'Market growth discovery' }}
 
 on:
-  schedule:
-    - cron: "11 11 * * 3"
   workflow_dispatch:
     inputs:
+      publication_day:
+        description: "Automatic KRX session in KST (YYYY-MM-DD); blank for manual use"
+        type: string
       mode:
         type: choice
         default: publish
@@ -17,15 +18,25 @@ permissions:
 concurrency:
   group: ${{ (inputs.mode == 'verify-observation' || inputs.mode == 'verify-industry' || inputs.mode == 'verify-peer-basis') && format('growth-market-diagnostic-{0}-{1}', inputs.mode, github.ref_name) || 'growth-dashboard-main' }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   scan:
-    if: github.event_name == 'schedule' || (github.ref_name == github.event.repository.default_branch && inputs.mode == 'publish')
+    if: github.ref_name == github.event.repository.default_branch && inputs.mode == 'publish'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check the requested session against latest main
+        id: clock
+        env:
+          DAY: ${{ inputs.publication_day }}
+          SCOPE: all
+        run: python3 -B scripts/shadow/growth_publication_clock.py --guard scan --day "$DAY" --scope "$SCOPE"
       - name: Test screener
+        if: steps.clock.outputs.publish == 'true'
         run: |
           python3 -B -m unittest discover -s scripts -p test_market_growth.py
           python3 -B -m unittest discover -s scripts -p test_growth_selection_audit.py
@@ -34,11 +45,13 @@ jobs:
           python3 -B -m unittest discover -s scripts -p test_growth_industry_archive.py
           python3 -B -m unittest discover -s scripts -p test_growth_market_peer_snapshot.py
       - name: Check market data sources
+        if: steps.clock.outputs.publish == 'true'
         timeout-minutes: 3
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 -Bu scripts/scan_market_growth.py --probe
       - name: Collect market and filing data
+        if: steps.clock.outputs.publish == 'true'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: >-
@@ -47,6 +60,7 @@ jobs:
           --observation-output data/growth-observation-lanes.json
           --industry-archive research/growth-industry-snapshots
       - name: Save the prospective rank comparison
+        if: steps.clock.outputs.publish == 'true'
         run: |
           report="$RUNNER_TEMP/growth-rank-comparison.json"
           if ! python3 -Bu scripts/growth_rank_validation.py \
@@ -55,10 +69,12 @@ jobs:
             echo "::warning::Rank comparison could not be saved; the market scan will still be published."
           fi
       - name: Apply market scan and validate dashboard
+        if: steps.clock.outputs.publish == 'true'
         run: |
           node scripts/apply-market-growth-scan.js
           node scripts/check-dashboard.js index.html
       - uses: stefanzweifel/git-auto-commit-action@v5
+        if: steps.clock.outputs.publish == 'true'
         with:
           commit_message: "Update market growth candidates"
           file_pattern: "index.html data/market-growth-scan.json data/growth-observation-lanes.json research/growth-selection-latest.json research/growth-rank-comparison-latest.json research/growth-industry-snapshots/"

@@ -1,11 +1,11 @@
 name: Growth stock tracking
 
 on:
-  schedule:
-    - cron: "37 10 * * 1-5"
-    - cron: "52 10 * * 1"
   workflow_dispatch:
     inputs:
+      publication_day:
+        description: "Automatic KRX session in KST (YYYY-MM-DD); blank for manual use"
+        type: string
       scope:
         description: "Update scope"
         required: true
@@ -22,92 +22,115 @@ permissions:
 concurrency:
   group: growth-dashboard-main
   cancel-in-progress: false
+  queue: max
 
 jobs:
   update-dashboard:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
+        with:
+          ref: main
+      - name: Check the requested session against latest main
+        id: clock
+        env:
+          DAY: ${{ inputs.publication_day }}
+          SCOPE: ${{ inputs.scope }}
+        run: python3 -B scripts/shadow/growth_publication_clock.py --guard tracking --day "$DAY" --scope "$SCOPE"
       - name: Setup Node
+        if: steps.clock.outputs.publish == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Resolve update scope
+        if: steps.clock.outputs.publish == 'true'
         id: scope
-        shell: bash
-        run: |
-          SCOPE="${{ github.event.inputs.scope || 'all' }}"
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "37 10 * * 1-5" ]; then SCOPE="daily"; fi
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "52 10 * * 1" ]; then SCOPE="weekly"; fi
-          echo "scope=$SCOPE" >> "$GITHUB_OUTPUT"
+        env:
+          SCOPE: ${{ inputs.scope || 'all' }}
+        run: echo "scope=$SCOPE" >> "$GITHUB_OUTPUT"
 
       - name: Update 5-stock daily tracking
-        if: steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'daily'
+        if: steps.clock.outputs.publish == 'true' && (steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'daily')
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: node scripts/update-daily-tracking.js
 
       - name: Apply 5-stock daily tracking
-        if: steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'daily'
+        if: steps.clock.outputs.publish == 'true' && (steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'daily')
         run: node scripts/apply-daily-tracking.js index.html data/daily-growth-tracking.json
 
       - name: Refresh 20-stock prices and disclosures
+        if: steps.clock.outputs.publish == 'true'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: node scripts/update-weekly-watchlist.js
 
       - name: Update 20-stock DART financial snapshots
-        if: steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'weekly'
+        if: steps.clock.outputs.publish == 'true' && (steps.scope.outputs.scope == 'all' || steps.scope.outputs.scope == 'weekly')
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: node scripts/update-financial-snapshots.js
 
       - name: Update current-price valuation snapshot
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/update-valuation-snapshot.js
 
       - name: Build and apply purchase review
+        if: steps.clock.outputs.publish == 'true'
         run: |
           node --test scripts/test-purchase-review.js
           node scripts/build-purchase-review.js
           node scripts/apply-purchase-review.js
 
       - name: Build DART disclosure event radar
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/build-event-radar.js
 
       - name: Build investment decision summary
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/build-investment-decision.js
 
       - name: Re-select and rank 20-stock growth watchlist
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/refresh-growth-selection.js
 
       - name: Apply 20-stock weekly watchlist
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/apply-weekly-watchlist.js index.html data/weekly-growth-watchlist.json
 
       - name: Apply current growth selection
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/apply-current-growth-selection.js
 
       - name: Apply DART financial snapshots
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/apply-financial-snapshots.js
 
       - name: Apply current-price valuation snapshot
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/apply-valuation-snapshot.js
 
       - name: Apply DART disclosure event radar
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/apply-event-radar.js
 
       - name: Apply investment decision summary
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/apply-investment-decision.js
 
       - name: Apply company decision model
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/apply-company-decision-model.js
 
       - name: Validate dashboard
+        if: steps.clock.outputs.publish == 'true'
         run: node scripts/check-dashboard.js index.html
 
       - name: Commit updated dashboard
+        if: steps.clock.outputs.publish == 'true'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update growth stock tracking"

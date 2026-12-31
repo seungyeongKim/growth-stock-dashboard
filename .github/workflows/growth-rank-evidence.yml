@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: growth-rank-evidence
@@ -33,9 +34,16 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Ignore a duplicate scan that did not publish
+        id: clock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/shadow/growth_publication_clock.py --follow-scan
       - name: Test paired evidence observation
+        if: steps.clock.outputs.publish == 'true'
         run: python3 -B -m unittest discover -s scripts/shadow -p test_observe_growth_rank_evidence.py
       - name: Observe the same filing evidence on both sides
+        if: steps.clock.outputs.publish == 'true'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           OBSERVATION_DATE: ${{ inputs.as_of }}
@@ -46,6 +54,7 @@ jobs:
           if [[ -n "$SCAN_SINCE" ]]; then args+=(--scan-since "$SCAN_SINCE"); fi
           python3 -Bu scripts/shadow/observe_growth_rank_evidence.py "${args[@]}"
       - uses: actions/upload-artifact@v4
+        if: steps.clock.outputs.publish == 'true'
         with:
           name: growth-rank-evidence
           path: ${{ runner.temp }}/growth-rank-evidence.json
