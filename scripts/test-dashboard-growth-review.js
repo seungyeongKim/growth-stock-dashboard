@@ -206,7 +206,24 @@ test("growth persistence splits supplemental rows from daily holdings and never 
                       {followupAt:"2001-01-01T09:00:00+09:00"},{items:{}}])
     assert.equal(replay(value),null);
   if(feed.asOf!=="2026-12-30"||feed.scanFollowup?.scanAt!=="2026-12-31T03:25:08+09:00")return;
-  assert.deepEqual([view.total,view.repeated,view.cash,view.strong,view.reversal,view.missing],[28,13,9,1,1,12]);
+  const derived=view.list.filter(x=>x.originals);
+  assert.deepEqual([view.total,view.repeated,view.cash,view.strong,view.reversal,view.missing],
+                   [28,13+derived.filter(x=>evidence.items[x.code].twoWindows).length,9,1,1,12-derived.length]);
+  if (derived.length) {
+    const {code}=derived[0], item=evidence.items[code];
+    assert.equal(view.originals,derived.length);
+    assert.equal(item.originalMomentum.usedForValuation,false);
+    const bad=structuredClone(book);
+    const key=code+":"+item.scope+":"+item.recentReceipt;
+    bad.records[key].interimOriginals.documents.recent.comparisonSingle.salesWon++;
+    assert.equal(api.persistenceView(feed,bad),null);
+    const corrupt=structuredClone(evidence.items);
+    corrupt[code].originalMomentum.latestQuarter.current.operatingWon++;
+    assert.equal(replay({items:corrupt}),null);
+    const without=structuredClone(book);
+    delete without.records[key].interimOriginals;
+    assert.equal(api.persistenceView(feed,without),null);
+  }
   assert.equal(view.list[0].code,"458870");
   assert.match(view.list[0].text,/226\.7%.*-128\.2%/);
   assert.equal(view.list[1].code,"170920");

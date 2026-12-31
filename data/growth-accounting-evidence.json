@@ -984,7 +984,74 @@
     "followupAt": "2026-12-31T03:25:08+09:00",
     "items": {
       "000660": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 98152891000000,
+              "salesWon": 131895033000000
+            },
+            "operatingMarginChangePp": 32.65,
+            "operatingMarginPct": 74.42,
+            "operatingProfitGrowthPct": 489.39,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 16653355000000,
+              "salesWon": 39871093000000
+            },
+            "salesGrowthPct": 230.8
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 83333818000000,
+              "salesWon": 104615483000000
+            },
+            "operatingMarginChangePp": 33.1,
+            "operatingMarginPct": 79.66,
+            "operatingProfitGrowthPct": 632.07,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 11383390000000,
+              "salesWon": 24448929000000
+            },
+            "salesGrowthPct": 327.89
+          },
+          "marginChangeDirection": "higher",
+          "operatingGrowthDirection": "higher",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114001805",
+          "recentReceipt": "20261116001715",
+          "salesGrowthDirection": "higher",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 181486709000000,
+              "salesWon": 236510516000000
+            },
+            "operatingMarginChangePp": 33.15,
+            "operatingMarginPct": 76.74,
+            "operatingProfitGrowthPct": 547.32,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 28036745000000,
+              "salesWon": 64320022000000
+            },
+            "salesGrowthPct": 267.71
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114001805",
+        "recentCashWon": null,
+        "recentReceipt": "20261116001715",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
       },
       "005690": {
         "marginExpandedTwice": true,
@@ -1013,7 +1080,74 @@
         "ytdProfitUp": true
       },
       "025560": {
-        "state": "notComparable"
+        "marginExpandedTwice": false,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 15246421235,
+              "salesWon": 51536872688
+            },
+            "operatingMarginChangePp": 18.08,
+            "operatingMarginPct": 29.58,
+            "operatingProfitGrowthPct": 1047.26,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 1328943898,
+              "salesWon": 11555273711
+            },
+            "salesGrowthPct": 346.0
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 7446547687,
+              "salesWon": 41809304050
+            },
+            "operatingMarginChangePp": -8.72,
+            "operatingMarginPct": 17.81,
+            "operatingProfitGrowthPct": 24.06,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 6002294198,
+              "salesWon": 22627622309
+            },
+            "salesGrowthPct": 84.77
+          },
+          "marginChangeDirection": "lower",
+          "operatingGrowthDirection": "lower",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251112000133",
+          "recentReceipt": "20261113000612",
+          "salesGrowthDirection": "lower",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 22692968922,
+              "salesWon": 93346176738
+            },
+            "operatingMarginChangePp": 2.86,
+            "operatingMarginPct": 24.31,
+            "operatingProfitGrowthPct": 209.54,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 7331238096,
+              "salesWon": 34182896020
+            },
+            "salesGrowthPct": 173.08
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251112000133",
+        "recentCashWon": null,
+        "recentReceipt": "20261113000612",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "marginCheck",
+        "twoWindows": true,
+        "ytdProfitUp": true
       },
       "033780": {
         "marginExpandedTwice": true,
@@ -1029,10 +1163,144 @@
         "ytdProfitUp": true
       },
       "039200": {
-        "state": "notComparable"
+        "marginExpandedTwice": false,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 28682280579,
+              "salesWon": 56296750372
+            },
+            "operatingMarginChangePp": 125.86,
+            "operatingMarginPct": 50.95,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -8954430625,
+              "salesWon": 11953183273
+            },
+            "salesGrowthPct": 370.98
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": -6686686946,
+              "salesWon": 6569018251
+            },
+            "operatingMarginChangePp": -97.62,
+            "operatingMarginPct": -101.79,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "nonPositiveWorsened",
+            "prior": {
+              "operatingWon": -373196525,
+              "salesWon": 8945473014
+            },
+            "salesGrowthPct": -26.57
+          },
+          "marginChangeDirection": "lower",
+          "operatingGrowthDirection": "notComparable",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251112000374",
+          "recentReceipt": "20261113001110",
+          "salesGrowthDirection": "lower",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 21995593633,
+              "salesWon": 62865768623
+            },
+            "operatingMarginChangePp": 79.62,
+            "operatingMarginPct": 34.99,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -9327627150,
+              "salesWon": 20898656287
+            },
+            "salesGrowthPct": 200.81
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251112000374",
+        "recentCashWon": null,
+        "recentReceipt": "20261113001110",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "recentBreak",
+        "twoWindows": false,
+        "ytdProfitUp": false
       },
       "041520": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 4399992514,
+              "salesWon": 28616905939
+            },
+            "operatingMarginChangePp": 15.93,
+            "operatingMarginPct": 15.38,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -105438524,
+              "salesWon": 19097017659
+            },
+            "salesGrowthPct": 49.85
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 5563068556,
+              "salesWon": 21255680618
+            },
+            "operatingMarginChangePp": 52.37,
+            "operatingMarginPct": 26.17,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -1595282760,
+              "salesWon": 6090487033
+            },
+            "salesGrowthPct": 249.0
+          },
+          "marginChangeDirection": "higher",
+          "operatingGrowthDirection": "notComparable",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251113000741",
+          "recentReceipt": "20261113000914",
+          "salesGrowthDirection": "higher",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 9963061070,
+              "salesWon": 49872586557
+            },
+            "operatingMarginChangePp": 26.73,
+            "operatingMarginPct": 19.98,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -1700721284,
+              "salesWon": 25187504692
+            },
+            "salesGrowthPct": 98.01
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251113000741",
+        "recentCashWon": null,
+        "recentReceipt": "20261113000914",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "turnaround",
+        "twoWindows": false,
+        "ytdProfitUp": false
       },
       "049630": {
         "marginExpandedTwice": true,
@@ -1061,7 +1329,74 @@
         "ytdProfitUp": true
       },
       "053610": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 38515822441,
+              "salesWon": 139726171281
+            },
+            "operatingMarginChangePp": 14.13,
+            "operatingMarginPct": 27.57,
+            "operatingProfitGrowthPct": 202.17,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 12746563056,
+              "salesWon": 94858091251
+            },
+            "salesGrowthPct": 47.3
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 24444432981,
+              "salesWon": 78156411612
+            },
+            "operatingMarginChangePp": 0.81,
+            "operatingMarginPct": 31.28,
+            "operatingProfitGrowthPct": 57.18,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 15552015645,
+              "salesWon": 51043854828
+            },
+            "salesGrowthPct": 53.12
+          },
+          "marginChangeDirection": "lower",
+          "operatingGrowthDirection": "lower",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114000077",
+          "recentReceipt": "20261113000134",
+          "salesGrowthDirection": "higher",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 62960255422,
+              "salesWon": 217882582893
+            },
+            "operatingMarginChangePp": 9.5,
+            "operatingMarginPct": 28.9,
+            "operatingProfitGrowthPct": 122.49,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 28298578701,
+              "salesWon": 145901946079
+            },
+            "salesGrowthPct": 49.33
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114000077",
+        "recentCashWon": null,
+        "recentReceipt": "20261113000134",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
       },
       "083650": {
         "marginExpandedTwice": true,
@@ -1077,10 +1412,144 @@
         "ytdProfitUp": true
       },
       "089970": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 50197828620,
+              "salesWon": 161185514627
+            },
+            "operatingMarginChangePp": 20.11,
+            "operatingMarginPct": 31.14,
+            "operatingProfitGrowthPct": 696.32,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 6303687864,
+              "salesWon": 57117530167
+            },
+            "salesGrowthPct": 182.2
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 29894140512,
+              "salesWon": 84900735951
+            },
+            "operatingMarginChangePp": 10.4,
+            "operatingMarginPct": 35.21,
+            "operatingProfitGrowthPct": 230.6,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 9042315781,
+              "salesWon": 36449756504
+            },
+            "salesGrowthPct": 132.93
+          },
+          "marginChangeDirection": "lower",
+          "operatingGrowthDirection": "lower",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114000122",
+          "recentReceipt": "20261113000301",
+          "salesGrowthDirection": "lower",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 80091969132,
+              "salesWon": 246086250578
+            },
+            "operatingMarginChangePp": 16.15,
+            "operatingMarginPct": 32.55,
+            "operatingProfitGrowthPct": 421.91,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 15346003645,
+              "salesWon": 93567286671
+            },
+            "salesGrowthPct": 163.0
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114000122",
+        "recentCashWon": null,
+        "recentReceipt": "20261113000301",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
       },
       "098120": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 19285621876,
+              "salesWon": 69469477488
+            },
+            "operatingMarginChangePp": 9.57,
+            "operatingMarginPct": 27.76,
+            "operatingProfitGrowthPct": 122.29,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 8675711602,
+              "salesWon": 47687046619
+            },
+            "salesGrowthPct": 45.68
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 11847456560,
+              "salesWon": 47751348394
+            },
+            "operatingMarginChangePp": 9.45,
+            "operatingMarginPct": 24.81,
+            "operatingProfitGrowthPct": 203.66,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 3901587384,
+              "salesWon": 25391969862
+            },
+            "salesGrowthPct": 88.06
+          },
+          "marginChangeDirection": "lower",
+          "operatingGrowthDirection": "higher",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251113000932",
+          "recentReceipt": "20261116002180",
+          "salesGrowthDirection": "higher",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 31133078436,
+              "salesWon": 117220825882
+            },
+            "operatingMarginChangePp": 9.35,
+            "operatingMarginPct": 26.56,
+            "operatingProfitGrowthPct": 147.53,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 12577298986,
+              "salesWon": 73079016481
+            },
+            "salesGrowthPct": 60.4
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251113000932",
+        "recentCashWon": null,
+        "recentReceipt": "20261116002180",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
       },
       "114450": {
         "marginExpandedTwice": true,
@@ -1148,10 +1617,144 @@
         "ytdProfitUp": true
       },
       "219130": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 10399945349,
+              "salesWon": 60338178524
+            },
+            "operatingMarginChangePp": 6.48,
+            "operatingMarginPct": 17.24,
+            "operatingProfitGrowthPct": 166.6,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 3900913191,
+              "salesWon": 36251727466
+            },
+            "salesGrowthPct": 66.44
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 8519686654,
+              "salesWon": 34701749001
+            },
+            "operatingMarginChangePp": 19.47,
+            "operatingMarginPct": 24.55,
+            "operatingProfitGrowthPct": 722.98,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 1035217747,
+              "salesWon": 20374571398
+            },
+            "salesGrowthPct": 70.32
+          },
+          "marginChangeDirection": "higher",
+          "operatingGrowthDirection": "higher",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114001557",
+          "recentReceipt": "20261116000909",
+          "salesGrowthDirection": "higher",
+          "schema": 1,
+          "scope": "OFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 18919632003,
+              "salesWon": 95039927525
+            },
+            "operatingMarginChangePp": 11.19,
+            "operatingMarginPct": 19.91,
+            "operatingProfitGrowthPct": 283.29,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 4936130938,
+              "salesWon": 56626298864
+            },
+            "salesGrowthPct": 67.84
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114001557",
+        "recentCashWon": null,
+        "recentReceipt": "20261116000909",
+        "scope": "OFS",
+        "slowdown": false,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
       },
       "227950": {
-        "state": "notComparable"
+        "marginExpandedTwice": false,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 11121338507,
+              "salesWon": 27465239756
+            },
+            "operatingMarginChangePp": -3.2,
+            "operatingMarginPct": 40.49,
+            "operatingProfitGrowthPct": 45.55,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 7640738961,
+              "salesWon": 17487582612
+            },
+            "salesGrowthPct": 57.06
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 13283538211,
+              "salesWon": 22079626998
+            },
+            "operatingMarginChangePp": 73.46,
+            "operatingMarginPct": 60.16,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -530169719,
+              "salesWon": 3987123234
+            },
+            "salesGrowthPct": 453.77
+          },
+          "marginChangeDirection": "higher",
+          "operatingGrowthDirection": "notComparable",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114001409",
+          "recentReceipt": "20261113001062",
+          "salesGrowthDirection": "higher",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 24404876718,
+              "salesWon": 49544866754
+            },
+            "operatingMarginChangePp": 16.15,
+            "operatingMarginPct": 49.26,
+            "operatingProfitGrowthPct": 243.22,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 7110569242,
+              "salesWon": 21474705846
+            },
+            "salesGrowthPct": 130.71
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114001409",
+        "recentCashWon": null,
+        "recentReceipt": "20261113001062",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "turnaround",
+        "twoWindows": false,
+        "ytdProfitUp": true
       },
       "257720": {
         "marginExpandedTwice": false,
@@ -1193,10 +1796,144 @@
         "ytdProfitUp": true
       },
       "389260": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 21324185789,
+              "salesWon": 56156806191
+            },
+            "operatingMarginChangePp": 16.94,
+            "operatingMarginPct": 37.97,
+            "operatingProfitGrowthPct": 145.92,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 8671321306,
+              "salesWon": 41224267219
+            },
+            "salesGrowthPct": 36.22
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 5117566692,
+              "salesWon": 53982778443
+            },
+            "operatingMarginChangePp": 8.83,
+            "operatingMarginPct": 9.48,
+            "operatingProfitGrowthPct": 2036.25,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 239558730,
+              "salesWon": 36954528129
+            },
+            "salesGrowthPct": 46.08
+          },
+          "marginChangeDirection": "lower",
+          "operatingGrowthDirection": "higher",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114000838",
+          "recentReceipt": "20261113000833",
+          "salesGrowthDirection": "higher",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 26441752481,
+              "salesWon": 110139584634
+            },
+            "operatingMarginChangePp": 12.61,
+            "operatingMarginPct": 24.01,
+            "operatingProfitGrowthPct": 196.74,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 8910880036,
+              "salesWon": 78178795348
+            },
+            "salesGrowthPct": 40.88
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114000838",
+        "recentCashWon": null,
+        "recentReceipt": "20261113000833",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
       },
       "424980": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 1907828233,
+              "salesWon": 19824974340
+            },
+            "operatingMarginChangePp": 15.11,
+            "operatingMarginPct": 9.62,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -594026260,
+              "salesWon": 10822071750
+            },
+            "salesGrowthPct": 83.19
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 1302075292,
+              "salesWon": 10882116348
+            },
+            "operatingMarginChangePp": 23.38,
+            "operatingMarginPct": 11.97,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -782289615,
+              "salesWon": 6852544708
+            },
+            "salesGrowthPct": 58.8
+          },
+          "marginChangeDirection": "higher",
+          "operatingGrowthDirection": "notComparable",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20251114001176",
+          "recentReceipt": "20261113001362",
+          "salesGrowthDirection": "lower",
+          "schema": 1,
+          "scope": "OFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 3209903525,
+              "salesWon": 30707090688
+            },
+            "operatingMarginChangePp": 18.24,
+            "operatingMarginPct": 10.45,
+            "operatingProfitGrowthPct": null,
+            "operatingState": "turnedProfitable",
+            "prior": {
+              "operatingWon": -1376315875,
+              "salesWon": 17674616458
+            },
+            "salesGrowthPct": 73.74
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114001176",
+        "recentCashWon": null,
+        "recentReceipt": "20261113001362",
+        "scope": "OFS",
+        "slowdown": false,
+        "state": "turnaround",
+        "twoWindows": false,
+        "ytdProfitUp": false
       },
       "458870": {
         "marginExpandedTwice": false,
@@ -1225,7 +1962,74 @@
         "ytdProfitUp": false
       },
       "493330": {
-        "state": "notComparable"
+        "marginExpandedTwice": true,
+        "originalMomentum": {
+          "basis": "pairedDartIncomeStatements",
+          "earlierYearToDateExcludingQuarter": {
+            "current": {
+              "operatingWon": 5856885931,
+              "salesWon": 35011665434
+            },
+            "operatingMarginChangePp": 1.12,
+            "operatingMarginPct": 16.73,
+            "operatingProfitGrowthPct": 183.56,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 2065497644,
+              "salesWon": 13237408899
+            },
+            "salesGrowthPct": 164.49
+          },
+          "latestQuarter": {
+            "current": {
+              "operatingWon": 2790148992,
+              "salesWon": 16652620809
+            },
+            "operatingMarginChangePp": 6.72,
+            "operatingMarginPct": 16.76,
+            "operatingProfitGrowthPct": 101.5,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 1384693492,
+              "salesWon": 13794001709
+            },
+            "salesGrowthPct": 20.72
+          },
+          "marginChangeDirection": "higher",
+          "operatingGrowthDirection": "lower",
+          "periodEnd": "2026-09-30",
+          "priorReceipt": "20260105000149",
+          "recentReceipt": "20261112000094",
+          "salesGrowthDirection": "lower",
+          "schema": 1,
+          "scope": "CFS",
+          "usedForValuation": false,
+          "yearToDate": {
+            "current": {
+              "operatingWon": 8647034923,
+              "salesWon": 51664286243
+            },
+            "operatingMarginChangePp": 3.97,
+            "operatingMarginPct": 16.74,
+            "operatingProfitGrowthPct": 150.62,
+            "operatingState": "profitIncreased",
+            "prior": {
+              "operatingWon": 3450191136,
+              "salesWon": 27031410608
+            },
+            "salesGrowthPct": 91.13
+          }
+        },
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20260105000149",
+        "recentCashWon": null,
+        "recentReceipt": "20261112000094",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
       }
     },
     "observedAt": "2026-12-30T23:44:55+09:00",
@@ -1233,14 +2037,14 @@
     "summary": {
       "cashDeficit": 1,
       "cashLag": 2,
-      "cashPending": 4,
+      "cashPending": 11,
       "documentPending": 3,
-      "marginCheck": 2,
-      "notComparable": 12,
+      "marginCheck": 3,
+      "recentBreak": 1,
       "recentOnly": 1,
       "recentReversal": 1,
       "repeatCashConfirmed": 1,
-      "turnaround": 1
+      "turnaround": 4
     },
     "usedForValuation": false
   },
@@ -1461,6 +2265,70 @@
           "unclassifiedDurationOrSign": [],
           "usedForValuation": false
         }
+      },
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": 15384523000000,
+              "salesWon": 46425925000000
+            },
+            "comparisonSingle": {
+              "operatingWon": 7029958000000,
+              "salesWon": 17573069000000
+            },
+            "cumulative": {
+              "operatingWon": 28036745000000,
+              "salesWon": 64320022000000
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001805&dcmNo=10881599&eleId=21&offset=224610&length=39901&dtd=dart4.xsd",
+              "sha256": "c42e8edcf8b18eafb7007f5803a3954562856872f51a3dd02da828672d2bb58e",
+              "versions": [
+                "20251114001805"
+              ]
+            },
+            "receipt": "20251114001805",
+            "single": {
+              "operatingWon": 11383390000000,
+              "salesWon": 24448929000000
+            },
+            "unitWon": 1000000
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 28036745000000,
+              "salesWon": 64320022000000
+            },
+            "comparisonSingle": {
+              "operatingWon": 11383390000000,
+              "salesWon": 24448929000000
+            },
+            "cumulative": {
+              "operatingWon": 181486709000000,
+              "salesWon": 236510516000000
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116001715&dcmNo=11661287&eleId=21&offset=262002&length=39972&dtd=dart4.xsd",
+              "sha256": "1a35deb0e8bbde755c3af290122c9c41f768f9912ed36dac99be90f0d58ed25c",
+              "versions": [
+                "20261116001715"
+              ]
+            },
+            "receipt": "20261116001715",
+            "single": {
+              "operatingWon": 83333818000000,
+              "salesWon": 104615483000000
+            },
+            "unitWon": 1000000
+          }
+        },
+        "executionEnabled": false,
+        "name": "SK하이닉스",
+        "usedForValuation": false
       },
       "kindOperatingContext": {
         "quality": 0,
@@ -6079,6 +6947,70 @@
           "unclassifiedDurationOrSign": [],
           "usedForValuation": false
         }
+      },
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": 8214136651,
+              "salesWon": 17292367011
+            },
+            "comparisonSingle": {
+              "operatingWon": 7405683878,
+              "salesWon": 6240665465
+            },
+            "cumulative": {
+              "operatingWon": 7331238096,
+              "salesWon": 34182896020
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251112000133&dcmNo=10873037&eleId=21&offset=260836&length=43192&dtd=dart4.xsd",
+              "sha256": "00bf76a29537cf6ead5047051eaa3b7c77b0cada2fc755f8a46a2b9c07ab1eb4",
+              "versions": [
+                "20251112000133"
+              ]
+            },
+            "receipt": "20251112000133",
+            "single": {
+              "operatingWon": 6002294198,
+              "salesWon": 22627622309
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 7331238096,
+              "salesWon": 34182896020
+            },
+            "comparisonSingle": {
+              "operatingWon": 6002294198,
+              "salesWon": 22627622309
+            },
+            "cumulative": {
+              "operatingWon": 22692968922,
+              "salesWon": 93346176738
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000612&dcmNo=11653900&eleId=21&offset=172395&length=45755&dtd=dart4.xsd",
+              "sha256": "25c6bd2589cd3f8035ba33cd916857505c64a08480a9369b4594d7d6b6484779",
+              "versions": [
+                "20261113000612"
+              ]
+            },
+            "receipt": "20261113000612",
+            "single": {
+              "operatingWon": 7446547687,
+              "salesWon": 41809304050
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "미래산업",
+        "usedForValuation": false
       },
       "kindInterpretation": {
         "quality": 0,
@@ -11056,6 +11988,70 @@
     },
     "039200:CFS:20261113001110": {
       "code": "039200",
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": 4302047596,
+              "salesWon": 31671592275
+            },
+            "comparisonSingle": {
+              "operatingWon": 19645621189,
+              "salesWon": 29055783063
+            },
+            "cumulative": {
+              "operatingWon": -9327627150,
+              "salesWon": 20898656287
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251112000374&dcmNo=10873743&eleId=21&offset=255898&length=34493&dtd=dart4.xsd",
+              "sha256": "0e14f130f7a3ad98840356051263bec11324727f81c5c3f02bd9a153efbfa489",
+              "versions": [
+                "20251112000374"
+              ]
+            },
+            "receipt": "20251112000374",
+            "single": {
+              "operatingWon": -373196525,
+              "salesWon": 8945473014
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": -9327627150,
+              "salesWon": 20898656287
+            },
+            "comparisonSingle": {
+              "operatingWon": -373196525,
+              "salesWon": 8945473014
+            },
+            "cumulative": {
+              "operatingWon": 21995593633,
+              "salesWon": 62865768623
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001110&dcmNo=11655126&eleId=21&offset=288620&length=32643&dtd=dart4.xsd",
+              "sha256": "ae612a9ae9b8e31a87dfb207f0aff67ace2afcd10fe3eec5b609b35286fb146e",
+              "versions": [
+                "20261113001110"
+              ]
+            },
+            "receipt": "20261113001110",
+            "single": {
+              "operatingWon": -6686686946,
+              "salesWon": 6569018251
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "오스코텍",
+        "usedForValuation": false
+      },
       "kindInterpretation": {
         "quality": 0,
         "source": {
@@ -11624,6 +12620,70 @@
     },
     "041520:CFS:20261113000914": {
       "code": "041520",
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": -5036448239,
+              "salesWon": 19064383940
+            },
+            "comparisonSingle": {
+              "operatingWon": -490515842,
+              "salesWon": 9221224573
+            },
+            "cumulative": {
+              "operatingWon": -1700721284,
+              "salesWon": 25187504692
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000741&dcmNo=10876267&eleId=21&offset=259040&length=118951&dtd=dart4.xsd",
+              "sha256": "18cbdfba7df8f374e8be30b790241f69f145b95f968ddf172183d20f9d34797b",
+              "versions": [
+                "20251113000741"
+              ]
+            },
+            "receipt": "20251113000741",
+            "single": {
+              "operatingWon": -1595282760,
+              "salesWon": 6090487033
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": -1700721284,
+              "salesWon": 25187504692
+            },
+            "comparisonSingle": {
+              "operatingWon": -1595282760,
+              "salesWon": 6090487033
+            },
+            "cumulative": {
+              "operatingWon": 9963061070,
+              "salesWon": 49872586557
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000914&dcmNo=11654641&eleId=21&offset=255906&length=119126&dtd=dart4.xsd",
+              "sha256": "05cd03a7eff4d487f7438a0e282a7a0f3150c695dc2d226c3d5c4419ec40b0c8",
+              "versions": [
+                "20261113000914"
+              ]
+            },
+            "receipt": "20261113000914",
+            "single": {
+              "operatingWon": 5563068556,
+              "salesWon": 21255680618
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "이엘씨",
+        "usedForValuation": false
+      },
       "periodEnd": "2026-09-30",
       "recentReceipt": "20261113000914",
       "reportedApi": {
@@ -14188,6 +15248,70 @@
           "source": "https://kind.krx.co.kr/external/2026/11/13/000297/20261113000504/11013.htm",
           "usedForValuation": false
         }
+      },
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": 10996363500,
+              "salesWon": 120999526964
+            },
+            "comparisonSingle": {
+              "operatingWon": 4025278909,
+              "salesWon": 43120433050
+            },
+            "cumulative": {
+              "operatingWon": 28298578701,
+              "salesWon": 145901946079
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114000077&dcmNo=10877411&eleId=21&offset=259556&length=37059&dtd=dart4.xsd",
+              "sha256": "fdc9e9ffaccd5a22085e8ef0204650b67be06396bd3d82c955748268f7917104",
+              "versions": [
+                "20251114000077"
+              ]
+            },
+            "receipt": "20251114000077",
+            "single": {
+              "operatingWon": 15552015645,
+              "salesWon": 51043854828
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 28298578701,
+              "salesWon": 145901946079
+            },
+            "comparisonSingle": {
+              "operatingWon": 15552015645,
+              "salesWon": 51043854828
+            },
+            "cumulative": {
+              "operatingWon": 62960255422,
+              "salesWon": 217882582893
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000134&dcmNo=11652762&eleId=21&offset=267876&length=36969&dtd=dart4.xsd",
+              "sha256": "fe344c6b12569eb49c28a624b1eef11e8cd3b3d9a270191795c7f7c679a013b2",
+              "versions": [
+                "20261113000134"
+              ]
+            },
+            "receipt": "20261113000134",
+            "single": {
+              "operatingWon": 24444432981,
+              "salesWon": 78156411612
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "프로텍",
+        "usedForValuation": false
       },
       "kindReview": {
         "quality": 10,
@@ -22994,6 +24118,70 @@
           "usedForValuation": false
         }
       },
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": -7140958867,
+              "salesWon": 37303233935
+            },
+            "comparisonSingle": {
+              "operatingWon": -2161341853,
+              "salesWon": 9346192411
+            },
+            "cumulative": {
+              "operatingWon": 15346003645,
+              "salesWon": 93567286671
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114000122&dcmNo=10877510&eleId=21&offset=265932&length=30285&dtd=dart4.xsd",
+              "sha256": "e296037ff98a8ac05958b0a2dbcb2e7f3e4d74de916b8134fb32a96b501b18a1",
+              "versions": [
+                "20251114000122"
+              ]
+            },
+            "receipt": "20251114000122",
+            "single": {
+              "operatingWon": 9042315781,
+              "salesWon": 36449756504
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 15346003645,
+              "salesWon": 93567286671
+            },
+            "comparisonSingle": {
+              "operatingWon": 9042315781,
+              "salesWon": 36449756504
+            },
+            "cumulative": {
+              "operatingWon": 80091969132,
+              "salesWon": 246086250578
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000301&dcmNo=11653157&eleId=21&offset=244229&length=29601&dtd=dart4.xsd",
+              "sha256": "5253c2eeddfa0843cd49923578319778ba81264ec780012e582a56bfc993fb44",
+              "versions": [
+                "20261113000301"
+              ]
+            },
+            "receipt": "20261113000301",
+            "single": {
+              "operatingWon": 29894140512,
+              "salesWon": 84900735951
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "브이엠",
+        "usedForValuation": false
+      },
       "kindReview": {
         "quality": 10,
         "source": {
@@ -23947,6 +25135,70 @@
     },
     "098120:CFS:20261116002180": {
       "code": "098120",
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": 6143354521,
+              "salesWon": 47911131815
+            },
+            "comparisonSingle": {
+              "operatingWon": 2632132438,
+              "salesWon": 18455903450
+            },
+            "cumulative": {
+              "operatingWon": 12577298986,
+              "salesWon": 73079016481
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251113000932&dcmNo=10876790&eleId=21&offset=198364&length=28166&dtd=dart4.xsd",
+              "sha256": "a828f9d668a7243c613894a64ba3a1631adff10606b52bbea139fcca3bcea599",
+              "versions": [
+                "20251113000932"
+              ]
+            },
+            "receipt": "20251113000932",
+            "single": {
+              "operatingWon": 3901587384,
+              "salesWon": 25391969862
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 12577298986,
+              "salesWon": 73079016481
+            },
+            "comparisonSingle": {
+              "operatingWon": 3901587384,
+              "salesWon": 25391969862
+            },
+            "cumulative": {
+              "operatingWon": 31133078436,
+              "salesWon": 117220825882
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116002180&dcmNo=11662564&eleId=21&offset=198808&length=28193&dtd=dart4.xsd",
+              "sha256": "a18d7452286b2a2625e4ac414733ad7affe9507d6e16b32affe27d90d78ccf83",
+              "versions": [
+                "20261116002180"
+              ]
+            },
+            "receipt": "20261116002180",
+            "single": {
+              "operatingWon": 11847456560,
+              "salesWon": 47751348394
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "마이크로컨텍솔",
+        "usedForValuation": false
+      },
       "kindOperatingContext": {
         "quality": 0,
         "source": {
@@ -36974,6 +38226,70 @@
           "usedForValuation": false
         }
       },
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": -235734409,
+              "salesWon": 46501797894
+            },
+            "comparisonSingle": {
+              "operatingWon": 17057639,
+              "salesWon": 17595675225
+            },
+            "cumulative": {
+              "operatingWon": 4936130938,
+              "salesWon": 56626298864
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001557&dcmNo=10880905&eleId=23&offset=174857&length=21142&dtd=dart4.xsd",
+              "sha256": "1a4f6ee99234a86faccdcf782f23e6d66436b7fde808e819e46c8bbfe853d4a9",
+              "versions": [
+                "20251114001557"
+              ]
+            },
+            "receipt": "20251114001557",
+            "single": {
+              "operatingWon": 1035217747,
+              "salesWon": 20374571398
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 4936130938,
+              "salesWon": 56626298864
+            },
+            "comparisonSingle": {
+              "operatingWon": 1035217747,
+              "salesWon": 20374571398
+            },
+            "cumulative": {
+              "operatingWon": 18919632003,
+              "salesWon": 95039927525
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261116000909&dcmNo=11659050&eleId=23&offset=175453&length=21248&dtd=dart4.xsd",
+              "sha256": "9d691a5c65a6effb66d8a0a525627c2ac9bc1f2639c88ef1cdd068e1d9a569b3",
+              "versions": [
+                "20261116000909"
+              ]
+            },
+            "receipt": "20261116000909",
+            "single": {
+              "operatingWon": 8519686654,
+              "salesWon": 34701749001
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "타이거일렉",
+        "usedForValuation": false
+      },
       "periodEnd": "2026-09-30",
       "quarterCumulative": {
         "quality": 0,
@@ -38575,6 +39891,70 @@
           "unclassifiedDurationOrSign": [],
           "usedForValuation": false
         }
+      },
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": -2613549495,
+              "salesWon": 9432552979
+            },
+            "comparisonSingle": {
+              "operatingWon": -738815991,
+              "salesWon": 3153467861
+            },
+            "cumulative": {
+              "operatingWon": 7110569242,
+              "salesWon": 21474705846
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001409&dcmNo=10880528&eleId=21&offset=339996&length=51646&dtd=dart4.xsd",
+              "sha256": "f4722f4fb1f9f6a4bcce9251d702822d1e29a92a1424a801716602356b301d7e",
+              "versions": [
+                "20251114001409"
+              ]
+            },
+            "receipt": "20251114001409",
+            "single": {
+              "operatingWon": -530169719,
+              "salesWon": 3987123234
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 7110569242,
+              "salesWon": 21474705846
+            },
+            "comparisonSingle": {
+              "operatingWon": -530169719,
+              "salesWon": 3987123234
+            },
+            "cumulative": {
+              "operatingWon": 24404876718,
+              "salesWon": 49544866754
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001062&dcmNo=11655008&eleId=21&offset=325256&length=48282&dtd=dart4.xsd",
+              "sha256": "2ca3b14e1d72b3bd14b866c52b995b8f31d7ae8cf5a60e460e7883601b47ded7",
+              "versions": [
+                "20261113001062"
+              ]
+            },
+            "receipt": "20261113001062",
+            "single": {
+              "operatingWon": 13283538211,
+              "salesWon": 22079626998
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "엔투텍",
+        "usedForValuation": false
       },
       "kindInterpretation": {
         "quality": 0,
@@ -49330,6 +50710,70 @@
           "usedForValuation": false
         }
       },
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": 5504929812,
+              "salesWon": 47166643869
+            },
+            "comparisonSingle": {
+              "operatingWon": 864563520,
+              "salesWon": 17432754563
+            },
+            "cumulative": {
+              "operatingWon": 8910880036,
+              "salesWon": 78178795348
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114000838&dcmNo=10879086&eleId=21&offset=247600&length=28980&dtd=dart4.xsd",
+              "sha256": "3a9035cb8223c0a7fce9f7dcb93d8c3a581102e8fd2eba113ef3b430187f5116",
+              "versions": [
+                "20251114000838"
+              ]
+            },
+            "receipt": "20251114000838",
+            "single": {
+              "operatingWon": 239558730,
+              "salesWon": 36954528129
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 8910880036,
+              "salesWon": 78178795348
+            },
+            "comparisonSingle": {
+              "operatingWon": 239558730,
+              "salesWon": 36954528129
+            },
+            "cumulative": {
+              "operatingWon": 26441752481,
+              "salesWon": 110139584634
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113000833&dcmNo=11654425&eleId=21&offset=253690&length=31202&dtd=dart4.xsd",
+              "sha256": "abece3b3c844361c374bf6dda2ac8f019f0612e8a42cba6b376d98788a666ca8",
+              "versions": [
+                "20261113000833"
+              ]
+            },
+            "receipt": "20261113000833",
+            "single": {
+              "operatingWon": 5117566692,
+              "salesWon": 53982778443
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "대명에너지",
+        "usedForValuation": false
+      },
       "kindInterpretation": {
         "quality": 0,
         "source": {
@@ -53600,6 +55044,70 @@
         }
       },
       "code": "424980",
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": -7592876265,
+              "salesWon": 5895173724
+            },
+            "comparisonSingle": {
+              "operatingWon": -1204489612,
+              "salesWon": 3109839450
+            },
+            "cumulative": {
+              "operatingWon": -1376315875,
+              "salesWon": 17674616458
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251114001176&dcmNo=10879931&eleId=23&offset=292568&length=26906&dtd=dart4.xsd",
+              "sha256": "64d009c22f3a0f02985c1d5f0b1cf0587d9f84d041fd2cc1731bacd996eb968d",
+              "versions": [
+                "20251114001176"
+              ]
+            },
+            "receipt": "20251114001176",
+            "single": {
+              "operatingWon": -782289615,
+              "salesWon": 6852544708
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": -1376315875,
+              "salesWon": 17674616458
+            },
+            "comparisonSingle": {
+              "operatingWon": -782289615,
+              "salesWon": 6852544708
+            },
+            "cumulative": {
+              "operatingWon": 3209903525,
+              "salesWon": 30707090688
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261113001362&dcmNo=11655792&eleId=23&offset=239060&length=27861&dtd=dart4.xsd",
+              "sha256": "e11ac1966f1ab060ddacadb8fd143ddb29c3aaa6705c8f7db6db75faffcaa1ec",
+              "versions": [
+                "20261113001362"
+              ]
+            },
+            "receipt": "20261113001362",
+            "single": {
+              "operatingWon": 1302075292,
+              "salesWon": 10882116348
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "마이크로투나노",
+        "usedForValuation": false
+      },
       "matchedAnnual": {
         "quality": 4,
         "source": {
@@ -59157,6 +60665,70 @@
           "unclassifiedDurationOrSign": [],
           "usedForValuation": false
         }
+      },
+      "interimOriginals": {
+        "checkedOn": "2026-12-31",
+        "documents": {
+          "prior": {
+            "comparisonCumulative": {
+              "operatingWon": 5000429112,
+              "salesWon": 18154704532
+            },
+            "comparisonSingle": {
+              "operatingWon": 2166034002,
+              "salesWon": 6896959776
+            },
+            "cumulative": {
+              "operatingWon": 3450191136,
+              "salesWon": 27031410608
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260105000149&dcmNo=10952989&eleId=21&offset=344077&length=33217&dtd=dart4.xsd",
+              "sha256": "8e327309f1cf3e25ba2819751c660b6b16db187756c1c2dc8a499fe74cd376ef",
+              "versions": [
+                "20260105000149"
+              ]
+            },
+            "receipt": "20260105000149",
+            "single": {
+              "operatingWon": 1384693492,
+              "salesWon": 13794001709
+            },
+            "unitWon": 1
+          },
+          "recent": {
+            "comparisonCumulative": {
+              "operatingWon": 3450191136,
+              "salesWon": 27031410608
+            },
+            "comparisonSingle": {
+              "operatingWon": 1384693492,
+              "salesWon": 13794001709
+            },
+            "cumulative": {
+              "operatingWon": 8647034923,
+              "salesWon": 51664286243
+            },
+            "document": {
+              "corrected": false,
+              "link": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261112000094&dcmNo=11650539&eleId=21&offset=394841&length=34989&dtd=dart4.xsd",
+              "sha256": "0f3e8fc3b6225c986c19be4888485202a13ca3b1e4f4858dba379a17006f04f6",
+              "versions": [
+                "20261112000094"
+              ]
+            },
+            "receipt": "20261112000094",
+            "single": {
+              "operatingWon": 2790148992,
+              "salesWon": 16652620809
+            },
+            "unitWon": 1
+          }
+        },
+        "executionEnabled": false,
+        "name": "지에프아이",
+        "usedForValuation": false
       },
       "matchedAnnual": {
         "quality": 6,

@@ -771,7 +771,11 @@ def main():
         print(json.dumps({"stage":"profitNoteCheck",**growth_profit_notes.refresh(book,read(FEED))}),flush=True)
     # This evidence is for the research queue only, after all price decisions.
     import growth_persistence
-    book["growthPersistence"] = growth_persistence.report(read(FEED))
+    options = {}
+    if args.verify_owner_originals:
+        from growth_owner_source import read_url
+        options["read"] = read_url
+    book["growthPersistence"] = growth_persistence.report(read(FEED), book, **options)
     tmp = args.output.with_suffix(".tmp")
     tmp.write_text(json.dumps(book, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     tmp.replace(args.output)

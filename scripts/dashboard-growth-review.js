@@ -153,10 +153,10 @@
     } catch { return null; }
   }
 
-  function momentumEvidenceLine(t) {
+  function momentumEvidenceLine(t, basis="reconciledReportedQuarterAndCumulativeApi") {
     const q = t?.latestQuarter, earlier = t?.earlierYearToDateExcludingQuarter;
     const states = { higher: "상승", lower: "둔화", equalAtDisplayPrecision: "유사", notComparable: "비교 불가" };
-    if (t?.schema !== 1 || t.basis !== "reconciledReportedQuarterAndCumulativeApi" || t.usedForValuation !== false ||
+    if (t?.schema !== 1 || t.basis !== basis || t.usedForValuation !== false ||
         !/^\d{14}$/.test(t.recentReceipt) || !/^\d{14}$/.test(t.priorReceipt) || t.priorReceipt >= t.recentReceipt ||
         !/^\d{4}-\d{2}-\d{2}$/.test(t.periodEnd) || ![q?.salesGrowthPct, earlier?.salesGrowthPct,
           q?.operatingMarginChangePp, earlier?.operatingMarginChangePp].every(Number.isFinite)) return null;
@@ -2073,6 +2073,39 @@
   }
 
   // This affects research order only. Do not change status, prices or release gates.
+  function originalWindows(book, feed, code, row, signal) {
+    const t=signal.originalMomentum;
+    const record=accountingRecord(book,{code,scope:signal.scope,recentReceipt:signal.recentReceipt});
+    const info=record?.interimOriginals, docs=info?.documents, api=record?.reportedApi?.value;
+    if(!docs || !api || info.name!==row.name || info.executionEnabled!==false || info.usedForValuation!==false ||
+       !/^\d{4}-\d{2}-\d{2}$/.test(info.checkedOn) || info.checkedOn<feed.asOf ||
+       api.observedOn!==record.reportedApi.source?.observedOn || api.observedOn>feed.asOf ||
+       api.basis!=="reportedDartStatementRows" || api.usedForValuation!==false ||
+       t?.basis!=="pairedDartIncomeStatements" || t.usedForValuation!==false ||
+       t.periodEnd!==api.periodEnd || api.periodEnd!==record.periodEnd || api.scope!==record.scope ||
+       !["CFS","OFS"].includes(api.scope) || !["06-30","09-30"].includes(api.periodEnd.slice(5)))return null;
+    const earlier=t.earlierYearToDateExcludingQuarter, last=t.latestQuarter;
+    for (const [key,side] of [["recent","current"],["prior","prior"]]) {
+      const d=docs[key], id=api.receipts?.[key];
+      if(!/^\d{14}$/.test(id) || id!==d?.receipt || d.document?.versions?.[0]!==id ||
+         !/^[a-f0-9]{64}$/.test(d.document?.sha256) || ![1,1000,1000000].includes(d.unitWon) ||
+         id.slice(0,8)>=feed.asOf.replaceAll("-","") ||
+         !d.document.link?.startsWith("https://dart.fss.or.kr/report/viewer.do?rcpNo="+id+"&"))return null;
+      for(const field of ["salesWon","operatingWon"]){
+        const single=d.single?.[field], ytd=d.cumulative?.[field];
+        if(!Number.isSafeInteger(single)||!Number.isSafeInteger(ytd)||!api.directPriorMatchedFields?.includes(field) ||
+           single!==last?.[side]?.[field] || ytd!==t.yearToDate?.[side]?.[field] ||
+           ytd!==api.periods?.[key]?.[field] || ytd!==earlier?.[side]?.[field]+single ||
+           (row.accountingFacts && (row.accountingFacts.receipts?.[key]!==id ||
+             row.accountingFacts.scope!==api.scope || row.accountingFacts.periodEnd!==api.periodEnd ||
+             row.accountingFacts.periods?.[key]?.[field]!==ytd)) ||
+           (key==="prior" && (docs.recent.comparisonSingle?.[field]!==single ||
+             docs.recent.comparisonCumulative?.[field]!==ytd || api.periods?.directPrior?.[field]!==ytd)))return null;
+      }
+    }
+    return {api,docs,checked:info.checkedOn};
+  }
+
   function persistenceView(feed, book) {
     const proof=book?.growthPersistence, late=feed?.scanFollowup;
     if (book?.schema!==1 || book.executionEnabled!==false || book.usedForValuation!==false ||
@@ -2095,13 +2128,23 @@
       recentOnly:["최근 성장 전환","최근 분기 성장세가 다음 공시에서도 이어지는지 확인합니다."],
       recentBreak:["최근 성장 약화","최근 분기 매출·영업이익의 동반 성장이 확인되지 않았습니다. 누적 실적만으로 판단하지 않습니다."],
     };
-    const list=[], number=new Intl.NumberFormat("ko-KR",{maximumFractionDigits:1});
+    const list=[], pending=[], number=new Intl.NumberFormat("ko-KR",{maximumFractionDigits:1});
     let repeated=0, strong=0, reversal=0, cash=0;
     for (const [code,r] of rows){
       const s=proof.items[code];
-      if (s?.state==="notComparable") continue;
-      const t=r.thesisReview?.quarterMomentum, f=r.accountingFacts, q=t?.latestQuarter;
-      if (!Object.hasOwn(states,s?.state) || !momentumEvidenceLine(t) || f?.observedOn!==feed.asOf || f?.usedForValuation!==false ||
+      if (s?.state==="notComparable") {
+        const cause=proof.originalGaps?.[code];
+        const reason=["sourceUnavailable","timeBudget","originalPending"].includes(cause)?"원문 재수집 대기":
+          cause==="correctionCheck"?"최신 정정본 확인 필요":
+          ["priorOriginalMismatch","otherQuarterMismatch","originalApiMismatch","priorApiMismatch","liveConflict"].includes(cause)?
+            "금액 불일치 · 정정 내역과 재작성 주석 확인":"접수번호·재무제표 범위·비교 열 확인 필요";
+        pending.push(r.name+" · "+reason);
+        continue;
+      }
+      const original=s?.originalMomentum ? originalWindows(book,feed,code,r,s) : null;
+      if (s?.originalMomentum && !original) return null;
+      const t=s.originalMomentum??r.thesisReview?.quarterMomentum, f=original?.api??r.accountingFacts, q=t?.latestQuarter;
+      if (!Object.hasOwn(states,s?.state) || !momentumEvidenceLine(t,original?"pairedDartIncomeStatements":undefined) || (!original && f?.observedOn!==feed.asOf) || f?.usedForValuation!==false ||
           s.scope!==f.scope || t.scope!==s.scope || s.periodEnd!==t.periodEnd || f.periodEnd!==s.periodEnd ||
           s.recentReceipt!==t.recentReceipt || s.priorReceipt!==t.priorReceipt ||
           s.recentReceipt!==f.receipts?.recent || s.priorReceipt!==f.receipts?.prior ||
@@ -2149,13 +2192,16 @@
       if(state==="recentReversal")reversal++;
       if(state==="repeatCashConfirmed")strong++;
       const [label,question]=states[state];
-      const change=x=>x===null?"전년 적자·비교 불가":number.format(x)+"%";
+      const change=period=>period.operatingProfitGrowthPct===null?
+        (period.current.operatingWon<0?"적자 지속":period.current.operatingWon>0?"흑자 전환":"손익분기"):
+        number.format(period.operatingProfitGrowthPct)+"%";
       const residual=s.recentCashWon==null?"투자 후 현금 대조 대기":
         "누적 투자 후 현금 "+number.format(s.priorCashWon/1e8)+"억 → "+number.format(s.recentCashWon/1e8)+"억원";
       const season=Number(s.periodEnd.slice(5,7))/3;
       list.push({code,name:r.name,state,label,question,slowdown:s.slowdown,
-        text:"영업이익 전년 대비 · 누적 "+change(t.yearToDate.operatingProfitGrowthPct)+" / "+(season===3?"상반기":"1분기")+" "+change(early.operatingProfitGrowthPct)+
-          " → "+season+"분기 단독 "+change(q.operatingProfitGrowthPct)+(s.slowdown?" (증가율 둔화)":"")+
+        originals:original?{checked:original.checked,recent:s.recentReceipt,prior:s.priorReceipt}:null,
+        text:"영업이익 전년 대비 · 누적 "+change(t.yearToDate)+" / "+(season===3?"상반기":"1분기")+" "+change(early)+
+          " → "+season+"분기 단독 "+change(q)+(s.slowdown?" (증가율 둔화)":"")+
           " · "+residual,executionEnabled:false,usedForValuation:false});
     }
     const order=["recentReversal","repeatCashConfirmed","cashDeficit","cashLag","marginCheck","documentPending",
@@ -2163,7 +2209,19 @@
     list.sort((x,y)=>order.indexOf(x.state)-order.indexOf(y.state)||x.code.localeCompare(y.code));
     if(!list.length)return null;
     return {list,repeated,slowing:list.filter(x=>x.slowdown).length,strong,reversal,cash,total:rows.length,missing:rows.length-list.length,
+            pending,originals:list.filter(x=>x.originals).length,
             usedForValuation:false,executionEnabled:false};
+  }
+
+  function appendWindowSources(target,item){
+    if(!item?.originals)return;
+    const o=item.originals;
+    const line=el("p","손익계산서 3개월·누적 및 전년 비교 열 대조 ("+o.checked+") · ");
+    for(const [key,title] of [["recent","당기 원문"],["prior","전년 원문"]]){
+      if(key==="prior")line.append(" · ");
+      line.append(sourceLink("https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+o[key],title));
+    }
+    target.append(line);
   }
 
   function renderPersistence(target,view){
@@ -2171,7 +2229,8 @@
     const box=el("details",null,"detail-group");
     box.append(el("summary",`성장 지속성 · 두 구간 매출·영업이익 증가 ${view.repeated}사 · 이익률·현금 동반 개선 및 공시 대조 ${view.strong}사 · 최근 적자 전환 ${view.reversal}사`));
     const body=el("div",null,"detail-group-body");
-    body.append(el("p",`본 검토와 같은 거래일 보충분을 합한 ${view.total}사 중 분기 비교 ${view.list.length}사 · 투자 후 현금 대조 ${view.cash}사 · 분기 비교 자료 부족 ${view.missing}사. 자료 부족은 성장 실패로 세지 않습니다.`));
+    body.append(el("p",`본 검토와 같은 거래일 보충분을 합한 ${view.total}사 중 분기 비교 ${view.list.length}사(공시 원문 보완 ${view.originals}사) · 투자 후 현금 대조 ${view.cash}사 · 분기 비교 자료 부족 ${view.missing}사. 자료 부족은 성장 실패로 세지 않습니다.`));
+    for(const message of view.pending)body.append(el("p",message));
     body.append(el("p",`두 구간에 걸쳐 성장한 ${view.repeated}사 중 ${view.slowing}사는 최근 분기 영업이익 증가율이 앞 기간보다 낮습니다. 성장 둔화와 적자 전환을 구분합니다.`));
     body.append(el("p","최근 분기와 그 분기를 뺀 앞 기간을 각각 전년 동기와 비교합니다. 두 기간 매출·영업이익·영업이익률이 함께 늘고, 누적 투자 후 현금이 양수이며 금액과 매출 비중까지 증가했는지 봅니다. 투자 후 현금은 영업현금에서 유형·무형자산 취득과 리스 지급을 뺀 값입니다."));
     body.append(el("p","정기 재검토 순서가 같을 때 적자 전환, 성장·현금 동반 개선 순으로 재확인합니다. 새 공시와 수집 실패 건이 우선입니다. 매수 승인이나 적정가 산정에는 쓰지 않습니다.","review-strong"));
@@ -2180,6 +2239,7 @@
       section.append(el("summary",item.name+" · "+item.label+(item.slowdown?" · 이익 증가율 둔화":"")));
       const detail=el("div",null,"detail-group-body");
       detail.append(el("p",item.text),el("p",item.question));
+      appendWindowSources(detail,item);
       section.append(detail);
       body.append(section);
     }
@@ -2257,6 +2317,7 @@
       if(evidence){
         body.append(el("p","성장 지속성 · "+evidence.label,"review-strong"),
           el("p",evidence.text),el("p","확인할 내용 · "+evidence.question));
+        appendWindowSources(body,evidence);
       }
       if (watches.has(code) && r.status === "calculated" && !approved) renderWatchDetail(body, watches.get(code), current.asOf);
       else fill(body, r, code);

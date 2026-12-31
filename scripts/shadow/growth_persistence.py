@@ -70,7 +70,14 @@ def read_signal(row, day):
     check = momentum.compare_interim(q["current"],q["prior"],current,old)
     if not check or any(m.get(k)!=val for k,val in check.items()):
         return None
-    early = check["earlierYearToDateExcludingQuarter"]
+    return classify(row, facts, m)
+
+
+def classify(row, facts, m):
+    q = m["latestQuarter"]
+    recent, prior = m["recentReceipt"], m["priorReceipt"]
+    current, old = (facts["periods"][k] for k in ("recent","prior"))
+    early = m["earlierYearToDateExcludingQuarter"]
     # The earlier comparison excludes the latest quarter. YTD alone can mask a reversal.
     both = positive_growth(early) and positive_growth(q)
     margins = wider(early) and wider(q)
@@ -102,7 +109,7 @@ def read_signal(row, day):
             state = "documentPending"
     return {"state":state, "periodEnd":facts["periodEnd"],"scope":facts["scope"],
             "recentReceipt":recent,"priorReceipt":prior,"twoWindows":both,
-            "marginExpandedTwice":margins,"ytdProfitUp":positive_growth(check["yearToDate"]),
+            "marginExpandedTwice":margins,"ytdProfitUp":positive_growth(m["yearToDate"]),
             "priorCashWon":cash[0] if cash else None, "recentCashWon":cash[1] if cash else None,
             "slowdown":both and m["operatingGrowthDirection"]=="lower"}
 
@@ -131,17 +138,21 @@ def candidates(feed):
     return main
 
 
-def report(feed):
+def report(feed, book=None, **options):
     day = date.fromisoformat(feed["asOf"])
     rows = candidates(feed)
     if not rows:
         return None
     # Keep the report independent of a prior run of the queue or price model.
     items = {code:review_row(row,day) for code,row in rows.items()}
-    return {"schema":1,"asOf":feed["asOf"],"observedAt":feed["observedAt"],
+    proof = {"schema":1,"asOf":feed["asOf"],"observedAt":feed["observedAt"],
             "followupAt":(feed.get("scanFollowup")or{}).get("scanAt"),"items":items,
-            "summary":dict(Counter(x["state"] for x in items.values())),
             "usedForValuation":False,"executionEnabled":False}
+    if book is not None and book.get("usedForValuation") is False and book.get("executionEnabled") is False:
+        import growth_interim_originals
+        growth_interim_originals.supplement(book,feed,proof,**options)
+    proof["summary"]=dict(Counter(x["state"] for x in items.values()))
+    return proof
 
 
 def priority(signal):
