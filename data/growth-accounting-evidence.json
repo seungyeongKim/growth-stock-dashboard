@@ -978,6 +978,272 @@
     }
   },
   "executionEnabled": false,
+  "growthPersistence": {
+    "asOf": "2026-12-30",
+    "executionEnabled": false,
+    "followupAt": "2026-12-31T03:25:08+09:00",
+    "items": {
+      "000660": {
+        "state": "notComparable"
+      },
+      "005690": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251113000199",
+        "recentCashWon": null,
+        "recentReceipt": "20261112000058",
+        "scope": "OFS",
+        "slowdown": true,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "013030": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114001009",
+        "recentCashWon": null,
+        "recentReceipt": "20261116000401",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "025560": {
+        "state": "notComparable"
+      },
+      "033780": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": 117691000000,
+        "priorReceipt": "20251114002334",
+        "recentCashWon": 977262000000,
+        "recentReceipt": "20261113001553",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "documentPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "039200": {
+        "state": "notComparable"
+      },
+      "041520": {
+        "state": "notComparable"
+      },
+      "049630": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251112000008",
+        "recentCashWon": null,
+        "recentReceipt": "20261111000099",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "053300": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251113000551",
+        "recentCashWon": null,
+        "recentReceipt": "20261113000895",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "cashPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "053610": {
+        "state": "notComparable"
+      },
+      "083650": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": 114626182603,
+        "priorReceipt": "20251113000181",
+        "recentCashWon": 103874109437,
+        "recentReceipt": "20261113000182",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "cashLag",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "089970": {
+        "state": "notComparable"
+      },
+      "098120": {
+        "state": "notComparable"
+      },
+      "114450": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": -702994524,
+        "priorReceipt": "20251114002730",
+        "recentCashWon": -2162963363,
+        "recentReceipt": "20261113000451",
+        "scope": "OFS",
+        "slowdown": false,
+        "state": "recentOnly",
+        "twoWindows": false,
+        "ytdProfitUp": false
+      },
+      "131290": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": -13401161545,
+        "priorReceipt": "20251114001720",
+        "recentCashWon": -23033828278,
+        "recentReceipt": "20261116001006",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "cashDeficit",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "166090": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": 23526833777,
+        "priorReceipt": "20251113000756",
+        "recentCashWon": 41404101483,
+        "recentReceipt": "20261112000566",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "documentPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "170920": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": 8879246400,
+        "priorReceipt": "20251114002562",
+        "recentCashWon": 58898630279,
+        "recentReceipt": "20261112000732",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "repeatCashConfirmed",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "214450": {
+        "marginExpandedTwice": false,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114000932",
+        "recentCashWon": null,
+        "recentReceipt": "20261113001686",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "marginCheck",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "219130": {
+        "state": "notComparable"
+      },
+      "227950": {
+        "state": "notComparable"
+      },
+      "257720": {
+        "marginExpandedTwice": false,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": -12080353621,
+        "priorReceipt": "20251113000448",
+        "recentCashWon": 48863171376,
+        "recentReceipt": "20261113000882",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "marginCheck",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "317450": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": 32243423564,
+        "priorReceipt": "20251112000453",
+        "recentCashWon": 12960043731,
+        "recentReceipt": "20261116000964",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "cashLag",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "326030": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": 82157872461,
+        "priorReceipt": "20251114001570",
+        "recentCashWon": 179260673860,
+        "recentReceipt": "20261116000480",
+        "scope": "CFS",
+        "slowdown": true,
+        "state": "documentPending",
+        "twoWindows": true,
+        "ytdProfitUp": true
+      },
+      "389260": {
+        "state": "notComparable"
+      },
+      "424980": {
+        "state": "notComparable"
+      },
+      "458870": {
+        "marginExpandedTwice": false,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114000008",
+        "recentCashWon": null,
+        "recentReceipt": "20261113001542",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "recentReversal",
+        "twoWindows": false,
+        "ytdProfitUp": true
+      },
+      "476080": {
+        "marginExpandedTwice": true,
+        "periodEnd": "2026-09-30",
+        "priorCashWon": null,
+        "priorReceipt": "20251114001837",
+        "recentCashWon": null,
+        "recentReceipt": "20261116000001",
+        "scope": "CFS",
+        "slowdown": false,
+        "state": "turnaround",
+        "twoWindows": false,
+        "ytdProfitUp": false
+      },
+      "493330": {
+        "state": "notComparable"
+      }
+    },
+    "observedAt": "2026-12-30T23:44:55+09:00",
+    "schema": 1,
+    "summary": {
+      "cashDeficit": 1,
+      "cashLag": 2,
+      "cashPending": 4,
+      "documentPending": 3,
+      "marginCheck": 2,
+      "notComparable": 12,
+      "recentOnly": 1,
+      "recentReversal": 1,
+      "repeatCashConfirmed": 1,
+      "turnaround": 1
+    },
+    "usedForValuation": false
+  },
   "records": {
     "000660:CFS:20261116001715": {
       "cashDrivers": {

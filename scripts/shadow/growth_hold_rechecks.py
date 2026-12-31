@@ -4,13 +4,17 @@ from datetime import date, timedelta
 import json
 import re
 
+import growth_persistence as persistence
+
 
 LIMIT = 4
 PINNED_LIMIT = 2
 PROBE_LIMIT = 20
 INTERVAL = 10
 RETENTION_DAYS = 45
-SEEN_LIMIT = 40
+# Up to three groups of 20 plus the existing review panel. Do not spend
+# additional API calls: the four review and twenty notice slots stay fixed.
+SEEN_LIMIT = 80
 RECEIPT = re.compile(r"[0-9]{14}")
 
 
@@ -37,10 +41,13 @@ def load(previous, docket, choices, day, engine):
     old = stored if isinstance(stored, dict) else {}
     watch = {c for c, d in docket.items() if d["status"] == "hold"}
     records = {}
-    for code in sorted(set(old) | set(previous.get("companies", {})) | watch):
+    merged = persistence.candidates(previous)
+    daily = previous.get("companies", {})
+    latest = daily | merged
+    for code in sorted(set(old) | set(latest) | watch):
         if not engine.CODE.fullmatch(code) or code in docket and code not in watch:
             continue
-        row = previous.get("companies", {}).get(code, {})
+        row = latest.get(code, {})
         if row.get("status") == "calculated":
             continue
         if isinstance(old.get(code), dict):
@@ -66,6 +73,23 @@ def load(previous, docket, choices, day, engine):
             entry.update(lastSeen=day.isoformat(), choice=choices[code])
         elif code not in watch and (seen is None or not 0 <= (day - seen).days <= RETENTION_DAYS):
             continue
+        # A supplemental packet may never have made the old bounded queue.
+        # Restore its recorded due date, not a fresh attempt at midnight.
+        if code in merged and code not in old and row.get("status") == "held":
+            handoff = row.get("recheck") or {}
+            if handoff.get("checkedOn") == old_day.isoformat() or code not in daily:
+                scheduled = day_value(handoff.get("nextCheckOn"))
+                entry["lastChecked"] = old_day.isoformat()
+                entry["nextCheckOn"] = (scheduled if scheduled and scheduled > old_day
+                                         else weekdays_after(old_day, 1)).isoformat()
+                entry["reasons"] = sorted(set(entry.get("reasons", [])) | set(row.get("reasonCodes") or []))
+        if code in merged:
+            entry.pop("researchTie", None)
+            if row.get("status") == "held" and entry.get("lastChecked") == previous.get("asOf"):
+                signal = persistence.review_row(row, old_day)
+                if persistence.priority(signal) < 2:
+                    entry["researchTie"] = {"state":signal["state"], "on":old_day.isoformat(),
+                                            "receipt":signal["recentReceipt"]}
         if code in watch or all(k in entry.get("choice", {}) for k in ("name", "track", "rank")):
             records[code] = entry | {"pinned": code in watch}
     return bounded(records)
@@ -128,7 +152,17 @@ def select(state, signals, day, discovery_slots):
             due[c] = {"trigger": "collectionRetry" if item.get("failures") else
                       "firstRecheck" if not item.get("lastChecked") else "scheduledRecheck", "newReceipts": []}
     rank = {"newFiling": 0, "collectionRetry": 1, "firstRecheck": 2, "scheduledRecheck": 3}
-    order = sorted(due, key=lambda c: (rank[due[c]["trigger"]], state[c].get("lastChecked") or "", c))
+    def sort_key(c):
+        entry = state[c]
+        marker = entry.get("researchTie") or {}
+        on = day_value(marker.get("on"))
+        regular = (due[c]["trigger"] == "scheduledRecheck" and not entry.get("pinned")
+                   and on and on.isoformat()==entry.get("lastChecked") and 0 < (day-on).days <= persistence.MAX_SIGNAL_AGE_DAYS
+                   and RECEIPT.fullmatch(str(marker.get("receipt", ""))))
+        # Never advance a due date, displace an older review or demote a new filing.
+        return (rank[due[c]["trigger"]], entry.get("lastChecked") or "",
+                persistence.priority(marker) if regular else 2, c)
+    order = sorted(due, key=sort_key)
     discovery_limit = (discovery_slots + 1) // 2 if discovery_slots > 1 else min(1, discovery_slots)
     pinned_count = discovered_count = 0
     chosen = {}
@@ -174,6 +208,7 @@ def record(state, code, choice, result, trigger, day, *, attempted, reconciled, 
             "lastEvidenceOn": day.isoformat() if compared else prior.get("lastEvidenceOn"),
             "seenReceipts": seen, "reasons": sorted(reasons if compared else old_reasons | reasons),
         }
+        state[code].pop("researchTie", None)
     if not trigger:
         return None
     return trigger | {"checkedOn": day.isoformat(),

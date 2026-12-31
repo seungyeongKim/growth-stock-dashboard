@@ -181,6 +181,46 @@ test("cash follow-up filters only verified cash blockers on the same published b
   }
 });
 
+test("growth persistence splits supplemental rows from daily holdings and never changes live decisions",()=>{
+  const api=require("./dashboard-growth-review.js");
+  const read=p=>JSON.parse(fs.readFileSync(path.join(root,"data",p+".json"),"utf8"));
+  const feed=read("daily-valuation-review"),book=read("growth-accounting-evidence");
+  const evidence=book.growthPersistence;
+  if(!evidence||evidence.asOf!==feed.asOf||evidence.observedAt!==feed.observedAt||
+    evidence.followupAt!==(feed.scanFollowup?.scanAt??null))return;
+  const before=JSON.stringify(feed);
+  const view=api.persistenceView(feed,book);
+  const count=Object.keys(evidence.items).length-(evidence.summary.notComparable||0);
+  assert.equal(JSON.stringify(feed),before);
+  if(!count){assert.equal(view,null);return;}
+  assert.equal(view.list.length,count);
+  assert.equal(view.strong,evidence.summary.repeatCashConfirmed||0);
+  assert.equal(view.reversal,evidence.summary.recentReversal||0);
+  assert.equal(view.total,view.missing+count);
+  assert.equal(view.usedForValuation,false);
+  assert.equal(view.executionEnabled,false);
+  assert.ok(view.list.every(t=>!t.executionEnabled&&!t.usedForValuation));
+  assert.doesNotMatch(JSON.stringify(view),/NaN|undefined|Infinity|reviewCeilingWon/);
+  const replay=patch=>api.persistenceView(feed,{...book,growthPersistence:{...evidence,...patch}});
+  for(const value of [{executionEnabled:true},{usedForValuation:true},{observedAt:null},{asOf:"1999-01-01"},
+                      {followupAt:"2001-01-01T09:00:00+09:00"},{items:{}}])
+    assert.equal(replay(value),null);
+  if(feed.asOf!=="2026-12-30"||feed.scanFollowup?.scanAt!=="2026-12-31T03:25:08+09:00")return;
+  assert.deepEqual([view.total,view.repeated,view.cash,view.strong,view.reversal,view.missing],[28,13,9,1,1,12]);
+  assert.equal(view.list[0].code,"458870");
+  assert.match(view.list[0].text,/226\.7%.*-128\.2%/);
+  assert.equal(view.list[1].code,"170920");
+  assert.equal(view.list[1].slowdown,true);
+  const code=view.list[1].code;
+  for(const bad of [{recentCashWon:1},{recentReceipt:"20260101000001"},{twoWindows:false},{state:"cashDeficit"}])
+    assert.equal(replay({items:{...evidence.items,[code]:{...evidence.items[code],...bad}}}),null);
+  const altered=structuredClone(feed);
+  altered.companies[code].discovery.automaticReview.checks.events=false;
+  assert.equal(api.persistenceView(altered,book),null);
+  assert.equal(api.persistenceView({...feed,scanFollowup:null},book),null);
+  assert.equal(api.persistenceView(feed,null),null);
+});
+
 test("missing DART attachments are receipt bound and never marked reconciled by a viewer link",()=>{
   const {missingFilingLinks}=require("./dashboard-growth-review.js");
   const receipt="20261229000208",source="https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+receipt;

@@ -2072,6 +2072,121 @@
     if (links.childElementCount) detail.append(links);
   }
 
+  // This affects research order only. Do not change status, prices or release gates.
+  function persistenceView(feed, book) {
+    const proof=book?.growthPersistence, late=feed?.scanFollowup;
+    if (book?.schema!==1 || book.executionEnabled!==false || book.usedForValuation!==false ||
+        !feed?.companies || feed.executionEnabled!==false || proof?.schema!==1 || proof.executionEnabled!==false ||
+        proof.usedForValuation!==false || proof.asOf!==feed.asOf || proof.observedAt!==feed.observedAt ||
+        proof.followupAt!==(late?.scanAt??null) || !proof.items) return null;
+    const extras=late?supplementalEntries(feed):[];
+    if (!extras) return null;
+    const rows=[...Object.entries(feed.companies),...extras];
+    if (!rows.length || Object.keys(proof.items).length!==rows.length) return null;
+    const states={
+      recentReversal:["최근 적자 전환","누적치보다 최근 분기 손실을 먼저 확인하세요. 신규 수주가 납품·대금 회수로 이어졌는지 대조할 차례입니다."],
+      repeatCashConfirmed:["성장·현금 동반","이익률 상승과 현금 개선이 다음 분기에도 이어지는지, 일회성 이익과 주식 희석이 있는지 확인합니다."],
+      cashLag:["현금 전환 둔화","이익 증가와 달리 투자 후 현금액이나 매출 대비 비중이 감소 또는 정체했습니다. 투자 확대와 매출채권·재고 증가를 구분합니다."],
+      cashDeficit:["투자 후 현금 적자","영업현금으로 투자·리스 지출을 충당했는지, 확장 중 차입·증자 필요성이 커지는지 확인합니다."],
+      marginCheck:["수익성 재확인","매출과 영업이익은 두 구간 모두 증가했지만 이익률은 그렇지 않았습니다. 단가·원가·제품 구성을 확인합니다."],
+      documentPending:["공시 영향 미확인","공시 사건과 원문 해석이 끝나기 전에는 현금 개선을 지속 성장으로 분류하지 않습니다."],
+      cashPending:["현금 근거 보완","같은 기간 현금흐름표와 투자·리스 지출을 원문으로 대조해야 합니다. 적자로 판정하지 않습니다."],
+      turnaround:["최근 흑자 전환","전년 동기 적자여서 이익 증가율을 비교하지 않았습니다. 흑자 지속 여부를 확인합니다."],
+      recentOnly:["최근 성장 전환","최근 분기 성장세가 다음 공시에서도 이어지는지 확인합니다."],
+      recentBreak:["최근 성장 약화","최근 분기 매출·영업이익의 동반 성장이 확인되지 않았습니다. 누적 실적만으로 판단하지 않습니다."],
+    };
+    const list=[], number=new Intl.NumberFormat("ko-KR",{maximumFractionDigits:1});
+    let repeated=0, strong=0, reversal=0, cash=0;
+    for (const [code,r] of rows){
+      const s=proof.items[code];
+      if (s?.state==="notComparable") continue;
+      const t=r.thesisReview?.quarterMomentum, f=r.accountingFacts, q=t?.latestQuarter;
+      if (!Object.hasOwn(states,s?.state) || !momentumEvidenceLine(t) || f?.observedOn!==feed.asOf || f?.usedForValuation!==false ||
+          s.scope!==f.scope || t.scope!==s.scope || s.periodEnd!==t.periodEnd || f.periodEnd!==s.periodEnd ||
+          s.recentReceipt!==t.recentReceipt || s.priorReceipt!==t.priorReceipt ||
+          s.recentReceipt!==f.receipts?.recent || s.priorReceipt!==f.receipts?.prior ||
+          typeof s.slowdown!=="boolean" || typeof s.twoWindows!=="boolean" || typeof s.marginExpandedTwice!=="boolean")return null;
+      const money=x=>Number.isSafeInteger(x) && Math.abs(x)<2**53;
+      const c=r.discovery?.automaticReview, pair=c?.cashTrend?.periods;
+      const periods=[t.earlierYearToDateExcludingQuarter,q];
+      function grew(p){
+        return p.current.salesWon>p.prior.salesWon && p.current.operatingWon>p.prior.operatingWon && p.prior.operatingWon>0;
+      }
+      if(!periods.every(z=>["current","prior"].every(k=>money(z?.[k]?.operatingWon)&&positive(z?.[k]?.salesWon))))return null;
+      const [early,last]=periods;
+      for(const [k,p] of [["recent","current"],["prior","prior"]]){
+        if(!["salesWon","operatingWon"].every(key=>early[p][key]+last[p][key]===f.periods?.[k]?.[key]))return null;
+      }
+      if(s.twoWindows!==periods.every(grew) ||
+         s.marginExpandedTwice!==periods.every(z=>BigInt(z.current.operatingWon)*BigInt(z.prior.salesWon)>
+             BigInt(z.prior.operatingWon)*BigInt(z.current.salesWon)) ||
+         s.slowdown!==(s.twoWindows && t.operatingGrowthDirection==="lower"))return null;
+      if (s.recentCashWon!==null || s.priorCashWon!==null) {
+        for (const k of ["recent","prior"]){
+          const p=pair?.[k], after=s[k+"CashWon"];
+          if(!money(after)||p?.receipt!==f.receipts[k]||p.cashAfterInvestmentAndFinancingLeaseWon!==after ||
+             !/^[a-f0-9]{64}$/.test(p.documentSha256) ||
+             !["cfoWon","tangibleSpendWon","intangibleSpendWon","leaseSpendWon"].every(col=>
+               money(p[col])&&p[col]===f.periods[k][col]&&(col==="cfoWon"||p[col]>=0)) ||
+             p.cfoWon-p.tangibleSpendWon-p.intangibleSpendWon-p.leaseSpendWon!==after)return null;
+        }
+        cash++;
+      }
+      let state;
+      if(q.prior.operatingWon>0 && q.current.operatingWon<0)state="recentReversal";
+      else if(!grew(q))state=q.prior.operatingWon<=0&&q.current.operatingWon>0?"turnaround":"recentBreak";
+      else if(!s.twoWindows)state="recentOnly";
+      else if(!s.marginExpandedTwice)state="marginCheck";
+      else if(s.recentCashWon===null)state="cashPending";
+      else if(s.recentCashWon<=0)state="cashDeficit";
+      else if(s.recentCashWon<=s.priorCashWon ||
+          BigInt(s.recentCashWon)*BigInt(f.periods.prior.salesWon)<=BigInt(s.priorCashWon)*BigInt(f.periods.recent.salesWon))state="cashLag";
+      else if(r.discovery?.sourceEvidenceReady===true && c?.checks?.events===true)state="repeatCashConfirmed";
+      else state="documentPending";
+      if(state!==s.state)return null;
+      if (s.ytdProfitUp!==grew(t.yearToDate))return null;
+      if(s.twoWindows)repeated++;
+      if(state==="recentReversal")reversal++;
+      if(state==="repeatCashConfirmed")strong++;
+      const [label,question]=states[state];
+      const change=x=>x===null?"전년 적자·비교 불가":number.format(x)+"%";
+      const residual=s.recentCashWon==null?"투자 후 현금 대조 대기":
+        "누적 투자 후 현금 "+number.format(s.priorCashWon/1e8)+"억 → "+number.format(s.recentCashWon/1e8)+"억원";
+      const season=Number(s.periodEnd.slice(5,7))/3;
+      list.push({code,name:r.name,state,label,question,slowdown:s.slowdown,
+        text:"영업이익 전년 대비 · 누적 "+change(t.yearToDate.operatingProfitGrowthPct)+" / "+(season===3?"상반기":"1분기")+" "+change(early.operatingProfitGrowthPct)+
+          " → "+season+"분기 단독 "+change(q.operatingProfitGrowthPct)+(s.slowdown?" (증가율 둔화)":"")+
+          " · "+residual,executionEnabled:false,usedForValuation:false});
+    }
+    const order=["recentReversal","repeatCashConfirmed","cashDeficit","cashLag","marginCheck","documentPending",
+                 "cashPending","recentBreak","turnaround","recentOnly"];
+    list.sort((x,y)=>order.indexOf(x.state)-order.indexOf(y.state)||x.code.localeCompare(y.code));
+    if(!list.length)return null;
+    return {list,repeated,slowing:list.filter(x=>x.slowdown).length,strong,reversal,cash,total:rows.length,missing:rows.length-list.length,
+            usedForValuation:false,executionEnabled:false};
+  }
+
+  function renderPersistence(target,view){
+    if(!view)return;
+    const box=el("details",null,"detail-group");
+    box.append(el("summary",`성장 지속성 · 두 구간 매출·영업이익 증가 ${view.repeated}사 · 이익률·현금 동반 개선 및 공시 대조 ${view.strong}사 · 최근 적자 전환 ${view.reversal}사`));
+    const body=el("div",null,"detail-group-body");
+    body.append(el("p",`본 검토와 같은 거래일 보충분을 합한 ${view.total}사 중 분기 비교 ${view.list.length}사 · 투자 후 현금 대조 ${view.cash}사 · 분기 비교 자료 부족 ${view.missing}사. 자료 부족은 성장 실패로 세지 않습니다.`));
+    body.append(el("p",`두 구간에 걸쳐 성장한 ${view.repeated}사 중 ${view.slowing}사는 최근 분기 영업이익 증가율이 앞 기간보다 낮습니다. 성장 둔화와 적자 전환을 구분합니다.`));
+    body.append(el("p","최근 분기와 그 분기를 뺀 앞 기간을 각각 전년 동기와 비교합니다. 두 기간 매출·영업이익·영업이익률이 함께 늘고, 누적 투자 후 현금이 양수이며 금액과 매출 비중까지 증가했는지 봅니다. 투자 후 현금은 영업현금에서 유형·무형자산 취득과 리스 지급을 뺀 값입니다."));
+    body.append(el("p","정기 재검토 순서가 같을 때 적자 전환, 성장·현금 동반 개선 순으로 재확인합니다. 새 공시와 수집 실패 건이 우선입니다. 매수 승인이나 적정가 산정에는 쓰지 않습니다.","review-strong"));
+    for(const item of view.list){
+      const section=el("details",null,"detail-group");
+      section.append(el("summary",item.name+" · "+item.label+(item.slowdown?" · 이익 증가율 둔화":"")));
+      const detail=el("div",null,"detail-group-body");
+      detail.append(el("p",item.text),el("p",item.question));
+      section.append(detail);
+      body.append(section);
+    }
+    box.append(body);
+    target.append(box);
+  }
+
   function renderList() {
     const target = document.getElementById("growthReviewRows");
     if (!target) return;
@@ -2115,6 +2230,8 @@
       audit.append(list);
       target.append(audit);
     }
+    const persistence=persistenceView(current,accountingBook);
+    renderPersistence(target,persistence);
     const entries = Object.entries(current.companies);
     const supplemental = supplementalEntries(current);
     const filter = document.getElementById("growthReviewFilter").value;
@@ -2135,7 +2252,12 @@
           approved ? "review-strong" : "review-held"),
         el("span", approved ? `상한 ${price(r.reviewCeilingWon)}` : "현재 가격 미확정"));
       summary.append(group);
+      const evidence=persistence?.list.find(item=>item.code===code);
       const body = el("div", null, "review-row-content");
+      if(evidence){
+        body.append(el("p","성장 지속성 · "+evidence.label,"review-strong"),
+          el("p",evidence.text),el("p","확인할 내용 · "+evidence.question));
+      }
       if (watches.has(code) && r.status === "calculated" && !approved) renderWatchDetail(body, watches.get(code), current.asOf);
       else fill(body, r, code);
       row.append(summary, body);
@@ -3425,7 +3547,7 @@
     salesHurdle, hurdleLines, marginDurability, marginFollowup, originalAttribution, attributionLines, recheckEvidence, recheckLines, reviewStage,
     profitNoteLines, missingFilingLinks, cashFollowup, reviewWithCash, verifiedCashNotes, comparisonBasis,
     validate, filingEvidenceLines, filingNoteWorkLines, cbEvidenceLines, supplementalEntries, noteContinuityLines, firstEntryLines, regularCloseDiagnosticLines,
-    validateObservations, entryTimingLines, reviewEvidenceHealthLines, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines, accountingRecord, accountingStatus, accountingInterpretationLines, normalizationLines, earningsCashLines,
+    validateObservations, entryTimingLines, reviewEvidenceHealthLines, persistenceView, derivativeEvidenceLine, cashEvidenceLines, earningsCapitalEvidenceLines, momentumEvidenceLine, scenarioEvidenceLines, ownMultipleHistoryLine, issuerSectorEvidenceLines, normalizedHistoryLines, fundamentalHistoryLines, watchedEntries, watchSummary, businessGrowthLines, businessFilingLines, shareholderGrowthLines, operatingCashDriverLines, assetEfficiencyLines, customerExposureLines, segmentProfitLines, researchInvestmentLines, acquisitionEvidenceLines, scopeRosterLines, profitBridgeLines, accountingRecord, accountingStatus, accountingInterpretationLines, normalizationLines, earningsCashLines,
   };
   else window.growthReview = { init, renderCompany, renderAccountingCandidates };
 })();
